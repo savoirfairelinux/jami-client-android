@@ -1887,7 +1887,7 @@ class AccountService(
     }
 
     fun conversationRequestDeclined(accountId: String, conversationId: String) {
-        conversationCallbacks.dispatch(accountId, conversationId) {
+        conversationCallbacks.dispatchAndClose(accountId, conversationId) {
             Log.d(TAG, "conversation request for $conversationId is declined")
             getAccount(accountId)?.removeRequest(Uri(Uri.SWARM_SCHEME, conversationId))
         }
