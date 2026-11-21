@@ -57,4 +57,23 @@ class UriTest {
         Assert.assertTrue(test.username.contentEquals("100"))
         Assert.assertTrue(test.host.contentEquals("sipuri"))
     }
+
+    @Test
+    fun testSipUriWithIpv6HostAndPort() {
+        val uri = "sip:alice@[2001:db8::1]:5060"
+        val test = fromString(uri)
+        Assert.assertEquals("sip:", test.scheme)
+        Assert.assertEquals("alice", test.username)
+        Assert.assertEquals("[2001:db8::1]", test.host)
+        Assert.assertEquals("5060", test.port)
+        Assert.assertEquals(uri, test.toString())
+    }
+
+    @Test
+    fun testSipUriWithIpv6HostAndNoPort() {
+        val test = fromString("sip:[2001:db8::5060]")
+        Assert.assertEquals("[2001:db8::5060]", test.host)
+        Assert.assertNull(test.port)
+        Assert.assertTrue(test.isSingleIp)
+    }
 }

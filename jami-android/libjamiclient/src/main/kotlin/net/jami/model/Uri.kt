@@ -103,8 +103,10 @@ class Uri : Serializable {
     companion object {
         private val ANGLE_BRACKETS_PATTERN = Pattern.compile("^\\s*([^<>]+)?\\s*<([^<>]+)>\\s*$")
         private val HEX_ID_PATTERN = Pattern.compile("^\\p{XDigit}{40}$", Pattern.CASE_INSENSITIVE)
-        private val RING_URI_PATTERN = Pattern.compile("^\\s*(?:ring(?:[\\s:]+))?(\\p{XDigit}{40})(?:@ring\\.dht)?\\s*$", Pattern.CASE_INSENSITIVE)
-        private val URI_PATTERN = Pattern.compile("^\\s*(\\w+:)?(?:([\\w.]+)@)?(?:([\\d\\w.\\-]+)(?::(\\d+))?)\\s*$", Pattern.CASE_INSENSITIVE)
+        private val URI_PATTERN = Pattern.compile(
+            "^\\s*(\\w+:)?(?:([\\w.]+)@)?(\\[[0-9a-f:.]+\\]|[\\w.\\-]+)(?::(\\d+))?\\s*$",
+            Pattern.CASE_INSENSITIVE
+        )
         const val RING_URI_SCHEME = "ring:"
         const val JAMI_URI_SCHEME = "jami:"
         const val SIP_URI_SCHEME = "sip:"
@@ -112,7 +114,18 @@ class Uri : Serializable {
         const val SWARM_SCHEME = "swarm:"
         const val RENDEZVOUS_SCHEME = "rdv:"
         private const val ipv4Pattern = "(([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.){3}([01]?\\d\\d?|2[0-4]\\d|25[0-5])"
-        private const val ipv6Pattern = "([0-9a-f]{1,4}:){7}([0-9a-f]){1,4}"
+        private const val h16 = "[0-9a-f]{1,4}"
+        private const val ipv6Pattern = "(" +
+                "($h16:){7}$h16" +
+                "|($h16:){1,7}:" +
+                "|($h16:){1,6}:$h16" +
+                "|($h16:){1,5}(:$h16){1,2}" +
+                "|($h16:){1,4}(:$h16){1,3}" +
+                "|($h16:){1,3}(:$h16){1,4}" +
+                "|($h16:){1,2}(:$h16){1,5}" +
+                "|$h16:(:$h16){1,6}" +
+                "|:((:$h16){1,7}|:)" +
+                ")"
         private val VALID_IPV4_PATTERN = Pattern.compile(ipv4Pattern, Pattern.CASE_INSENSITIVE)
         private val VALID_IPV6_PATTERN = Pattern.compile(ipv6Pattern, Pattern.CASE_INSENSITIVE)
 
@@ -140,8 +153,7 @@ class Uri : Serializable {
          * Determine if the given string is a valid IPv4 or IPv6 address.  This method
          * uses pattern matching to see if the given string could be a valid IP address.
          *
-         * @param ipAddress A string that is to be examined to verify whether or not
-         * it could be a valid IP address.
+         * @param ipAddress An IPv4 or IPv6 address, with optional brackets for IPv6.
          * @return `true` if the string is a value that is a valid IP address,
          * `false` otherwise.
          */
@@ -150,7 +162,7 @@ class Uri : Serializable {
             if (m1.matches()) {
                 return true
             }
-            val m2 = VALID_IPV6_PATTERN.matcher(ipAddress)
+            val m2 = VALID_IPV6_PATTERN.matcher(ipAddress.removeSurrounding("[", "]"))
             return m2.matches()
         }
     }
