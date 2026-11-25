@@ -334,7 +334,7 @@ class AccountService(
                 val isSyncing = "true" == info["syncing"]
                 val daemonMode = parseConversationMode(
                     account.accountId, conversationId, info["mode"],
-                    if (isSyncing) Conversation.Mode.OneToOne else Conversation.Mode.Syncing
+                    if (isSyncing) Conversation.Mode.OneToOne else null
                 ) ?: continue
                 val mode = if (isSyncing) Conversation.Mode.Syncing else daemonMode
                 val conversation = account.newSwarm(conversationId, mode)
@@ -376,7 +376,7 @@ class AccountService(
                         }
                     }
                 }
-                if (!conversation.lastElementLoadedSubject.hasValue())
+                if (!conversation.isSyncing() && !conversation.lastElementLoadedSubject.hasValue())
                     conversation.lastElementLoadedSubject.onSuccess(loadMore(conversation, 8).ignoreElement().cache())
                 account.conversationStarted(conversation)
             } catch (e: Exception) {
@@ -1782,6 +1782,43 @@ class AccountService(
         }}
     }
 
+    fun conversationAdded(accountId: String, conversationId: String) {
+        conversationCallbacks.dispatch(accountId, conversationId) {
+            val account = getAccount(accountId)
+            if (account == null) {
+                Log.w(TAG, "conversationAdded: unable to find account $accountId")
+                return@dispatch
+            }
+            val uri = Uri(Uri.SWARM_SCHEME, conversationId)
+            val existing = account.getByUri(uri)
+            if (existing != null && !existing.isSyncing() && existing.mode.blockingFirst() != Conversation.Mode.Request) {
+                account.removeRequest(uri)
+                return@dispatch
+            }
+            val info = JamiService.conversationInfos(accountId, conversationId).toNativeFromUtf8()
+            if (info.isEmpty()) {
+                Log.d(TAG, "conversationAdded: $accountId/$conversationId is no longer available")
+                return@dispatch
+            }
+            // If the repository is already usable, ConversationReady registers it.
+            if (info["syncing"] != "true")
+                return@dispatch
+            val mode = parseConversationMode(
+                accountId, conversationId, info["mode"], existing?.requestMode ?: Conversation.Mode.OneToOne
+            ) ?: return@dispatch
+            val conversation = existing ?: account.newSwarm(conversationId, Conversation.Mode.Syncing)
+            conversation.requestMode = mode
+            conversation.setProfile(mVCardService.loadConversationProfile(info))
+            conversation.updateTimestamps(info)
+            val timestamp = TimestampUtils.fromDetails(info, "created")
+                .takeIf { it > 0L } ?: conversation.request?.timestamp
+            if (timestamp != null)
+                conversation.lastEvent = ContactEvent(timestamp)
+            conversation.setLastMessageNotified(mHistoryService.getLastMessageNotified(accountId, uri))
+            account.conversationStarted(conversation, Conversation.Mode.Syncing)
+        }
+    }
+
     fun conversationReady(accountId: String, conversationId: String) {
         conversationCallbacks.dispatch(accountId, conversationId) {
             conversationReadyNow(accountId, conversationId)
@@ -1827,10 +1864,10 @@ class AccountService(
                     conversation.addContact(contact, role)
                 }
             }
-            if (!conversation.lastElementLoadedSubject.hasValue())
-                conversation.lastElementLoadedSubject.onSuccess(loadMore(conversation, 8).ignoreElement().cache())
         }
         account.conversationStarted(conversation, if (setMode) mode else null)
+        if (!conversation.lastElementLoadedSubject.hasValue())
+            conversation.lastElementLoadedSubject.onSuccess(loadMore(conversation, 8).ignoreElement().cache())
         loadMore(conversation, 2)
     }
 
@@ -1851,8 +1888,10 @@ class AccountService(
     }
 
     fun conversationRequestDeclined(accountId: String, conversationId: String) {
-        Log.d(TAG, "conversation request for $conversationId is declined")
-        getAccount(accountId)?.removeRequest(Uri(Uri.SWARM_SCHEME, conversationId))
+        conversationCallbacks.dispatch(accountId, conversationId) {
+            Log.d(TAG, "conversation request for $conversationId is declined")
+            getAccount(accountId)?.removeRequest(Uri(Uri.SWARM_SCHEME, conversationId))
+        }
     }
 
     private fun parseConversationMode(
@@ -1870,6 +1909,12 @@ class AccountService(
     }
 
     fun conversationRequestReceived(accountId: String, conversationId: String, metadata: Map<String, String>) {
+        conversationCallbacks.dispatch(accountId, conversationId) {
+            conversationRequestReceivedNow(accountId, conversationId, metadata)
+        }
+    }
+
+    private fun conversationRequestReceivedNow(accountId: String, conversationId: String, metadata: Map<String, String>) {
         Log.w(TAG, "ConversationCallback: conversationRequestReceived $accountId/$conversationId ${metadata.size}")
         val account = getAccount(accountId)
         if (account == null || conversationId.isEmpty()) {
