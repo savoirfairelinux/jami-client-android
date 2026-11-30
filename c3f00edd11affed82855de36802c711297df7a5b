@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c9cd89_3e0e7503",
+        "filename": "jami-android/app/src/main/res/values-es/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T06:05:36Z",
+      "side": 1,
+      "message": "[warning] Line 55: 🟡 `joinable_feed_message` is missing a separator before `%1$s` (`\"...transmisión%1$s\"`), which concatenates words at runtime. Add spacing/punctuation around the placeholder; apply the same fix in other Spanish variants added in this patch (`values-b+es+419`, `values-es-rAR`, `values-es-rCO`, `values-es-rES`, `values-es-rMX`, `values-es-rVE`).",
+      "revId": "c3f00edd11affed82855de36802c711297df7a5b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca669007_77439f8b",
+        "filename": "jami-android/app/src/main/res/values-es/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T06:05:36Z",
+      "side": 1,
+      "message": "[warning] Line 149: 🟡 `contact_labels` and `contact_labels_none` include leading spaces (`\" etiqueta\"`, `\" Sin etiqueta\"`), which can produce inconsistent UI spacing and text alignment depending on layout composition. Remove leading whitespace from string values (same issue across Spanish locale files touched here).",
+      "revId": "c3f00edd11affed82855de36802c711297df7a5b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e944e7a2_3df67c88",
+        "filename": "jami-android/app/src/main/res/values-es/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T06:05:36Z",
+      "side": 1,
+      "message": "[error] Line 165: 🔴 `contact_labels_share_confirm` is defined but all plural items are empty strings, so the confirmation dialog/body will render blank in Spanish and suppress fallback text. Populate `one`/`many`/`other` with real translated content (or remove this locale override until translations exist).",
+      "revId": "c3f00edd11affed82855de36802c711297df7a5b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36461a14_294cb81b",
+        "filename": "jami-android/app/src/main/res/values-zh-rTW/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-11-30T06:05:36Z",
+      "side": 1,
+      "message": "[warning] Line 145: 🟡 New `zh-rTW` entries are written in Simplified Chinese (e.g., `分组`, `暂无标签`, `频道`), which is incorrect for the Traditional-Taiwan locale and degrades UX/readability. Replace these with Traditional Chinese translations for `zh-rTW` (and verify `zh-rHK`/`zh-Hant` consistency as needed).",
+      "revId": "c3f00edd11affed82855de36802c711297df7a5b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
