@@ -51,7 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">邀请已发送</string>
+  <string name="joinable_feeds">可加入的动态频道</string>
   <string name="join_feed">加入</string>
+  <string name="joinable_feed_message">你已受邀加入%1$s动态频道。</string>
   <plurals name="home_conferences_title">
     <item quantity="other">%d个会话</item>
   </plurals>
@@ -143,8 +145,52 @@
   <string name="qr_code">二维码</string>
   <string name="qr_code_not_contact">不是Jami的二维码</string>
   <string name="conversation_filter_all">全部</string>
+  <string name="contact_labels">分组</string>
+  <string name="contact_labels_none">暂无标签</string>
+  <string name="contact_labels_description">标签可将联系人归类整理，例如按好友、家人分组。标签数据完全私密，会在你账号绑定的所有设备间同步。</string>
+  <string name="contact_labels_summary">标签: %1$s</string>
+  <string name="contact_labels_more">+%1$d</string>
+  <string name="contact_labels_new">新建标签</string>
+  <string name="contact_labels_add">添加标签</string>
   <string name="contact_labels_save">保存</string>
+  <string name="contact_labels_invalid">标签名称过长或包含无效字符。</string>
+  <string name="contact_labels_save_error">无法保存标签，请重试。</string>
+  <string name="contact_labels_assign">标记联系人: %1$s</string>
+  <string name="contact_labels_apply">应用标签</string>
+  <string name="contact_labels_name_required">输入标签名称。</string>
+  <string name="contact_labels_share_title">按标签分享</string>
+  <string name="contact_labels_share_chip">分享给%1$s</string>
+  <string name="contact_labels_share_action">发送给所有人</string>
+  <string name="contact_labels_share_empty">该标签下暂无可用联系人。</string>
+  <string name="contact_labels_sharing">正在向标签成员分享…</string>
+  <string name="contact_labels_share_failure">分享未完成。部分消息可能已发送，请在重试前检查对话记录。</string>
+  <plurals name="contact_labels_share_partial">
+    <item quantity="other">已向%1$d位联系人分享；%2$d位联系人未完全接收。部分消息可能已送达，请在重试前检查对话记录。</item>
+  </plurals>
+  <plurals name="contact_labels_share_confirm">
+    <item quantity="other">是否将分享内容单独发送给%1$d位标记为“%2$s”的联系人？此操作不会创建群组。</item>
+  </plurals>
+  <plurals name="contact_labels_share_success">
+    <item quantity="other">已分享给%d位联系人</item>
+  </plurals>
+  <string name="conversation_filter_groups">群组</string>
+  <string name="conversation_filter_feeds">频道</string>
   <string name="new_group">新群组</string>
+  <string name="new_feed">新建频道</string>
+  <string name="feed_creation_hint">用于发布公告和更新信息的专属空间。</string>
+  <string name="feed_conversation_name">频道: %1$s</string>
+  <string name="feed_created">频道已创建</string>
+  <string name="feed_created_at">频道已创建，%1$s</string>
+  <string name="feed_name">频道名称</string>
+  <string name="create_feed">创建频道</string>
+  <string name="feed_details">频道详情</string>
+  <string name="conversation_type_feed">频道</string>
+  <string name="leave_feed">退出频道</string>
+  <string name="leave_feed_title">退出此频道？</string>
+  <string name="leave_feed_message">退出后，该频道将从您的会话列表中移除。</string>
+  <string name="feed_edit_title">编辑频道标题</string>
+  <string name="feed_edit_description">编辑频道描述</string>
+  <string name="feed_not_admin">仅管理员可编辑此频道的信息</string>
   <string name="ab_action_flipcamera">翻转相机</string>
   <string name="ab_action_hidepreview">隐藏预览</string>
   <string name="remote_recording">%s录制中...</string>

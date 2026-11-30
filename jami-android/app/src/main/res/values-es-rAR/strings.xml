@@ -51,7 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Invitaciones recibidas</string>
+  <string name="joinable_feeds">Alimentación unificada</string>
   <string name="join_feed">Ingresar</string>
+  <string name="joinable_feed_message">Te han invitado a unirte a la transmisión%1$s.</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%dConversación</item>
     <item quantity="many">%dConversaciones</item>
@@ -145,7 +147,25 @@
   <string name="qr_code">Código QR</string>
   <string name="qr_code_not_contact">No es un código QR de Jami Contact</string>
   <string name="conversation_filter_all">Todo</string>
+  <string name="contact_labels"> etiqueta</string>
+  <string name="contact_labels_none"> Sin etiqueta</string>
+  <string name="contact_labels_description">Las etiquetas organizan contactos en categorías, como amigos o familia. Son privados y sincronizan a través de tus dispositivos de cuenta.</string>
+  <string name="contact_labels_summary">Etiquetas: %1$s</string>
+  <string name="contact_labels_more">+%1$d</string>
+  <string name="contact_labels_new">Nueva etiqueta</string>
+  <string name="contact_labels_add">Añadir etiqueta</string>
   <string name="contact_labels_save">Guardar</string>
+  <string name="contact_labels_invalid">Las etiquetas son demasiado largas o contienen caracteres inválidados.</string>
+  <string name="contact_labels_save_error">No se ha podido guardar etiquetas. Por favor, inténtalo de nuevo.</string>
+  <string name="contact_labels_assign">Contactos de etiqueta: %1$s</string>
+  <string name="contact_labels_apply">Aplicar etiqueta</string>
+  <string name="contact_labels_name_required">Ingresa un nombre de etiqueta.</string>
+  <string name="contact_labels_share_title">Comparte con etiqueta</string>
+  <string name="contact_labels_share_chip">Compartir con %1$s</string>
+  <string name="contact_labels_share_action">Enviar a todos</string>
+  <string name="contact_labels_share_empty">Esta etiqueta no tiene destinatarios disponibles.</string>
+  <string name="contact_labels_sharing">Compartir con miembros de la etiqueta…</string>
+  <string name="contact_labels_share_failure">No se pudo completar el intercambio. Es posible que algunos puntos ya se hayan enviado. Revisa las conversaciones antes de volver a intentarlo.</string>
   <string name="conversation_filter_groups">Grupos</string>
   <string name="new_group">Nuevo grupo</string>
   <string name="ab_action_flipcamera">Girar cámara</string>
