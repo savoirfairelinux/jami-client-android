@@ -11,28 +11,28 @@
         android:padding="20dp">
 
         <TextView
-            android:id="@+id/label_description"
+            android:id="@+id/list_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/contact_labels_description" />
+            android:text="@string/contact_lists_description" />
 
         <com.google.android.material.chip.ChipGroup
-            android:id="@+id/labels"
+            android:id="@+id/list_choices"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="12dp" />
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/new_label_box"
+            android:id="@+id/list_name_box"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/contact_labels_new"
-            app:endIconContentDescription="@string/contact_labels_add"
+            android:hint="@string/contact_lists_new"
+            app:endIconContentDescription="@string/contact_lists_add"
             app:endIconDrawable="@drawable/baseline_add_24"
             app:endIconMode="custom">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/new_label"
+                android:id="@+id/list_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:imeOptions="actionDone"

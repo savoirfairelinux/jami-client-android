@@ -35,17 +35,17 @@
             tools:listitem="@layout/item_share_media" />
 
         <TextView
-            android:id="@+id/label_share_header"
+            android:id="@+id/contact_list_share_header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="16dp"
             android:layout_marginTop="8dp"
-            android:text="@string/contact_labels_share_title"
+            android:text="@string/contact_lists_share_title"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />
 
         <HorizontalScrollView
-            android:id="@+id/label_scroll"
+            android:id="@+id/list_scroll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="16dp"
@@ -54,14 +54,14 @@
             android:visibility="gone">
 
             <com.google.android.material.chip.ChipGroup
-                android:id="@+id/share_labels"
+                android:id="@+id/share_lists"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:singleLine="true" />
         </HorizontalScrollView>
 
         <LinearLayout
-            android:id="@+id/label_share_progress"
+            android:id="@+id/contact_list_share_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -76,7 +76,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:text="@string/contact_labels_sharing" />
+                android:text="@string/contact_lists_sharing" />
         </LinearLayout>
     </com.google.android.material.appbar.AppBarLayout>
 

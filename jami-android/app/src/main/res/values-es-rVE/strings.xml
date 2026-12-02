@@ -25,7 +25,7 @@
   <string name="action_call_show_extensions">Mostrar extensiones</string>
   <string name="action_call_show_participants">Mostrar participantes</string>
   <string name="conversation_filter_all">Todo</string>
-  <string name="contact_labels_save">Guardar</string>
+  <string name="contact_lists_save">Guardar</string>
   <string name="conversation_filter_groups">Grupos</string>
   <string name="new_group">Nuevo grupo</string>
   <!--Text messages-->

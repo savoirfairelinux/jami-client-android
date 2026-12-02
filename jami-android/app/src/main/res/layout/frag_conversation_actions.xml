@@ -141,7 +141,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 layout="@layout/item_lifecycle_date" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/contact_labels_panel"
+                android:id="@+id/contact_lists_panel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="50dp"
@@ -152,11 +152,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 android:visibility="gone">
 
                 <TextView
-                    android:id="@+id/contact_labels_header"
+                    android:id="@+id/contact_lists_header"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:drawablePadding="6dp"
-                    android:text="@string/contact_labels"
+                    android:text="@string/contact_lists"
                     android:textSize="14sp"
                     android:textColor="@color/colorOnSurface"
                     app:drawableEndCompat="@drawable/baseline_edit_16"
@@ -164,26 +164,26 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <cx.ring.views.ContactLabelsView
-                    android:id="@+id/contact_labels"
+                <cx.ring.views.ContactListsView
+                    android:id="@+id/contact_lists"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/padding_large"
-                    app:layout_constraintBaseline_toBaselineOf="@id/contact_labels_header"
-                    app:layout_constraintStart_toEndOf="@id/contact_labels_header"
+                    app:layout_constraintBaseline_toBaselineOf="@id/contact_lists_header"
+                    app:layout_constraintStart_toEndOf="@id/contact_lists_header"
                     app:layout_constraintEnd_toEndOf="parent" />
 
                 <TextView
-                    android:id="@+id/contact_labels_empty"
+                    android:id="@+id/contact_lists_empty"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/padding_large"
-                    android:text="@string/contact_labels_none"
+                    android:text="@string/contact_lists_none"
                     android:textAlignment="textEnd"
                     android:textSize="14sp"
                     android:textColor="@color/textColorSecondary"
-                    app:layout_constraintBaseline_toBaselineOf="@id/contact_labels_header"
-                    app:layout_constraintStart_toEndOf="@id/contact_labels_header"
+                    app:layout_constraintBaseline_toBaselineOf="@id/contact_lists_header"
+                    app:layout_constraintStart_toEndOf="@id/contact_lists_header"
                     app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -1486,48 +1486,48 @@ class AccountService(
 
     private fun applyContactMetadata(account: Account, uri: Uri, metadata: Map<String, ByteArray>) {
         try {
-            account.setContactLabels(uri, ContactLabels.decode(metadata[ContactLabels.METADATA_KEY]))
+            account.setContactLists(uri, ContactLists.decode(metadata[ContactLists.METADATA_KEY]))
         } catch (e: JsonParseException) {
-            Log.e(TAG, "Invalid contact labels metadata", e)
+            Log.e(TAG, "Invalid contact list metadata", e)
         } catch (e: IllegalArgumentException) {
-            Log.e(TAG, "Invalid contact labels metadata", e)
+            Log.e(TAG, "Invalid contact list metadata", e)
         }
     }
 
-    fun setContactLabels(accountId: String, uri: Uri, labels: Collection<String>): Completable =
+    fun setContactLists(accountId: String, uri: Uri, listNames: Collection<String>): Completable =
         Completable.fromAction {
-            saveContactLabels(checkNotNull(getAccount(accountId)) { "Account is unavailable" }, uri, labels)
+            saveContactLists(checkNotNull(getAccount(accountId)) { "Account is unavailable" }, uri, listNames)
         }.subscribeOn(scheduler)
 
-    private fun saveContactLabels(account: Account, uri: Uri, labels: Collection<String>) {
-        require(account.isJami && account.isContact(uri)) { "Labels require an existing Jami contact" }
-        val normalized = ContactLabels.normalize(labels)
-        val encoded = ContactLabels.encode(normalized)
+    private fun saveContactLists(account: Account, uri: Uri, listNames: Collection<String>) {
+        require(account.isJami && account.isContact(uri)) { "Contact lists require an existing Jami contact" }
+        val normalized = ContactLists.normalize(listNames)
+        val encoded = ContactLists.encode(normalized)
         val updates = BlobMap()
         try {
-            updates[ContactLabels.METADATA_KEY] = Blob().apply { bytes = encoded }
+            updates[ContactLists.METADATA_KEY] = Blob().apply { bytes = encoded }
             check(JamiService.setContactMetadata(account.accountId, uri.rawRingId, updates)) {
-                "Cannot save contact labels"
+                "Cannot save contact lists"
             }
-            account.setContactLabels(uri, normalized)
+            account.setContactLists(uri, normalized)
         } finally {
             updates.delete()
         }
     }
 
-    fun addContactLabel(accountId: String, uris: Collection<Uri>, label: String): Completable =
+    fun addContactList(accountId: String, uris: Collection<Uri>, listName: String): Completable =
         Completable.fromAction {
             val account = checkNotNull(getAccount(accountId)) { "Account is unavailable" }
-            val name = requireNotNull(ContactLabels.normalize(listOf(label)).singleOrNull()) { "A label name is required" }
+            val name = requireNotNull(ContactLists.normalize(listOf(listName)).singleOrNull()) { "A contact list name is required" }
             require(account.isJami && uris.isNotEmpty() && uris.all(account::isContact)) {
-                "Labels require existing Jami contacts"
+                "Contact lists require existing Jami contacts"
             }
             val updates = uris.distinct().map { uri ->
-                val labels = account.getContactFromCache(uri).labels + name
-                ContactLabels.encode(labels)
-                uri to labels
+                val listNames = account.getContactFromCache(uri).contactLists + name
+                ContactLists.encode(listNames)
+                uri to listNames
             }
-            updates.forEach { (uri, labels) -> saveContactLabels(account, uri, labels) }
+            updates.forEach { (uri, listNames) -> saveContactLists(account, uri, listNames) }
         }.subscribeOn(scheduler)
 
     fun contactRemoved(accountId: String, uri: String, blocked: Boolean) {

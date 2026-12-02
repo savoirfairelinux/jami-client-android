@@ -97,11 +97,11 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
             }.switchMap { contacts ->
                 val contact = contacts.firstOrNull()
                 if (contact == null) Observable.just(emptySet<String>())
-                else contact.updatesSubject.startWithItem(contact).map { it.labels }
+                else contact.updatesSubject.startWithItem(contact).map { it.contactLists }
             }
                 .distinctUntilChanged()
                 .observeOn(DeviceUtils.uiScheduler)
-                .subscribe { binding.contactLabels.setLabels(it, compact = true) })
+                .subscribe { binding.contactLists.setListNames(it, compact = true) })
 
             compositeDisposable.add(conversation.currentStateObservable
                 .observeOn(DeviceUtils.uiScheduler)
@@ -156,7 +156,7 @@ class SmartListViewHolder : RecyclerView.ViewHolder {
 
     fun unbind() {
         binding?.photo?.setAvatar(null)
-        binding?.contactLabels?.setLabels(emptySet(), compact = true)
+        binding?.contactLists?.setListNames(emptySet(), compact = true)
         compositeDisposable.clear()
     }
 

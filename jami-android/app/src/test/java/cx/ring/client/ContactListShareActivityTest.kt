@@ -47,7 +47,7 @@ import javax.inject.Inject
 @HiltAndroidTest
 @RunWith(RobolectricTestRunner::class)
 @Config(application = HiltTestApplication::class, sdk = [28, 34])
-class LabelShareActivityTest {
+class ContactListShareActivityTest {
     @get:Rule val hilt = HiltAndroidRule(this)
     @Inject lateinit var accounts: AccountService
     @Inject lateinit var facade: ConversationFacade
@@ -65,7 +65,7 @@ class LabelShareActivityTest {
             mapOf(ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI),
             emptyList(), mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED"))
         account.addContact(uri.rawRingId, true)
-        account.setContactLabels(uri, setOf("friends"))
+        account.setContactLists(uri, setOf("friends"))
         val contact = account.getContactFromCache(uri)
         conversation = account.newSwarm("direct", Conversation.Mode.OneToOne)
         conversation.addContact(contact, MemberRole.MEMBER)
@@ -94,9 +94,9 @@ class LabelShareActivityTest {
     }
 
     @Test
-    fun labelSharingRequiresConfirmationAndDoesNotResendAfterRotation() {
-        val labels = controller.get().findViewById<ChipGroup>(R.id.share_labels)
-        val chip = labels.children.filterIsInstance<Chip>().single()
+    fun listSharingRequiresConfirmationAndDoesNotResendAfterRotation() {
+        val shareLists = controller.get().findViewById<ChipGroup>(R.id.share_lists)
+        val chip = shareLists.children.filterIsInstance<Chip>().single()
         assertEquals("friends", chip.text.toString())
         chip.performClick()
         (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
@@ -107,11 +107,11 @@ class LabelShareActivityTest {
         (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).performClick()
         idle()
         verify(facade).sendTextMessage(conversation, uri, "hello")
-        assertTrue(controller.get().findViewById<View>(R.id.label_share_progress).isVisible)
+        assertTrue(controller.get().findViewById<View>(R.id.contact_list_share_progress).isVisible)
 
         controller.recreate()
         idle()
-        assertTrue(controller.get().findViewById<View>(R.id.label_share_progress).isVisible)
+        assertTrue(controller.get().findViewById<View>(R.id.contact_list_share_progress).isVisible)
         verify(facade).sendTextMessage(conversation, uri, "hello")
         pending.onComplete()
         idle()

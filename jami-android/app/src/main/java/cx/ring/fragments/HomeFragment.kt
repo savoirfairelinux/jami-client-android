@@ -56,7 +56,7 @@ import cx.ring.account.AccountWizardActivity
 import cx.ring.adapters.SmartListAdapter
 import cx.ring.client.AccountAdapter
 import cx.ring.client.HomeActivity
-import cx.ring.client.showCreateContactLabelDialog
+import cx.ring.client.showCreateContactListDialog
 import cx.ring.mvp.BaseSupportFragment
 import cx.ring.utils.BitmapUtils
 import cx.ring.utils.DeviceUtils
@@ -100,7 +100,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
     private var pendingFeeds = false
     private val conversationFilter = BehaviorSubject.createDefault<ConversationFilter>(ConversationFilter.All)
     private var filterChips: ConversationFilterChips? = null
-    private var newLabelDialog: AlertDialog? = null
+    private var newListDialog: AlertDialog? = null
     private val querySubject = BehaviorSubject.createDefault("")
     private val debouncedQuery = querySubject.debounce { item ->
         if (item.isEmpty()) Observable.empty()
@@ -154,8 +154,8 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         savedInstanceState?.getString(STATE_CONVERSATION_FILTER)?.let { name ->
-            val filter = if (name == "Label") {
-                savedInstanceState.getString(STATE_LABEL_FILTER)?.let { ConversationFilter.Label(it) }
+            val filter = if (name == "ContactList") {
+                savedInstanceState.getString(STATE_LIST_FILTER)?.let { ConversationFilter.ContactList(it) }
             } else ConversationFilter.entries.find { it.name == name }
             if (filter != null) conversationFilter.onNext(filter)
             else Log.w(TAG, "Unknown saved conversation filter: $name")
@@ -165,8 +165,8 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_CONVERSATION_FILTER, checkNotNull(conversationFilter.value).name)
-        (conversationFilter.value as? ConversationFilter.Label)?.let {
-            outState.putString(STATE_LABEL_FILTER, it.label)
+        (conversationFilter.value as? ConversationFilter.ContactList)?.let {
+            outState.putString(STATE_LIST_FILTER, it.listName)
         }
     }
 
@@ -181,10 +181,10 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         newFeed.setOnClickListener { startNewFeed() }
 
         filterChips = ConversationFilterChips(
-            conversationFilterBar.conversationFilters, ::selectConversationFilter, ::createContactLabel
+            conversationFilterBar.conversationFilters, ::selectConversationFilter, ::createContactList
         ).apply {
             val selected = checkNotNull(conversationFilter.value)
-            render(listOfNotNull((selected as? ConversationFilter.Label)?.label), selected, false)
+            render(listOfNotNull((selected as? ConversationFilter.ContactList)?.listName), selected, false)
         }
 
         // SearchBar is composed of:
@@ -342,16 +342,16 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         mSmartListFragment?.scrollToTop()
     }
 
-    private fun createContactLabel() {
+    private fun createContactList() {
         val account = mAccountService.currentAccount
         if (account == null || !account.isJami) {
-            Log.w(TAG, "Cannot create a label without a Jami account")
+            Log.w(TAG, "Cannot create a contact list without a Jami account")
             Toast.makeText(requireContext(), R.string.generic_error, Toast.LENGTH_SHORT).show()
             return
         }
-        newLabelDialog = showCreateContactLabelDialog(requireContext()) { label ->
-            ContactPickerFragment.forLabel(
-                account.accountId, label, account.contacts.values.filterNot { it.isBlocked || it.isUser }
+        newListDialog = showCreateContactListDialog(requireContext()) { listName ->
+            ContactPickerFragment.forContactList(
+                account.accountId, listName, account.contacts.values.filterNot { it.isBlocked || it.isUser }
             ).show(childFragmentManager, ContactPickerFragment.TAG)
         }
     }
@@ -414,7 +414,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         val binding = mBinding ?: return
         if (pendingFeeds) {
             binding.conversationFilterBar.conversationFilters.check(R.id.filter_feeds)
-        } else if (conversationFilter.value == ConversationFilter.Feeds || conversationFilter.value is ConversationFilter.Label) {
+        } else if (conversationFilter.value == ConversationFilter.Feeds || conversationFilter.value is ConversationFilter.ContactList) {
             binding.conversationFilterBar.conversationFilters.check(R.id.filter_all)
         }
         pendingAdapter?.update(pendingRequests)
@@ -453,7 +453,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         binding.conversationFilterBar.filterContacts.isVisible = !pendingFeeds
         binding.conversationFilterBar.filterGroups.isVisible = !pendingFeeds
         binding.conversationFilterBar.filterFeeds.isVisible = pendingFeeds
-        filterChips?.showLabelActions(false)
+        filterChips?.showListActions(false)
 
         // Display pending list.
         binding.invitationCard.pendingListGroup.isVisible = true
@@ -511,7 +511,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         binding.conversationFilterBar.filterContacts.isVisible = true
         binding.conversationFilterBar.filterGroups.isVisible = true
         binding.conversationFilterBar.filterFeeds.isVisible = true
-        filterChips?.showLabelActions(true)
+        filterChips?.showListActions(true)
 
         // Hide pending list.
         binding.invitationCard.pendingListGroup.isVisible = false
@@ -555,18 +555,18 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
 
         mSmartListFragment = mBinding!!.fragmentContainer.getFragment()
         mSmartListFragment?.setConversationFilter(checkNotNull(conversationFilter.value))
-        childFragmentManager.setFragmentResultListener(ContactPickerFragment.RESULT_LABEL_CONTACTS, viewLifecycleOwner) { _, result ->
+        childFragmentManager.setFragmentResultListener(ContactPickerFragment.RESULT_LIST_CONTACTS, viewLifecycleOwner) { _, result ->
             val accountId = checkNotNull(result.getString(ContactPickerFragment.RESULT_ACCOUNT))
-            val label = checkNotNull(result.getString(ContactPickerFragment.RESULT_LABEL))
+            val listName = checkNotNull(result.getString(ContactPickerFragment.RESULT_LIST_NAME))
             val contacts = checkNotNull(result.getStringArrayList(ContactPickerFragment.RESULT_CONTACTS)).map(Uri::fromString)
-            mDisposable.add(mAccountService.addContactLabel(accountId, contacts, label)
+            mDisposable.add(mAccountService.addContactList(accountId, contacts, listName)
                 .observeOn(DeviceUtils.uiScheduler)
                 .subscribe({
                     if (mAccountService.currentAccount?.accountId == accountId)
-                        selectConversationFilter(ConversationFilter.Label(label))
+                        selectConversationFilter(ConversationFilter.ContactList(listName))
                 }, { error ->
-                    Log.e(TAG, "Cannot create contact label", error)
-                    Toast.makeText(requireContext(), R.string.contact_labels_save_error, Toast.LENGTH_LONG).show()
+                    Log.e(TAG, "Cannot create contact list", error)
+                    Toast.makeText(requireContext(), R.string.contact_lists_save_error, Toast.LENGTH_LONG).show()
                 }))
         }
 
@@ -588,8 +588,8 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
 
     override fun onDestroyView() {
         super.onDestroyView()
-        newLabelDialog?.dismiss()
-        newLabelDialog = null
+        newListDialog?.dismiss()
+        newListDialog = null
         filterChips = null
         mSmartListFragment = null
         pendingAdapter = null
@@ -617,12 +617,12 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         )
 
         mDisposable.add(mAccountService.currentAccountSubject
-            .switchMap { account -> account.loaded.andThen(account.contactLabels).map { account to it } }
+            .switchMap { account -> account.loaded.andThen(account.contactLists).map { account to it } }
             .observeOn(DeviceUtils.uiScheduler)
-            .subscribe({ (account, labels) ->
-                filterChips?.render(labels, checkNotNull(conversationFilter.value), account.isJami)
+            .subscribe({ (account, listNames) ->
+                filterChips?.render(listNames, checkNotNull(conversationFilter.value), account.isJami)
             }, { error ->
-                Log.e(TAG, "Cannot load contact label filters", error)
+                Log.e(TAG, "Cannot load contact list filters", error)
                 Toast.makeText(requireContext(), R.string.generic_error, Toast.LENGTH_SHORT).show()
             }))
 
@@ -632,7 +632,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
                 Observable.combineLatest(
                     account.getPendingSubject(),
                     conversationFilter.distinctUntilChanged(),
-                    account.contactLabels
+                    account.contactLists
                 ) { list, filter, _ ->
                     list.filter {
                         filter.matches(it) &&
@@ -831,7 +831,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
     companion object {
         private val TAG = HomeFragment::class.simpleName!!
         private const val STATE_CONVERSATION_FILTER = "conversation_filter"
-        private const val STATE_LABEL_FILTER = "label_filter"
+        private const val STATE_LIST_FILTER = "list_filter"
     }
 
 }

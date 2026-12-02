@@ -67,11 +67,11 @@ class Contact(val uri: Uri, val isUser: Boolean = false) {
     private val mConversationUri: BehaviorSubject<Uri> = BehaviorSubject.createDefault(uri)
     private val mContactUpdates: Subject<Contact> = BehaviorSubject.create()
     var updates: Observable<Contact>? = null
-    var labels: Set<String> = emptySet()
+    var contactLists: Set<String> = emptySet()
         private set
 
-    fun setContactLabels(labels: Set<String>) {
-        this.labels = labels.toSet()
+    fun setContactLists(listNames: Set<String>) {
+        this.contactLists = listNames.toSet()
         mContactUpdates.onNext(this)
     }
 

@@ -32,7 +32,7 @@ import cx.ring.client.ColorChooserBottomSheet
 import cx.ring.client.ConversationDetailsActivity.Companion.EXIT_REASON
 import cx.ring.client.ConversationDetailsActivity.Companion.ExitReason
 import cx.ring.client.EmojiChooserBottomSheet
-import cx.ring.client.showContactLabelsDialog
+import cx.ring.client.showContactListsDialog
 import cx.ring.databinding.DialogSwarmTitleBinding
 import cx.ring.databinding.FragConversationActionsBinding
 import cx.ring.services.SharedPreferencesServiceImpl.Companion.getConversationColor
@@ -68,7 +68,7 @@ class ConversationActionsFragment : Fragment() {
     private var binding: FragConversationActionsBinding? = null
     private val mDisposableBag = CompositeDisposable()
     private lateinit var conversationPath: ConversationPath
-    private var labelsDialog: AlertDialog? = null
+    private var contactListsDialog: AlertDialog? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -213,14 +213,14 @@ class ConversationActionsFragment : Fragment() {
                     contactAddedDate.setDate(R.string.contact_added_date, contact.addedDate?.time ?: 0L)
                     contactRemovedDate.setDate(R.string.contact_removed_date, contact.removedDate?.time ?: 0L)
                     val account = mAccountService.getAccount(path.accountId)
-                    contactLabelsPanel.isVisible = account?.isJami == true && account.isContact(identifier) && !contact.isUser
-                    contactLabels.setLabels(contact.labels)
-                    contactLabelsEmpty.isVisible = contact.labels.isEmpty()
-                    contactLabelsPanel.setOnClickListener {
-                        labelsDialog = showContactLabelsDialog(
-                            requireContext(), contact.labels, account!!.contactLabels.blockingFirst()
-                        ) { labels ->
-                            mAccountService.setContactLabels(path.accountId, identifier, labels)
+                    contactListsPanel.isVisible = account?.isJami == true && account.isContact(identifier) && !contact.isUser
+                    contactLists.setListNames(contact.contactLists)
+                    contactListsEmpty.isVisible = contact.contactLists.isEmpty()
+                    contactListsPanel.setOnClickListener {
+                        contactListsDialog = showContactListsDialog(
+                            requireContext(), contact.contactLists, account!!.contactLists.blockingFirst()
+                        ) { listNames ->
+                            mAccountService.setContactLists(path.accountId, identifier, listNames)
                         }
                     }
                     identifierPanel.setOnClickListener {
@@ -453,8 +453,8 @@ class ConversationActionsFragment : Fragment() {
     }.root
 
     override fun onDestroyView() {
-        labelsDialog?.dismiss()
-        labelsDialog = null
+        contactListsDialog?.dismiss()
+        contactListsDialog = null
         super.onDestroyView()
     }
 

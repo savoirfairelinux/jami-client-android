@@ -28,11 +28,11 @@ import net.jami.smartlist.ConversationFilter
 internal class ConversationFilterChips(
     private val group: ChipGroup,
     private val onSelected: (ConversationFilter) -> Unit,
-    onCreateLabel: () -> Unit
+    onCreateList: () -> Unit
 ) {
-    private val addLabel = group.findViewById<Chip>(R.id.add_contact_label)
-    private var showLabels = true
-    private var canCreateLabel = true
+    private val addList = group.findViewById<Chip>(R.id.add_contact_list)
+    private var showLists = true
+    private var canCreateList = true
     private val selectionListener = ChipGroup.OnCheckedStateChangeListener { _, ids ->
         val filter = ids.singleOrNull()?.let { group.findViewById<Chip>(it)?.tag as? ConversationFilter }
         if (filter != null) onSelected(filter)
@@ -45,27 +45,27 @@ internal class ConversationFilterChips(
             R.id.filter_groups to ConversationFilter.Groups,
             R.id.filter_feeds to ConversationFilter.Feeds
         ).forEach { (id, filter) -> group.findViewById<Chip>(id).tag = filter }
-        addLabel.setOnClickListener { onCreateLabel() }
+        addList.setOnClickListener { onCreateList() }
         group.setOnCheckedStateChangeListener(selectionListener)
     }
 
-    fun render(labels: List<String>, selected: ConversationFilter, canCreate: Boolean = true) {
-        canCreateLabel = canCreate
+    fun render(listNames: List<String>, selected: ConversationFilter, canCreate: Boolean = true) {
+        canCreateList = canCreate
         group.setOnCheckedStateChangeListener(null)
-        group.children.filter { it.tag is ConversationFilter.Label }.toList().forEach(group::removeView)
-        for (label in labels) {
-            group.addView((LayoutInflater.from(group.context).inflate(R.layout.item_contact_label, group, false) as Chip).apply {
+        group.children.filter { it.tag is ConversationFilter.ContactList }.toList().forEach(group::removeView)
+        for (listName in listNames) {
+            group.addView((LayoutInflater.from(group.context).inflate(R.layout.item_contact_list, group, false) as Chip).apply {
                 id = View.generateViewId()
-                text = label
+                text = listName
                 isCheckable = true
-                tag = ConversationFilter.Label(label)
-                isVisible = showLabels
-            }, group.indexOfChild(addLabel))
+                tag = ConversationFilter.ContactList(listName)
+                isVisible = showLists
+            }, group.indexOfChild(addList))
         }
-        val effective = if (selected is ConversationFilter.Label && selected.label !in labels)
+        val effective = if (selected is ConversationFilter.ContactList && selected.listName !in listNames)
             ConversationFilter.All else selected
         select(effective)
-        addLabel.isVisible = showLabels && canCreateLabel
+        addList.isVisible = showLists && canCreateList
         group.setOnCheckedStateChangeListener(selectionListener)
         if (effective != selected) onSelected(effective)
     }
@@ -74,9 +74,9 @@ internal class ConversationFilterChips(
         group.children.firstOrNull { it.tag == filter }?.let { group.check(it.id) }
     }
 
-    fun showLabelActions(show: Boolean) {
-        showLabels = show
-        group.children.filter { it.tag is ConversationFilter.Label }.forEach { it.isVisible = show }
-        addLabel.isVisible = show && canCreateLabel
+    fun showListActions(show: Boolean) {
+        showLists = show
+        group.children.filter { it.tag is ConversationFilter.ContactList }.forEach { it.isVisible = show }
+        addList.isVisible = show && canCreateList
     }
 }

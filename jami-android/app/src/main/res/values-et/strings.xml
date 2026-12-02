@@ -144,7 +144,7 @@
   <string name="qr_code">QR-kood</string>
   <string name="qr_code_not_contact">See pole Jami kontakti QR-kood</string>
   <string name="conversation_filter_all">Kõik</string>
-  <string name="contact_labels_save">Salvesta</string>
+  <string name="contact_lists_save">Salvesta</string>
   <string name="conversation_filter_groups">Grupid</string>
   <string name="new_group">Uus grupp</string>
   <string name="ab_action_flipcamera">Pööra kaamerat</string>

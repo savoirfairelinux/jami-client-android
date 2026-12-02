@@ -42,7 +42,7 @@ import javax.inject.Inject
 import javax.inject.Named
 
 @HiltViewModel
-class LabelShareViewModel @Inject constructor(
+class ContactListShareViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val accountService: AccountService,
     private val conversationFacade: ConversationFacade,
@@ -66,29 +66,29 @@ class LabelShareViewModel @Inject constructor(
     val state = shareState.asStateFlow()
     private val disposables = CompositeDisposable()
 
-    fun share(accountId: String, label: String, confirmedRecipients: Set<String>, items: List<ShareItem>) {
+    fun share(accountId: String, listName: String, confirmedRecipients: Set<String>, items: List<ShareItem>) {
         if (shareState.value != State.Idle) {
-            Log.w(TAG, "Ignoring duplicate label share")
+            Log.w(TAG, "Ignoring duplicate contact list share")
             return
         }
         shareState.value = State.Sending
         disposables.add(Single.defer {
             val account = checkNotNull(accountService.getAccount(accountId)) { "Account is unavailable" }
             require(account.isJami && items.isNotEmpty()) { "Nothing to share or unsupported account" }
-            val recipients = account.getContactsWithLabel(label)
+            val recipients = account.getContactsInList(listName)
             check(recipients.isNotEmpty() && recipients.map { it.uri.uri }.toSet() == confirmedRecipients) {
-                "Label membership changed; confirm the recipients again"
+                "Contact list membership changed; confirm the recipients again"
             }
             Single.using(
-                { Files.createTempDirectory(context.cacheDir.toPath(), "label-share-").toFile() },
+                { Files.createTempDirectory(context.cacheDir.toPath(), "contact-list-share-").toFile() },
                 { directory ->
                     prepare(items, directory).flatMap { prepared ->
                         Observable.fromIterable(recipients.withIndex())
                             .concatMapSingle { (index, contact) ->
-                                send(accountId, label, contact, prepared, directory, index)
+                                send(accountId, listName, contact, prepared, directory, index)
                                     .toSingleDefault(Delivery.SENT)
                                     .onErrorReturn { error ->
-                                        Log.e(TAG, "Cannot share with label recipient", error)
+                                        Log.e(TAG, "Cannot share with contact list recipient", error)
                                         Delivery.FAILED
                                     }
                             }.toList()
@@ -96,7 +96,7 @@ class LabelShareViewModel @Inject constructor(
                 },
                 { directory ->
                     if (!directory.deleteRecursively())
-                        Log.w(TAG, "Cannot clean up label share cache")
+                        Log.w(TAG, "Cannot clean up contact list share cache")
                 }
             )
         }
@@ -107,7 +107,7 @@ class LabelShareViewModel @Inject constructor(
                     results.count { it == Delivery.SENT }, results.count { it == Delivery.FAILED }
                 )
             }, { error ->
-                Log.e(TAG, "Cannot share to contact label", error)
+                Log.e(TAG, "Cannot share with contact list", error)
                 shareState.value = State.Failed
             }))
     }
@@ -126,10 +126,10 @@ class LabelShareViewModel @Inject constructor(
         }.toList()
 
     private fun send(
-        accountId: String, label: String, contact: Contact, items: List<Item>, directory: File, recipient: Int
+        accountId: String, listName: String, contact: Contact, items: List<Item>, directory: File, recipient: Int
     ): Completable = Completable.defer {
         val account = checkNotNull(accountService.getAccount(accountId)) { "Account is unavailable" }
-        check(account.getContactsWithLabel(label).any { it.uri.uri == contact.uri.uri }) {
+        check(account.getContactsInList(listName).any { it.uri.uri == contact.uri.uri }) {
             "Contact is no longer a recipient"
         }
         contact.conversationUri.firstOrError()
@@ -168,6 +168,6 @@ class LabelShareViewModel @Inject constructor(
     }
 
     companion object {
-        private const val TAG = "LabelShare"
+        private const val TAG = "ContactListShare"
     }
 }

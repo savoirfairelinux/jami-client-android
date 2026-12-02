@@ -38,13 +38,13 @@ import java.nio.file.Files
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [28, 34])
-class LabelShareViewModelTest {
+class ContactListShareViewModelTest {
     @get:Rule val temporary = TemporaryFolder()
     private lateinit var context: Context
     private lateinit var account: Account
     private lateinit var accounts: AccountService
     private lateinit var facade: ConversationFacade
-    private lateinit var model: LabelShareViewModel
+    private lateinit var model: ContactListShareViewModel
     private val conversations = mutableMapOf<Contact, Conversation>()
     private val text = listOf(ShareItem("text/plain", text = "hello"))
     private var sendFile: ((Conversation, Uri, File) -> Completable)? = null
@@ -65,32 +65,32 @@ class LabelShareViewModelTest {
                 checkNotNull(sendFile).invoke(invocation.getArgument(0), invocation.getArgument(1), invocation.getArgument(2))
             } else Answers.RETURNS_DEFAULTS.answer(invocation)
         }
-        model = LabelShareViewModel(context, accounts, facade, Schedulers.trampoline())
+        model = ContactListShareViewModel(context, accounts, facade, Schedulers.trampoline())
     }
 
     @After
     fun tearDown() {
         RxJavaPlugins.reset()
-        assertTrue(context.cacheDir.listFiles().orEmpty().none { it.name.startsWith("label-share-") })
+        assertTrue(context.cacheDir.listFiles().orEmpty().none { it.name.startsWith("contact-list-share-") })
     }
 
     @Test
-    fun sendsIndividuallyOnlyToCurrentUnblockedLabelMembers() {
+    fun sendsIndividuallyOnlyToCurrentUnblockedListMembers() {
         val first = contact('a')
         val second = contact('b')
         val blocked = contact('c')
-        val unlabelled = contact('d')
+        val nonMember = contact('d')
         contact('f')
         account.removeContact(blocked.primaryNumber, true)
-        account.setContactLabels(unlabelled.uri, emptySet())
+        account.setContactLists(nonMember.uri, emptySet())
 
         model.share("account", "friends", confirmed(), text)
 
-        assertEquals(LabelShareViewModel.State.Finished(2, 0), model.state.value)
+        assertEquals(ContactListShareViewModel.State.Finished(2, 0), model.state.value)
         verify(facade).sendTextMessage(conversations.getValue(first), first.uri, "hello")
         verify(facade).sendTextMessage(conversations.getValue(second), second.uri, "hello")
         verify(facade, never()).startConversation("account", conversations.getValue(blocked).uri)
-        verify(facade, never()).startConversation("account", conversations.getValue(unlabelled).uri)
+        verify(facade, never()).startConversation("account", conversations.getValue(nonMember).uri)
     }
 
     @Test
@@ -116,7 +116,7 @@ class LabelShareViewModelTest {
         model.share("account", "friends", confirmed(),
             sources.map { ShareItem("application/octet-stream", AndroidUri.fromFile(it)) })
 
-        assertEquals(LabelShareViewModel.State.Finished(2, 0), model.state.value)
+        assertEquals(ContactListShareViewModel.State.Finished(2, 0), model.state.value)
         assertEquals(listOf("first", "second"), received[first])
         assertEquals(listOf("first", "second"), received[second])
         assertEquals(4, outgoingPaths.size)
@@ -132,7 +132,7 @@ class LabelShareViewModelTest {
             .thenReturn(Completable.error(IOException("send failed")))
         val confirmed = confirmed()
         model.share("account", "friends", confirmed, text)
-        assertEquals(LabelShareViewModel.State.Finished(2, 1), model.state.value)
+        assertEquals(ContactListShareViewModel.State.Finished(2, 1), model.state.value)
         model.share("account", "friends", confirmed, text)
         for (contact in listOf(first, failed, last))
             verify(facade).sendTextMessage(conversations.getValue(contact), contact.uri, "hello")
@@ -145,7 +145,7 @@ class LabelShareViewModelTest {
         val confirmed = confirmed()
         account.removeContact(changed.primaryNumber, true)
         model.share("account", "friends", confirmed, text)
-        assertEquals(LabelShareViewModel.State.Failed, model.state.value)
+        assertEquals(ContactListShareViewModel.State.Failed, model.state.value)
         verifyNoInteractions(facade)
     }
 
@@ -155,7 +155,7 @@ class LabelShareViewModelTest {
         val missing = File(temporary.root, "missing.txt")
         model.share("account", "friends", confirmed(),
             text + ShareItem("application/octet-stream", AndroidUri.fromFile(missing)))
-        assertEquals(LabelShareViewModel.State.Failed, model.state.value)
+        assertEquals(ContactListShareViewModel.State.Failed, model.state.value)
         verifyNoInteractions(facade)
     }
 
@@ -166,7 +166,7 @@ class LabelShareViewModelTest {
         val file = temporary.newFile("attachment.txt").apply { writeText("contents") }
         model.share("account", "friends", confirmed(),
             text + ShareItem("application/octet-stream", AndroidUri.fromFile(file)))
-        assertEquals(LabelShareViewModel.State.Finished(0, 1), model.state.value)
+        assertEquals(ContactListShareViewModel.State.Finished(0, 1), model.state.value)
         verify(facade, never()).sendTextMessage(conversations.getValue(contact), contact.uri, "hello")
     }
 
@@ -177,19 +177,19 @@ class LabelShareViewModelTest {
         `when`(facade.sendTextMessage(conversations.getValue(contact), contact.uri, "hello")).thenReturn(pending)
         val recipients = confirmed()
         model.share("account", "friends", recipients, text)
-        assertEquals(LabelShareViewModel.State.Sending, model.state.value)
+        assertEquals(ContactListShareViewModel.State.Sending, model.state.value)
         model.share("account", "friends", recipients, text)
         verify(facade).sendTextMessage(conversations.getValue(contact), contact.uri, "hello")
         pending.onComplete()
-        assertEquals(LabelShareViewModel.State.Finished(1, 0), model.state.value)
+        assertEquals(ContactListShareViewModel.State.Finished(1, 0), model.state.value)
     }
 
-    private fun confirmed() = account.getContactsWithLabel("friends").map { it.uri.uri }.toSet()
+    private fun confirmed() = account.getContactsInList("friends").map { it.uri.uri }.toSet()
 
     private fun contact(id: Char): Contact {
         val uri = Uri.fromId(id.toString().repeat(40))
         account.addContact(uri.rawRingId, true)
-        account.setContactLabels(uri, setOf("friends"))
+        account.setContactLists(uri, setOf("friends"))
         val contact = account.getContactFromCache(uri)
         val conversation = Conversation("account", Uri(Uri.SWARM_SCHEME, "conversation-$id"), Conversation.Mode.OneToOne)
         conversation.addContact(contact, MemberRole.MEMBER)
