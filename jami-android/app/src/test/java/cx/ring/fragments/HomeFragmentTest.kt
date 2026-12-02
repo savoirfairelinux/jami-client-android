@@ -87,7 +87,7 @@ class HomeFragmentTest {
             emptyList(), mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED"))
         val uri = Uri.fromId("a".repeat(40))
         account.addContact(uri.rawRingId, true)
-        account.setContactLabels(uri, setOf("friends"))
+        account.setContactLists(uri, setOf("friends"))
         account.loadedSubject.onComplete()
         currentAccount.onNext(account)
         idle()
@@ -99,9 +99,9 @@ class HomeFragmentTest {
     }
 
     @Test
-    fun backResetsEveryTypeAndLabelFilterThenStopsIntercepting() {
+    fun backResetsEveryTypeAndListFilterThenStopsIntercepting() {
         for (filter in listOf(ConversationFilter.Contacts, ConversationFilter.Groups,
-            ConversationFilter.Feeds, ConversationFilter.Label("friends"))) {
+            ConversationFilter.Feeds, ConversationFilter.ContactList("friends"))) {
             chip(filter).performClick()
             assertTrue(activity.onBackPressedDispatcher.hasEnabledCallbacks())
             activity.onBackPressedDispatcher.onBackPressed()
@@ -112,11 +112,11 @@ class HomeFragmentTest {
 
     @Test
     fun restoredFilterStillResetsOnBack() {
-        chip(ConversationFilter.Label("friends")).performClick()
+        chip(ConversationFilter.ContactList("friends")).performClick()
         controller.recreate()
         home = activity.supportFragmentManager.findFragmentByTag("home") as HomeFragment
         idle()
-        assertTrue(chip(ConversationFilter.Label("friends")).isChecked)
+        assertTrue(chip(ConversationFilter.ContactList("friends")).isChecked)
         activity.onBackPressedDispatcher.onBackPressed()
         assertTrue(chip(ConversationFilter.All).isChecked)
     }

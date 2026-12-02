@@ -29,7 +29,7 @@ import kotlin.math.abs
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [28, 34])
-class ContactLabelsDialogTest {
+class ContactListsDialogTest {
     private lateinit var controller: ActivityController<AppCompatActivity>
     private lateinit var dialog: AlertDialog
     private val saved = mutableListOf<Set<String>>()
@@ -49,20 +49,20 @@ class ContactLabelsDialogTest {
     }
 
     @Test
-    fun reusesLabelsAndIncludesUnsubmittedInputWhenSaving() {
+    fun reusesListsAndIncludesUnsubmittedInputWhenSaving() {
         show()
-        assertTrue("Label chips should not reserve leading icon/text space",
+        assertTrue("List chips should not reserve leading icon/text space",
             abs(chip("family").paddingStart - chip("family").paddingEnd) <= 1)
         chip("family").performClick()
         assertTrue(abs(chip("family").paddingStart - chip("family").paddingEnd) <= 1)
-        dialog.findViewById<EditText>(R.id.new_label)!!.setText(" work ")
+        dialog.findViewById<EditText>(R.id.list_name)!!.setText(" work ")
         save()
         assertEquals(listOf(setOf("friends", "family", "work")), saved)
         assertFalse(dialog.isShowing)
     }
 
     @Test
-    fun deselectingEveryLabelSavesAnEmptySet() {
+    fun deselectingEveryListSavesAnEmptySet() {
         show()
         chip("friends").performClick()
         save()
@@ -80,14 +80,14 @@ class ContactLabelsDialogTest {
     @Test
     fun failureKeepsEditsAndAllowsRetry() {
         var attempts = 0
-        dialog = showContactLabelsDialog(controller.get(), setOf("friends"), listOf("friends")) { labels ->
+        dialog = showContactListsDialog(controller.get(), setOf("friends"), listOf("friends")) { listNames ->
             attempts++
             if (attempts == 1) Completable.error(IllegalStateException("write failed"))
-            else Completable.fromAction { saved.add(labels) }
+            else Completable.fromAction { saved.add(listNames) }
         }
         save()
         assertTrue(dialog.isShowing)
-        assertNotNull(dialog.findViewById<TextInputLayout>(R.id.new_label_box)!!.error)
+        assertNotNull(dialog.findViewById<TextInputLayout>(R.id.list_name_box)!!.error)
         assertTrue(chip("friends").isChecked)
         save()
         assertEquals(listOf(setOf("friends")), saved)
@@ -95,51 +95,51 @@ class ContactLabelsDialogTest {
     }
 
     @Test
-    fun oversizedLabelsStayEditableAndAreNotSaved() {
-        dialog = showContactLabelsDialog(controller.get(), setOf("x".repeat(64000)), emptyList()) {
+    fun oversizedListsStayEditableAndAreNotSaved() {
+        dialog = showContactListsDialog(controller.get(), setOf("x".repeat(64000)), emptyList()) {
             Completable.fromAction { saved.add(it) }
         }
-        dialog.findViewById<EditText>(R.id.new_label)!!.setText("y".repeat(2000))
+        dialog.findViewById<EditText>(R.id.list_name)!!.setText("y".repeat(2000))
         save()
         assertTrue(saved.isEmpty())
         assertTrue(dialog.isShowing)
-        assertNotNull(dialog.findViewById<TextInputLayout>(R.id.new_label_box)!!.error)
+        assertNotNull(dialog.findViewById<TextInputLayout>(R.id.list_name_box)!!.error)
     }
 
     @Test
-    fun creatingALabelRequiresANameBeforeChoosingContacts() {
+    fun creatingAListRequiresANameBeforeChoosingContacts() {
         val names = mutableListOf<String>()
-        dialog = showCreateContactLabelDialog(controller.get(), names::add)
-        assertEquals(controller.get().getString(R.string.contact_labels_description),
-            dialog.findViewById<TextView>(R.id.label_description)!!.text.toString())
-        dialog.findViewById<EditText>(R.id.new_label)!!.setText("  ")
+        dialog = showCreateContactListDialog(controller.get(), names::add)
+        assertEquals(controller.get().getString(R.string.contact_lists_description),
+            dialog.findViewById<TextView>(R.id.list_description)!!.text.toString())
+        dialog.findViewById<EditText>(R.id.list_name)!!.setText("  ")
         save()
         assertTrue(names.isEmpty())
         assertTrue(dialog.isShowing)
-        assertNotNull(dialog.findViewById<TextInputLayout>(R.id.new_label_box)!!.error)
-        dialog.findViewById<EditText>(R.id.new_label)!!.setText(" friends ")
+        assertNotNull(dialog.findViewById<TextInputLayout>(R.id.list_name_box)!!.error)
+        dialog.findViewById<EditText>(R.id.list_name)!!.setText(" friends ")
         save()
         assertEquals(listOf("friends"), names)
         assertFalse(dialog.isShowing)
     }
 
     @Test
-    fun cancellingLabelCreationDoesNotChooseContacts() {
+    fun cancellingListCreationDoesNotChooseContacts() {
         val names = mutableListOf<String>()
-        dialog = showCreateContactLabelDialog(controller.get(), names::add)
-        dialog.findViewById<EditText>(R.id.new_label)!!.setText("friends")
+        dialog = showCreateContactListDialog(controller.get(), names::add)
+        dialog.findViewById<EditText>(R.id.list_name)!!.setText("friends")
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
         assertTrue(names.isEmpty())
     }
 
     private fun show() {
-        dialog = showContactLabelsDialog(controller.get(), setOf("friends"), listOf("friends", "family")) {
+        dialog = showContactListsDialog(controller.get(), setOf("friends"), listOf("friends", "family")) {
             Completable.fromAction { saved.add(it) }
         }
     }
 
-    private fun chip(label: String) = dialog.findViewById<ChipGroup>(R.id.labels)!!
-        .children.filterIsInstance<Chip>().first { it.text.toString() == label }
+    private fun chip(listName: String) = dialog.findViewById<ChipGroup>(R.id.list_choices)!!
+        .children.filterIsInstance<Chip>().first { it.text.toString() == listName }
 
     private fun save() {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()

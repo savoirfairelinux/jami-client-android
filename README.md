@@ -88,42 +88,43 @@ cd jami-client-android/daemon/extras/tools
 ./bootstrap && make .pkg-config
 ```
 
-## Contact labels
+## Contact lists
 
-In a Jami contact's details, use **Labels** to select existing labels or create
-custom ones. A contact can have multiple labels; deselect all of them to clear
-its labels. The conversation list has one filter row with All, Contacts,
-Groups, Feeds, and contact labels. Select either a conversation type or a
-label. Use the trailing **+** button to enter a label name and choose the
-contacts to apply it to; canceling does not create an unused label. Labels
-remain available while assigned to at least one active contact. Labels apply
-to individual contacts, not groups or feeds, and are not available for SIP
+In a Jami contact's details, use **Contact lists** to select existing lists or
+create new ones. A contact can belong to multiple lists; deselect all of them
+to remove that contact from every list. The conversation list has one filter
+row with All, Contacts, Groups, Feeds, and contact lists. Select either a
+conversation type or a contact list. Use the trailing **+** button to name a
+list and choose its contacts. Canceling does not create an empty list. Lists
+remain available as long as they contain at least one active contact. Lists
+apply to individual contacts, not groups or feeds, and are not available for SIP
 accounts or unknown contacts. Back returns a filtered conversation list to All.
 
-Labels are displayed as end-aligned, wrapping pills in contact details, with
-the first line aligned with the Labels field. In the conversation list, a
-compact, single-line summary sits beside contact names without adding another
-row. Up to two label names fit in the available space; extra labels are
-represented by a `+N` pill. Accessibility descriptions retain all label names.
+List names appear as end-aligned, wrapping pills in contact details, with the
+first line aligned with the **Contact lists** field. In the conversation list,
+a compact, single-line summary sits beside contact names without adding another
+row. Up to two list names are shown if space allows; extra lists are represented
+by a `+N` pill. Accessibility descriptions retain all list names.
 
-The Android share screen also offers label chips. Selecting one asks for
+The Android share screen also offers contact list chips. Selecting one asks for
 confirmation with the recipient count, then queues the text and/or files
-individually to the label's current, unblocked contacts on that account; it
+individually to the list's current, unblocked contacts on that account; it
 does not create a group. Recipient membership is checked again before sending.
 Each recipient gets a separate file copy, and temporary share copies are removed
 afterward. The operation survives screen rotation. Failures are reported,
 including partial completion; there is no automatic retry that could duplicate
 messages. Other recipients are still attempted if one recipient fails.
 
-Labels are private to the account, never sent to the contact. They use the
-daemon contact metadata API: the `labels` register contains a UTF-8 JSON array
-of trimmed, unique, case-sensitive strings, with `[]` representing no labels.
+Contact lists are private to the account and are never sent to the contact.
+They use the daemon contact metadata API: the `tags` register contains a UTF-8
+JSON array of trimmed, unique, case-sensitive list names, with `[]` representing
+no list memberships.
 Only that register is patched, leaving other contact metadata untouched.
 The daemon persists the data, includes it in account archives, and synchronizes
 it with the account's other devices over existing sync connections and on
 reconnection. Concurrent edits use the daemon's last-writer-wins rule for this
-register. Metadata change signals update labels and filters without restarting
-the app. Removing and re-adding a contact retains its labels.
+register. Metadata change signals update list memberships and filters without
+restarting the app. Removing and re-adding a contact retains its list memberships.
 
 ## Backup and device transfer
 

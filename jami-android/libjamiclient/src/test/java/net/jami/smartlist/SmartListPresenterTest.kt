@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit
 
 class SmartListPresenterTest {
     @Test
-    fun labelsAndConversationTypesAreAlternativeFiltersAndMetadataChangesRefreshTheList() {
+    fun listsAndConversationTypesAreAlternativeFiltersAndMetadataChangesRefreshTheList() {
         val account = Account("account",
             mapOf(ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI), emptyList(),
             mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")).apply { setHistoryLoaded() }
@@ -53,15 +53,15 @@ class SmartListPresenterTest {
             null
         }
         presenter.bindView(view)
-        account.setContactLabels(peer, setOf("friends"))
-        presenter.setConversationFilter(ConversationFilter.Label("friends"))
+        account.setContactLists(peer, setOf("friends"))
+        presenter.setConversationFilter(ConversationFilter.ContactList("friends"))
         assertEquals(listOf(direct), displayed.last())
         presenter.setConversationFilter(ConversationFilter.Groups)
         assertEquals(listOf(group), displayed.last())
         presenter.setConversationFilter(ConversationFilter.Contacts)
         assertEquals(listOf(direct), displayed.last())
-        presenter.setConversationFilter(ConversationFilter.Label("friends"))
-        account.setContactLabels(peer, emptySet())
+        presenter.setConversationFilter(ConversationFilter.ContactList("friends"))
+        account.setContactLists(peer, emptySet())
         assertEquals(1, emptyStates)
         presenter.setConversationFilter(ConversationFilter.All)
         assertEquals(setOf(direct, group), displayed.last().toSet())

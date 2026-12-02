@@ -47,37 +47,37 @@ class ConversationFilterChipsTest {
     }
 
     @Test
-    fun labelsShareOneSingleSelectionRowWithTypesAndTheAddButtonStaysLast() {
+    fun listsShareOneSingleSelectionRowWithTypesAndTheAddButtonStaysLast() {
         filters.render(listOf("family", "friends"), ConversationFilter.All)
         assertTrue(group.isSingleLine)
         assertTrue(group.isSingleSelection)
         assertEquals(
             listOf(ConversationFilter.All, ConversationFilter.Contacts, ConversationFilter.Groups, ConversationFilter.Feeds,
-                ConversationFilter.Label("family"), ConversationFilter.Label("friends")),
+                ConversationFilter.ContactList("family"), ConversationFilter.ContactList("friends")),
             group.children.mapNotNull { it.tag as? ConversationFilter }.toList()
         )
-        assertEquals(R.id.add_contact_label, group.getChildAt(group.childCount - 1).id)
-        chip(ConversationFilter.Label("friends")).performClick()
-        assertEquals(listOf(ConversationFilter.Label("friends")), selections)
+        assertEquals(R.id.add_contact_list, group.getChildAt(group.childCount - 1).id)
+        chip(ConversationFilter.ContactList("friends")).performClick()
+        assertEquals(listOf(ConversationFilter.ContactList("friends")), selections)
         assertFalse(chip(ConversationFilter.All).isChecked)
         chip(ConversationFilter.Groups).performClick()
         assertEquals(ConversationFilter.Groups, selections.last())
-        assertFalse(chip(ConversationFilter.Label("friends")).isChecked)
+        assertFalse(chip(ConversationFilter.ContactList("friends")).isChecked)
         assertEquals(listOf(R.id.filter_groups), group.checkedChipIds)
     }
 
     @Test
-    fun addButtonCreatesWithoutChangingTheSelectedFilterEvenWithNoLabels() {
+    fun addButtonCreatesWithoutChangingTheSelectedFilterEvenWithNoLists() {
         filters.render(emptyList(), ConversationFilter.Contacts)
-        group.findViewById<View>(R.id.add_contact_label).performClick()
+        group.findViewById<View>(R.id.add_contact_list).performClick()
         assertEquals(1, creations)
         assertTrue(selections.isEmpty())
         assertTrue(chip(ConversationFilter.Contacts).isChecked)
     }
 
     @Test
-    fun liveLabelUpdatesRetainTheSelectionAndRemovingItSelectsAll() {
-        val selected = ConversationFilter.Label("All")
+    fun liveListUpdatesRetainTheSelectionAndRemovingItSelectsAll() {
+        val selected = ConversationFilter.ContactList("All")
         filters.render(listOf("All", "friends"), selected)
         assertTrue(chip(selected).isChecked)
         filters.render(listOf("All", "family", "friends"), selected)
@@ -89,32 +89,32 @@ class ConversationFilterChipsTest {
     }
 
     @Test
-    fun labelActionsStayHiddenInPendingViewsAndCreationIsUnavailableForSip() {
-        filters.showLabelActions(false)
+    fun listActionsStayHiddenInPendingViewsAndCreationIsUnavailableForSip() {
+        filters.showListActions(false)
         filters.render(listOf("friends"), ConversationFilter.All)
-        assertFalse(chip(ConversationFilter.Label("friends")).isVisible)
-        assertFalse(group.findViewById<View>(R.id.add_contact_label).isVisible)
-        filters.showLabelActions(true)
-        assertTrue(chip(ConversationFilter.Label("friends")).isVisible)
+        assertFalse(chip(ConversationFilter.ContactList("friends")).isVisible)
+        assertFalse(group.findViewById<View>(R.id.add_contact_list).isVisible)
+        filters.showListActions(true)
+        assertTrue(chip(ConversationFilter.ContactList("friends")).isVisible)
         filters.render(emptyList(), ConversationFilter.All, canCreate = false)
-        assertFalse(group.findViewById<View>(R.id.add_contact_label).isVisible)
+        assertFalse(group.findViewById<View>(R.id.add_contact_list).isVisible)
     }
 
     @Test
-    fun labelTextMatchesExistingChipColorsInBothSelectionStates() = assertMatchingTextColors()
+    fun listTextMatchesExistingChipColorsInBothSelectionStates() = assertMatchingTextColors()
 
     @Test
     @Config(qualifiers = "night")
-    fun labelTextMatchesExistingChipColorsAtNight() = assertMatchingTextColors()
+    fun listTextMatchesExistingChipColorsAtNight() = assertMatchingTextColors()
 
     @Test
-    fun textOnlyLabelChipsHaveBalancedPaddingWithoutRemovingTypeIcons() {
+    fun textOnlyListChipsHaveBalancedPaddingWithoutRemovingTypeIcons() {
         filters.render(listOf("friends"), ConversationFilter.All)
-        val label = chip(ConversationFilter.Label("friends"))
+        val listChip = chip(ConversationFilter.ContactList("friends"))
         for (checked in listOf(false, true)) {
-            label.isChecked = checked
+            listChip.isChecked = checked
             assertTrue("Text-only chip padding should be balanced",
-                abs(label.paddingStart - label.paddingEnd) <= 1)
+                abs(listChip.paddingStart - listChip.paddingEnd) <= 1)
         }
         val contacts = chip(ConversationFilter.Contacts)
         assertTrue(contacts.isChipIconVisible)
@@ -124,14 +124,14 @@ class ConversationFilterChipsTest {
     private fun assertMatchingTextColors() {
         filters.render(listOf("friends"), ConversationFilter.All)
         val existing = chip(ConversationFilter.Contacts)
-        val label = chip(ConversationFilter.Label("friends"))
-        assertEquals(existing.currentTextColor, label.currentTextColor)
+        val listChip = chip(ConversationFilter.ContactList("friends"))
+        assertEquals(existing.currentTextColor, listChip.currentTextColor)
         existing.isChecked = true
         val checkedColor = existing.currentTextColor
-        label.isChecked = true
-        assertEquals(checkedColor, label.currentTextColor)
+        listChip.isChecked = true
+        assertEquals(checkedColor, listChip.currentTextColor)
         chip(ConversationFilter.All).isChecked = true
-        assertEquals(existing.currentTextColor, label.currentTextColor)
+        assertEquals(existing.currentTextColor, listChip.currentTextColor)
     }
 
     private fun chip(filter: ConversationFilter) = group.children.filterIsInstance<Chip>().first { it.tag == filter }

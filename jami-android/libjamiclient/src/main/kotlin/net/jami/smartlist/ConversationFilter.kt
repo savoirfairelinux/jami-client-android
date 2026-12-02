@@ -23,7 +23,7 @@ sealed class ConversationFilter(val name: String) {
     data object Contacts : ConversationFilter("Contacts")
     data object Groups : ConversationFilter("Groups")
     data object Feeds : ConversationFilter("Feeds")
-    data class Label(val label: String) : ConversationFilter("Label")
+    data class ContactList(val listName: String) : ConversationFilter("ContactList")
 
     fun matches(conversation: Conversation): Boolean {
         val mode = conversation.effectiveMode
@@ -32,7 +32,7 @@ sealed class ConversationFilter(val name: String) {
             Contacts -> mode == Conversation.Mode.Legacy || mode == Conversation.Mode.OneToOne
             Groups -> mode.isGroup && mode != Conversation.Mode.Feed
             Feeds -> mode == Conversation.Mode.Feed
-            is Label -> Contacts.matches(conversation) && conversation.contact?.labels?.contains(label) == true
+            is ContactList -> Contacts.matches(conversation) && conversation.contact?.contactLists?.contains(listName) == true
         }
     }
 

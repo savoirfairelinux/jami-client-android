@@ -135,7 +135,7 @@
   <string name="scan_qr">QR Kod Tara</string>
   <string name="qr_code">QR Kod</string>
   <string name="qr_code_not_contact">QR bir Jami kişisi kodu değil</string>
-  <string name="contact_labels_save">Kaydet</string>
+  <string name="contact_lists_save">Kaydet</string>
   <string name="new_group">Yeni grup</string>
   <string name="ab_action_flipcamera">Kamerayı döndür</string>
   <string name="ab_action_hidepreview">Ön izlemeyi gizle</string>

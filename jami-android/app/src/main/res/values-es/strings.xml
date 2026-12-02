@@ -145,7 +145,7 @@
   <string name="qr_code">Código QR</string>
   <string name="qr_code_not_contact">No es un código QR de Jami Contact</string>
   <string name="conversation_filter_all">Todo</string>
-  <string name="contact_labels_save">Guardar</string>
+  <string name="contact_lists_save">Guardar</string>
   <string name="conversation_filter_groups">Grupos</string>
   <string name="new_group">Nuevo grupo</string>
   <string name="ab_action_flipcamera">Cambiar de cámara</string>

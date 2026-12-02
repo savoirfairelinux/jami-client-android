@@ -79,7 +79,7 @@
   <string name="ab_action_contact_add">הוסף לקשרים</string>
   <string name="ab_action_audio_call">תחילת שיחת קול</string>
   <string name="ab_action_video_call">תתחילו שיחת וידאו</string>
-  <string name="contact_labels_save">שמור</string>
+  <string name="contact_lists_save">שמור</string>
   <!--Text messages-->
   <string name="send_message">שליחת הודעה</string>
   <string name="message_failed">כשל</string>

@@ -23,98 +23,98 @@ import androidx.appcompat.app.AlertDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
-import cx.ring.databinding.DialogContactLabelsBinding
+import cx.ring.databinding.DialogContactListsBinding
 import cx.ring.utils.DeviceUtils
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.disposables.CompositeDisposable
-import net.jami.model.ContactLabels
+import net.jami.model.ContactLists
 import net.jami.utils.Log
 
-internal fun showCreateContactLabelDialog(context: Context, onCreate: (String) -> Unit): AlertDialog {
-    val binding = DialogContactLabelsBinding.inflate(LayoutInflater.from(context))
-    binding.labels.visibility = android.view.View.GONE
-    binding.newLabelBox.endIconMode = com.google.android.material.textfield.TextInputLayout.END_ICON_NONE
+internal fun showCreateContactListDialog(context: Context, onCreate: (String) -> Unit): AlertDialog {
+    val binding = DialogContactListsBinding.inflate(LayoutInflater.from(context))
+    binding.listChoices.visibility = android.view.View.GONE
+    binding.listNameBox.endIconMode = com.google.android.material.textfield.TextInputLayout.END_ICON_NONE
     val dialog = MaterialAlertDialogBuilder(context)
-        .setTitle(R.string.contact_labels_add)
+        .setTitle(R.string.contact_lists_add)
         .setView(binding.root)
         .setPositiveButton(R.string.wizard_next, null)
         .setNegativeButton(android.R.string.cancel, null)
         .show()
     dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-        val label = binding.newLabel.text.toString().trim()
-        if (label.isEmpty()) {
-            binding.newLabelBox.error = context.getString(R.string.contact_labels_name_required)
+        val listName = binding.listName.text.toString().trim()
+        if (listName.isEmpty()) {
+            binding.listNameBox.error = context.getString(R.string.contact_lists_name_required)
             return@setOnClickListener
         }
         try {
-            ContactLabels.encode(setOf(label))
+            ContactLists.encode(setOf(listName))
         } catch (e: IllegalArgumentException) {
-            binding.newLabelBox.error = context.getString(R.string.contact_labels_invalid)
+            binding.listNameBox.error = context.getString(R.string.contact_lists_invalid)
             return@setOnClickListener
         }
-        onCreate(label)
+        onCreate(listName)
         dialog.dismiss()
     }
     return dialog
 }
 
-internal fun showContactLabelsDialog(
+internal fun showContactListsDialog(
     context: Context,
-    currentLabels: Set<String>,
-    availableLabels: List<String>,
+    currentListNames: Set<String>,
+    availableListNames: List<String>,
     save: (Set<String>) -> Completable
 ): AlertDialog {
-    val binding = DialogContactLabelsBinding.inflate(LayoutInflater.from(context))
-    val selected = currentLabels.toMutableSet()
+    val binding = DialogContactListsBinding.inflate(LayoutInflater.from(context))
+    val selected = currentListNames.toMutableSet()
     val chips = mutableMapOf<String, Chip>()
     val disposables = CompositeDisposable()
     val dialog = MaterialAlertDialogBuilder(context)
-        .setTitle(R.string.contact_labels)
+        .setTitle(R.string.contact_lists)
         .setView(binding.root)
-        .setPositiveButton(R.string.contact_labels_save, null)
+        .setPositiveButton(R.string.contact_lists_save, null)
         .setNegativeButton(android.R.string.cancel, null)
         .create()
 
-    fun addChip(label: String) {
-        val chip = (LayoutInflater.from(context).inflate(R.layout.item_contact_label, binding.labels, false) as Chip).apply {
-            text = label
+    fun addChip(listName: String) {
+        val chip = (LayoutInflater.from(context).inflate(R.layout.item_contact_list, binding.listChoices, false) as Chip).apply {
+            text = listName
             isCheckable = true
-            isChecked = label in selected
+            isChecked = listName in selected
             setOnCheckedChangeListener { _, checked ->
-                if (checked) selected.add(label) else selected.remove(label)
+                if (checked) selected.add(listName) else selected.remove(listName)
             }
         }
-        chips[label] = chip
-        binding.labels.addView(chip)
+        chips[listName] = chip
+        binding.listChoices.addView(chip)
     }
 
     fun addInput(): Boolean {
-        val input = binding.newLabel.text.toString().trim()
+        val input = binding.listName.text.toString().trim()
         if (input.isEmpty()) return true
         try {
-            ContactLabels.encode(selected + input)
+            ContactLists.encode(selected + input)
         } catch (e: IllegalArgumentException) {
-            binding.newLabelBox.error = context.getString(R.string.contact_labels_invalid)
+            binding.listNameBox.error = context.getString(R.string.contact_lists_invalid)
             return false
         }
         selected.add(input)
         chips[input]?.isChecked = true
         if (input !in chips) addChip(input)
-        binding.newLabel.setText("")
-        binding.newLabelBox.error = null
+        binding.listName.setText("")
+        binding.listNameBox.error = null
         return true
     }
 
-    (availableLabels + currentLabels).distinct().sorted().forEach(::addChip)
+    (availableListNames + currentListNames).distinct().sorted().forEach(::addChip)
     fun setSaving(saving: Boolean) {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).isEnabled = !saving
-        binding.newLabel.isEnabled = !saving
-        binding.newLabelBox.isEndIconVisible = !saving
+        binding.listName.isEnabled = !saving
+        binding.listNameBox.isEndIconVisible = !saving
         chips.values.forEach { it.isEnabled = !saving }
     }
 
-    binding.newLabelBox.setEndIconOnClickListener { addInput() }
-    binding.newLabel.setOnEditorActionListener { _, action, _ ->
+    binding.listNameBox.setEndIconOnClickListener { addInput() }
+    binding.listName.setOnEditorActionListener { _, action, _ ->
         if (action == EditorInfo.IME_ACTION_DONE) {
             addInput()
             true
@@ -124,13 +124,13 @@ internal fun showContactLabelsDialog(
     dialog.show()
     dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
         if (!addInput()) return@setOnClickListener
-        val labels = selected.toSet()
+        val listNames = selected.toSet()
         setSaving(true)
-        disposables.add(Completable.defer { save(labels) }
+        disposables.add(Completable.defer { save(listNames) }
             .observeOn(DeviceUtils.uiScheduler)
             .subscribe({ dialog.dismiss() }, { error ->
-                Log.e("ContactLabelsDialog", "Cannot save contact labels", error)
-                binding.newLabelBox.error = context.getString(R.string.contact_labels_save_error)
+                Log.e("ContactListsDialog", "Cannot save contact lists", error)
+                binding.listNameBox.error = context.getString(R.string.contact_lists_save_error)
                 setSaving(false)
             }))
     }

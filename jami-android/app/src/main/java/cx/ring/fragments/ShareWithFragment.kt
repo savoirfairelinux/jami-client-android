@@ -70,7 +70,7 @@ import cx.ring.utils.ContentUri.getShareItems
 import cx.ring.utils.ConversationPath
 import cx.ring.viewholders.SmartListViewHolder.SmartListListeners
 import cx.ring.views.PreviewVideoView
-import cx.ring.viewmodel.LabelShareViewModel
+import cx.ring.viewmodel.ContactListShareViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Single
@@ -89,7 +89,7 @@ import javax.inject.Singleton
 @AndroidEntryPoint
 class ShareWithFragment : Fragment() {
     private val mDisposable = CompositeDisposable()
-    private val labelShare: LabelShareViewModel by activityViewModels()
+    private val contactListShare: ContactListShareViewModel by activityViewModels()
     private var shareDialog: AlertDialog? = null
 
     @Inject
@@ -112,7 +112,7 @@ class ShareWithFragment : Fragment() {
 
     private val sharingBackPressedCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
-            Toast.makeText(requireContext(), R.string.contact_labels_sharing, Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), R.string.contact_lists_sharing, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -155,7 +155,7 @@ class ShareWithFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         adapter = SmartListAdapter(null, object : SmartListListeners {
             override fun onItemClick(item: Conversation) {
-                if (labelShare.state.value != LabelShareViewModel.State.Idle) return
+                if (contactListShare.state.value != ContactListShareViewModel.State.Idle) return
                 mPendingIntent?.let { intent ->
                     mPendingIntent = null
                     intent.putExtras(ConversationPath.toBundle(item.accountId, item.uri))
@@ -193,24 +193,24 @@ class ShareWithFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                labelShare.state.collect { state ->
+                contactListShare.state.collect { state ->
                     val binding = binding ?: return@collect
-                    val sending = state == LabelShareViewModel.State.Sending
-                    binding.labelShareProgress.isVisible = sending
-                    binding.shareLabels.children.forEach { it.isEnabled = !sending }
+                    val sending = state == ContactListShareViewModel.State.Sending
+                    binding.contactListShareProgress.isVisible = sending
+                    binding.shareLists.children.forEach { it.isEnabled = !sending }
                     sharingBackPressedCallback.isEnabled = sending
                     when (state) {
-                        is LabelShareViewModel.State.Finished -> {
+                        is ContactListShareViewModel.State.Finished -> {
                             if (state.failed == 0) {
                                 Toast.makeText(requireContext(), resources.getQuantityString(
-                                    R.plurals.contact_labels_share_success, state.sent, state.sent
+                                    R.plurals.contact_lists_share_success, state.sent, state.sent
                                 ), Toast.LENGTH_LONG).show()
                                 requireActivity().finish()
                             } else showShareFailure(resources.getQuantityString(
-                                R.plurals.contact_labels_share_partial, state.sent, state.sent, state.failed
+                                R.plurals.contact_lists_share_partial, state.sent, state.sent, state.failed
                             ))
                         }
-                        LabelShareViewModel.State.Failed -> showShareFailure(getString(R.string.contact_labels_share_failure))
+                        ContactListShareViewModel.State.Failed -> showShareFailure(getString(R.string.contact_lists_share_failure))
                         else -> Unit
                     }
                 }
@@ -222,18 +222,18 @@ class ShareWithFragment : Fragment() {
         shareDialog?.setOnDismissListener(null)
         shareDialog?.dismiss()
         shareDialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.contact_labels_share_title)
+            .setTitle(R.string.contact_lists_share_title)
             .setMessage(message)
             .setPositiveButton(android.R.string.ok, null)
-            .setOnDismissListener { labelShare.clearResult() }
+            .setOnDismissListener { contactListShare.clearResult() }
             .show()
     }
 
-    private fun confirmLabelShare(accountId: String, label: String) {
-        if (labelShare.state.value != LabelShareViewModel.State.Idle) return
-        val recipients = mAccountService.getAccount(accountId)?.getContactsWithLabel(label).orEmpty()
+    private fun confirmContactListShare(accountId: String, listName: String) {
+        if (contactListShare.state.value != ContactListShareViewModel.State.Idle) return
+        val recipients = mAccountService.getAccount(accountId)?.getContactsInList(listName).orEmpty()
         if (recipients.isEmpty()) {
-            Toast.makeText(requireContext(), R.string.contact_labels_share_empty, Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), R.string.contact_lists_share_empty, Toast.LENGTH_SHORT).show()
             return
         }
         val items = HomeActivity.shareIntentSanitizer.sanitizeByFiltering(checkNotNull(mPendingIntent))
@@ -241,12 +241,12 @@ class ShareWithFragment : Fragment() {
         val confirmed = recipients.map { it.uri.uri }.toSet()
         shareDialog?.dismiss()
         shareDialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.contact_labels_share_title)
+            .setTitle(R.string.contact_lists_share_title)
             .setMessage(resources.getQuantityString(
-                R.plurals.contact_labels_share_confirm, recipients.size, recipients.size, label
+                R.plurals.contact_lists_share_confirm, recipients.size, recipients.size, listName
             ))
-            .setPositiveButton(R.string.contact_labels_share_action) { _, _ ->
-                labelShare.share(accountId, label, confirmed, items)
+            .setPositiveButton(R.string.contact_lists_share_action) { _, _ ->
+                contactListShare.share(accountId, listName, confirmed, items)
             }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
@@ -269,26 +269,26 @@ class ShareWithFragment : Fragment() {
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe { list -> adapter?.update(list) })
         mDisposable.add(mConversationFacade.currentAccountSubject
-            .switchMap { account -> account.contactLabels.map { account to it } }
+            .switchMap { account -> account.contactLists.map { account to it } }
             .distinctUntilChanged()
             .observeOn(AndroidSchedulers.mainThread())
-            .subscribe({ (account, labels) ->
+            .subscribe({ (account, listNames) ->
                 val binding = binding ?: return@subscribe
-                binding.labelScroll.isVisible = labels.isNotEmpty()
-                binding.labelShareHeader.isVisible = labels.isNotEmpty()
-                binding.shareLabels.removeAllViews()
-                for (label in labels) {
-                    val chip = (layoutInflater.inflate(R.layout.item_contact_label, binding.shareLabels, false) as Chip).apply {
-                        text = label
+                binding.listScroll.isVisible = listNames.isNotEmpty()
+                binding.contactListShareHeader.isVisible = listNames.isNotEmpty()
+                binding.shareLists.removeAllViews()
+                for (listName in listNames) {
+                    val chip = (layoutInflater.inflate(R.layout.item_contact_list, binding.shareLists, false) as Chip).apply {
+                        text = listName
                         isCheckable = false
-                        isEnabled = labelShare.state.value != LabelShareViewModel.State.Sending
-                        contentDescription = getString(R.string.contact_labels_share_chip, label)
-                        setOnClickListener { confirmLabelShare(account.accountId, label) }
+                        isEnabled = contactListShare.state.value != ContactListShareViewModel.State.Sending
+                        contentDescription = getString(R.string.contact_lists_share_chip, listName)
+                        setOnClickListener { confirmContactListShare(account.accountId, listName) }
                     }
-                    binding.shareLabels.addView(chip)
+                    binding.shareLists.addView(chip)
                 }
             }, { error ->
-                android.util.Log.e("ShareWith", "Cannot load label recipients", error)
+                android.util.Log.e("ShareWith", "Cannot load contact list recipients", error)
                 Toast.makeText(requireContext(), R.string.generic_error, Toast.LENGTH_SHORT).show()
             }))
     }

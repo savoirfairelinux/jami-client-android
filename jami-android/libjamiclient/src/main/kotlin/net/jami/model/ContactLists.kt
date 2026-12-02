@@ -19,25 +19,25 @@ package net.jami.model
 import com.google.gson.JsonArray
 import com.google.gson.JsonParser
 
-object ContactLabels {
-    const val METADATA_KEY = "labels"
+object ContactLists {
+    const val METADATA_KEY = "tags"
 
-    fun normalize(labels: Collection<String>): Set<String> =
-        labels.map { it.trim() }.filter { it.isNotEmpty() }.toSortedSet().also {
-            require(it.none { label -> '\u0000' in label }) { "Labels cannot contain NUL" }
+    fun normalize(listNames: Collection<String>): Set<String> =
+        listNames.map { it.trim() }.filter { it.isNotEmpty() }.toSortedSet().also {
+            require(it.none { listName -> '\u0000' in listName }) { "Contact list names cannot contain NUL" }
         }
 
-    fun encode(labels: Collection<String>): ByteArray =
-        JsonArray().apply { normalize(labels).forEach { add(it) } }.toString().toByteArray(Charsets.UTF_8).also {
-            require(it.size <= 65536) { "Contact labels exceed the metadata value limit" }
+    fun encode(listNames: Collection<String>): ByteArray =
+        JsonArray().apply { normalize(listNames).forEach { add(it) } }.toString().toByteArray(Charsets.UTF_8).also {
+            require(it.size <= 65536) { "Contact list names exceed the metadata value limit" }
         }
 
     fun decode(value: ByteArray?): Set<String> {
         if (value == null || value.isEmpty()) return emptySet()
         val json = JsonParser.parseString(String(value, Charsets.UTF_8))
-        require(json.isJsonArray) { "Contact labels must be a JSON array" }
+        require(json.isJsonArray) { "Expected a JSON array of contact list names" }
         return normalize(json.asJsonArray.map {
-            require(it.isJsonPrimitive && it.asJsonPrimitive.isString) { "Contact labels must be strings" }
+            require(it.isJsonPrimitive && it.asJsonPrimitive.isString) { "Contact list names must be strings" }
             it.asString
         })
     }

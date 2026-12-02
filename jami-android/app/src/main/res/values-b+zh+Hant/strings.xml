@@ -143,7 +143,7 @@
   <string name="qr_code">QR Code</string>
   <string name="qr_code_not_contact">不是Jami的二维码</string>
   <string name="conversation_filter_all">全部</string>
-  <string name="contact_labels_save">儲存</string>
+  <string name="contact_lists_save">儲存</string>
   <string name="new_group">新群组</string>
   <string name="ab_action_flipcamera">翻转相机</string>
   <string name="ab_action_hidepreview">隱藏預覽</string>

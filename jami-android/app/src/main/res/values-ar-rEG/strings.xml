@@ -109,7 +109,7 @@
   <string name="share_via">مشاركة عبر</string>
   <string name="scan_qr">مسح رمز الإستجابة السريعة</string>
   <string name="qr_code">رمز الإستجابة السريعة</string>
-  <string name="contact_labels_save">سجل</string>
+  <string name="contact_lists_save">سجل</string>
   <string name="new_group">مجموعة جديدة</string>
   <string name="ab_action_flipcamera">قلب كاميرا</string>
   <string name="ab_action_hidepreview">إخفاء معاينة</string>

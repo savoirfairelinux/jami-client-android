@@ -96,15 +96,15 @@ class ContactPickerFragment : AppCompatDialogFragment() {
         super.onViewCreated(view, savedInstanceState)
         val binding = checkNotNull(binding)
         val addingMembers = arguments?.getBoolean(ARG_ADD_MEMBERS) == true
-        val label = arguments?.getString(RESULT_LABEL)
+        val listName = arguments?.getString(RESULT_LIST_NAME)
         binding.toolbar.title = when {
-            label != null -> getString(R.string.contact_labels_assign, label)
+            listName != null -> getString(R.string.contact_lists_assign, listName)
             addingMembers -> getString(R.string.picker_add_members)
             else -> getString(R.string.new_group)
         }
         binding.toolbar.setNavigationOnClickListener { dismiss() }
         binding.createGroupBtn.setText(when {
-            label != null -> R.string.contact_labels_apply
+            listName != null -> R.string.contact_lists_apply
             addingMembers -> R.string.picker_add_members
             else -> R.string.picker_create_group
         })
@@ -126,12 +126,12 @@ class ContactPickerFragment : AppCompatDialogFragment() {
                 renderSelection()
                 return@setOnClickListener
             }
-            if (label == null) {
+            if (listName == null) {
                 dataPasser.onContactPicked(pickerAccountId, selection)
             } else {
-                parentFragmentManager.setFragmentResult(RESULT_LABEL_CONTACTS, Bundle().apply {
+                parentFragmentManager.setFragmentResult(RESULT_LIST_CONTACTS, Bundle().apply {
                     putString(RESULT_ACCOUNT, pickerAccountId)
-                    putString(RESULT_LABEL, label)
+                    putString(RESULT_LIST_NAME, listName)
                     putStringArrayList(RESULT_CONTACTS, ArrayList(selection.map { it.uri.rawUriString }))
                 })
             }
@@ -182,11 +182,11 @@ class ContactPickerFragment : AppCompatDialogFragment() {
     private fun observeContacts() {
         val excluded = arguments?.getStringArrayList(ARG_EXCLUDED_CONTACTS).orEmpty().toSet()
         val allowed = arguments?.getStringArrayList(ARG_ALLOWED_CONTACTS)?.toSet()
-        val labelAccount = arguments?.getString(RESULT_ACCOUNT)
-        disposables.add(mConversationFacade.getConversationViewModelList(labelAccount)
+        val listAccount = arguments?.getString(RESULT_ACCOUNT)
+        disposables.add(mConversationFacade.getConversationViewModelList(listAccount)
             .observeOn(AndroidSchedulers.mainThread())
             .subscribe({ conversations ->
-                val newAccountId = labelAccount ?: conversations.firstOrNull()?.accountId
+                val newAccountId = listAccount ?: conversations.firstOrNull()?.accountId
                 accountId = newAccountId
                 availableContacts = conversations
                     .mapNotNull {
@@ -296,7 +296,7 @@ class ContactPickerFragment : AppCompatDialogFragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        if (arguments?.getString(RESULT_LABEL) == null)
+        if (arguments?.getString(RESULT_LIST_NAME) == null)
             dataPasser = context as OnContactedPicked
     }
 
@@ -308,10 +308,10 @@ class ContactPickerFragment : AppCompatDialogFragment() {
         private const val STATE_SELECTION = "selectedContacts"
         private const val STATE_ACCOUNT = "accountId"
         private const val STATE_QUERY = "searchQuery"
-        const val RESULT_LABEL_CONTACTS = "labelContacts"
-        const val RESULT_ACCOUNT = "labelAccount"
-        const val RESULT_LABEL = "contactLabel"
-        const val RESULT_CONTACTS = "labelContactUris"
+        const val RESULT_LIST_CONTACTS = "listContacts"
+        const val RESULT_ACCOUNT = "listAccount"
+        const val RESULT_LIST_NAME = "contactList"
+        const val RESULT_CONTACTS = "listContactUris"
 
         fun newInstance(contacts: List<Contact>) = ContactPickerFragment().apply {
             arguments = Bundle().apply {
@@ -320,11 +320,11 @@ class ContactPickerFragment : AppCompatDialogFragment() {
             }
         }
 
-        fun forLabel(accountId: String, label: String, contacts: Collection<Contact>) =
+        fun forContactList(accountId: String, listName: String, contacts: Collection<Contact>) =
             ContactPickerFragment().apply {
                 arguments = Bundle().apply {
                     putString(RESULT_ACCOUNT, accountId)
-                    putString(RESULT_LABEL, label)
+                    putString(RESULT_LIST_NAME, listName)
                     putStringArrayList(ARG_ALLOWED_CONTACTS, ArrayList(contacts.map { it.uri.rawUriString }))
                 }
             }

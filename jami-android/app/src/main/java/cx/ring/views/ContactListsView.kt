@@ -33,10 +33,10 @@ import com.google.android.material.color.MaterialColors
 import cx.ring.R
 import kotlin.math.roundToInt
 
-class ContactLabelsView @JvmOverloads constructor(
+class ContactListsView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : FlexboxLayout(context, attrs) {
-    private var displayedLabels: List<String>? = null
+    private var displayedListNames: List<String>? = null
     private var compactMode = false
 
     init {
@@ -49,20 +49,20 @@ class ContactLabelsView @JvmOverloads constructor(
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
     }
 
-    fun setLabels(labels: Collection<String>, compact: Boolean = false) {
-        val ordered = labels.sorted()
-        if (displayedLabels == ordered && compactMode == compact) return
-        displayedLabels = ordered
+    fun setListNames(listNames: Collection<String>, compact: Boolean = false) {
+        val ordered = listNames.sorted()
+        if (displayedListNames == ordered && compactMode == compact) return
+        displayedListNames = ordered
         compactMode = compact
         removeAllViews()
         isVisible = ordered.isNotEmpty()
-        contentDescription = context.getString(R.string.contact_labels_summary, ordered.joinToString(", "))
+        contentDescription = context.getString(R.string.contact_lists_summary, ordered.joinToString(", "))
         flexWrap = if (compact) FlexWrap.NOWRAP else FlexWrap.WRAP
         justifyContent = if (compact) JustifyContent.FLEX_START else JustifyContent.FLEX_END
         val visible = if (compact) ordered.take(2) else ordered
-        for (label in visible) addPill(label, compact)
+        for (listName in visible) addPill(listName, compact)
         if (compact && ordered.isNotEmpty()) {
-            addPill(context.getString(R.string.contact_labels_more, ordered.size - visible.size), compact, overflow = true)
+            addPill(context.getString(R.string.contact_lists_more, ordered.size - visible.size), compact, overflow = true)
             getChildAt(childCount - 1).isVisible = visible.size < ordered.size
         }
     }
@@ -88,8 +88,8 @@ class ContactLabelsView @JvmOverloads constructor(
         names.forEach { it.measure(childWidthSpec, childHeightSpec) }
         var shown = names.size
         while (true) {
-            val remaining = checkNotNull(displayedLabels).size - shown
-            val summary = context.getString(R.string.contact_labels_more, remaining)
+            val remaining = checkNotNull(displayedListNames).size - shown
+            val summary = context.getString(R.string.contact_lists_more, remaining)
             if (overflow.text.toString() != summary) overflow.text = summary
             overflow.isVisible = remaining > 0
             overflow.measure(childWidthSpec, childHeightSpec)
@@ -107,15 +107,15 @@ class ContactLabelsView @JvmOverloads constructor(
         )
     }
 
-    private fun addPill(label: String, compact: Boolean, overflow: Boolean = false) {
+    private fun addPill(listName: String, compact: Boolean, overflow: Boolean = false) {
         addView(Chip(context).apply {
-            text = label
+            text = listName
             textSize = 11f
             setTextColor(if (compact)
                 MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface)
-                else context.getColor(R.color.contact_label_details_text))
+                else context.getColor(R.color.contact_list_details_text))
             chipBackgroundColor = ColorStateList.valueOf(context.getColor(
-                if (compact) R.color.background_secondary else R.color.contact_label_details_background))
+                if (compact) R.color.background_secondary else R.color.contact_list_details_background))
             chipStrokeWidth = 0f
             shapeAppearanceModel = shapeAppearanceModel.toBuilder().setAllCornerSizes(dp(12).toFloat()).build()
             setEnsureMinTouchTargetSize(false)
