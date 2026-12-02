@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7836d9_ba488848",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1868,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-02T15:40:34Z",
+      "side": 1,
+      "message": "[error] Line 1868: 🔴 `lastElementLoadedSubject` is now initialized **after** `account.conversationStarted(...)` publishes the conversation. Observers can receive the conversation and subscribe to `lastElementLoaded` before the subject gets a value, which can stall smartlist/history flows waiting on that completable. Initialize `lastElementLoadedSubject` before publishing (restore previous ordering) or atomically publish a conversation that already has `lastElementLoaded` wired.",
+      "revId": "7bafcd8a0ee44c1d188ff62d020c52fcf451f4b4",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
