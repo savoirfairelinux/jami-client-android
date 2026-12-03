@@ -124,6 +124,33 @@ class AccountServiceTest {
     }
 
     @Test
+    fun removingOrBlockingAContactClearsCachedLists() {
+        for (blocked in listOf(false, true)) {
+            val account = listAccount()
+            val peer = Uri.fromId("a".repeat(40))
+            val other = Uri.fromId("b".repeat(40))
+            account.addContact(peer.rawRingId, true)
+            account.addContact(other.rawRingId, true)
+            account.setContactLists(peer, setOf("friends"))
+            account.setContactLists(other, setOf("family"))
+            val cached = account.getContactFromCache(peer)
+            val updates = cached.updatesSubject.test()
+
+            account.removeContact(peer.rawRingId, blocked)
+
+            assertEquals(emptySet<String>(), cached.contactLists)
+            updates.assertValueCount(2)
+            updates.dispose()
+            assertEquals(listOf("family"), account.contactLists.blockingFirst())
+            assertEquals(blocked, account.getContact(peer)?.isBlocked == true)
+
+            account.addContact(peer.rawRingId, true)
+            assertSame(cached, account.getContact(peer))
+            assertEquals(listOf("family"), account.contactLists.blockingFirst())
+        }
+    }
+
+    @Test
     fun readdedContactsReloadTheirPersistedLists() {
         val account = listAccount()
         val peer = "a".repeat(40)

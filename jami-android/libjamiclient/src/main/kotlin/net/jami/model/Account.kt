@@ -573,6 +573,10 @@ class Account(
         } else {
             mContacts.remove(id)
         }
+        // The daemon discards metadata on removal without a metadata change signal.
+        val cached = contact ?: synchronized(mContactCache) { mContactCache[Uri.fromId(id).uri] }
+        if (cached != null && cached.contactLists.isNotEmpty())
+            cached.setContactLists(emptySet())
         if (contact != null) {
             contactRemoved(contact.uri, contact.conversationUri.blockingFirst())
         }
