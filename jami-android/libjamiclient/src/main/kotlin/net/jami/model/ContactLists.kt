@@ -20,7 +20,7 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonParser
 
 object ContactLists {
-    const val METADATA_KEY = "tags"
+    const val METADATA_KEY = "tag"
 
     fun normalize(listNames: Collection<String>): Set<String> =
         listNames.map { it.trim() }.filter { it.isNotEmpty() }.toSortedSet().also {

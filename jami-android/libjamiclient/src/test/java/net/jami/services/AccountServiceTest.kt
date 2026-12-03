@@ -75,14 +75,14 @@ class AccountServiceTest {
         val listNames = account.contactLists.test()
 
         service.contactMetadataChanged("account", peer.uri,
-            mapOf("tags" to "[\"friends\"]".encodeToByteArray(), "other" to "preserved".encodeToByteArray()))
+            mapOf("tag" to "[\"friends\"]".encodeToByteArray(), "other" to "preserved".encodeToByteArray()))
         assertEquals(setOf("friends"), account.getContactFromCache(peer).contactLists)
         assertEquals(emptySet<String>(), other.getContactFromCache(peer).contactLists)
         assertEquals(listOf("friends"), listNames.values().last())
         updates.assertValueCount(1)
-        service.contactMetadataChanged("account", peer.uri, mapOf("tags" to "[42]".encodeToByteArray()))
+        service.contactMetadataChanged("account", peer.uri, mapOf("tag" to "[42]".encodeToByteArray()))
         assertEquals(setOf("friends"), account.getContactFromCache(peer).contactLists)
-        service.contactMetadataChanged("account", peer.uri, mapOf("tags" to "[]".encodeToByteArray()))
+        service.contactMetadataChanged("account", peer.uri, mapOf("tag" to "[]".encodeToByteArray()))
         assertEquals(emptySet<String>(), account.getContactFromCache(peer).contactLists)
         assertEquals(emptyList<String>(), listNames.values().last())
         updates.assertValueCount(2)
@@ -111,11 +111,11 @@ class AccountServiceTest {
                     val listNames = setOf("family", "caf\u00e9 \ud83c\udfe0")
                     service.setContactLists("account", peer, listNames).test().assertComplete().assertNoErrors()
                     assertEquals(listNames, account.getContactFromCache(peer).contactLists)
-                    verify(maps.constructed()[1]).put("tags", blobs.constructed()[1])
+                    verify(maps.constructed()[1]).put("tag", blobs.constructed()[1])
                     verify(blobs.constructed()[1]).setBytes(ContactLists.encode(listNames))
                     service.setContactLists("account", peer, emptySet()).test().assertComplete().assertNoErrors()
                     assertEquals(emptySet<String>(), account.getContactFromCache(peer).contactLists)
-                    verify(maps.constructed()[2]).put("tags", blobs.constructed()[2])
+                    verify(maps.constructed()[2]).put("tag", blobs.constructed()[2])
                     verify(blobs.constructed()[2]).setBytes("[]".encodeToByteArray())
                     maps.constructed().forEach { verify(it).delete() }
                 }
@@ -160,7 +160,7 @@ class AccountServiceTest {
         val blob = mock(Blob::class.java)
         doReturn("[\"family\"]".encodeToByteArray()).`when`(blob).bytes
         mockConstruction(BlobMap::class.java) { metadata, _ ->
-            doReturn(mapOf("tags" to blob).entries).`when`(metadata).entries
+            doReturn(mapOf("tag" to blob).entries).`when`(metadata).entries
         }.use {
             mockStatic(JamiService::class.java).use { daemon ->
                 daemon.`when`<StringMap> { JamiService.getContactDetails("account", peer) }.thenReturn(details)
@@ -215,8 +215,8 @@ class AccountServiceTest {
                     assertEquals(setOf("friends", "work"), account.getContactFromCache(first).contactLists)
                     assertEquals(setOf("friends"), account.getContactFromCache(second).contactLists)
                     assertEquals(2, maps.constructed().size)
-                    verify(maps.constructed()[0]).put("tags", blobs.constructed()[0])
-                    verify(maps.constructed()[1]).put("tags", blobs.constructed()[1])
+                    verify(maps.constructed()[0]).put("tag", blobs.constructed()[0])
+                    verify(maps.constructed()[1]).put("tag", blobs.constructed()[1])
                     verify(blobs.constructed()[0]).setBytes("[\"friends\",\"work\"]".encodeToByteArray())
                     verify(blobs.constructed()[1]).setBytes("[\"friends\"]".encodeToByteArray())
                 }
