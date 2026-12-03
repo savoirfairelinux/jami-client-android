@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bcac27_2db9f833",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/model/ContactLists.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-03T20:37:36Z",
+      "side": 1,
+      "message": "[error] Line 23: 🔴 Changing `METADATA_KEY` from `\"tags\"` to `\"tag\"` without a read fallback breaks backward compatibility: contacts already persisted with `tags` will no longer expose memberships after upgrade until rewritten. Keep writing `tag`, but read both `tag` and legacy `tags` (prefer `tag` when both exist), and optionally migrate by rewriting on next update.",
+      "revId": "ba43c96e4ee52d3cd41153b9674c375beef23240",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eed2684_0a498750",
+        "filename": "jami-android/libjamiclient/src/test/java/net/jami/services/AccountServiceTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-03T20:37:36Z",
+      "side": 1,
+      "message": "[warning] Line 73: 🟡 Tests were updated to only `tag`, but there is no coverage for legacy `tags` input. Add a test that `contactMetadataChanged` still parses `tags` (or both keys) so compatibility does not regress silently.",
+      "revId": "ba43c96e4ee52d3cd41153b9674c375beef23240",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
