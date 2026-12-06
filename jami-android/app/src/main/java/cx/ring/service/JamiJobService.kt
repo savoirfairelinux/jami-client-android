@@ -54,7 +54,7 @@ class JamiJobService : JobService() {
     }
 
     override fun onStopJob(params: JobParameters): Boolean {
-        if ((application as? JamiApplication)?.isRuntimeReady != true) return true
+        if (JamiApplication.from(this)?.isRuntimeReady != true) return true
         Log.w(TAG, "onStopJob() $params")
         try {
             startService(Intent(SyncService.ACTION_STOP)

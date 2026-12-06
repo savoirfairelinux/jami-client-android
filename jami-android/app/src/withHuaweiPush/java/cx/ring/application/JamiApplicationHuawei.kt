@@ -63,8 +63,7 @@ class JamiApplicationHuawei : JamiApplication() {
     }
 
     fun onMessage(remoteMessage: Map<String, String>) {
-        if (!prepareRuntime()) return
-        bootstrapDaemon()
+        if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
         mAccountService.pushNotificationReceived("", remoteMessage)
         mNotificationService.processPush()
     }

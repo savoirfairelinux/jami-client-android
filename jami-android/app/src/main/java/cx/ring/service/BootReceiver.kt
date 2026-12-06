@@ -28,7 +28,7 @@ import cx.ring.services.SharedPreferencesServiceImpl
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (context.applicationContext !is JamiApplication || JamiBackupAgent.isActive) return
+        if (JamiApplication.from(context) == null || JamiBackupAgent.isActive) return
         val action = intent.action ?: return
         if (Intent.ACTION_BOOT_COMPLETED == action || Intent.ACTION_REBOOT == action || Intent.ACTION_MY_PACKAGE_REPLACED == action) {
             try {
