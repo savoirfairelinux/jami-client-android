@@ -8,6 +8,7 @@ import android.content.pm.ApplicationInfo
 import android.app.Service
 import android.app.backup.BackupAgent
 import android.app.backup.FullBackupDataOutput
+import android.app.backup.FullRestoreDataInput
 import android.os.ParcelFileDescriptor
 import android.os.Build
 import cx.ring.R
@@ -464,11 +465,56 @@ class PortableSettingsBackupTest {
 
     @Test
     fun onlyDeviceTransferMayExportSettings() {
-        assertFalse(JamiBackupAgent.canExport(0))
-        assertFalse(JamiBackupAgent.canExport(BackupAgent.FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED))
-        assertFalse(JamiBackupAgent.canExport(BackupAgent.FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS))
-        assertFalse(JamiBackupAgent.canExport(BackupAgent.FLAG_DEVICE_TO_DEVICE_TRANSFER or BackupAgent.FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS))
-        assertTrue(JamiBackupAgent.canExport(BackupAgent.FLAG_DEVICE_TO_DEVICE_TRANSFER))
+        assertFalse(JamiBackupAgent.isDeviceTransfer(0))
+        assertFalse(JamiBackupAgent.isDeviceTransfer(BackupAgent.FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED))
+        assertFalse(JamiBackupAgent.isDeviceTransfer(BackupAgent.FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS))
+        assertFalse(JamiBackupAgent.isDeviceTransfer(BackupAgent.FLAG_DEVICE_TO_DEVICE_TRANSFER or BackupAgent.FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS))
+        assertTrue(JamiBackupAgent.isDeviceTransfer(BackupAgent.FLAG_DEVICE_TO_DEVICE_TRANSFER))
+    }
+
+    @Test
+    @Config(sdk = [37])
+    fun metadataAwareRestoreAcceptsDeviceTransferAndMissingFlags() {
+        for (flags in listOf(0, BackupAgent.FLAG_DEVICE_TO_DEVICE_TRANSFER)) {
+            val agent = agent()
+            val archive = File(context.filesDir, "a/archive.gz")
+            agent.onCreate()
+            try {
+                restoreWithTransport(agent, archive, "transferred".toByteArray(), flags)
+                restoreWithTransport(agent, File(context.filesDir, AccountDataBackup.MARKER_PATH), AccountDataBackup.marker(1), flags)
+                agent.onRestoreFinished()
+                assertTrue(AccountDataBackup.hasPending(context))
+                assertFalse(archive.exists())
+                AccountDataBackup.applyPending(context)
+                assertEquals("transferred", archive.readText())
+                assertTrue(archive.delete())
+            } finally {
+                agent.onDestroy()
+            }
+        }
+    }
+
+    @Test
+    @Config(sdk = [37])
+    fun metadataAwareRestoreDiscardsWholeTransferOnUnsupportedFlags() {
+        val deviceTransfer = BackupAgent.FLAG_DEVICE_TO_DEVICE_TRANSFER
+        for (flags in listOf(BackupAgent.FLAG_CLIENT_SIDE_ENCRYPTION_ENABLED,
+            BackupAgent.FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS,
+            deviceTransfer or BackupAgent.FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS)) {
+            val agent = agent()
+            agent.onCreate()
+            try {
+                restoreWithTransport(agent, File(context.filesDir, "a/archive.gz"), "transferred".toByteArray(), deviceTransfer)
+                restoreWithTransport(agent, File(context.filesDir, PortableSettingsBackup.RELATIVE_PATH), payload(), flags)
+                restoreWithTransport(agent, File(context.filesDir, AccountDataBackup.MARKER_PATH), AccountDataBackup.marker(1), deviceTransfer)
+                agent.onRestoreFinished()
+                assertFalse(AccountDataBackup.hasPending(context))
+                assertFalse(PortableSettingsBackup.applyPending(context))
+                assertFalse(File(context.noBackupFilesDir, "restore/accounts-staged").exists())
+            } finally {
+                agent.onDestroy()
+            }
+        }
     }
 
     @Test
@@ -619,6 +665,27 @@ class PortableSettingsBackupTest {
         val source = File(context.cacheDir, "restore-input").apply { writeBytes(bytes) }
         ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { input ->
             agent.onRestoreFile(input, size, destination, type, 0, 0)
+        }
+    }
+
+    private fun restoreWithTransport(agent: JamiBackupAgent, destination: File, bytes: ByteArray, flags: Int) {
+        val source = File(context.cacheDir, "restore-input").apply { writeBytes(bytes) }
+        ParcelFileDescriptor.open(source, ParcelFileDescriptor.MODE_READ_ONLY).use { input ->
+            val longType = Long::class.javaPrimitiveType!!
+            val intType = Int::class.javaPrimitiveType!!
+            val data = ReflectionHelpers.callConstructor(
+                FullRestoreDataInput::class.java,
+                ClassParameter.from(ParcelFileDescriptor::class.java, input),
+                ClassParameter.from(longType, bytes.size.toLong()),
+                ClassParameter.from(File::class.java, destination),
+                ClassParameter.from(intType, BackupAgent.TYPE_FILE),
+                ClassParameter.from(longType, 0L),
+                ClassParameter.from(longType, 0L),
+                ClassParameter.from(longType, 507L),
+                ClassParameter.from(intType, flags),
+                ClassParameter.from(String::class.java, "")
+            )
+            agent.onRestoreFile(data)
         }
     }
 
