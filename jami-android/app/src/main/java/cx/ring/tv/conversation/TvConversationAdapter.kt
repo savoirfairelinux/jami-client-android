@@ -19,7 +19,6 @@ package cx.ring.tv.conversation
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.media.MediaPlayer
 import android.media.ThumbnailUtils
 import android.provider.MediaStore
@@ -58,6 +57,7 @@ import cx.ring.adapters.MessageGrouping
 import cx.ring.adapters.MessageGrouping.isAlwaysSingleMsg
 import cx.ring.adapters.MessageGrouping.isSeqBreak
 import cx.ring.adapters.MessageType
+import cx.ring.adapters.applyMessageBubbleCorners
 import cx.ring.client.MediaViewerActivity
 import cx.ring.utils.ActionHelper
 import cx.ring.utils.ActionHelper.setPadding
@@ -599,13 +599,10 @@ class TvConversationAdapter(
             MessageType.TransferType.AUDIO -> viewHolder.mAudioInfoLayout
             else -> null
         }
-        bubble?.let {
-            val template = ContextCompat.getDrawable(
-                context, msgBGLayouts[msgSequenceType.ordinal + (if (file.isIncoming) 4 else 0)]
-            ) as GradientDrawable
-            val background = it.background.mutate() as GradientDrawable
-            background.cornerRadii = template.cornerRadii ?: FloatArray(8) { template.cornerRadius }
-        }
+        bubble?.applyMessageBubbleCorners(
+            msgBGLayouts[msgSequenceType.ordinal + (if (file.isIncoming) 4 else 0)],
+            uniformCorners = msgSequenceType == SequenceType.SINGLE
+        )
         val longPressView = viewHolder.itemView
         longPressView.setOnCreateContextMenuListener { menu: ContextMenu, v: View, menuInfo: ContextMenuInfo? ->
             menu.setHeaderTitle(file.displayName)

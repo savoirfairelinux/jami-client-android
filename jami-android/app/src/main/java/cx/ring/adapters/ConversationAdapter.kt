@@ -1341,12 +1341,10 @@ class ConversationAdapter(
         } ?: return
 
         if (type == MessageType.TransferType.AUDIO || type == MessageType.TransferType.FILE) {
-            val template = ContextCompat.getDrawable(
-                context, msgBGLayouts[msgSequenceType.ordinal + (if (file.isIncoming) 4 else 0)]
-            ) as GradientDrawable
-            val background = longPressView.background.mutate() as GradientDrawable
-            background.cornerRadii = template.cornerRadii ?: FloatArray(8) { template.cornerRadius }
-            background.setTintList(null)
+            longPressView.applyMessageBubbleCorners(
+                msgBGLayouts[msgSequenceType.ordinal + (if (file.isIncoming) 4 else 0)],
+                uniformCorners = msgSequenceType == SequenceType.SINGLE
+            ).setTintList(null)
         }
 
         longPressView.setOnLongClickListener { v: View ->
