@@ -535,22 +535,19 @@ class PortableSettingsBackupTest {
         val enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
         assertEquals(enabled, context.applicationInfo.flags and ApplicationInfo.FLAG_ALLOW_BACKUP != 0)
 
-        val legacy = rules(R.xml.backup_rules, "full-backup-content")
         val cloud = rules(R.xml.data_extraction_rules, "cloud-backup")
         val deviceTransfer = rules(R.xml.data_extraction_rules, "device-transfer")
-        val exclusions = domains.map { Rule("exclude", it, ".", null) }.toSet()
+        val exclusions = domains.map { Rule("exclude", it, ".") }.toSet()
         assertEquals(exclusions, cloud.toSet())
         if (enabled) {
-            val includes = listOf(Rule("include", "file", ".", null), Rule("include", "root", "app_config", null))
+            val includes = listOf(Rule("include", "file", "."), Rule("include", "root", "app_config"))
             assertEquals(includes, deviceTransfer)
-            assertEquals(includes.map { it.copy(flags = "deviceToDeviceTransfer") }, legacy)
         } else {
             assertEquals(exclusions, deviceTransfer.toSet())
-            assertEquals(exclusions, legacy.toSet())
         }
     }
 
-    private data class Rule(val action: String, val domain: String?, val path: String?, val flags: String?)
+    private data class Rule(val action: String, val domain: String?, val path: String?)
 
     private val domains = setOf(
         "root", "file", "database", "sharedpref", "external", "device_root", "device_file",
@@ -567,7 +564,7 @@ class PortableSettingsBackupTest {
                     else if (insideSection && parser.name in setOf("include", "exclude")) {
                         entries.add(Rule(
                             parser.name, parser.getAttributeValue(null, "domain"),
-                            parser.getAttributeValue(null, "path"), parser.getAttributeValue(null, "requireFlags")
+                            parser.getAttributeValue(null, "path")
                         ))
                     }
                 } else if (parser.eventType == XmlPullParser.END_TAG && parser.name == section) {

@@ -99,7 +99,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         android:allowBackup="@bool/system_backup_enabled"
         android:backupAgent=".backup.JamiBackupAgent"
         android:fullBackupOnly="true"
-        android:fullBackupContent="@xml/backup_rules"
+        android:fullBackupContent="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:banner="@mipmap/ic_banner"
