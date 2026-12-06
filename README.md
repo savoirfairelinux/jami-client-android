@@ -165,7 +165,9 @@ migration UI. The source device's identity remains untouched. Attachments stored
 only outside Jami's private account directories are not included.
 
 New cloud exclusions do not delete historical backups already held by a transport.
-Cross-platform transfers are not enabled.
+Cross-platform transfers are not enabled. When Android supplies nonzero restore
+transport flags, the agent accepts only Android device-to-device transfers.
+When flags are unavailable, the agent still requires a valid transfer payload.
 
 Focused regression tests live in `PortableSettingsBackupTest` and run with
 `./gradlew :app:testNoPushDebugUnitTest --tests cx.ring.backup.PortableSettingsBackupTest`.
