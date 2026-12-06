@@ -12,12 +12,8 @@ import cx.ring.R
 import cx.ring.application.JamiApplication
 
 internal object RuntimeServiceGuard {
-    fun canInitialize(context: Context): Boolean {
-        val application = context.applicationContext as? JamiApplication ?: return false
-        if (!application.prepareRuntime()) return false
-        application.bootstrapDaemon()
-        return true
-    }
+    fun canInitialize(context: Context): Boolean =
+        JamiApplication.from(context)?.bootstrapDaemon(deferUntilAfterBackup = false) == true
 
     fun rejectStart(service: Service, startId: Int): Int {
         val notificationManager = service.getSystemService(NotificationManager::class.java)

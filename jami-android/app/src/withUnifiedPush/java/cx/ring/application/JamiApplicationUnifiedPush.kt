@@ -67,8 +67,7 @@ class JamiApplicationUnifiedPush : JamiApplication() {
     }
 
     fun onMessage(remoteMessage: Map<String, String>) {
-        if (!prepareRuntime()) return
-        bootstrapDaemon()
+        if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
         //Log.d(TAG, "onMessage: from:${remoteMessage.from} priority:${remoteMessage.priority} (was ${remoteMessage.originalPriority})")
         mAccountService.pushNotificationReceived("", remoteMessage)
         mNotificationService.processPush()
