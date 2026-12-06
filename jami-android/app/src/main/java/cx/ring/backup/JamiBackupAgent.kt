@@ -29,7 +29,7 @@ class JamiBackupAgent : BackupAgent() {
         AccountDataBackup.discardStaged(this)
         synchronized(runtimeLock) { isActive = false }
         super.onDestroy()
-        (applicationContext as? JamiApplication)?.resumeAfterBackup()
+        JamiApplication.from(this)?.resumeAfterBackup()
     }
 
     override fun onFullBackup(data: FullBackupDataOutput) {
@@ -73,7 +73,7 @@ class JamiBackupAgent : BackupAgent() {
     }
 
     private fun requireStoppedDaemon() {
-        check(isActive && (applicationContext as? JamiApplication)?.isDaemonRunning != true) {
+        check(isActive && JamiApplication.from(this)?.isDaemonRunning != true) {
             "Account transfer requires a stopped daemon"
         }
     }
