@@ -145,8 +145,9 @@ is invalidated. If Android binds the agent into a process with a running daemon,
 the transfer fails rather than copying live data or stopping an active session.
 The manifest opts out of restricted backup mode on Android 16 and later. On
 older devices that ignore the manifest backup opt-out for device transfers, the
-data-extraction rules exclude all app data. Daemon startup is demand-driven, not
-a side effect of creating the Application for backup or restore.
+data-extraction rules exclude all app data. Legacy full-backup rules are disabled.
+Daemon startup is demand-driven, not a side effect of creating the Application
+for backup or restore.
 
 The backup agent has no Hilt dependency and does not initialize the daemon. Account
 data is streamed directly into Android's backup transport, without first creating
