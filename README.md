@@ -128,22 +128,25 @@ restarting the app. Removing and re-adding a contact retains its list membership
 
 ## Backup and device transfer
 
-Android cloud backup is disabled by explicit data-extraction rules. Device-to-device
-transfer is allowed on Android 9 and later and includes the daemon configuration,
-account directories, local archives, conversations, locally stored attachments,
-history databases (including SQLite sidecars), profiles, and a versioned snapshot
-of reviewed display and privacy preferences. Within account data, only the device
-identity files (`ring_device.key` and `ring_device.crt`) are excluded. Symbolic links
-are not followed. Push tokens, Android Keystore-bound biometric preferences, logs,
-and other application-local state outside the account directories are not copied.
+Android cloud backup is disabled. System backup and restore are disabled on
+Android 15 and earlier to avoid restricted backup processes interfering with
+normal app startup. Manual account export and import remain available. Android 16
+and later allow device-to-device transfer of the daemon configuration, account
+directories, local archives, conversations, locally stored attachments, history
+databases (including SQLite sidecars), profiles, and a versioned snapshot of
+reviewed display and privacy preferences. Within account data, only the device
+identity files (`ring_device.key` and `ring_device.crt`) are excluded. Symbolic
+links are not followed. Push tokens, Android Keystore-bound biometric preferences,
+logs, and other application-local state outside the account directories are not copied.
 
 The daemon must be stopped throughout export, restore, and replay. Backup-agent
 activation and native startup share a lock, and a queued startup from before backup
 is invalidated. If Android binds the agent into a process with a running daemon,
 the transfer fails rather than copying live data or stopping an active session.
-Android 16's restricted-backup-mode opt-out remains enabled; older restricted-mode
-service launches are guarded before Hilt injection. Daemon startup is demand-driven,
-not a side effect of creating the Application for backup or restore.
+The manifest opts out of restricted backup mode on Android 16 and later. On
+older devices that ignore the manifest backup opt-out for device transfers, the
+data-extraction rules exclude all app data. Daemon startup is demand-driven, not
+a side effect of creating the Application for backup or restore.
 
 The backup agent has no Hilt dependency and does not initialize the daemon. Account
 data is streamed directly into Android's backup transport, without first creating

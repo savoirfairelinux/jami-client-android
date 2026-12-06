@@ -96,7 +96,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
     <application
         android:appCategory="social"
-        android:allowBackup="true"
+        android:allowBackup="@bool/system_backup_enabled"
         android:backupAgent=".backup.JamiBackupAgent"
         android:fullBackupOnly="true"
         android:fullBackupContent="@xml/backup_rules"
