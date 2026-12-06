@@ -98,10 +98,7 @@ class DRingService : Service() {
         mDisposableBag.add(mPreferencesService.settingsSubject.subscribe { settings: Settings ->
             showSystemNotification(settings)
         })
-        JamiApplication.instance!!.apply {
-            bindDaemon()
-            bootstrapDaemon()
-        }
+        JamiApplication.from(this)?.bindDaemon()
     }
 
     override fun onDestroy() {

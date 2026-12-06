@@ -413,16 +413,17 @@ class PortableSettingsBackupTest {
 
     @Test
     fun backupAgentBlocksRuntimeInitialization() {
-        val agent = JamiBackupAgent()
-        ReflectionHelpers.callInstanceMethod<Void>(agent, "attachBaseContext", ClassParameter.from(Context::class.java, context))
+        val application = application()
+        val agent = agent(application)
         agent.onCreate()
         try {
-            val application = application()
             assertFalse(application.prepareRuntime())
+            assertFalse(RuntimeServiceGuard.canInitialize(application))
             assertFalse(application.isRuntimeReady)
         } finally {
             agent.onDestroy()
         }
+        assertFalse(application.isRuntimeReady)
     }
 
     @Test
