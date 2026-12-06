@@ -108,8 +108,7 @@ class JamiApplicationFirebase : JamiApplication() {
         isCallPush: Boolean,
         isMessagePush: Boolean
     ) {
-        if (!prepareRuntime()) return
-        bootstrapDaemon()
+        if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
         val backgroundPush = !isForeground && isActionable
         if (backgroundPush) {
             val now = SystemClock.elapsedRealtime()

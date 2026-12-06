@@ -73,6 +73,9 @@ abstract class JamiApplication : Application() {
         const val PERMISSIONS_REQUEST = 57
         private val RINGER_FILTER = IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION)
         var instance: JamiApplication? = null
+
+        internal fun from(context: Context): JamiApplication? =
+            context.applicationContext as? JamiApplication
     }
 
     @Inject
@@ -166,13 +169,19 @@ abstract class JamiApplication : Application() {
         LinkPreview.clearCache()
     }
 
-    fun bootstrapDaemon() {
-        runtimeRequested = true
+    fun bootstrapDaemon(deferUntilAfterBackup: Boolean = true): Boolean {
+        if (Looper.myLooper() != mainLooper) {
+            val startup = FutureTask { bootstrapDaemon(deferUntilAfterBackup) }
+            Handler(mainLooper).post(startup)
+            return startup.get()
+        }
         val backupGeneration = JamiBackupAgent.generation
-        if (!prepareRuntime()) return
+        val ready = prepareRuntime()
+        if (ready || deferUntilAfterBackup) runtimeRequested = true
+        if (!ready) return false
         if (daemon.isStarted) {
             startNetworkMonitoring()
-            return
+            return true
         }
         Log.d(TAG, "bootstrapDaemon")
         mExecutor.execute {
@@ -221,6 +230,7 @@ abstract class JamiApplication : Application() {
                 Log.e(TAG, "DRingService start failed", e)
             }
         }
+        return true
     }
 
     private fun scheduleRefreshJob() {
@@ -345,8 +355,7 @@ abstract class JamiApplication : Application() {
     }
 
     fun startDaemon(activityContext: Context) {
-        if (!prepareRuntime()) return
-        bootstrapDaemon()
+        if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
         if (!DRingService.isRunning) {
             try {
                 if (mPreferencesService.settings.enablePermanentService) {
