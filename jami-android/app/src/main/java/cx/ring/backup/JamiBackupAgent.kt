@@ -33,7 +33,7 @@ class JamiBackupAgent : BackupAgent() {
     }
 
     override fun onFullBackup(data: FullBackupDataOutput) {
-        if (!canExport(data.transportFlags)) return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || !canExport(data.transportFlags)) return
         prepareExport()
         val snapshot = File(filesDir, PortableSettingsBackup.RELATIVE_PATH)
         val marker = File(filesDir, AccountDataBackup.MARKER_PATH)
@@ -132,8 +132,7 @@ class JamiBackupAgent : BackupAgent() {
         private const val TAG = "JamiBackupAgent"
         internal val runtimeLock = Any()
         internal fun canExport(transportFlags: Int): Boolean =
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
-                transportFlags and FLAG_DEVICE_TO_DEVICE_TRANSFER != 0 &&
+            transportFlags and FLAG_DEVICE_TO_DEVICE_TRANSFER != 0 &&
                 transportFlags and FLAG_CROSS_PLATFORM_DATA_TRANSFER_IOS == 0
 
         @Volatile

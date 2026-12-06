@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only enable backup where Android supports opting out of restricted mode. -->
+    <bool name="system_backup_enabled">false</bool>
+</resources>

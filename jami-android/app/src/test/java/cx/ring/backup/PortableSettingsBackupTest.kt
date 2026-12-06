@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.app.Service
 import android.app.backup.BackupAgent
 import android.app.backup.FullBackupDataOutput
@@ -519,30 +520,34 @@ class PortableSettingsBackupTest {
     }
 
     @Test
-    @Config(sdk = [26, 28, 34])
-    fun legacyResourcesOnlyAllowFlaggedDeviceTransfer() {
-        val entries = rules(R.xml.backup_rules, "full-backup-content")
-        if (Build.VERSION.SDK_INT < 28) {
-            assertEquals(domains, entries.map { it.domain }.toSet())
-            assertTrue(entries.all { it.action == "exclude" && it.path == "." })
-            assertFalse(JamiBackupAgent.canExport(BackupAgent.FLAG_DEVICE_TO_DEVICE_TRANSFER))
-        } else {
-            assertEquals(listOf(
-                Rule("include", "file", ".", "deviceToDeviceTransfer"),
-                Rule("include", "root", "app_config", "deviceToDeviceTransfer")
-            ), entries)
-        }
+    @Config(sdk = [26, 27])
+    fun fullBackupCallbackSkipsLegacyOutputWithoutTransportFlags() {
+        val legacyOutput = ReflectionHelpers.callConstructor(
+            FullBackupDataOutput::class.java,
+            ClassParameter.from(Long::class.javaPrimitiveType!!, Long.MAX_VALUE)
+        )
+        agent().onFullBackup(legacyOutput)
     }
 
     @Test
-    fun modernResourcesDenyCloudAndAllowDeviceData() {
+    @Config(sdk = [35, 36])
+    fun systemBackupOnlyAllowsDeviceTransferWhereRestrictedModeCanBeDisabled() {
+        val enabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+        assertEquals(enabled, context.applicationInfo.flags and ApplicationInfo.FLAG_ALLOW_BACKUP != 0)
+
+        val legacy = rules(R.xml.backup_rules, "full-backup-content")
         val cloud = rules(R.xml.data_extraction_rules, "cloud-backup")
-        assertEquals(domains, cloud.map { it.domain }.toSet())
-        assertTrue(cloud.all { it.action == "exclude" && it.path == "." })
-        assertEquals(
-            listOf(Rule("include", "file", ".", null), Rule("include", "root", "app_config", null)),
-            rules(R.xml.data_extraction_rules, "device-transfer")
-        )
+        val deviceTransfer = rules(R.xml.data_extraction_rules, "device-transfer")
+        val exclusions = domains.map { Rule("exclude", it, ".", null) }.toSet()
+        assertEquals(exclusions, cloud.toSet())
+        if (enabled) {
+            val includes = listOf(Rule("include", "file", ".", null), Rule("include", "root", "app_config", null))
+            assertEquals(includes, deviceTransfer)
+            assertEquals(includes.map { it.copy(flags = "deviceToDeviceTransfer") }, legacy)
+        } else {
+            assertEquals(exclusions, deviceTransfer.toSet())
+            assertEquals(exclusions, legacy.toSet())
+        }
     }
 
     private data class Rule(val action: String, val domain: String?, val path: String?, val flags: String?)
