@@ -51,7 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Invitaciones recibidas</string>
+  <string name="joinable_feeds">Alimentación unificada</string>
   <string name="join_feed">Ingresar</string>
+  <string name="joinable_feed_message">Te han invitado a unirte a la transmisión%1$s.</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d Conversación</item>
     <item quantity="many">%d Conversaciones</item>
@@ -145,9 +147,24 @@
   <string name="qr_code">Código QR</string>
   <string name="qr_code_not_contact">No es un código QR de Jami Contact</string>
   <string name="conversation_filter_all">Todo</string>
-  <string name="contact_lists_save">Guardar</string>
   <string name="conversation_filter_groups">Grupos</string>
+  <string name="conversation_filter_feeds">Feeds</string>
   <string name="new_group">Nuevo grupo</string>
+  <string name="new_feed">Nueva alimentación</string>
+  <string name="feed_creation_hint">Un espacio dedicado para compartir anuncios y actualizaciones.</string>
+  <string name="feed_conversation_name">Alimentación: %1$s</string>
+  <string name="feed_created">Alimentación creada</string>
+  <string name="feed_created_at"> Alimentación creada, %1$s</string>
+  <string name="feed_name">Nombre alimentación</string>
+  <string name="create_feed">Crear alimentación</string>
+  <string name="feed_details">Detalles alimentación</string>
+  <string name="conversation_type_feed">Alimentación</string>
+  <string name="leave_feed">Dejar alimentación</string>
+  <string name="leave_feed_title">¿Dejar esta alimentación?</string>
+  <string name="leave_feed_message">Esto eliminará la alimentación de tu lista de conversaciones.</string>
+  <string name="feed_edit_title">Editar título de alimentación</string>
+  <string name="feed_edit_description">Editar descripción de Alimentación</string>
+  <string name="feed_not_admin">Solo los administradores pueden editar la información de este Feed</string>
   <string name="ab_action_flipcamera">Girar cámara</string>
   <string name="ab_action_hidepreview">Ocultar previsualización</string>
   <string name="remote_recording">%s grabando...</string>

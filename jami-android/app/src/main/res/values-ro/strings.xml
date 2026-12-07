@@ -144,7 +144,6 @@
   <string name="scan_qr">Scanează Codul QR</string>
   <string name="qr_code">Cod QR</string>
   <string name="qr_code_not_contact">Nu este un cod QR de contact Jami</string>
-  <string name="contact_lists_save">Salvează</string>
   <string name="new_group">Grup nou</string>
   <string name="ab_action_flipcamera">Schimbă camera</string>
   <string name="ab_action_hidepreview">Ascunde previzualizarea</string>

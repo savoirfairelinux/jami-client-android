@@ -36,6 +36,7 @@
   <!--Dialing Fragment-->
   <!--History Fragment-->
   <!--Home Fragment-->
+  <string name="join_feed">Gabung</string>
   <plurals name="home_conferences_title">
     <item quantity="other">%dPerkapakan</item>
   </plurals>

@@ -48,6 +48,7 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Meghívások megérkeztek</string>
+  <string name="join_feed">Csatlakozás</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d beszélgetés</item>
     <item quantity="other">%dbeszélgetés</item>

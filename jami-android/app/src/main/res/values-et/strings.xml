@@ -51,7 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Sulle on kutseid</string>
+  <string name="joinable_feeds">Uudisvood, millega saad liituda</string>
   <string name="join_feed">Liitu</string>
+  <string name="joinable_feed_message">Said kutse liitumiseks „%1$s“ uudisvooga.</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d vestlus</item>
     <item quantity="other">%d vestlust</item>
@@ -144,9 +146,32 @@
   <string name="qr_code">QR-kood</string>
   <string name="qr_code_not_contact">See pole Jami kontakti QR-kood</string>
   <string name="conversation_filter_all">Kõik</string>
-  <string name="contact_lists_save">Salvesta</string>
+  <plurals name="contact_lists_share_partial">
+    <item quantity="one">Jagatud %1$d kontaktiga, neist %2$d ei saanud kogu teavet. Osa sisust võib juba olla neile edastatud. Enne uuesti proovimist vaata vestlused üle.</item>
+    <item quantity="other">Jagatud %1$d kontaktiga, neist %2$d ei saanud kogu teavet. Osa sisust võib juba olla neile edastatud. Enne uuesti proovimist vaata vestlused üle.</item>
+  </plurals>
+  <plurals name="contact_lists_share_success">
+    <item quantity="one">Jagatud %d kontaktiga</item>
+    <item quantity="other">Jagatud %d kontaktiga</item>
+  </plurals>
   <string name="conversation_filter_groups">Grupid</string>
+  <string name="conversation_filter_feeds">Uudisvood</string>
   <string name="new_group">Uus grupp</string>
+  <string name="new_feed">Uus uudisvoog</string>
+  <string name="feed_creation_hint">Konkreetne suhtlusvorm teavituste, teadaannete ja uudiste jagamiseks.</string>
+  <string name="feed_conversation_name">Uudisvoog: %1$s</string>
+  <string name="feed_created">Uudisvoog on loodud</string>
+  <string name="feed_created_at">Uusisvoog on loodud, %1$s</string>
+  <string name="feed_name">Uudisvoo nimi</string>
+  <string name="create_feed">Loo uudisvoog</string>
+  <string name="feed_details">Uudisvoo üksikasjad</string>
+  <string name="conversation_type_feed">Uudisvoog</string>
+  <string name="leave_feed">Lahku uudisvoost</string>
+  <string name="leave_feed_title">Kas lahkud sellest uudisvoost?</string>
+  <string name="leave_feed_message">Sellega eemaldad uudisvoo ka vestluste loendist.</string>
+  <string name="feed_edit_title">Muuda uudisvoo nime</string>
+  <string name="feed_edit_description">Muuda uudisvoo kirjeldust</string>
+  <string name="feed_not_admin">Ainult peakasutajad saavad selle uudisvoo andmeid muuta</string>
   <string name="ab_action_flipcamera">Pööra kaamerat</string>
   <string name="ab_action_hidepreview">Peida eelvaade</string>
   <string name="remote_recording">%s on salvestamas...</string>

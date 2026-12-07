@@ -135,7 +135,6 @@
   <string name="scan_qr">Scan QR-kode</string>
   <string name="qr_code">QR-kode</string>
   <string name="qr_code_not_contact">QR koden er ikke til en Jami kontakt</string>
-  <string name="contact_lists_save">Gem</string>
   <string name="new_group">Ny gruppe</string>
   <string name="ab_action_flipcamera">Vend kamera</string>
   <string name="ab_action_hidepreview">Skjul forhåndsvisning</string>

@@ -23,6 +23,7 @@
   <!--Dialing Fragment-->
   <!--History Fragment-->
   <!--Home Fragment-->
+  <string name="join_feed">Pridruži se</string>
   <!--ContactList Fragment-->
   <string name="searchbar_hint">Pretraži ili dodaj</string>
   <!--FileExplorerDFragement-->

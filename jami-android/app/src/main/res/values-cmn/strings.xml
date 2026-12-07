@@ -51,7 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">邀请已发送</string>
+  <string name="joinable_feeds">可加入的动态频道</string>
   <string name="join_feed">加入</string>
+  <string name="joinable_feed_message">你已受邀加入%1$s动态频道。</string>
   <plurals name="home_conferences_title">
     <item quantity="other">%d个会话</item>
   </plurals>
@@ -143,8 +145,24 @@
   <string name="qr_code">二维码</string>
   <string name="qr_code_not_contact">不是Jami的二维码</string>
   <string name="conversation_filter_all">全部</string>
-  <string name="contact_lists_save">保存</string>
+  <string name="conversation_filter_groups">群组</string>
+  <string name="conversation_filter_feeds">频道</string>
   <string name="new_group">新群组</string>
+  <string name="new_feed">新建频道</string>
+  <string name="feed_creation_hint">用于发布公告和更新信息的专属空间。</string>
+  <string name="feed_conversation_name">频道: %1$s</string>
+  <string name="feed_created">频道已创建</string>
+  <string name="feed_created_at">频道已创建，%1$s</string>
+  <string name="feed_name">频道名称</string>
+  <string name="create_feed">创建频道</string>
+  <string name="feed_details">频道详情</string>
+  <string name="conversation_type_feed">频道</string>
+  <string name="leave_feed">退出频道</string>
+  <string name="leave_feed_title">退出此频道？</string>
+  <string name="leave_feed_message">退出后，该频道将从您的会话列表中移除。</string>
+  <string name="feed_edit_title">编辑频道标题</string>
+  <string name="feed_edit_description">编辑频道描述</string>
+  <string name="feed_not_admin">仅管理员可编辑此频道的信息</string>
   <string name="ab_action_flipcamera">翻转相机</string>
   <string name="ab_action_hidepreview">隐藏预览</string>
   <string name="remote_recording">%s录制中...</string>

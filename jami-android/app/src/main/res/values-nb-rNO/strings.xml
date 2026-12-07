@@ -78,7 +78,6 @@
   <string name="ab_action_video_call">Start videosamtale</string>
   <string name="write_a_message">Skriv melding</string>
   <string name="qr_code_not_contact">Ikke en QR-kode for en Jami-kontakt</string>
-  <string name="contact_lists_save">Lagre</string>
   <string name="new_group">Ny gruppe</string>
   <!--Text messages-->
   <string name="time_just_now">Akkurat nå</string>
