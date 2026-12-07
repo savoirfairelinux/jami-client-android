@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ab7504_e063efe8",
+        "filename": "jami-android/app/src/main/java/cx/ring/application/JamiApplication.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T19:18:41Z",
+      "side": 1,
+      "message": "[warning] Line 171: 🟡 `bootstrapDaemon()` blocks non-main callers with `FutureTask.get()` while waiting for main-thread execution. In push/job/receiver paths this can stall background handlers and risks deadlock if any caller holds a lock that main-thread startup needs. Prefer a non-blocking handoff (post-and-return) or a bounded wait/failure path instead of indefinite blocking.",
+      "revId": "9533e6e895b52a952a8d3727970e3e18b51b2580",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4221e399_19898460",
+        "filename": "jami-android/app/src/main/java/cx/ring/service/DRingService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T19:18:41Z",
+      "side": 1,
+      "message": "[warning] Line 100: 🟡 `JamiApplication.from(this)?.bindDaemon()` silently no-ops when the application cast fails, leaving the service running in a partially initialized state. This used to fail fast (`instance!!`). Keep the safer lookup, but handle failure explicitly (e.g., log + `stopSelf()` or `checkNotNull`) so startup invariants are not hidden.",
+      "revId": "9533e6e895b52a952a8d3727970e3e18b51b2580",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
