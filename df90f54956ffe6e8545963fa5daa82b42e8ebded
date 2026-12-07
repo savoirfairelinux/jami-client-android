@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772ed4d8_5b414ccd",
+        "filename": "jami-android/app/src/main/java/cx/ring/adapters/MessageBubbleCorners.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-07T19:15:23Z",
+      "side": 1,
+      "message": "[warning] Line 12: 🟡 `ContextCompat.getDrawable(...) as GradientDrawable` (and the similar cast on line 13) can still crash with a `ClassCastException`/`TypeCastException` if the resource or view background is ever wrapped/replaced (e.g., theme overlays, state/ripple drawables). Since this helper is now shared by both phone and TV adapters, please harden it with explicit `as?` checks and a clear failure path (e.g., `require(drawable is GradientDrawable)`) so crashes are deterministic and diagnosable.",
+      "revId": "df90f54956ffe6e8545963fa5daa82b42e8ebded",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
