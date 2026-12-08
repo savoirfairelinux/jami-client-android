@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d006b9_9554a3a6",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/model/Uri.kt",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-08T16:41:09Z",
+      "side": 1,
+      "message": "[error] Line 106: 🔴 Removing `RING_URI_PATTERN` introduces a behavior regression for legacy Jami URIs like `ring:\u003c40hex\u003e@ring.dht` (and `ring \u003c40hex\u003e`): they now fall through generic URI parsing and no longer normalize to the expected contact identifier form. This can break contact resolution/interoperability for existing shared IDs. Please restore dedicated ring-URI parsing (or equivalent canonicalization before generic parsing) and add a regression test covering these legacy formats.",
+      "revId": "6aa2ca4b2fe6550a9154bca01c295ff1cdcac9fc",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
