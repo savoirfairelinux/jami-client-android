@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4da27e7_3ac74d60",
+        "filename": "daemon",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-08T20:53:10Z",
+      "side": 1,
+      "message": "[error] Line 1: 🔴 This patch only moves the daemon submodule SHA without documenting what changed between `e62dfcb` and `8ce4ec2` (notable fixes, behavior changes, and Android-impacting risks). For security and regression reviewability, include the daemon commit range summary (or link to the reviewed upstream change list) in this change, and call out any required client-side compatibility assumptions.",
+      "revId": "a2deb561a76e3c7dbf290f2ebe19c2f4a87544b0",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
