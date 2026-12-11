@@ -144,6 +144,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
 
     private var localNetworkPermissionPromptShown = false
     private var notifPermissionPromptShown = false
+    private val handledIntentKeys = LinkedHashSet<String>()
 
     private val localNetworkPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -167,6 +168,9 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             savedInstanceState?.getBoolean(STATE_LOCAL_NETWORK_PROMPT_SHOWN) ?: false
         notifPermissionPromptShown =
             savedInstanceState?.getBoolean(STATE_NOTIF_PROMPT_SHOWN) ?: false
+        savedInstanceState?.getStringArrayList(STATE_HANDLED_INTENT_KEYS)?.let {
+            handledIntentKeys.addAll(it)
+        }
 
         JamiApplication.instance?.startDaemon(this)
 
@@ -251,9 +255,10 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             Log.w(TAG, "No conversation Restored")
         }
         onBackPressedDispatcher.addCallback(this, conversationBackPressedCallback)
-        // Restored fragments already handled the launch intent, including any shared files.
-        if (savedInstanceState == null) {
-            handleIntent(intent)
+        intent?.let { currentIntent ->
+            if (intentKey(currentIntent) !in handledIntentKeys) {
+                handleIntent(currentIntent)
+            }
         }
         checkLocalNetworkPermission()
     }
@@ -368,10 +373,19 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         }
     }
 
+    private fun markIntentHandled(key: String) {
+        handledIntentKeys.remove(key)
+        handledIntentKeys.add(key)
+        while (handledIntentKeys.size > MAX_HANDLED_INTENT_KEYS) {
+            handledIntentKeys.remove(handledIntentKeys.first())
+        }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_LOCAL_NETWORK_PROMPT_SHOWN, localNetworkPermissionPromptShown)
         outState.putBoolean(STATE_NOTIF_PROMPT_SHOWN, notifPermissionPromptShown)
+        outState.putStringArrayList(STATE_HANDLED_INTENT_KEYS, ArrayList(handledIntentKeys))
     }
 
     override fun onDestroy() {
@@ -389,6 +403,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         handleIntent(intent)
     }
 
@@ -426,6 +441,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
 
     private fun handleIntent(intent: Intent) {
         Log.d(TAG, "handleIntent: $intent")
+        val key = intentKey(intent)
         when (intent.action) {
 
             NotificationService.NOTIF_TRUST_REQUEST_MULTIPLE -> {
@@ -435,6 +451,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
                 if (mAccountService.currentAccount?.accountId != accountId)
                     mAccountService.currentAccount = mAccountService.getAccount(accountId)
 
+                markIntentHandled(key)
                 mHomeFragment!!.handleIntent(intent)
             }
 
@@ -442,8 +459,13 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
                 val safeIntent = shareIntentSanitizer.sanitizeByFiltering(intent)
                 val path = ConversationPath.fromBundle(safeIntent.extras)
                 if (path != null) {
-                    startConversation(path, safeIntent)
+                    mAccountService.getAccount(path.accountId)?.let { account ->
+                        if (mAccountService.currentAccount?.accountId != account.accountId)
+                            mAccountService.currentAccount = account
+                    }
+                    startConversation(path, safeIntent, key)
                 } else {
+                    markIntentHandled(key)
                     safeIntent.setClass(applicationContext, ShareActivity::class.java)
                     startActivity(safeIntent)
                 }
@@ -452,6 +474,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             Intent.ACTION_VIEW, DRingService.ACTION_CONV_ACCEPT -> {
                 val intentUri = intent.data
                 if (intentUri.isJamiLink()) {
+                    markIntentHandled(key)
                     mHomeFragment!!.handleIntent(Intent(Intent.ACTION_SEARCH).apply {
                         putExtra(SearchManager.QUERY, intentUri.toJamiLink())
                     })
@@ -461,18 +484,24 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
                         // Select the current account if it's not active
                         if (mAccountService.currentAccount?.accountId != path.accountId)
                             mAccountService.currentAccount = mAccountService.getAccount(path.accountId)
-                        startConversation(path, intent)
+                        startConversation(path, intent, key)
+                    } else {
+                        markIntentHandled(key)
                     }
                 }
             }
 
             Intent.ACTION_SEARCH -> {
+                markIntentHandled(key)
                 mHomeFragment!!.handleIntent(intent)
             }
 
             ACTION_SHOW_SHARED_SERVICES -> {
+                markIntentHandled(key)
                 goToAdvancedSettings(openSharedServices = true)
             }
+
+            else -> markIntentHandled(key)
         }
     }
 
@@ -613,7 +642,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         startConversation(ConversationPath(accountId, conversationId))
     }
 
-    private fun startConversation(path: ConversationPath, intent: Intent? = null) {
+    private fun startConversation(path: ConversationPath, intent: Intent? = null, intentKey: String? = null) {
         val conversation = ConversationFragment().apply {
             arguments = path.toBundle()
         }
@@ -626,7 +655,13 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             .replace(R.id.conversation, conversation, ConversationFragment.TAG)
             .setReorderingAllowed(true)
             .runOnCommit {
-                intent?.let { conversation.handleShareIntent(it) }
+                if (intent != null) {
+                    if (conversation.handleShareIntent(intent) && intentKey != null) {
+                        markIntentHandled(intentKey)
+                    }
+                } else if (intentKey != null) {
+                    markIntentHandled(intentKey)
+                }
             }.commit()
         fConversation = conversation
         mBinding?.panel?.openPane()
@@ -786,6 +821,9 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         const val REQUEST_PERMISSION_CAMERA = 113
         const val REQUEST_PERMISSION_READ_STORAGE = 114
         const val ACTION_SHOW_SHARED_SERVICES = "cx.ring.action.SHOW_SHARED_SERVICES"
+        const val EXTRA_SHARE_ID = "${BuildConfig.APPLICATION_ID}.shareId"
+        private const val STATE_HANDLED_INTENT_KEYS = "handled_intent_keys"
+        private const val MAX_HANDLED_INTENT_KEYS = 32
         private const val PREFS_LOCAL_NETWORK_PERM = "local_network_permission"
         private const val PREF_LOCAL_NETWORK_PERM_ASKED = "asked_once"
         private const val STATE_LOCAL_NETWORK_PROMPT_SHOWN = "local_network_permission_prompt_shown"
@@ -808,10 +846,32 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             .allowExtra(ConversationPath.KEY_ACCOUNT_ID, String::class.java)
             .allowExtra(ConversationPath.KEY_CONVERSATION_URI, String::class.java)
             .allowExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID, String::class.java)
+            .allowExtra(EXTRA_SHARE_ID, String::class.java)
             .allowExtra(Intent.EXTRA_STREAM) {
                 it is android.net.Uri || (it is ArrayList<*> && it.all { item -> item is android.net.Uri })
             }
             .build()
+
+        fun intentKey(intent: Intent): String {
+            intent.getStringExtra(EXTRA_SHARE_ID)?.let { return "share:$it" }
+            val clip = buildString {
+                intent.clipData?.let { clips ->
+                    for (i in 0 until clips.itemCount) {
+                        val item = clips.getItemAt(i)
+                        append(item?.uri).append('|').append(item?.text).append(';')
+                    }
+                }
+            }
+            return listOf(
+                intent.action,
+                intent.dataString,
+                intent.type,
+                ConversationPath.fromIntent(intent)?.toKey(),
+                intent.getStringExtra(Intent.EXTRA_TEXT),
+                intent.getBooleanExtra(ConversationFragment.EXTRA_SHOW_MAP, false),
+                clip,
+            ).joinToString("|")
+        }
     }
 
 }

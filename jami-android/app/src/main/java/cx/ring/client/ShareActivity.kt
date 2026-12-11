@@ -22,6 +22,7 @@ import cx.ring.utils.ConversationPath
 import cx.ring.R
 import cx.ring.application.JamiApplication
 import dagger.hilt.android.AndroidEntryPoint
+import java.util.UUID
 
 @AndroidEntryPoint
 class ShareActivity : AppCompatActivity() {
@@ -30,6 +31,9 @@ class ShareActivity : AppCompatActivity() {
         val intent = HomeActivity.shareIntentSanitizer.sanitizeByFiltering(intent)
         val extra = intent.extras
         if (ConversationPath.fromBundle(extra) != null) {
+            if (!intent.hasExtra(HomeActivity.EXTRA_SHARE_ID)) {
+                intent.putExtra(HomeActivity.EXTRA_SHARE_ID, UUID.randomUUID().toString())
+            }
             intent.setClass(this, HomeActivity::class.java)
             startActivity(intent)
             finish()

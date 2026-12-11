@@ -208,11 +208,10 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
 
     private val pickMultipleMedia =
         registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(8)) { uris ->
+            val appContext = requireContext().applicationContext
             val replyTo = attachmentReplyTarget
             for (uri in uris) {
-                startFileSend(AndroidFileUtils.getCacheFile(requireContext(), uri)
-                    .observeOn(DeviceUtils.uiScheduler)
-                    .flatMapCompletable { file: File -> sendFile(file, replyTo) })
+                startFileSend(presenter.sendFile(AndroidFileUtils.getCacheFile(appContext, uri), replyTo))
             }
         }
 
@@ -795,11 +794,11 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                         displayErrorToast(Error.PERMISSION_DENIED)
                         return@setOnReceiveContentListener payload
                     }
+                    val appContext = requireContext().applicationContext
                     val clip = uriContent.clip
                     for (i in 0 until clip.itemCount) {
                         val uri = clip.getItemAt(i).uri
-                        startFileSend(AndroidFileUtils.getCacheFile(requireContext(), uri)
-                            .flatMapCompletable { sendFile(it, replyTo) })
+                        startFileSend(presenter.sendFile(AndroidFileUtils.getCacheFile(appContext, uri), replyTo))
                     }
                 }
                 // Delegates the processing for text and everything else to the platform.
@@ -883,9 +882,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             val file = File(path)
             if (file.exists() && file.length() > 0L) {
                 val replyTo = audioReplyTarget
-                startFileSend(Single.just(file).flatMapCompletable { f ->
-                    sendFile(f, replyTo)
-                })
+                startFileSend(presenter.sendFile(Single.just(file), replyTo))
             }
         }
         binding?.apply {
@@ -1180,9 +1177,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
 
                 override fun onSend(file: File) {
                     val replyTo = audioReplyTarget
-                    startFileSend(Single.just(file).flatMapCompletable { f ->
-                        sendFile(f, replyTo)
-                    })
+                    startFileSend(presenter.sendFile(Single.just(file), replyTo))
                 }
 
                 override fun onReview(file: File, amplitudes: FloatArray, continueRecording: Boolean) {
@@ -1270,17 +1265,15 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
     }
 
-    private fun sendFile(file: File, replyTo: String?): Completable = Completable.fromAction {
-        presenter.sendFile(file, replyTo)
-    }
-
     private fun startFileSend(op: Completable): Disposable {
         setLoading(true)
         return op.observeOn(DeviceUtils.uiScheduler)
             .doFinally { setLoading(false) }
             .subscribe({}) { e ->
-                Log.e(TAG, "startFileSend: unable to create cache file", e)
-                displayErrorToast(Error.INVALID_FILE)
+                Log.e(TAG, "startFileSend: unable to send file", e)
+                if (context != null) {
+                    displayErrorToast(if (e is SecurityException) Error.PERMISSION_DENIED else Error.INVALID_FILE)
+                }
             }
     }
 
@@ -1289,19 +1282,16 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         val replyTo = attachmentReplyTarget
         if (requestCode == REQUEST_CODE_FILE_PICKER) {
             if (resultCode == Activity.RESULT_OK && resultData != null) {
+                val appContext = requireContext().applicationContext
                 val clipData = resultData.clipData
                 if (clipData != null) { // checking multiple selection or not
                     for (i in 0 until clipData.itemCount) {
                         val uri = clipData.getItemAt(i).uri
-                        startFileSend(AndroidFileUtils.getCacheFile(requireContext(), uri)
-                            .observeOn(DeviceUtils.uiScheduler)
-                            .flatMapCompletable { file: File -> sendFile(file, replyTo) })
+                        startFileSend(presenter.sendFile(AndroidFileUtils.getCacheFile(appContext, uri), replyTo))
                     }
                 } else {
                     resultData.data?.let { uri ->
-                        startFileSend(AndroidFileUtils.getCacheFile(requireContext(), uri)
-                            .observeOn(DeviceUtils.uiScheduler)
-                            .flatMapCompletable { file: File -> sendFile(file, replyTo) })
+                        startFileSend(presenter.sendFile(AndroidFileUtils.getCacheFile(appContext, uri), replyTo))
                     }
                 }
             }
@@ -1314,7 +1304,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             var file: Single<File>? = null
             if (currentPhoto == null || !currentPhoto.exists() || currentPhoto.length() == 0L) {
                 resultData?.data?.let { uri ->
-                    file = AndroidFileUtils.getCacheFile(requireContext(), uri)
+                    file = AndroidFileUtils.getCacheFile(requireContext().applicationContext, uri)
                 }
             } else {
                 file = Single.just(currentPhoto)
@@ -1322,7 +1312,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             mCurrentPhoto = null
             val sendingFile = file
             if (sendingFile != null)
-                startFileSend(sendingFile.flatMapCompletable { f -> sendFile(f, replyTo) })
+                startFileSend(presenter.sendFile(sendingFile, replyTo))
             else
                 Toast.makeText(activity, getString(R.string.find_picture_error), Toast.LENGTH_SHORT).show()
         } else if (requestCode == REQUEST_CODE_SAVE_FILE) {
@@ -1951,17 +1941,18 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         }
     }
 
-    fun handleShareIntent(intent: Intent) {
+    fun handleShareIntent(intent: Intent): Boolean {
         Log.w(TAG, "handleShareIntent $intent")
+        val binding = binding ?: return false
         val action = intent.action
         if (Intent.ACTION_SEND == action || Intent.ACTION_SEND_MULTIPLE == action) {
+            val appContext = requireContext().applicationContext
             val replyTo = outgoingReplyTarget()
-            intent.getShareItems(requireContext()).forEach { shareItem ->
-                if (shareItem.type == "text/plain" && shareItem.text != null) {
-                    binding!!.msgInputTxt.setText(shareItem.text)
-                } else if (shareItem.data != null){
-                    startFileSend(AndroidFileUtils.getCacheFile(requireContext(), shareItem.data)
-                        .flatMapCompletable { file -> sendFile(file, replyTo) })
+            intent.getShareItems(appContext).forEach { shareItem ->
+                if (shareItem.type.startsWith("text/") && shareItem.text != null) {
+                    binding.msgInputTxt.setText(shareItem.text)
+                } else if (shareItem.data != null) {
+                    startFileSend(presenter.sendFile(AndroidFileUtils.getCacheFile(appContext, shareItem.data), replyTo))
                 }
             }
         } else if (Intent.ACTION_VIEW == action) {
@@ -1973,6 +1964,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         // After consuming the intent, replace it to prevent it from being handled again
         intent.action = Intent.ACTION_VIEW
         activity?.intent = intent
+        return true
     }
 
     /**

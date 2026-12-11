@@ -19,6 +19,7 @@ package net.jami.conversation
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Scheduler
+import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.subjects.BehaviorSubject
@@ -57,6 +58,7 @@ class ConversationPresenter @Inject constructor(
 ) : RootPresenter<ConversationView>() {
     private var mConversation: Conversation? = null
     private var mConversationUri: Uri? = null
+    private var mAccountId: String? = null
     private var mConversationDisposable: CompositeDisposable? = null
     private val mVisibilityDisposable = CompositeDisposable().apply {
         mCompositeDisposable.add(this)
@@ -65,12 +67,25 @@ class ConversationPresenter @Inject constructor(
     private var searchQuerySubject: Subject<String>? = null
 
     fun init(conversationUri: Uri, accountId: String) {
-        if (conversationUri == mConversationUri) return
+        if (conversationUri == mConversationUri && accountId == mAccountId) return
         Log.w(TAG, "init $conversationUri $accountId")
         val settings = preferencesService.settings
         view?.setSettings(settings.enableLinkPreviews)
         mConversationUri = conversationUri
-        mCompositeDisposable.add(conversationFacade.getAccountSubject(accountId)
+        mAccountId = accountId
+        mCompositeDisposable.add(loadConversation(accountId, conversationUri)
+            .observeOn(uiScheduler)
+            .subscribe({ (account, conversation) ->
+                setConversation(account, conversation)
+            }) { error: Throwable ->
+                view?.goToHome()
+                Log.e(TAG, "Error loading conversation", error)
+            }
+        )
+    }
+
+    private fun loadConversation(accountId: String, conversationUri: Uri): Observable<Pair<Account, Conversation>> =
+        conversationFacade.getAccountSubject(accountId)
             .flatMap { account: Account -> accountService.getConversationByUri(account, conversationUri).map { Pair(it, account) } }
             .flatMapObservable { (conversation: Conversation, account: Account) ->
                 conversation.mode.flatMap { conversationMode: Conversation.Mode ->
@@ -84,20 +99,12 @@ class ConversationPresenter @Inject constructor(
                     conversationFacade.loadConversationHistory(conv).map { Pair(account, it) }
                 }
             }
-            .observeOn(uiScheduler)
-            .subscribe({ (account, conversation) ->
-                setConversation(account, conversation)
-            }) { error: Throwable ->
-                view?.goToHome()
-                Log.e(TAG, "Error loading conversation", error)
-            }
-        )
-    }
 
     override fun unbindView() {
         super.unbindView()
         mConversation = null
         mConversationUri = null
+        mAccountId = null
         mConversationDisposable?.let { conversationDisposable ->
             conversationDisposable.dispose()
             mConversationDisposable = null
@@ -317,17 +324,33 @@ class ConversationPresenter @Inject constructor(
         }
     }
 
+    private fun resolveConversation(): Single<Conversation> {
+        mConversation?.let { return Single.just(it) }
+        val accountId = mAccountId
+        val conversationUri = mConversationUri
+        return if (accountId != null && conversationUri != null) {
+            loadConversation(accountId, conversationUri).firstOrError().map { it.second }
+        } else {
+            mConversationSubject.firstOrError()
+        }
+    }
+
+    fun sendFile(file: Single<File>, replyTo: String? = null): Completable {
+        val target = resolveConversation()
+        return file.flatMapCompletable { f ->
+            target.flatMapCompletable { conversation ->
+                conversationFacade.sendFile(conversation, conversation.uri, f, replyTo)
+            }
+        }
+    }
+
     fun sendFile(file: File, replyTo: String? = null) {
-        mCompositeDisposable.add(mConversationSubject.firstElement().subscribe({ conversation ->
-            // A picked file must finish sending even if its composer is closed.
-            conversationFacade.sendFile(conversation, conversation.uri, file, replyTo)
-                .observeOn(uiScheduler)
-                .subscribe({}, { error ->
-                    reportMessagingError(error, Error.INVALID_FILE)
-                })
-        }, { error ->
-            reportMessagingError(error, Error.INVALID_FILE)
-        }))
+        // A picked file must finish sending even if its composer is closed.
+        sendFile(Single.just(file), replyTo)
+            .observeOn(uiScheduler)
+            .subscribe({}, { error ->
+                reportMessagingError(error, Error.INVALID_FILE)
+            })
     }
 
     private fun reportMessagingError(error: Throwable, fallback: Error = Error.GENERIC_ERROR) {

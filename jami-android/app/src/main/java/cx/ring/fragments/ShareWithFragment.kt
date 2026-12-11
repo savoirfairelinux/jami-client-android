@@ -83,6 +83,7 @@ import net.jami.services.ContactService
 import net.jami.services.ConversationFacade
 import net.jami.services.AccountService
 import kotlinx.coroutines.launch
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -158,6 +159,7 @@ class ShareWithFragment : Fragment() {
                 if (contactListShare.state.value != ContactListShareViewModel.State.Idle) return
                 mPendingIntent?.let { intent ->
                     mPendingIntent = null
+                    intent.putExtra(HomeActivity.EXTRA_SHARE_ID, UUID.randomUUID().toString())
                     intent.putExtras(ConversationPath.toBundle(item.accountId, item.uri))
                     intent.setClass(requireActivity(), HomeActivity::class.java)
                     startActivity(intent)

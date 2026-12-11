@@ -36,9 +36,13 @@ class ConversationActivity : AppCompatActivity() {
     private var mConversationFragment: ConversationFragment? = null
     private lateinit var conversationPath: ConversationPath
     private var mPendingIntent: Intent? = null
+    private val handledIntentKeys = LinkedHashSet<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        savedInstanceState?.getStringArrayList(STATE_HANDLED_INTENT_KEYS)?.let {
+            handledIntentKeys.addAll(it)
+        }
         val intent = intent
         val action = intent?.action
         val path: ConversationPath? = when {
@@ -68,7 +72,8 @@ class ConversationActivity : AppCompatActivity() {
                 .replace(R.id.main_frame, mConversationFragment!!, null)
                 .commitNow()
         }
-        if (savedInstanceState == null &&
+        val key = intent?.let(HomeActivity::intentKey)
+        if (key != null && key !in handledIntentKeys &&
             (Intent.ACTION_SEND == action || Intent.ACTION_SEND_MULTIPLE == action || Intent.ACTION_VIEW == action)
         ) {
             mPendingIntent = intent
@@ -89,22 +94,39 @@ class ConversationActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         mPendingIntent?.let { pendingIntent ->
-            handleShareIntent(pendingIntent)
+            val key = HomeActivity.intentKey(pendingIntent)
+            if (handleShareIntent(pendingIntent)) {
+                markIntentHandled(key)
+            }
             mPendingIntent = null
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handleShareIntent(intent)
+        setIntent(intent)
+        val key = HomeActivity.intentKey(intent)
+        if (handleShareIntent(intent)) {
+            markIntentHandled(key)
+        } else {
+            mPendingIntent = intent
+        }
     }
 
-    private fun handleShareIntent(intent: Intent) {
-        mConversationFragment?.handleShareIntent(intent)
+    private fun handleShareIntent(intent: Intent): Boolean =
+        mConversationFragment?.handleShareIntent(intent) == true
+
+    private fun markIntentHandled(key: String) {
+        handledIntentKeys.remove(key)
+        handledIntentKeys.add(key)
+        while (handledIntentKeys.size > MAX_HANDLED_INTENT_KEYS) {
+            handledIntentKeys.remove(handledIntentKeys.first())
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         conversationPath.toBundle(outState)
+        outState.putStringArrayList(STATE_HANDLED_INTENT_KEYS, ArrayList(handledIntentKeys))
         super.onSaveInstanceState(outState)
     }
 
@@ -116,5 +138,10 @@ class ConversationActivity : AppCompatActivity() {
             }
         }
         return super.dispatchKeyEvent(event)
+    }
+
+    companion object {
+        private const val STATE_HANDLED_INTENT_KEYS = "handled_intent_keys"
+        private const val MAX_HANDLED_INTENT_KEYS = 32
     }
 }
