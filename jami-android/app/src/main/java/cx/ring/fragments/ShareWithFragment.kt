@@ -236,7 +236,7 @@ class ShareWithFragment : Fragment() {
             Toast.makeText(requireContext(), R.string.contact_lists_share_empty, Toast.LENGTH_SHORT).show()
             return
         }
-        val items = HomeActivity.shareIntentSanitizer.sanitizeByFiltering(checkNotNull(mPendingIntent))
+        val items = ContentUri.sanitizeShareIntent(requireActivity(), checkNotNull(mPendingIntent))
             .getShareItems(requireContext())
         val confirmed = recipients.map { it.uri.uri }.toSet()
         shareDialog?.dismiss()
@@ -338,7 +338,7 @@ class ShareWithFragment : Fragment() {
             cardView.setCardBackgroundColor(colorLow)
             cardView.layoutTransition = null
             when {
-                item.type.startsWith("text/") && item.text != null -> {
+                item.data == null && item.type.startsWith("text/") && item.text != null -> {
                     mediaText.visibility = View.VISIBLE
                     mediaText.text = item.text
                 }

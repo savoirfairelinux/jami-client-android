@@ -16,18 +16,24 @@
  */
 package cx.ring.utils
 
+import android.app.Activity
 import android.app.PendingIntent
+import android.content.ClipData
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.core.content.FileProvider
+import androidx.core.os.BundleCompat
 import android.os.Build
 import android.os.Bundle
+import android.os.Process
 import android.util.Log
 import cx.ring.BuildConfig
+import cx.ring.client.HomeActivity
 import net.jami.utils.FileUtils
 import java.io.File
 import java.lang.IllegalArgumentException
@@ -110,23 +116,168 @@ object ContentUri {
 
     data class ShareItem(val type: String, val data: Uri? = null, val text: CharSequence? = null)
 
+    private fun Uri?.isContentUri(): Boolean =
+        this != null && scheme == ContentResolver.SCHEME_CONTENT
+
+    fun Activity.canReadSharedUri(uri: Uri?): Boolean {
+        if (!uri.isContentUri()) return false
+        val checkedUri = uri!!
+        val myUid = Process.myUid()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            val senderUid = launchedFromUid
+            if (senderUid == myUid) return true
+            if (senderUid > 0 &&
+                checkContentUriPermissionFull(
+                    checkedUri, -1, senderUid, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                return false
+            }
+        }
+        if (checkUriPermission(
+                checkedUri, Process.myPid(), myUid, Intent.FLAG_GRANT_READ_URI_PERMISSION
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            return true
+        }
+        val provider = checkedUri.authority?.let { packageManager.resolveContentProvider(it, 0) }
+            ?: return false
+        return provider.exported &&
+            provider.readPermission == null &&
+            provider.applicationInfo?.uid != myUid
+    }
+
+    fun sanitizeShareIntent(activity: Activity, rawIntent: Intent): Intent {
+        val normalized = Intent(rawIntent)
+        normalized.extras?.let { rawExtras ->
+            for (key in arrayOf(Intent.EXTRA_TITLE, Intent.EXTRA_SUBJECT)) {
+                if (rawExtras.containsKey(key)) {
+                    val text = rawExtras.getCharSequence(key)?.toString()
+                    if (text != null) normalized.putExtra(key, text) else normalized.removeExtra(key)
+                }
+            }
+            if (rawExtras.containsKey(Intent.EXTRA_TEXT)) {
+                when (val rawText = rawExtras.get(Intent.EXTRA_TEXT)) {
+                    is String -> Unit
+                    is CharSequence -> normalized.putExtra(Intent.EXTRA_TEXT, rawText.toString())
+                    is ArrayList<*> -> normalized.putStringArrayListExtra(
+                        Intent.EXTRA_TEXT,
+                        ArrayList(rawText.mapNotNull { (it as? CharSequence)?.toString() })
+                    )
+                    else -> normalized.removeExtra(Intent.EXTRA_TEXT)
+                }
+            }
+            if (rawExtras.containsKey(Intent.EXTRA_STREAM)) {
+                if (normalized.action == Intent.ACTION_SEND_MULTIPLE) {
+                    val validStreams = BundleCompat.getParcelableArrayList(
+                        rawExtras, Intent.EXTRA_STREAM, Uri::class.java
+                    )?.filterTo(ArrayList()) { activity.canReadSharedUri(it) }
+                    if (validStreams.isNullOrEmpty()) {
+                        normalized.removeExtra(Intent.EXTRA_STREAM)
+                    } else {
+                        normalized.putParcelableArrayListExtra(Intent.EXTRA_STREAM, validStreams)
+                    }
+                } else {
+                    val streamUri = rawExtras.getUri(Intent.EXTRA_STREAM)
+                    if (!activity.canReadSharedUri(streamUri)) {
+                        normalized.removeExtra(Intent.EXTRA_STREAM)
+                    }
+                }
+            }
+        }
+        if (normalized.data != null && !activity.canReadSharedUri(normalized.data)) {
+            normalized.setDataAndType(null, normalized.type)
+        }
+        var hasGrantedUri = normalized.data != null || normalized.hasExtra(Intent.EXTRA_STREAM)
+        normalized.clipData?.let { clips ->
+            val kept = ArrayList<ClipData.Item>(clips.itemCount)
+            for (i in 0 until clips.itemCount) {
+                val clip = clips.getItemAt(i) ?: continue
+                val clipUri = clip.uri
+                if (clipUri != null) {
+                    if (activity.canReadSharedUri(clipUri)) {
+                        hasGrantedUri = true
+                        kept.add(ClipData.Item(clip.text?.toString(), clip.htmlText, null, clipUri))
+                    }
+                } else if (clip.text != null) {
+                    kept.add(ClipData.Item(clip.text.toString(), clip.htmlText))
+                }
+            }
+            if (kept.isEmpty()) {
+                normalized.clipData = null
+            } else {
+                val mimeTypes = (0 until clips.description.mimeTypeCount)
+                    .map { clips.description.getMimeType(it) }
+                    .toTypedArray()
+                val rebuilt = ClipData(clips.description.label?.toString(), mimeTypes, kept[0])
+                for (i in 1 until kept.size) {
+                    rebuilt.addItem(kept[i])
+                }
+                normalized.clipData = rebuilt
+            }
+        }
+        if (!hasGrantedUri) {
+            normalized.removeFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        return HomeActivity.shareIntentSanitizer.sanitizeByFiltering(normalized)
+    }
+
     fun getShareItems(context: Context, intent: Intent): List<ShareItem> {
         val mediaList = mutableListOf<ShareItem>()
+        val seenUris = HashSet<Uri>()
         val type = intent.type ?: ""
-        if (type.startsWith("text/") && intent.hasExtra(Intent.EXTRA_TEXT)) {
-            mediaList.add(ShareItem(type, text = intent.getStringExtra(Intent.EXTRA_TEXT)))
-        } else {
-            val intentUri = intent.data
-            if (intentUri != null && intentUri.scheme != null)
-                mediaList.add(ShareItem(type, intentUri))
-            val cr = context.contentResolver
-            intent.clipData?.let { clips ->
-                for (i in 0 until clips.itemCount) {
-                    clips.getItemAt(i)?.let { clip ->
-                        val mimeType = clip.uri?.let { cr.getType(it) } ?: clip.intent?.type ?: type
-                        if (mimeType.isNotEmpty() && intentUri != clip.uri)
-                            mediaList.add(ShareItem(mimeType, clip.uri, clip.text))
+        val textType = if (type.startsWith("text/")) type else "text/plain"
+        val cr = context.contentResolver
+
+        fun resolveMimeType(uri: Uri, fallback: String = type): String =
+            (cr.getType(uri) ?: fallback)
+                .ifEmpty { AndroidFileUtils.getMimeType(uri.toString()) }
+
+        val intentUri = intent.data
+        if (intentUri.isContentUri() && seenUris.add(intentUri!!)) {
+            mediaList.add(ShareItem(resolveMimeType(intentUri), intentUri))
+        }
+        intent.clipData?.let { clips ->
+            for (i in 0 until clips.itemCount) {
+                val clip = clips.getItemAt(i) ?: continue
+                val clipUri = clip.uri
+                if (clipUri != null) {
+                    if (clipUri.isContentUri() && seenUris.add(clipUri)) {
+                        val mimeType = resolveMimeType(clipUri, clip.intent?.type ?: type)
+                        mediaList.add(ShareItem(mimeType, clipUri, clip.text))
                     }
+                } else if (!clip.text.isNullOrEmpty()) {
+                    val clipType = clip.intent?.type?.takeIf { it.startsWith("text/") } ?: textType
+                    mediaList.add(ShareItem(clipType, text = clip.text))
+                }
+            }
+        }
+        intent.extras?.let { extras ->
+            if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
+                BundleCompat.getParcelableArrayList(extras, Intent.EXTRA_STREAM, Uri::class.java)
+                    ?.forEach { streamUri ->
+                        if (streamUri.isContentUri() && seenUris.add(streamUri)) {
+                            mediaList.add(ShareItem(resolveMimeType(streamUri), streamUri))
+                        }
+                    }
+            } else {
+                val streamUri = extras.getUri(Intent.EXTRA_STREAM)
+                if (streamUri.isContentUri() && seenUris.add(streamUri!!)) {
+                    mediaList.add(ShareItem(resolveMimeType(streamUri), streamUri))
+                }
+            }
+        }
+        if (mediaList.isEmpty() && intent.hasExtra(Intent.EXTRA_TEXT)) {
+            val multiTexts = if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
+                intent.getCharSequenceArrayListExtra(Intent.EXTRA_TEXT)
+            } else null
+            if (!multiTexts.isNullOrEmpty()) {
+                multiTexts.forEach { text ->
+                    if (text.isNotEmpty()) mediaList.add(ShareItem(textType, text = text))
+                }
+            } else {
+                intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.takeIf { it.isNotEmpty() }?.let { extraText ->
+                    mediaList.add(ShareItem(textType, text = extraText))
                 }
             }
         }
