@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050bee1a_235b7d83",
+        "filename": "jami-android/app/src/main/java/cx/ring/client/ConversationActivity.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-11T17:55:13Z",
+      "side": 1,
+      "message": "[error] Line 99: 🔴 `mPendingIntent` is always cleared in `onStart`, even when `handleShareIntent(...)` returns `false`. That creates a race where an intent can still be dropped if the fragment is not yet ready (the exact condition this patch is trying to avoid). Keep the pending intent until it is actually consumed, e.g. only null it after a successful handle, or requeue it for the next lifecycle pass.",
+      "revId": "2752ed5654a6f1222f53c13e958b2637a4eacb71",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80bbc985_b16cc049",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/conversation/ConversationPresenter.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-11T17:55:13Z",
+      "side": 1,
+      "message": "[warning] Line 331: 🟡 `resolveConversation()` falls back to `loadConversation(...).firstOrError()` for each pending file send while `mConversation` is null, which can trigger repeated history loads for multiple attachments queued during startup/recreation. Consider sharing/reusing a single in-flight conversation resolution (or waiting on `mConversationSubject`) to avoid duplicate expensive work and racey duplicate side effects.",
+      "revId": "2752ed5654a6f1222f53c13e958b2637a4eacb71",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
