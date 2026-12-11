@@ -94,6 +94,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
     private val mDisposable = CompositeDisposable()
     private var mSearchView: SearchView? = null
     private var searchDisposable: Disposable? = null
+    private var pendingIntentDisposable: Disposable? = null
     private var searchAdapter: SmartListAdapter? = null
     private var pendingAdapter: SmartListAdapter? = null
     private var pendingRequests = emptyList<Conversation>()
@@ -687,6 +688,8 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
 
     override fun onStop() {
         super.onStop()
+        pendingIntentDisposable?.dispose()
+        pendingIntentDisposable = null
         mDisposable.clear()
     }
 
@@ -726,6 +729,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
     }
 
     fun handleIntent(intent: Intent) {
+        if (mBinding == null) return
         when (intent.action) {
             Intent.ACTION_CALL -> {
                 expandSearchActionView()
@@ -743,11 +747,22 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
             }
 
             NotificationService.NOTIF_TRUST_REQUEST_MULTIPLE -> {
-                mDisposable.add(mAccountService.currentAccountSubject
+                val accountId = intent.getStringExtra(NotificationService.NOTIF_TRUST_REQUEST_ACCOUNT_ID)
+                val targetAccount = if (accountId.isNullOrEmpty()) {
+                    mAccountService.currentAccountSubject
+                } else {
+                    mAccountService.currentAccountSubject.filter { it.accountId == accountId }
+                }
+                pendingIntentDisposable?.dispose()
+                pendingIntentDisposable = targetAccount
                     .switchMap { it.getPendingSubject() }
                     .firstOrError()
                     .observeOn(DeviceUtils.uiScheduler)
                     .subscribe({ list ->
+                        pendingIntentDisposable = null
+                        if (intent === activity?.intent) {
+                            intent.action = null
+                        }
                         val (feeds, invitations) = list.partition { it.effectiveMode == Conversation.Mode.Feed }
                         val isFeed = invitations.isEmpty()
                         mBinding?.conversationFilterBar?.conversationFilters?.check(
@@ -757,12 +772,17 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
                         pendingFeeds = isFeed
                         if (pendingRequests.isNotEmpty()) expandPendingView()
                     }, { error ->
+                        pendingIntentDisposable = null
                         Log.e(TAG, "Unable to open pending requests", error)
                     })
-                )
+                    .also(mDisposable::add)
+                return
             }
 
-            else -> {}
+            else -> return
+        }
+        if (intent === activity?.intent) {
+            intent.action = null
         }
     }
 

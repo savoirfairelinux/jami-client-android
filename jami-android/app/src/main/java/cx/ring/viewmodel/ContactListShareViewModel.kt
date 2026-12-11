@@ -115,12 +115,12 @@ class ContactListShareViewModel @Inject constructor(
     private fun prepare(items: List<ShareItem>, directory: File): Single<List<Item>> =
         Observable.fromIterable(items.withIndex()).concatMapSingle { (index, item) ->
             when {
-                item.type.startsWith("text/") && item.text != null ->
-                    Single.just<Item>(Item.Text(item.text.toString()))
                 item.data != null -> {
                     val target = Files.createDirectory(directory.toPath().resolve("source-$index")).toFile()
                     AndroidFileUtils.getCacheFile(context, item.data, target).map<Item> { Item.Attachment(it) }
                 }
+                item.type.startsWith("text/") && item.text != null ->
+                    Single.just<Item>(Item.Text(item.text.toString()))
                 else -> Single.error(IllegalArgumentException("Unsupported shared item"))
             }
         }.toList()

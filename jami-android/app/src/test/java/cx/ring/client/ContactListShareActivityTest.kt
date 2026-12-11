@@ -1,14 +1,19 @@
 package cx.ring.client
 
+import android.content.ClipData
 import android.content.Intent
+import android.net.Uri as AndroidUri
 import android.os.Looper
+import android.text.SpannedString
 import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import cx.ring.R
+import cx.ring.utils.ConversationPath
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
@@ -38,6 +43,7 @@ import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mockito.*
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
@@ -116,6 +122,65 @@ class ContactListShareActivityTest {
         pending.onComplete()
         idle()
         assertTrue(controller.get().isFinishing)
+    }
+
+    @Test
+    fun directShareForwardsToHomeActivityPreservingReadUriGrant() {
+        val app = RuntimeEnvironment.getApplication()
+        val sharedUri = AndroidUri.parse("content://com.example.provider/private/photo.jpg")
+        app.grantUriPermission(app.packageName, sharedUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val path = ConversationPath("account", conversation.uri)
+        val directShareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "image/jpeg"
+            clipData = ClipData.newRawUri("photo", sharedUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            putExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID, path.toKey())
+        }
+        val directController = Robolectric.buildActivity(ShareActivity::class.java, directShareIntent)
+        directController.get().setTheme(R.style.AppTheme)
+        directController.create()
+        try {
+            val forwarded = shadowOf(directController.get()).nextStartedActivity
+            assertNotNull(forwarded)
+            assertEquals(HomeActivity::class.java.name, forwarded.component?.className)
+            assertTrue(forwarded.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+            assertEquals(path, ConversationPath.fromBundle(forwarded.extras))
+            assertEquals(sharedUri, forwarded.clipData?.getItemAt(0)?.uri)
+            assertTrue(directController.get().isFinishing)
+        } finally {
+            directController.destroy()
+        }
+    }
+
+    @Test
+    fun directShareStripsUnauthorizedUrisAndNormalizesSpannedText() {
+        val path = ConversationPath("account", conversation.uri)
+        val ungrantedUri = AndroidUri.parse("content://com.example.provider/private/ungranted.jpg")
+        val fileUri = AndroidUri.parse("file:///data/data/cx.ring/files/secret.gz")
+        val clip = ClipData.newRawUri("ungranted", ungrantedUri).apply {
+            addItem(ClipData.Item(fileUri))
+        }
+        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+            type = "text/plain"
+            clipData = clip
+            putParcelableArrayListExtra(Intent.EXTRA_STREAM, arrayListOf(ungrantedUri, fileUri))
+            putExtra(Intent.EXTRA_TEXT, SpannedString("styled share"))
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            putExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID, path.toKey())
+        }
+        val directController = Robolectric.buildActivity(ShareActivity::class.java, intent)
+        directController.get().setTheme(R.style.AppTheme)
+        directController.create()
+        try {
+            val forwarded = shadowOf(directController.get()).nextStartedActivity
+            assertNotNull(forwarded)
+            assertNull(forwarded.clipData)
+            assertFalse(forwarded.hasExtra(Intent.EXTRA_STREAM))
+            assertEquals(0, forwarded.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            assertEquals("styled share", forwarded.getStringExtra(Intent.EXTRA_TEXT))
+        } finally {
+            directController.destroy()
+        }
     }
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()

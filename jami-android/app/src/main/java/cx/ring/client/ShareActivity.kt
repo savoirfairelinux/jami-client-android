@@ -18,6 +18,7 @@ package cx.ring.client
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import cx.ring.utils.ContentUri
 import cx.ring.utils.ConversationPath
 import cx.ring.R
 import cx.ring.application.JamiApplication
@@ -27,11 +28,12 @@ import dagger.hilt.android.AndroidEntryPoint
 class ShareActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val intent = HomeActivity.shareIntentSanitizer.sanitizeByFiltering(intent)
-        val extra = intent.extras
+        val sanitized = ContentUri.sanitizeShareIntent(this, intent)
+        this.intent = sanitized
+        val extra = sanitized.extras
         if (ConversationPath.fromBundle(extra) != null) {
-            intent.setClass(this, HomeActivity::class.java)
-            startActivity(intent)
+            sanitized.setClass(this, HomeActivity::class.java)
+            startActivity(sanitized)
             finish()
             return
         }
