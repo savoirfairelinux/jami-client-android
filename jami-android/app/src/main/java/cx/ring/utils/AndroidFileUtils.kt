@@ -276,6 +276,17 @@ object AndroidFileUtils {
     </File> */
     fun getCacheFile(context: Context, inputFile: Uri, directory: File = context.cacheDir): Single<File> =
         Single.fromCallable {
+            if (inputFile.scheme == ContentResolver.SCHEME_FILE) {
+                val sourcePath = inputFile.path?.let(::File)?.canonicalFile
+                    ?: throw FileNotFoundException("Invalid file URI")
+                val dataRoot = File(context.applicationInfo.dataDir).canonicalFile
+                val cacheRoot = context.cacheDir.canonicalFile
+                if (sourcePath.toPath().startsWith(dataRoot.toPath()) &&
+                    !sourcePath.toPath().startsWith(cacheRoot.toPath())
+                ) {
+                    throw SecurityException("Refusing to read internal app storage")
+                }
+            }
             val outputFile = File(directory, getFilename(context.contentResolver, inputFile))
             require(outputFile.canonicalFile.parentFile == directory.canonicalFile) { "Invalid shared filename" }
             if (outputFile.canonicalPath == inputFile.path?.let { File(it).canonicalPath }) {

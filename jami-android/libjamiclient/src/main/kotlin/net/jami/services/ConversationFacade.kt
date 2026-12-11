@@ -23,6 +23,7 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
+import io.reactivex.rxjava3.subjects.CompletableSubject
 import net.jami.model.*
 import net.jami.model.Account.ContactLocationEntry
 import net.jami.model.Call.CallStatus
@@ -33,6 +34,7 @@ import net.jami.smartlist.ConversationItemViewModel
 import net.jami.utils.FileUtils.moveFile
 import net.jami.utils.Log
 import java.io.File
+import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 class ConversationFacade(
@@ -79,6 +81,31 @@ class ConversationFacade(
 
     fun startConversation(accountId: String, contactId: Uri): Single<Conversation> =
         getAccountSubject(accountId).map { account: Account -> account.getByUri(contactId)!! }
+
+    fun resolveConversation(accountId: String, conversationUri: Uri): Single<Conversation> =
+        getAccountSubject(accountId)
+            .flatMap { account -> mAccountService.getConversationByUri(account, conversationUri) }
+            .flatMap { conversation ->
+                conversation.mode.firstOrError().flatMap { mode ->
+                    if (mode === Conversation.Mode.Legacy)
+                        conversation.contact!!.conversationUri.firstOrError().flatMap { uri ->
+                            startConversation(accountId, uri)
+                        }
+                    else
+                        Single.just(conversation)
+                }
+            }
+
+    fun enqueueOutgoing(op: Completable): Completable {
+        val completion = CompletableSubject.create()
+        val tracked = CompositeDisposable()
+        mDisposableBag.add(tracked)
+        tracked.add(
+            op.doFinally { mDisposableBag.remove(tracked) }
+                .subscribe(completion::onComplete, completion::onError)
+        )
+        return completion
+    }
 
     fun getAccountSubject(accountId: String): Single<Account> = mAccountService.getAccountSingle(accountId)
         .flatMap { account: Account -> loadSmartlist(account) }
@@ -162,10 +189,32 @@ class ConversationFacade(
         if (!file.exists() || !file.canRead()) {
             throw IllegalArgumentException("file not found or not readable")
         }
-        if (conversation.isSwarm) {
-            val destPath = mDeviceRuntimeService.getNewConversationPath(conversation.accountId, conversation.uri.rawRingId, file.name)
+        check(conversation.isSwarm) { "Cannot send file to non-swarm conversation" }
+        val destPath = reserveConversationPath(conversation.accountId, conversation.uri.rawRingId, file.name)
+        try {
             check(moveFile(file, destPath)) { "Cannot prepare outgoing file" }
-            mAccountService.sendFile(conversation, destPath, replyTo)
+        } catch (e: Throwable) {
+            destPath.delete()
+            throw e
+        }
+        mAccountService.sendFile(conversation, destPath, replyTo)
+    }
+
+    private fun reserveConversationPath(accountId: String, conversationId: String, name: String): File {
+        var previous: File? = null
+        while (true) {
+            val candidate = mDeviceRuntimeService.getNewConversationPath(accountId, conversationId, name)
+                ?: error("Cannot prepare outgoing file")
+            check(candidate != previous) { "Cannot reserve outgoing file path" }
+            val created = try {
+                candidate.createNewFile()
+            } catch (e: IOException) {
+                throw IllegalStateException("Cannot prepare outgoing file", e)
+            }
+            if (created) {
+                return candidate
+            }
+            previous = candidate
         }
     }
 
