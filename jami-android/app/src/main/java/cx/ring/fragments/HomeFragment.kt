@@ -31,7 +31,6 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.appcompat.widget.SearchView
 import androidx.appcompat.app.AlertDialog
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
@@ -86,15 +85,14 @@ import net.jami.model.Uri
 import net.jami.services.NotificationService
 
 @AndroidEntryPoint
-class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
-    SearchView.OnQueryTextListener, HomeView {
+class HomeFragment : BaseSupportFragment<HomePresenter, HomeView>(), HomeView {
 
     private var mBinding: FragHomeBinding? = null
     private var mSmartListFragment: SmartListFragment? = null
     private val mDisposable = CompositeDisposable()
-    private var mSearchView: SearchView? = null
     private var searchDisposable: Disposable? = null
     private var pendingIntentDisposable: Disposable? = null
+    private var pendingSearchQuery: String? = null
     private var searchAdapter: SmartListAdapter? = null
     private var pendingAdapter: SmartListAdapter? = null
     private var pendingRequests = emptyList<Conversation>()
@@ -270,6 +268,10 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
                 appBar.isVisible = false
 
                 searchBackPressedCallback.isEnabled = true
+                pendingSearchQuery?.let { query ->
+                    pendingSearchQuery = null
+                    applySearchQuery(searchView, query)
+                }
             } else if (previousState === TransitionState.SHOWN) { // Hiding
                 // Make SmartList and appbar visible again
                 fragmentContainer.isVisible = true
@@ -281,6 +283,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
             if (newState === TransitionState.HIDDEN) { // Hidden
                 // Hide floating button to avoid weird animation
                 newSwarmFab.isVisible = true
+                pendingSearchQuery = null
 
                 searchDisposable?.dispose()
                 querySubject.onNext("")
@@ -596,6 +599,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         pendingAdapter = null
         pendingRequests = emptyList()
         pendingFeeds = false
+        pendingSearchQuery = null
         filterBackPressedCallback.isEnabled = false
         conversationBackPressedCallback.isEnabled = false
         searchAdapter = null
@@ -732,18 +736,15 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         if (mBinding == null) return
         when (intent.action) {
             Intent.ACTION_CALL -> {
-                expandSearchActionView()
-                mSearchView?.setQuery(intent.dataString, true)
+                expandSearchActionView(intent.dataString.orEmpty())
             }
 
             Intent.ACTION_DIAL -> {
-                expandSearchActionView()
-                mSearchView?.setQuery(intent.dataString, false)
+                expandSearchActionView(intent.dataString.orEmpty())
             }
 
             Intent.ACTION_SEARCH -> {
-                expandSearchActionView()
-                mSearchView?.setQuery(intent.getStringExtra(SearchManager.QUERY), true)
+                expandSearchActionView(intent.getStringExtra(SearchManager.QUERY).orEmpty())
             }
 
             NotificationService.NOTIF_TRUST_REQUEST_MULTIPLE -> {
@@ -794,13 +795,6 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         mBinding?.fragmentContainer?.getFragment<SmartListFragment>()?.scrollToTop()
     }
 
-    override fun onQueryTextSubmit(query: String?) = true
-
-    override fun onQueryTextChange(newText: String): Boolean {
-        querySubject.onNext(newText)
-        return true
-    }
-
     private fun goToQRFragment() {
         // Hide keyboard to prevent any glitch.
         val accountUri = mAccountService.currentAccount?.uri ?: return
@@ -830,8 +824,36 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
         collapseSearchActionView()
     }
 
-    private fun expandSearchActionView() {
-        mBinding?.searchView?.show()
+    private fun applySearchQuery(
+        searchView: com.google.android.material.search.SearchView,
+        query: String,
+    ) {
+        if (searchView.editText.text?.toString() != query) {
+            searchView.setText(query)
+        }
+        searchView.editText.setSelection(query.length)
+        querySubject.onNext(query)
+    }
+
+    private fun expandSearchActionView(query: String? = null) {
+        val searchView = mBinding?.searchView ?: return
+        if (query != null) {
+            pendingSearchQuery = query
+            applySearchQuery(searchView, query)
+        }
+        if (searchView.isShowing) {
+            if (searchDisposable == null) startSearch()
+            pendingSearchQuery = null
+        } else {
+            searchView.show()
+            if (query != null) {
+                searchView.post {
+                    if (mBinding?.searchView === searchView && pendingSearchQuery == query) {
+                        applySearchQuery(searchView, query)
+                    }
+                }
+            }
+        }
     }
 
     fun collapseSearchActionView() {
