@@ -338,7 +338,7 @@ class ShareWithFragment : Fragment() {
             cardView.setCardBackgroundColor(colorLow)
             cardView.layoutTransition = null
             when {
-                item.type.startsWith("text/") && item.text != null -> {
+                item.data == null && item.type.startsWith("text/") && item.text != null -> {
                     mediaText.visibility = View.VISIBLE
                     mediaText.text = item.text
                 }

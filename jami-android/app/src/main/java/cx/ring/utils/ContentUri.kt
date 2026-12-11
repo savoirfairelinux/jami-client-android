@@ -24,6 +24,7 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.core.content.FileProvider
+import androidx.core.os.BundleCompat
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -110,22 +111,81 @@ object ContentUri {
 
     data class ShareItem(val type: String, val data: Uri? = null, val text: CharSequence? = null)
 
+    private fun Uri?.isStreamUri(): Boolean =
+        this != null && (
+            scheme == ContentResolver.SCHEME_CONTENT ||
+                scheme == ContentResolver.SCHEME_FILE ||
+                scheme == ContentResolver.SCHEME_ANDROID_RESOURCE
+            )
+
     fun getShareItems(context: Context, intent: Intent): List<ShareItem> {
         val mediaList = mutableListOf<ShareItem>()
+        val seenUris = HashSet<Uri>()
         val type = intent.type ?: ""
-        if (type.startsWith("text/") && intent.hasExtra(Intent.EXTRA_TEXT)) {
-            mediaList.add(ShareItem(type, text = intent.getStringExtra(Intent.EXTRA_TEXT)))
-        } else {
-            val intentUri = intent.data
-            if (intentUri != null && intentUri.scheme != null)
-                mediaList.add(ShareItem(type, intentUri))
-            val cr = context.contentResolver
-            intent.clipData?.let { clips ->
-                for (i in 0 until clips.itemCount) {
-                    clips.getItemAt(i)?.let { clip ->
-                        val mimeType = clip.uri?.let { cr.getType(it) } ?: clip.intent?.type ?: type
-                        if (mimeType.isNotEmpty() && intentUri != clip.uri)
-                            mediaList.add(ShareItem(mimeType, clip.uri, clip.text))
+        val cr = context.contentResolver
+
+        fun resolveMimeType(uri: Uri, fallback: String = type): String =
+            (cr.getType(uri) ?: fallback)
+                .ifEmpty { AndroidFileUtils.getMimeType(uri.toString()) }
+
+        val intentUri = intent.data
+        if (intentUri.isStreamUri() && seenUris.add(intentUri!!)) {
+            mediaList.add(ShareItem(resolveMimeType(intentUri), intentUri))
+        }
+        intent.clipData?.let { clips ->
+            for (i in 0 until clips.itemCount) {
+                clips.getItemAt(i)?.let { clip ->
+                    val clipUri = clip.uri
+                    if (clipUri.isStreamUri() && seenUris.add(clipUri!!)) {
+                        val mimeType = resolveMimeType(clipUri, clip.intent?.type ?: type)
+                        mediaList.add(ShareItem(mimeType, clipUri, clip.text))
+                    }
+                }
+            }
+        }
+        intent.extras?.let { extras ->
+            if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
+                BundleCompat.getParcelableArrayList(extras, Intent.EXTRA_STREAM, Uri::class.java)
+                    ?.forEach { streamUri ->
+                        if (streamUri.isStreamUri() && seenUris.add(streamUri)) {
+                            mediaList.add(ShareItem(resolveMimeType(streamUri), streamUri))
+                        }
+                    }
+            } else {
+                val streamUri = extras.getUri(Intent.EXTRA_STREAM)
+                if (streamUri.isStreamUri() && seenUris.add(streamUri!!)) {
+                    mediaList.add(ShareItem(resolveMimeType(streamUri), streamUri))
+                }
+            }
+        }
+
+        if (mediaList.isEmpty()) {
+            val textType = if (type.startsWith("text/")) type else "text/plain"
+            if (intent.action != Intent.ACTION_SEND_MULTIPLE && intent.hasExtra(Intent.EXTRA_TEXT)) {
+                intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.let { extraText ->
+                    mediaList.add(ShareItem(textType, text = extraText))
+                }
+            } else {
+                intent.clipData?.let { clips ->
+                    for (i in 0 until clips.itemCount) {
+                        clips.getItemAt(i)?.let { clip ->
+                            if (clip.text != null) {
+                                val clipType = clip.intent?.type?.takeIf { it.startsWith("text/") } ?: textType
+                                mediaList.add(ShareItem(clipType, text = clip.text))
+                            }
+                        }
+                    }
+                }
+                if (mediaList.isEmpty() && intent.hasExtra(Intent.EXTRA_TEXT)) {
+                    val multiTexts = if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
+                        intent.getCharSequenceArrayListExtra(Intent.EXTRA_TEXT)
+                    } else null
+                    if (!multiTexts.isNullOrEmpty()) {
+                        multiTexts.forEach { text -> mediaList.add(ShareItem(textType, text = text)) }
+                    } else {
+                        intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.let { extraText ->
+                            mediaList.add(ShareItem(textType, text = extraText))
+                        }
                     }
                 }
             }

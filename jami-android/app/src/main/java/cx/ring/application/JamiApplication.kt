@@ -254,6 +254,9 @@ abstract class JamiApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        if (!JamiBackupAgent.isActive && ::mPreferencesService.isInitialized) {
+            mPreferencesService.loadDarkMode()
+        }
         setupActivityListener()
     }
 

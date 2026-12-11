@@ -726,6 +726,7 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
     }
 
     fun handleIntent(intent: Intent) {
+        if (mBinding == null) return
         when (intent.action) {
             Intent.ACTION_CALL -> {
                 expandSearchActionView()
@@ -743,7 +744,13 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
             }
 
             NotificationService.NOTIF_TRUST_REQUEST_MULTIPLE -> {
-                mDisposable.add(mAccountService.currentAccountSubject
+                val accountId = intent.getStringExtra(NotificationService.NOTIF_TRUST_REQUEST_ACCOUNT_ID)
+                val targetAccount = if (accountId.isNullOrEmpty()) {
+                    mAccountService.currentAccountSubject
+                } else {
+                    mAccountService.currentAccountSubject.filter { it.accountId == accountId }
+                }
+                mDisposable.add(targetAccount
                     .switchMap { it.getPendingSubject() }
                     .firstOrError()
                     .observeOn(DeviceUtils.uiScheduler)
@@ -762,7 +769,10 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
                 )
             }
 
-            else -> {}
+            else -> return
+        }
+        if (intent === activity?.intent) {
+            intent.action = null
         }
     }
 

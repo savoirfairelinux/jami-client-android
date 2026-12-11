@@ -29,21 +29,24 @@ import cx.ring.fragments.ConversationFragment
 import cx.ring.services.NotificationServiceImpl
 import cx.ring.utils.ConversationPath
 import cx.ring.utils.DeviceUtils
+import cx.ring.utils.ShareIntentHandler
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class ConversationActivity : AppCompatActivity() {
+    @Inject lateinit var shareIntentHandler: ShareIntentHandler
     private var mConversationFragment: ConversationFragment? = null
     private lateinit var conversationPath: ConversationPath
-    private var mPendingIntent: Intent? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val intent = intent
         val action = intent?.action
         val path: ConversationPath? = when {
-            intent != null -> ConversationPath.fromIntent(intent)
             savedInstanceState != null -> ConversationPath.fromBundle(savedInstanceState)
+                ?: intent?.let(ConversationPath::fromIntent)
+            intent != null -> ConversationPath.fromIntent(intent)
             else -> null
         }
         if (path == null) {
@@ -54,6 +57,13 @@ class ConversationActivity : AppCompatActivity() {
 
         val isBubble = getIntent().getBooleanExtra(NotificationServiceImpl.EXTRA_BUBBLE, false)
         JamiApplication.instance?.startDaemon(this)
+        val shareResult = if (savedInstanceState == null && intent != null &&
+            (Intent.ACTION_SEND == action || Intent.ACTION_SEND_MULTIPLE == action || Intent.ACTION_VIEW == action)
+        ) {
+            shareIntentHandler.handleIntent(path, intent)
+        } else {
+            ShareIntentHandler.ShareResult()
+        }
         val binding = ActivityConversationBinding.inflate(layoutInflater)
         setContentView(binding.root)
         mConversationFragment = supportFragmentManager
@@ -62,16 +72,12 @@ class ConversationActivity : AppCompatActivity() {
             mConversationFragment = ConversationFragment().apply {
                 arguments = path.toBundle().apply {
                     putBoolean(NotificationServiceImpl.EXTRA_BUBBLE, isBubble)
+                    if (shareResult.showMap) putBoolean(ConversationFragment.EXTRA_SHOW_MAP, true)
                 }
             }
             supportFragmentManager.beginTransaction()
                 .replace(R.id.main_frame, mConversationFragment!!, null)
                 .commitNow()
-        }
-        if (savedInstanceState == null &&
-            (Intent.ACTION_SEND == action || Intent.ACTION_SEND_MULTIPLE == action || Intent.ACTION_VIEW == action)
-        ) {
-            mPendingIntent = intent
         }
     }
 
@@ -86,21 +92,28 @@ class ConversationActivity : AppCompatActivity() {
         super.onConfigurationChanged(newConfig)
     }
 
-    override fun onStart() {
-        super.onStart()
-        mPendingIntent?.let { pendingIntent ->
-            handleShareIntent(pendingIntent)
-            mPendingIntent = null
-        }
-    }
-
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handleShareIntent(intent)
-    }
-
-    private fun handleShareIntent(intent: Intent) {
-        mConversationFragment?.handleShareIntent(intent)
+        val path = ConversationPath.fromIntent(intent) ?: conversationPath
+        val result = shareIntentHandler.handleIntent(path, intent)
+        if (path != conversationPath || mConversationFragment == null) {
+            conversationPath = path
+            mConversationFragment = ConversationFragment().apply {
+                arguments = path.toBundle().apply {
+                    putBoolean(
+                        NotificationServiceImpl.EXTRA_BUBBLE,
+                        intent.getBooleanExtra(NotificationServiceImpl.EXTRA_BUBBLE, false)
+                    )
+                    if (result.showMap) putBoolean(ConversationFragment.EXTRA_SHOW_MAP, true)
+                }
+            }
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.main_frame, mConversationFragment!!, null)
+                .commitNow()
+        } else {
+            if (result.hasText) mConversationFragment?.onExternalSharedText()
+            if (result.showMap) mConversationFragment?.requestShowMap()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

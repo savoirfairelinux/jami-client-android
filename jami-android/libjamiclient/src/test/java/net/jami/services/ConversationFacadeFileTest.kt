@@ -1,32 +1,46 @@
 package net.jami.services
 
-import io.reactivex.rxjava3.core.Observable
+import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Flowable
+import io.reactivex.rxjava3.core.Observable
+import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.disposables.CompositeDisposable
+import io.reactivex.rxjava3.subjects.CompletableSubject
+import net.jami.model.Account
+import net.jami.model.AccountConfig
+import net.jami.model.ConfigKey
 import net.jami.model.Conversation
 import net.jami.model.Uri
 import net.jami.utils.Log
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import org.mockito.Mockito.*
 import org.mockito.Answers
+import org.mockito.Mockito.*
 import org.mockito.stubbing.Answer
 import java.io.File
+import java.util.Collections
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 
 class ConversationFacadeFileTest {
     @get:Rule val temporary = TemporaryFolder()
 
+    private val noEvents = Answer<Any?> { invocation ->
+        when (invocation.method.returnType) {
+            Observable::class.java -> Observable.never<Any>()
+            Flowable::class.java -> Flowable.never<Any>()
+            else -> Answers.RETURNS_DEFAULTS.answer(invocation)
+        }
+    }
+
     @Test
     fun failedFileMoveIsReportedAndNeverQueuedToTheDaemon() {
         Log.injectLogService(mock(LogService::class.java))
-        val noEvents = Answer<Any?> { invocation ->
-            when (invocation.method.returnType) {
-                Observable::class.java -> Observable.never<Any>()
-                Flowable::class.java -> Flowable.never<Any>()
-                else -> Answers.RETURNS_DEFAULTS.answer(invocation)
-            }
-        }
         val accounts = mock(AccountService::class.java, noEvents)
         val runtime = mock(DeviceRuntimeService::class.java)
         val conversation = Conversation("account", Uri(Uri.SWARM_SCHEME, "conversation"), Conversation.Mode.OneToOne)
@@ -46,5 +60,167 @@ class ConversationFacadeFileTest {
 
         assertTrue(input.exists())
         verifyNoInteractions(accounts)
+    }
+
+    @Test
+    fun nonSwarmFileSendFailsExplicitlyWithoutPreparingDestination() {
+        Log.injectLogService(mock(LogService::class.java))
+        val account = Account(
+            "account",
+            mapOf(ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_SIP),
+            emptyList(),
+            emptyMap()
+        )
+        val contactUri = Uri.fromString("sip:alice@example.com")
+        val legacy = account.getByKey(contactUri)
+        val accounts = mock(AccountService::class.java, noEvents)
+        val runtime = mock(DeviceRuntimeService::class.java)
+        val facade = ConversationFacade(
+            mock(HistoryService::class.java), mock(CallService::class.java, noEvents), accounts,
+            mock(ContactService::class.java), mock(NotificationService::class.java),
+            mock(HardwareService::class.java), runtime, mock(PreferencesService::class.java)
+        )
+        clearInvocations(accounts)
+
+        val directFile = temporary.newFile("direct.txt").apply { writeText("payload") }
+        facade.sendFile(legacy, contactUri, directFile).test()
+            .assertError(IllegalStateException::class.java)
+
+        assertTrue(directFile.exists())
+        verifyNoInteractions(runtime, accounts)
+    }
+
+    @Test
+    fun concurrentSameNameSendsReserveDistinctDestinationsAtomically() {
+        Log.injectLogService(mock(LogService::class.java))
+        val destDir = temporary.newFolder("dest")
+        val sentPaths = Collections.synchronizedList(mutableListOf<File>())
+        val accounts = mock(AccountService::class.java) { invocation ->
+            when {
+                invocation.method.name == "sendFile" -> {
+                    sentPaths.add(invocation.getArgument(1))
+                    Unit
+                }
+                invocation.method.returnType == Observable::class.java -> Observable.never<Any>()
+                invocation.method.returnType == Flowable::class.java -> Flowable.never<Any>()
+                else -> Answers.RETURNS_DEFAULTS.answer(invocation)
+            }
+        }
+        val runtime = mock(DeviceRuntimeService::class.java) { invocation ->
+            if (invocation.method.name == "getConversationPath") {
+                File(destDir, invocation.getArgument<String>(2))
+            } else {
+                Answers.CALLS_REAL_METHODS.answer(invocation)
+            }
+        }
+        val facade = ConversationFacade(
+            mock(HistoryService::class.java), mock(CallService::class.java, noEvents), accounts,
+            mock(ContactService::class.java), mock(NotificationService::class.java),
+            mock(HardwareService::class.java), runtime, mock(PreferencesService::class.java)
+        )
+        val conversation = Conversation("account", Uri(Uri.SWARM_SCHEME, "conversation"), Conversation.Mode.OneToOne)
+        conversation.setPermissions(setOf("file"))
+        val first = File(temporary.newFolder("src1"), "image.jpg").apply { writeText("first-payload") }
+        val second = File(temporary.newFolder("src2"), "image.jpg").apply { writeText("second-payload") }
+
+        val ready = CountDownLatch(2)
+        val start = CountDownLatch(1)
+        val pool = Executors.newFixedThreadPool(2)
+        try {
+            val futures = listOf(first, second).map { source ->
+                pool.submit<Throwable?> {
+                    ready.countDown()
+                    assertTrue(start.await(5, TimeUnit.SECONDS))
+                    facade.sendFile(conversation, conversation.uri, source).blockingAwait()
+                    null
+                }
+            }
+            assertTrue(ready.await(5, TimeUnit.SECONDS))
+            start.countDown()
+            futures.forEach { it.get(5, TimeUnit.SECONDS) }
+        } finally {
+            pool.shutdownNow()
+        }
+
+        assertEquals(2, sentPaths.size)
+        assertEquals(setOf("image.jpg", "1_image.jpg"), sentPaths.map { it.name }.toSet())
+        assertEquals(setOf("first-payload", "second-payload"), sentPaths.map { it.readText() }.toSet())
+    }
+
+    @Test
+    fun enqueueOutgoingContinuesAfterDownstreamDisposesAndRemovesCompletedDisposables() {
+        Log.injectLogService(mock(LogService::class.java))
+        val facade = ConversationFacade(
+            mock(HistoryService::class.java),
+            mock(CallService::class.java, noEvents),
+            mock(AccountService::class.java, noEvents),
+            mock(ContactService::class.java),
+            mock(NotificationService::class.java),
+            mock(HardwareService::class.java),
+            mock(DeviceRuntimeService::class.java),
+            mock(PreferencesService::class.java)
+        )
+        val bag = ConversationFacade::class.java.getDeclaredField("mDisposableBag").apply {
+            isAccessible = true
+        }.get(facade) as CompositeDisposable
+        val baseline = bag.size()
+
+        val upstream = CompletableSubject.create()
+        var completed = false
+        val observer = facade.enqueueOutgoing(upstream.doOnComplete { completed = true }).test()
+        assertEquals(baseline + 1, bag.size())
+
+        observer.dispose()
+        assertTrue(upstream.hasObservers())
+        assertFalse(completed)
+
+        upstream.onComplete()
+        assertTrue(completed)
+        assertEquals(baseline, bag.size())
+
+        facade.enqueueOutgoing(Completable.complete()).test().assertComplete()
+        assertEquals(baseline, bag.size())
+    }
+
+    @Test
+    fun resolveConversationUpgradesLegacyContactWithoutLoadingHistory() {
+        Log.injectLogService(mock(LogService::class.java))
+        val accounts = mock(AccountService::class.java, noEvents)
+        val account = Account(
+            "account",
+            mapOf(ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI),
+            emptyList(),
+            mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")
+        )
+        val contactUri = Uri.fromId("a".repeat(40))
+        account.addContact(contactUri.rawRingId, true)
+        val contact = account.getContactFromCache(contactUri)
+        val legacy = Conversation("account", contact)
+        val swarm = account.newSwarm("swarm-id", Conversation.Mode.OneToOne)
+        contact.setConversationUri(swarm.uri)
+        account.loadedSubject.onComplete()
+        swarm.lastElementLoadedSubject.onSuccess(Completable.complete())
+
+        `when`(accounts.getAccountSingle("account")).thenReturn(Single.just(account))
+        `when`(accounts.getConversationByUri(account, contactUri)).thenReturn(Single.just(legacy))
+
+        val facade = ConversationFacade(
+            mock(HistoryService::class.java),
+            mock(CallService::class.java, noEvents),
+            accounts,
+            mock(ContactService::class.java),
+            mock(NotificationService::class.java),
+            mock(HardwareService::class.java),
+            mock(DeviceRuntimeService::class.java),
+            mock(PreferencesService::class.java)
+        )
+        clearInvocations(accounts)
+        `when`(accounts.getAccountSingle("account")).thenReturn(Single.just(account))
+        `when`(accounts.getConversationByUri(account, contactUri)).thenReturn(Single.just(legacy))
+
+        val resolved = facade.resolveConversation("account", contactUri).blockingGet()
+
+        assertEquals(swarm, resolved)
+        verify(accounts, never()).loadMore(swarm)
     }
 }
