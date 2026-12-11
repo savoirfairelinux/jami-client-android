@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d5f0cf_ef9604b9",
+        "filename": "jami-android/app/src/main/java/cx/ring/client/HomeActivity.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-11T19:56:59Z",
+      "side": 1,
+      "message": "[warning] Line 443: 🟡 `dispatchToHomeFragment()` can reuse an already-managed `existing` fragment instance when `existing.view \u003d\u003d null`, then pass that same instance to `replace(...)`. Re-adding a fragment already tracked by `FragmentManager` is fragile and can crash with \"Fragment already added\" in lifecycle edge cases (state restore / pending transactions). Prefer creating a fresh `HomeFragment()` for the replace path, or explicitly remove/detach the existing one before reusing it.",
+      "revId": "db7c610b0b05f78b984cd6ff1bcab04f8195861e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
