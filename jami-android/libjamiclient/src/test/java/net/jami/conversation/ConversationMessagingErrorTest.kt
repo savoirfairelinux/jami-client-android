@@ -1,16 +1,22 @@
 package net.jami.conversation
 
 import io.reactivex.rxjava3.core.Completable
+import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.schedulers.Schedulers
+import io.reactivex.rxjava3.subjects.SingleSubject
 import net.jami.model.Conversation
 import net.jami.model.Error
+import net.jami.model.Settings
 import net.jami.model.Uri
 import net.jami.services.*
 import net.jami.utils.Log
 import org.junit.Test
+import org.mockito.Answers
 import org.mockito.Mockito.mock
+import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
+import java.io.File
 
 class ConversationMessagingErrorTest {
     @Test
@@ -40,5 +46,47 @@ class ConversationMessagingErrorTest {
             verify(view).displayErrorToast(expected)
         }
         presenter.onDestroy()
+    }
+
+    @Test
+    fun sendFileResolvesViaFacadeWithoutHistoryReloadAndSurvivesTeardown() {
+        Log.injectLogService(mock(LogService::class.java))
+        val facade = mock(ConversationFacade::class.java) { invocation ->
+            if (invocation.method.name == "enqueueOutgoing") {
+                invocation.getArgument<Completable>(0)
+            } else {
+                Answers.RETURNS_DEFAULTS.answer(invocation)
+            }
+        }
+        val preferences = mock(PreferencesService::class.java)
+        `when`(preferences.settings).thenReturn(
+            Settings(false, false, false, false, false, false, false, false, false)
+        )
+        val uri = Uri(Uri.SWARM_SCHEME, "conversation")
+        val conversation = Conversation("account", uri, Conversation.Mode.OneToOne)
+        val resolvedSubject = SingleSubject.create<Conversation>()
+        val file = File("shared.txt")
+        `when`(facade.getAccountSubject("account")).thenReturn(Single.never())
+        `when`(facade.resolveConversation("account", uri)).thenReturn(resolvedSubject)
+        `when`(facade.sendFile(conversation, uri, file, null)).thenReturn(Completable.complete())
+
+        val presenter = ConversationPresenter(
+            mock(ContactService::class.java), mock(AccountService::class.java),
+            mock(HardwareService::class.java), facade, mock(VCardService::class.java),
+            mock(DeviceRuntimeService::class.java), mock(CollaborationService::class.java),
+            preferences, Schedulers.trampoline()
+        )
+        val view = mock(ConversationView::class.java)
+        presenter.bindView(view)
+        presenter.init(uri, "account")
+
+        presenter.sendFile(file)
+        presenter.unbindView()
+        presenter.onDestroy()
+
+        resolvedSubject.onSuccess(conversation)
+
+        verify(facade).sendFile(conversation, uri, file, null)
+        verify(facade, never()).loadConversationHistory(conversation)
     }
 }

@@ -1,14 +1,18 @@
 package cx.ring.client
 
+import android.content.ClipData
 import android.content.Intent
+import android.net.Uri as AndroidUri
 import android.os.Looper
 import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import cx.ring.R
+import cx.ring.utils.ConversationPath
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
@@ -116,6 +120,32 @@ class ContactListShareActivityTest {
         pending.onComplete()
         idle()
         assertTrue(controller.get().isFinishing)
+    }
+
+    @Test
+    fun directShareForwardsToHomeActivityPreservingReadUriGrant() {
+        val sharedUri = AndroidUri.parse("content://com.example.provider/private/photo.jpg")
+        val path = ConversationPath("account", conversation.uri)
+        val directShareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "image/jpeg"
+            clipData = ClipData.newRawUri("photo", sharedUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            putExtra(ShortcutManagerCompat.EXTRA_SHORTCUT_ID, path.toKey())
+        }
+        val directController = Robolectric.buildActivity(ShareActivity::class.java, directShareIntent)
+        directController.get().setTheme(R.style.AppTheme)
+        directController.create()
+        try {
+            val forwarded = shadowOf(directController.get()).nextStartedActivity
+            assertNotNull(forwarded)
+            assertEquals(HomeActivity::class.java.name, forwarded.component?.className)
+            assertTrue(forwarded.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+            assertEquals(path, ConversationPath.fromBundle(forwarded.extras))
+            assertEquals(sharedUri, forwarded.clipData?.getItemAt(0)?.uri)
+            assertTrue(directController.get().isFinishing)
+        } finally {
+            directController.destroy()
+        }
     }
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()

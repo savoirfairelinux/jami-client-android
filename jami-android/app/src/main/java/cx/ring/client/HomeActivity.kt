@@ -73,6 +73,7 @@ import cx.ring.utils.ContentUri.toJamiLink
 import cx.ring.utils.ConversationPath
 import cx.ring.utils.DeviceUtils
 import cx.ring.utils.getUiCustomizationFromConfigJson
+import cx.ring.viewmodel.ConversationShareViewModel
 import cx.ring.viewmodel.WelcomeJamiViewModel
 import cx.ring.views.AvatarDrawable
 import cx.ring.views.AvatarFactory.toAdaptiveIcon
@@ -80,6 +81,7 @@ import cx.ring.views.twopane.TwoPaneLayout
 import dagger.hilt.android.AndroidEntryPoint
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
+import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import net.jami.model.Account
 import net.jami.model.ConfigKey
@@ -100,6 +102,7 @@ import kotlin.math.max
 @AndroidEntryPoint
 class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicked {
     private val welcomeJamiViewModel by lazy { ViewModelProvider(this)[WelcomeJamiViewModel::class.java] }
+    private val shareViewModel by lazy { ViewModelProvider(this)[ConversationShareViewModel::class.java] }
     private var frameContent: Fragment? = null
     private var fConversation: ConversationFragment? = null
     private var fWelcomeJami: WelcomeJamiFragment? = null
@@ -144,6 +147,8 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
 
     private var localNetworkPermissionPromptShown = false
     private var notifPermissionPromptShown = false
+    private var pendingAccountId: String? = null
+    private var accountSelectionDisposable: Disposable? = null
 
     private val localNetworkPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -251,7 +256,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             Log.w(TAG, "No conversation Restored")
         }
         onBackPressedDispatcher.addCallback(this, conversationBackPressedCallback)
-        // Restored fragments already handled the launch intent, including any shared files.
+        savedInstanceState?.getString(STATE_PENDING_ACCOUNT_ID)?.let(::selectAccount)
         if (savedInstanceState == null) {
             handleIntent(intent)
         }
@@ -372,6 +377,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         super.onSaveInstanceState(outState)
         outState.putBoolean(STATE_LOCAL_NETWORK_PROMPT_SHOWN, localNetworkPermissionPromptShown)
         outState.putBoolean(STATE_NOTIF_PROMPT_SHOWN, notifPermissionPromptShown)
+        outState.putString(STATE_PENDING_ACCOUNT_ID, pendingAccountId)
     }
 
     override fun onDestroy() {
@@ -381,6 +387,8 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             if (isShowing) dismiss()
             mMigrationDialog = null
         }
+        accountSelectionDisposable?.dispose()
+        accountSelectionDisposable = null
         frameContent = null
         mHomeFragment = null
         mDisposable.dispose()
@@ -424,25 +432,69 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         }
     }
 
+    private fun dispatchToHomeFragment(intent: Intent) {
+        val existing = supportFragmentManager.findFragmentById(R.id.home_fragment) as? HomeFragment
+        if (existing != null && existing.view != null) {
+            mHomeFragment = existing
+            if (mBinding?.panel?.isSlideable == true) mBinding?.panel?.closePane()
+            existing.handleIntent(intent)
+            return
+        }
+        val home = existing ?: HomeFragment()
+        mHomeFragment = home
+        if (mBinding?.panel?.isSlideable == true) mBinding?.panel?.closePane()
+        supportFragmentManager.beginTransaction()
+            .setReorderingAllowed(true)
+            .replace(R.id.home_fragment, home, HomeFragment::class.java.simpleName)
+            .runOnCommit { home.handleIntent(intent) }
+            .commit()
+    }
+
+    private fun selectAccount(accountId: String?) {
+        accountSelectionDisposable?.dispose()
+        accountSelectionDisposable = null
+        if (accountId.isNullOrEmpty()) {
+            pendingAccountId = null
+            return
+        }
+        val account = mAccountService.getAccount(accountId)
+        if (account != null) {
+            pendingAccountId = null
+            if (mAccountService.currentAccount?.accountId != accountId) {
+                mAccountService.currentAccount = account
+            }
+            return
+        }
+        pendingAccountId = accountId
+        accountSelectionDisposable = mAccountService.getAccountSingle(accountId)
+            .observeOn(DeviceUtils.uiScheduler)
+            .subscribe({ loaded ->
+                pendingAccountId = null
+                if (mAccountService.currentAccount?.accountId != loaded.accountId) {
+                    mAccountService.currentAccount = loaded
+                }
+            }, { e ->
+                pendingAccountId = null
+                Log.w(TAG, "Unable to select account $accountId", e)
+            })
+    }
+
     private fun handleIntent(intent: Intent) {
         Log.d(TAG, "handleIntent: $intent")
         when (intent.action) {
 
             NotificationService.NOTIF_TRUST_REQUEST_MULTIPLE -> {
-                val accountId = intent.getStringExtra(NotificationService.NOTIF_TRUST_REQUEST_ACCOUNT_ID)
-
-                // Select the current account if it's not active
-                if (mAccountService.currentAccount?.accountId != accountId)
-                    mAccountService.currentAccount = mAccountService.getAccount(accountId)
-
-                mHomeFragment!!.handleIntent(intent)
+                selectAccount(intent.getStringExtra(NotificationService.NOTIF_TRUST_REQUEST_ACCOUNT_ID))
+                dispatchToHomeFragment(intent)
             }
 
             Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> {
                 val safeIntent = shareIntentSanitizer.sanitizeByFiltering(intent)
                 val path = ConversationPath.fromBundle(safeIntent.extras)
                 if (path != null) {
-                    startConversation(path, safeIntent)
+                    selectAccount(path.accountId)
+                    shareViewModel.handleShareIntent(path, safeIntent)
+                    startConversation(path)
                 } else {
                     safeIntent.setClass(applicationContext, ShareActivity::class.java)
                     startActivity(safeIntent)
@@ -452,22 +504,21 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
             Intent.ACTION_VIEW, DRingService.ACTION_CONV_ACCEPT -> {
                 val intentUri = intent.data
                 if (intentUri.isJamiLink()) {
-                    mHomeFragment!!.handleIntent(Intent(Intent.ACTION_SEARCH).apply {
+                    dispatchToHomeFragment(Intent(Intent.ACTION_SEARCH).apply {
                         putExtra(SearchManager.QUERY, intentUri.toJamiLink())
                     })
                 } else {
                     val path = ConversationPath.fromUri(intent.data)
                     if (path != null) {
-                        // Select the current account if it's not active
-                        if (mAccountService.currentAccount?.accountId != path.accountId)
-                            mAccountService.currentAccount = mAccountService.getAccount(path.accountId)
-                        startConversation(path, intent)
+                        selectAccount(path.accountId)
+                        shareViewModel.handleShareIntent(path, intent)
+                        startConversation(path)
                     }
                 }
             }
 
             Intent.ACTION_SEARCH -> {
-                mHomeFragment!!.handleIntent(intent)
+                dispatchToHomeFragment(intent)
             }
 
             ACTION_SHOW_SHARED_SERVICES -> {
@@ -562,7 +613,9 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
 
                     val currentConversationAccountId =
                         ConversationPath.fromBundle(fConversation?.arguments)?.accountId
-                    if (account.accountId != currentConversationAccountId) {
+                    if (account.accountId != currentConversationAccountId &&
+                        pendingAccountId != currentConversationAccountId
+                    ) {
                         mBinding!!.panel.doOnNextLayout {
                             it as TwoPaneLayout
                             if (!it.isSlideable) showWelcomeFragment()
@@ -613,7 +666,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         startConversation(ConversationPath(accountId, conversationId))
     }
 
-    private fun startConversation(path: ConversationPath, intent: Intent? = null) {
+    private fun startConversation(path: ConversationPath) {
         val conversation = ConversationFragment().apply {
             arguments = path.toBundle()
         }
@@ -625,9 +678,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         supportFragmentManager.beginTransaction()
             .replace(R.id.conversation, conversation, ConversationFragment.TAG)
             .setReorderingAllowed(true)
-            .runOnCommit {
-                intent?.let { conversation.handleShareIntent(it) }
-            }.commit()
+            .commit()
         fConversation = conversation
         mBinding?.panel?.openPane()
     }
@@ -786,6 +837,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         const val REQUEST_PERMISSION_CAMERA = 113
         const val REQUEST_PERMISSION_READ_STORAGE = 114
         const val ACTION_SHOW_SHARED_SERVICES = "cx.ring.action.SHOW_SHARED_SERVICES"
+        private const val STATE_PENDING_ACCOUNT_ID = "pending_account_id"
         private const val PREFS_LOCAL_NETWORK_PERM = "local_network_permission"
         private const val PREF_LOCAL_NETWORK_PERM_ASKED = "asked_once"
         private const val STATE_LOCAL_NETWORK_PROMPT_SHOWN = "local_network_permission_prompt_shown"
@@ -796,6 +848,7 @@ class HomeActivity : AppCompatActivity(), ContactPickerFragment.OnContactedPicke
         val shareIntentSanitizer = IntentSanitizer.Builder()
             .allowAction(Intent.ACTION_SEND)
             .allowAction(Intent.ACTION_SEND_MULTIPLE)
+            .allowFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             .allowComponent(ComponentName(BuildConfig.APPLICATION_ID, HomeActivity::class.java.name))
             .allowComponent(ComponentName(BuildConfig.APPLICATION_ID, ShareActivity::class.java.name))
             .allowData { true }

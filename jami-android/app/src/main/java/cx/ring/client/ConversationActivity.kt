@@ -22,6 +22,7 @@ import android.os.Bundle
 import android.view.KeyEvent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.ViewModelProvider
 import cx.ring.R
 import cx.ring.application.JamiApplication
 import cx.ring.databinding.ActivityConversationBinding
@@ -29,21 +30,23 @@ import cx.ring.fragments.ConversationFragment
 import cx.ring.services.NotificationServiceImpl
 import cx.ring.utils.ConversationPath
 import cx.ring.utils.DeviceUtils
+import cx.ring.viewmodel.ConversationShareViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ConversationActivity : AppCompatActivity() {
+    private val shareViewModel by lazy { ViewModelProvider(this)[ConversationShareViewModel::class.java] }
     private var mConversationFragment: ConversationFragment? = null
     private lateinit var conversationPath: ConversationPath
-    private var mPendingIntent: Intent? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val intent = intent
         val action = intent?.action
         val path: ConversationPath? = when {
-            intent != null -> ConversationPath.fromIntent(intent)
             savedInstanceState != null -> ConversationPath.fromBundle(savedInstanceState)
+                ?: intent?.let(ConversationPath::fromIntent)
+            intent != null -> ConversationPath.fromIntent(intent)
             else -> null
         }
         if (path == null) {
@@ -68,10 +71,10 @@ class ConversationActivity : AppCompatActivity() {
                 .replace(R.id.main_frame, mConversationFragment!!, null)
                 .commitNow()
         }
-        if (savedInstanceState == null &&
+        if (savedInstanceState == null && intent != null &&
             (Intent.ACTION_SEND == action || Intent.ACTION_SEND_MULTIPLE == action || Intent.ACTION_VIEW == action)
         ) {
-            mPendingIntent = intent
+            shareViewModel.handleShareIntent(path, intent)
         }
     }
 
@@ -86,21 +89,24 @@ class ConversationActivity : AppCompatActivity() {
         super.onConfigurationChanged(newConfig)
     }
 
-    override fun onStart() {
-        super.onStart()
-        mPendingIntent?.let { pendingIntent ->
-            handleShareIntent(pendingIntent)
-            mPendingIntent = null
-        }
-    }
-
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handleShareIntent(intent)
-    }
-
-    private fun handleShareIntent(intent: Intent) {
-        mConversationFragment?.handleShareIntent(intent)
+        val path = ConversationPath.fromIntent(intent) ?: conversationPath
+        if (path != conversationPath) {
+            conversationPath = path
+            mConversationFragment = ConversationFragment().apply {
+                arguments = path.toBundle().apply {
+                    putBoolean(
+                        NotificationServiceImpl.EXTRA_BUBBLE,
+                        intent.getBooleanExtra(NotificationServiceImpl.EXTRA_BUBBLE, false)
+                    )
+                }
+            }
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.main_frame, mConversationFragment!!, null)
+                .commitNow()
+        }
+        shareViewModel.handleShareIntent(path, intent)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

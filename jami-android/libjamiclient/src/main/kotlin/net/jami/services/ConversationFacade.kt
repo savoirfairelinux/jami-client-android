@@ -23,6 +23,7 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
+import io.reactivex.rxjava3.subjects.CompletableSubject
 import net.jami.model.*
 import net.jami.model.Account.ContactLocationEntry
 import net.jami.model.Call.CallStatus
@@ -79,6 +80,26 @@ class ConversationFacade(
 
     fun startConversation(accountId: String, contactId: Uri): Single<Conversation> =
         getAccountSubject(accountId).map { account: Account -> account.getByUri(contactId)!! }
+
+    fun resolveConversation(accountId: String, conversationUri: Uri): Single<Conversation> =
+        getAccountSubject(accountId)
+            .flatMap { account -> mAccountService.getConversationByUri(account, conversationUri) }
+            .flatMap { conversation ->
+                conversation.mode.firstOrError().flatMap { mode ->
+                    if (mode === Conversation.Mode.Legacy)
+                        conversation.contact!!.conversationUri.firstOrError().flatMap { uri ->
+                            startConversation(accountId, uri)
+                        }
+                    else
+                        Single.just(conversation)
+                }
+            }
+
+    fun enqueueOutgoing(op: Completable): Completable {
+        val completion = CompletableSubject.create()
+        mDisposableBag.add(op.subscribe(completion::onComplete, completion::onError))
+        return completion
+    }
 
     fun getAccountSubject(accountId: String): Single<Account> = mAccountService.getAccountSingle(accountId)
         .flatMap { account: Account -> loadSmartlist(account) }
