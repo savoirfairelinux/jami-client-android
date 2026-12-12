@@ -353,6 +353,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- Text messages -->
     <string name="send_message">Send message</string>
     <string name="message_sending">Sending message…</string>
+    <string name="message_awaiting_delivery">Awaiting delivery</string>
     <string name="message_failed">Failed</string>
     <string name="time_just_now">Just now</string>
     <string name="send_file">Send file</string>

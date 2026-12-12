@@ -1,0 +1,53 @@
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="14dp"
+            android:height="14dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+
+            <path
+                android:pathData="M12,2.75a9.25,9.25 0,1 1,0 18.5a9.25,9.25 0,1 1,0 -18.5"
+                android:strokeAlpha="0.45"
+                android:strokeColor="#FFFFFF"
+                android:strokeWidth="2" />
+
+            <path
+                android:pathData="M12,6.75v5.25l3.5,2"
+                android:strokeColor="#FFFFFF"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="2" />
+
+            <group
+                android:name="sweep"
+                android:pivotX="12"
+                android:pivotY="12">
+                <path
+                    android:pathData="M5.46,5.46A9.25,9.25 0,0 1,12,2.75"
+                    android:strokeAlpha="0.55"
+                    android:strokeColor="#FFFFFF"
+                    android:strokeWidth="2" />
+                <path
+                    android:pathData="M12,2.75A9.25,9.25 0,0 1,17.31,4.42"
+                    android:strokeColor="#FFFFFF"
+                    android:strokeLineCap="round"
+                    android:strokeWidth="2" />
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="sweep">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="1200"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="rotation"
+                android:valueFrom="0"
+                android:valueTo="360"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>
