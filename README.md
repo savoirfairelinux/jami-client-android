@@ -222,6 +222,8 @@ Deterministic UI checks run locally with Robolectric on Android 9 and Android 14
 	password removal, cancellation, keyboard submission, and error correction.
 - `ConversationChooserTest`: color and emoji selection, callback values, dismissal,
 	and cancellation.
+- `ConversationMotionTest`: sent messages push the visible stack together, even
+	with batched sends or a history rebind as the reply composer collapses.
 
 These tests use real Android views and lifecycle callbacks, do not initialize the
 native daemon, and need no emulator, network, downloaded images, or ordered test

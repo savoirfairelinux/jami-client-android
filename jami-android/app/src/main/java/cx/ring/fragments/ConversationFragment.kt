@@ -162,7 +162,6 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
     }
     private val visibleAdapter: ConversationAdapter?
         get() = if (threadState.enabled) threadAdapter else mAdapter
-    private val animation = ValueAnimator()
     private var mPreferences: SharedPreferences? = null
     private var mCurrentPhoto: File? = null
     private var mCurrentFileAbsolutePath: String? = null
@@ -173,7 +172,6 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
     private val mSmallParticipantAvatars: MutableMap<String, AvatarDrawable> = HashMap()
     private var mapWidth = 0
     private var mapHeight = 0
-    private var marginPxTotal = 0
     private var loading = true
     private var accountOffline = false
     private var animating = 0
@@ -325,7 +323,6 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         // Wait for RecyclerView to lay out the destination, not just update its adapter.
         page.doOnPreDraw {
             if (binding?.root !== page || generation != threadScreenGeneration) return@doOnPreDraw
-            binding?.histList?.itemAnimator?.endAnimations()
             page.isVisible = true
             if (forward != null && ValueAnimator.areAnimatorsEnabled())
                 page.startAnimation(createThreadSlide(page, forward, enter = true))
@@ -414,11 +411,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         val replyTo = outgoingReplyTarget()
         val canText = presenter.canSendText(replyTo)
         val canFile = presenter.canSendFile(replyTo)
-        val composerWasVisible = binding.cvMessageInput.isVisible
         binding.cvMessageInput.isVisible = currentBottomView == binding.cvMessageInput && (canText || canFile)
-        if (composerWasVisible != binding.cvMessageInput.isVisible) {
-            binding.histList.updatePadding(bottom = (currentBottomView?.takeIf { it.isVisible }?.height ?: 0) + marginPxTotal)
-        }
         if (!canFile) inlineAudioRecorder?.release()
         binding.msgInputTxt.isVisible = canText
         binding.msgInputTxt.isEnabled = canCompose && canText
@@ -574,6 +567,8 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 val manager = list.layoutManager as? LinearLayoutManager
                 val nearEnd = (manager?.findLastVisibleItemPosition() ?: 0) >=
                     adapter.itemCount - 3
+                val anchor = if (incoming.isNotEmpty() && adapter.threadRootId == root)
+                    adapter.captureMessageAnchor(list) else null
                 val counts = if (root == null) projection.timeline.mapNotNull { message ->
                     message.messageId?.let { it to projection.replyCount(it) }
                 }.toMap() else emptyMap()
@@ -595,6 +590,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                     (nearEnd || incoming.any { !it.isIncoming })
                 ) {
                     scrollToEnd()
+                    adapter.animateNewMessages(list, incoming, anchor)
                     if (incoming.any { it.isIncoming })
                         announceIncomingMessageForAccessibility()
                 }
@@ -736,14 +732,8 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         val res = resources
         mapWidth = res.getDimensionPixelSize(R.dimen.location_sharing_minmap_width)
         mapHeight = res.getDimensionPixelSize(R.dimen.location_sharing_minmap_height)
-        marginPxTotal = res.getDimensionPixelSize(R.dimen.conversation_message_input_margin)
-
         return FragConversationBinding.inflate(inflater, container, false).apply {
             currentBottomView = cvMessageInput
-            animation.duration = 150
-            animation.addUpdateListener { valueAnimator: ValueAnimator ->
-                histList.updatePadding(bottom = valueAnimator.animatedValue as Int)
-            }
 
             ViewCompat.setWindowInsetsAnimationCallback(
                 mainContainer,
@@ -830,20 +820,6 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 }
             })
 
-            cvMessageInput.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
-                if (oldBottom == 0 && oldTop == 0) {
-                    // set initial list padding
-                    histList.updatePadding(bottom = (currentBottomView?.takeIf { it.isVisible }?.height ?: 0) + marginPxTotal)
-                } else {
-                    if (animation.isStarted) animation.cancel()
-                    animation.setIntValues(
-                        histList.paddingBottom,
-                        (currentBottomView?.takeIf { it.isVisible }?.height ?: 0) + marginPxTotal
-                    )
-                    animation.start()
-                }
-            }
-
             replyCloseBtn.setOnClickListener { clearReply() }
             fabLatest.setOnClickListener { scrollToEnd() }
 
@@ -916,7 +892,10 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 // The amount of items to have below the current scroll position to display
                 // the scroll to latest button.
                 val visibleLatestThreshold = 8
-                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {}
+                override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                    if (newState == RecyclerView.SCROLL_STATE_DRAGGING)
+                        visibleAdapter?.cancelMessageMotion()
+                }
                 override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                     val layoutManager = recyclerView.layoutManager as? LinearLayoutManager ?: return
                     if (threadState.rootId == null && histList.adapter != mSearchAdapter
@@ -933,7 +912,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
                 }
             })
 
-            (histList.itemAnimator as? DefaultItemAnimator)?.supportsChangeAnimations = false
+            histList.itemAnimator = null
             histList.adapter = visibleAdapter
             searchList.adapter = mSearchAdapter
 
@@ -979,7 +958,6 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
         threads = null
         changedThreadMessages.clear()
         newThreadMessages.clear()
-        animation.removeAllUpdateListeners()
         binding?.histList?.adapter = null
         mCompositeDisposable.clear()
         inlineAudioRecorder?.release()
@@ -1367,7 +1345,12 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
     }
 
     override fun addElement(element: Interaction) {
-        val appended = mAdapter?.add(element) == true
+        val adapter = mAdapter
+        val list = binding?.histList
+        val anchor = if (!threadState.enabled && adapter != null && list != null &&
+            element.type != Interaction.InteractionType.INVALID
+        ) adapter.captureMessageAnchor(list) else null
+        val appended = adapter?.add(element) == true
         if (!historyRequestInFlight) historyExhausted = false
         loading = false
         if (threadState.enabled) {
@@ -1377,8 +1360,9 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             scheduleThreadRender(element.messageId)
             return
         }
-        if (appended && element.type != Interaction.InteractionType.INVALID) {
+        if (adapter != null && appended && element.type != Interaction.InteractionType.INVALID) {
             scrollToEnd()
+            if (list != null) adapter.animateNewMessages(list, listOf(element), anchor)
             if (element.isIncoming && !element.body.isNullOrEmpty()) {
                 announceIncomingMessageForAccessibility()
             }
@@ -1840,11 +1824,6 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             trustRequestPrompt.visibility = View.GONE
             trustRequestMessage.visibility = View.GONE
             currentBottomView = cvMessageInput
-            cvMessageInput.doOnNextLayout {
-                cvMessageInput.height.takeIf { cvMessageInput.isVisible && it > 0 }?.let {
-                    histList.updatePadding(bottom = it + marginPxTotal)
-                }
-            }
         }
         updateThreadHeader()
         updatePaddings()
@@ -1916,13 +1895,7 @@ class ConversationFragment : BaseSupportFragment<ConversationPresenter, Conversa
             btnSwitch.setOnClickListener { presenter.switchConversation() }
             endedConversationPrompt.visibility = View.VISIBLE
         }
-        val endedView = binding?.endedConversationPrompt ?: return
-        currentBottomView = endedView
-        endedView.doOnNextLayout {
-            endedView.height.takeIf { it > 0 }?.let {
-                binding?.histList?.updatePadding(bottom = it + marginPxTotal)
-            }
-        }
+        currentBottomView = binding?.endedConversationPrompt
         updatePaddings()
     }
 

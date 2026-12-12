@@ -114,7 +114,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
     <!--  ChatView  -->
     <dimen name="conversation_message_input_radius">24dp</dimen>
-    <dimen name="conversation_message_input_margin">16dp</dimen>
     <dimen name="conversation_avatar_size">32dp</dimen>
     <dimen name="conversation_avatar_size_small">16dp</dimen>
     <dimen name="conversation_message_radius">20dp</dimen>
