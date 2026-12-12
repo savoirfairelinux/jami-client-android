@@ -24,7 +24,8 @@ git submodule update --init --recursive
 
 ### Dependencies
 
-Make sure to have autotools, autopoint, swig, yasm, m4, ninja-build and cmake available on your system.
+Make sure to have autotools, autopoint, swig, yasm, m4, Ninja, CMake and Meson
+available on your system. Meson builds leancrypto for GnuTLS post-quantum support.
 
 > [!WARNING]
 >
@@ -34,19 +35,19 @@ Make sure to have autotools, autopoint, swig, yasm, m4, ninja-build and cmake av
 ##### On Debian/Ubuntu
 
 ```sh
-apt install cmake build-essential swig yasm ninja-build m4 autotools-dev autopoint libtool
+apt install cmake build-essential swig yasm ninja-build meson m4 autotools-dev autopoint libtool
 ```
 
 ##### On Arch
 
 ```sh
-pacman -S cmake ninja automake swig yasm m4 patch autoconf pkgconf
+pacman -S cmake ninja meson automake swig yasm m4 patch autoconf pkgconf
 ```
 
 ##### On macOS:
 
 ```sh
-brew install cmake automake autotools libtool pkg-config rustup yasm swig
+brew install cmake ninja meson automake autotools libtool pkg-config rustup yasm swig
 "$(brew --prefix rustup)/bin/rustup" default 1.97.1
 ```
 
