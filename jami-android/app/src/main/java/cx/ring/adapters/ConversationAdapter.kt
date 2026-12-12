@@ -472,7 +472,7 @@ class ConversationAdapter(
 
         val conversation = interaction.conversation
         if (conversation == null || conversation !is Conversation) {
-            statusIcon.isVisible = false
+            statusIcon.updateNone()
             return
         }
 
@@ -489,9 +489,9 @@ class ConversationAdapter(
             .filter { it.value == interaction.messageId }
             .map { it.key }
 
-        // Case 1: Message is sending
+        // Case 1: No peer has acknowledged delivery yet.
         if(!isDisplayed && !isReceived){
-            statusIcon.updateSending()
+            statusIcon.updateAwaitingDelivery()
         }
         // Case 2: Message is received by at least one contact
         else if(!isDisplayed) {
@@ -502,6 +502,8 @@ class ConversationAdapter(
         }
         // Case 3: Message is displayed
         else if (contacts.isNotEmpty()) {
+            if (statusIcon.iconState == MessageStatusView.IconState.AWAITING_DELIVERY)
+                statusIcon.updateNone()
             conversationViewHolder.compositeDisposable.add(
                 presenter.conversationFacade
                     .getLoadedContact(
@@ -812,6 +814,7 @@ class ConversationAdapter(
     }
 
     override fun onViewRecycled(holder: ConversationViewHolder) {
+        holder.mStatusIcon?.updateNone()
         holder.itemView.setOnLongClickListener(null)
         holder.mImage?.setOnLongClickListener(null)
 
