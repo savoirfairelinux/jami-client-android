@@ -16,8 +16,10 @@
  */
 package cx.ring.views
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.drawable.Animatable
 import android.util.AttributeSet
 import android.view.View
 import android.widget.ImageView
@@ -25,15 +27,13 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import androidx.annotation.IdRes
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.content.ContextCompat
 import androidx.core.widget.ImageViewCompat
 import cx.ring.R
 import net.jami.model.ContactViewModel
 import net.jami.utils.Log
 
 /**
- * MessageStatusView display the status of a message (sending, sent, displayed).
- * Sending and sent Status are displayed as icons, while Displayed status is displayed as avatars.
+ * Shows a clock while awaiting delivery, a check once delivered, and avatars once read.
  */
 class MessageStatusView @JvmOverloads constructor(
     context: Context,
@@ -44,12 +44,12 @@ class MessageStatusView @JvmOverloads constructor(
     @IdRes
     private var attachedMessage: Int = View.NO_ID
     private val iconSize = resources.getDimensionPixelSize(R.dimen.conversation_status_icon_size)
-    private val iconTint: ColorStateList =
-        ColorStateList.valueOf(ContextCompat.getColor(context, R.color.grey_500))
+    private val iconTint = ColorStateList.valueOf(context.getColor(R.color.colorPrimary))
 
-    enum class IconState { NONE, SENDING, SUCCESS, DISPLAYED }
+    enum class IconState { NONE, AWAITING_DELIVERY, SUCCESS, DISPLAYED }
     var iconState = IconState.NONE
         private set
+    private var playedWaitingSweep = false
 
     // Add or remove views to match the given count.
     // "Sending" or "Sent" need 1 view, "Displayed" needs as many views as there are contacts.
@@ -115,21 +115,61 @@ class MessageStatusView @JvmOverloads constructor(
     }
 
     fun updateNone() {
+        leaveAwaitingDelivery()
         visibility = View.GONE
         iconState = IconState.NONE
     }
 
-    fun updateSending() {
-        resize(1)
-        (getChildAt(0) as ImageView).apply {
-            setImageResource(R.drawable.sent)
-            ImageViewCompat.setImageTintList(this, iconTint)
-            iconState = IconState.SENDING
+    fun updateAwaitingDelivery() {
+        if (iconState != IconState.AWAITING_DELIVERY) {
+            resize(1)
+            (getChildAt(0) as ImageView).apply {
+                setImageResource(R.drawable.message_awaiting_delivery)
+                ImageViewCompat.setImageTintList(this, iconTint)
+            }
+            val label = context.getString(R.string.message_awaiting_delivery)
+            contentDescription = label
+            tooltipText = label
+            iconState = IconState.AWAITING_DELIVERY
         }
         visibility = View.VISIBLE
+        playWaitingSweep()
+    }
+
+    override fun onVisibilityAggregated(isVisible: Boolean) {
+        super.onVisibilityAggregated(isVisible)
+        if (isVisible) playWaitingSweep() else waitingAnimation()?.stop()
+    }
+
+    override fun onDetachedFromWindow() {
+        waitingAnimation()?.stop()
+        super.onDetachedFromWindow()
+    }
+
+    private fun waitingAnimation(): Animatable? =
+        if (iconState == IconState.AWAITING_DELIVERY)
+            (getChildAt(0) as? ImageView)?.drawable as? Animatable else null
+
+    private fun playWaitingSweep() {
+        if (playedWaitingSweep || !isAttachedToWindow || !isShown ||
+            windowVisibility != VISIBLE || !ValueAnimator.areAnimatorsEnabled()
+        ) return
+        waitingAnimation()?.let {
+            playedWaitingSweep = true
+            it.start()
+        }
+    }
+
+    private fun leaveAwaitingDelivery() {
+        if (iconState != IconState.AWAITING_DELIVERY) return
+        waitingAnimation()?.stop()
+        playedWaitingSweep = false
+        contentDescription = null
+        tooltipText = null
     }
 
     fun updateSuccess() {
+        leaveAwaitingDelivery()
         resize(1)
         (getChildAt(0) as ImageView).apply {
             setImageResource(R.drawable.receive)
@@ -140,6 +180,7 @@ class MessageStatusView @JvmOverloads constructor(
     }
 
     fun updateDisplayed(seenBy: Collection<ContactViewModel>) {
+        leaveAwaitingDelivery()
         resize(seenBy.size)
         seenBy.forEachIndexed { index, contact ->
             (getChildAt(index) as ImageView).apply {
@@ -151,9 +192,9 @@ class MessageStatusView @JvmOverloads constructor(
                         .withPresence(false)
                         .build(context)
                 )
-                iconState = IconState.DISPLAYED
             }
         }
+        iconState = IconState.DISPLAYED
         visibility = View.VISIBLE
     }
 
