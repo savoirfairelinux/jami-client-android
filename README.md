@@ -228,6 +228,8 @@ Deterministic UI checks run locally with Robolectric on Android 9 and Android 14
 	and cancellation.
 - `ConversationMotionTest`: sent messages push the visible stack together, even
 	with batched sends or a history rebind as the reply composer collapses.
+- `MessageStatusViewTest`: the awaiting-delivery clock keeps its label across
+	rebinds, stays static with animations disabled, and clears on delivery.
 
 These tests use real Android views and lifecycle callbacks, do not initialize the
 native daemon, and need no emulator, network, downloaded images, or ordered test
