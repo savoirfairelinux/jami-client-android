@@ -113,6 +113,7 @@ class ConversationAdapter(
     private val isThreadProjection: Boolean = false
 ) : RecyclerView.Adapter<ConversationViewHolder>() {
     private var mInteractions: MutableList<Interaction> = ArrayList<Interaction>()
+    private val messageMotion = ConversationMessageMotion(this)
     private val res = conversationFragment.resources
     private val mPictureMaxSize =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 200f, res.displayMetrics).toInt()
@@ -372,6 +373,18 @@ class ConversationAdapter(
     fun getMessagePosition(messageId: String): Int {
         return mInteractions.indexOfFirst { it.messageId == messageId }
     }
+
+    internal fun getMessagePosition(message: Interaction): Int =
+        message.messageId?.let(::getMessagePosition) ?: mInteractions.indexOfLast { it === message }
+
+    internal fun captureMessageAnchor(list: RecyclerView): ConversationMessageMotion.Anchor? =
+        messageMotion.captureAnchor(list, mInteractions.indexOfLast { it.type != Interaction.InteractionType.INVALID })
+
+    internal fun animateNewMessages(
+        list: RecyclerView, messages: List<Interaction>, anchor: ConversationMessageMotion.Anchor?
+    ) = messageMotion.animateAfterLayout(list, messages, anchor)
+
+    internal fun cancelMessageMotion() = messageMotion.cancel()
 
     override fun getItemViewType(position: Int): Int {
 
@@ -779,8 +792,14 @@ class ConversationAdapter(
 
     override fun onViewDetachedFromWindow(holder: ConversationViewHolder) {
         super.onViewDetachedFromWindow(holder)
+        messageMotion.detach(holder.itemView)
         if (typingHolders.remove(holder))
             (holder.mIcon?.drawable as? Animatable)?.stop()
+    }
+
+    override fun onDetachedFromRecyclerView(recyclerView: RecyclerView) {
+        messageMotion.cancel()
+        super.onDetachedFromRecyclerView(recyclerView)
     }
 
     /** Called by the fragment on start/stop, so the indicator never animates while not visible. */

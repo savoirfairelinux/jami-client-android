@@ -202,14 +202,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             android:id="@+id/hist_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_above="@id/cvMessageInputGroup"
             android:alpha="0"
             android:animateLayoutChanges="false"
             android:clipToPadding="false"
             android:divider="@null"
             android:listSelector="@color/transparent"
-            android:paddingBottom="60dp"
+            android:paddingBottom="6dp"
             android:transcriptMode="normal"
-            app:layoutManager="LinearLayoutManager"
+            app:layoutManager="cx.ring.adapters.ConversationHistoryLayoutManager"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             app:stackFromEnd="true"
             tools:listitem="@layout/item_conv_msg_peer" />
@@ -290,146 +291,142 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
             app:tint="@color/icon_color"
             tools:visibility="visible" />
 
-        <LinearLayout
-            android:id="@+id/unknownContactPrompt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:visibility="gone">
-
-            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-                android:id="@+id/unknownContactButton"
-                style="@style/Widget.AppTheme.MainActionButton"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginVertical="8dp"
-                android:text="@string/ab_action_contact_add"
-                android:textAlignment="center"
-                app:backgroundTint="#4CAF50" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/trustRequestPrompt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:visibility="gone">
-
-            <androidx.cardview.widget.CardView
-                style="?android:attr/buttonBarStyle"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginBottom="8dp"
-                android:padding="0dp"
-                app:cardCornerRadius="@dimen/conversation_message_input_radius">
-
-                <LinearLayout
-                    style="?android:attr/buttonBarStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="0dp"
-                    android:orientation="horizontal"
-                    android:padding="0dp">
-
-                    <Button
-                        android:id="@+id/btnBlock"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center"
-                        android:text="@string/block"
-                        android:textColor="@color/colorPrimary" />
-
-                    <Button
-                        android:id="@+id/btnRefuse"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center"
-                        android:text="@string/decline"
-                        android:textColor="@color/colorPrimary" />
-
-                    <Button
-                        android:id="@+id/btnAccept"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:background="?attr/selectableItemBackground"
-                        android:gravity="center"
-                        android:text="@string/accept"
-                        android:textColor="#4CAF50" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-        </LinearLayout>
-
-        <com.google.android.material.floatingtoolbar.FloatingToolbarLayout
-            android:id="@+id/endedConversationPrompt"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
-            android:layout_centerHorizontal="true"
-            android:layout_margin="8dp"
-            android:visibility="gone"
-            tools:visibility="gone"
-            style="?attr/floatingToolbarStyle">
-
-            <LinearLayout
-                android:id="@+id/floating_toolbar_child_bottom"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:orientation="horizontal">
-                <Button
-                    android:id="@+id/btnDelete"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    app:icon="@drawable/baseline_delete_24"
-                    app:iconTint="@color/colorError"
-                    android:text="@string/menu_delete" />
-
-                <Button
-                    android:id="@+id/btnSwitch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    app:icon="@drawable/baseline_open_in_new_24"
-                    app:iconTint="@color/colorPrimary"
-                    android:text="@string/switch_conversation"
-                    android:visibility="gone"/>
-            </LinearLayout>
-        </com.google.android.material.floatingtoolbar.FloatingToolbarLayout>
-
-        <LinearLayout
+        <FrameLayout
             android:id="@+id/cvMessageInputGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:background="@drawable/textmsg_bg_input"
-            android:orientation="vertical"
-            tools:visibility="visible">
+            android:background="@drawable/textmsg_bg_input">
+
+            <LinearLayout
+                android:id="@+id/unknownContactPrompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:visibility="gone">
+
+                <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                    android:id="@+id/unknownContactButton"
+                    style="@style/Widget.AppTheme.MainActionButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginVertical="8dp"
+                    android:text="@string/ab_action_contact_add"
+                    android:textAlignment="center"
+                    app:backgroundTint="#4CAF50" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/trustRequestPrompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:visibility="gone">
+
+                <androidx.cardview.widget.CardView
+                    style="?android:attr/buttonBarStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:padding="0dp"
+                    app:cardCornerRadius="@dimen/conversation_message_input_radius">
+
+                    <LinearLayout
+                        style="?android:attr/buttonBarStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="0dp"
+                        android:orientation="horizontal"
+                        android:padding="0dp">
+
+                        <Button
+                            android:id="@+id/btnBlock"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:text="@string/block"
+                            android:textColor="@color/colorPrimary" />
+
+                        <Button
+                            android:id="@+id/btnRefuse"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:text="@string/decline"
+                            android:textColor="@color/colorPrimary" />
+
+                        <Button
+                            android:id="@+id/btnAccept"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="?attr/selectableItemBackground"
+                            android:gravity="center"
+                            android:text="@string/accept"
+                            android:textColor="#4CAF50" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <com.google.android.material.floatingtoolbar.FloatingToolbarLayout
+                android:id="@+id/endedConversationPrompt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_margin="8dp"
+                android:visibility="gone"
+                tools:visibility="gone"
+                style="?attr/floatingToolbarStyle">
+
+                <LinearLayout
+                    android:id="@+id/floating_toolbar_child_bottom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/btnDelete"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        app:icon="@drawable/baseline_delete_24"
+                        app:iconTint="@color/colorError"
+                        android:text="@string/menu_delete" />
+
+                    <Button
+                        android:id="@+id/btnSwitch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        app:icon="@drawable/baseline_open_in_new_24"
+                        app:iconTint="@color/colorPrimary"
+                        android:text="@string/switch_conversation"
+                        android:visibility="gone"/>
+                </LinearLayout>
+            </com.google.android.material.floatingtoolbar.FloatingToolbarLayout>
 
             <com.google.android.material.card.MaterialCardView
                 style="?attr/materialCardViewElevatedStyle"
                 android:id="@+id/cvMessageInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
                 android:layout_marginLeft="16dp"
                 android:layout_marginTop="2dp"
                 android:layout_marginRight="16dp"
                 android:layout_marginBottom="8dp"
                 android:minHeight="48dp"
-                android:visibility="invisible"
+                android:visibility="gone"
                 app:cardBackgroundColor="@color/conversation_message_input_background"
                 app:cardCornerRadius="@dimen/conversation_message_input_radius"
                 tools:visibility="visible">
@@ -571,7 +568,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
+        </FrameLayout>
 
         <include
             android:id="@+id/audio_record_overlay"
