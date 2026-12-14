@@ -107,6 +107,7 @@
   <string name="share_via">Գործակցել</string>
   <string name="scan_qr">QR կոդը ստուգել</string>
   <string name="qr_code">QR կոդ</string>
+  <string name="contact_lists_save">Փրկել</string>
   <string name="ab_action_flipcamera">Կապակային տեսախցիկ</string>
   <string name="ab_action_hidepreview">Գցեք նախադիտություն</string>
   <string name="remote_recording">%s ձայնագրումը...</string>

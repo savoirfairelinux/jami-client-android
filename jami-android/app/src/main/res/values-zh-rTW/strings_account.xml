@@ -256,15 +256,15 @@
   <string name="account_device_id">裝置 ID</string>
   <!--Link a new device-->
   <string name="error_format_not_supported">不支援此格式。</string>
-  <string name="account_link_info">在新裝置上的 Jami 應用程式中，掃瞄二維條碼或手動輸入驗證碼。</string>
+  <string name="account_link_info">在新裝置上的 Jami 應用程式中，掃瞄 QR碼或手動輸入驗證碼。</string>
   <string name="account_link_device_title">連結新裝置</string>
   <string name="account_link_password">該帳號採用密碼加密，請輸入密碼以生成驗證碼。</string>
   <string name="account_link_generate_button">生成</string>
   <string name="account_link_time_valid">驗證碼將會失效： %1$秒。</string>
-  <string name="account_link_device_info">選擇〔連結新裝置〕自其他 Jami 應用程式，以顯示二維條碼或驗證碼。</string>
+  <string name="account_link_device_info">選擇〔連結新裝置〕自其他 Jami 應用程式，以顯示 QR碼或驗證碼。</string>
   <string name="account_generate_export_device">在其他裝置上</string>
-  <string name="account_generate_export_info">安裝並啟動 Jami。選擇〔自其他裝置匯入〕，並掃瞄二維條碼。或手動輸入 PIN 碼。</string>
-  <string name="content_description_qr_generated">帳號二維條碼</string>
+  <string name="account_generate_export_info">安裝並啟動 Jami。選擇〔自其他裝置匯入〕，並掃瞄 QR碼。或手動輸入 PIN 碼。</string>
+  <string name="content_description_qr_generated">帳號 QR碼</string>
   <string name="account_generate_export_invalid">驗證碼已經失效。\n請輸入密碼並生成新的驗證碼以連線新裝置。</string>
   <string name="account_generate_export_invalid_two">驗證碼已經失效。\n請生成新的驗證碼以連線新裝置。</string>
   <string name="help_pin_info">若帳號為密碼加密，則此步驟必填。</string>

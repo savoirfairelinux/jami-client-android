@@ -132,6 +132,7 @@
   <string name="scan_qr">Ḍumm tangalt QR</string>
   <string name="qr_code">Tangalt QR</string>
   <string name="qr_code_not_contact">Mačči d tangalt QR n Jami</string>
+  <string name="contact_lists_save">Sekles</string>
   <string name="ab_action_flipcamera">Zzi takamirat</string>
   <string name="ab_action_hidepreview">Ffer taskant</string>
   <string name="remote_recording">%s Usekles...</string>

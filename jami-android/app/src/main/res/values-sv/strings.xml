@@ -16,6 +16,7 @@
   <string name="website_chooser_title">Visa webbsidan med...</string>
   <string name="license">Denna app tillhandahålles i \"befintligt skick\", utan några som helst garantier. För detaljerad info, se <u>GNU General Public License version 3 eller senare</u></string>
   <string name="description">Jami är fri mjukvara för universell kommunikation, med respekt för användarens frihet och integritet.</string>
+  <string name="conversation_creation_error"></string>
   <string name="credits">Tack till</string>
   <string name="pip_title">Jami Konferens</string>
   <string name="call_service_description">Denna tjänst behövs för att kunna ringa. Den körs bara under ett samtal. </string>
@@ -43,6 +44,7 @@
   <string name="menu_item_share">Dela mitt konto</string>
   <string name="menu_item_about">Om Jami</string>
   <string name="video_setting_title">Videonställningar</string>
+  <string name="pref_conference_resolution_title">Konferens videoupplösning</string>
   <!--Dialing Fragment-->
   <string name="dial_number">Slå nummer</string>
   <!--History Fragment-->
@@ -122,6 +124,8 @@
   <string name="action_call_decline">Avslå</string>
   <string name="action_call_mic_mute">Stäng av mikrofon</string>
   <string name="action_call_mic_unmute">Sluta tysta mikrofon</string>
+  <string name="action_call_camera_on">Slå på kameran</string>
+  <string name="action_call_camera_off">Slå av kameran</string>
   <string name="action_call_lower_hand">Ta ned handen </string>
   <string name="action_load_extension">Läs in tillägg</string>
   <string name="ab_action_speakerphone">Slå på högtalare</string>

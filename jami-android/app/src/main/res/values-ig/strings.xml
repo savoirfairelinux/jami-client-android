@@ -72,6 +72,7 @@
   <string name="ab_action_contact_add">Tinye na kọntaktị</string>
   <string name="ab_action_audio_call">Malite oku ọdịyo</string>
   <string name="ab_action_video_call">Malite ịkpọ oku vidiyo</string>
+  <string name="contact_lists_save">Chekwaa</string>
   <!--Text messages-->
   <string name="send_message">Zie ozi</string>
   <string name="message_failed">Ihe na-agaghị ekwe omume</string>
