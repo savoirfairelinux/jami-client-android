@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57b3757_eb497c85",
+        "filename": "jami-android/app/src/main/res/values-es/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-14T06:05:28Z",
+      "side": 1,
+      "message": "[error] Line 169: 🔴 Several newly added plural resources are empty (`contact_lists_share_partial`, `contact_lists_share_confirm`, `contact_lists_share_success`). This will surface blank confirmation/status text in Spanish flows. Fill these plural items with proper localized messages (or remove the override so the default locale is used).",
+      "revId": "305f3b6bb76a3cb4e2a346ccff637b6343290673",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a923916d_c372ac97",
+        "filename": "jami-android/app/src/main/res/values-pl/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-14T06:05:28Z",
+      "side": 1,
+      "message": "[warning] 🟡 Existing localized key `contact_lists_save` was removed (same regression appears in multiple locales in this patchset, e.g. pl-rPL/pt/pt-rPT/pt-rBR/ro/ro-rRO/ru/ru-rRU). This causes avoidable fallback to default language. Keep prior localized values unless intentionally deprecated everywhere.",
+      "revId": "305f3b6bb76a3cb4e2a346ccff637b6343290673",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b47d8f7_0790cb19",
+        "filename": "jami-android/app/src/main/res/values-sv/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-14T06:05:28Z",
+      "side": 1,
+      "message": "[warning] Line 19: 🟡 `conversation_creation_error` is introduced as an empty string, which suppresses a user-facing error message for this locale. Provide a Swedish translation or remove this key so fallback text is shown.",
+      "revId": "305f3b6bb76a3cb4e2a346ccff637b6343290673",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
