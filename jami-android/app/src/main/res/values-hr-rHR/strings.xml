@@ -23,6 +23,7 @@
   <!--Dialing Fragment-->
   <!--History Fragment-->
   <!--Home Fragment-->
+  <string name="join_feed">Pridruži se</string>
   <!--ContactList Fragment-->
   <string name="searchbar_hint">Pretraži ili dodaj</string>
   <!--FileExplorerDFragement-->
@@ -51,6 +52,7 @@
   <string name="ab_action_audio_call">Pokrenite audio poziv</string>
   <string name="ab_action_video_call">Pokrenite video pozive</string>
   <string name="qr_code">QR kod</string>
+  <string name="contact_lists_save">Spremi</string>
   <string name="ab_action_hidepreview">Skrij preview</string>
   <string name="remote_recording">%s snimanje...</string>
   <!--Text messages-->
