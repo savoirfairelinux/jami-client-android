@@ -680,11 +680,8 @@ class AccountService(
     }
 
     /**
-     * Sets the activation state of all the accounts in the Daemon.
-     * This preserves the original contract: proxy-enabled accounts are kept active
-     * regardless of the requested state, as they rely on the proxy for connectivity.
-     * Use deactivateProxyAccountsForBackground()/restoreProxyAccountsAfterBackground()
-     * for battery-saving background optimization.
+     * Apply a connectivity change without undoing background deactivation.
+     * Proxy accounts otherwise stay active even when the network is unavailable.
      */
     fun setAccountsActive(active: Boolean) {
         mExecutor.execute { setAccountsActiveOnExecutor(active) }
@@ -699,8 +696,10 @@ class AccountService(
             for (a in mAccountList)
                 if (!a.isDhtProxyEnabled) explicitlyDeactivatedAccounts.add(a.accountId)
         }
-        for (a in mAccountList) {
-            JamiService.setAccountActive(a.accountId, active || a.isDhtProxyEnabled)
+        for (account in mAccountList) {
+            val usesProxy = account.isDhtProxyEnabled
+            if (!usesProxy || account.accountId !in backgroundDeactivatedAccounts)
+                JamiService.setAccountActive(account.accountId, active || usesProxy)
         }
     }
 

@@ -449,14 +449,49 @@ class AccountServiceTest {
         assertEquals(mapOf("device" to updated), account.devices)
     }
 
+    private fun setCachedAccounts(vararg accounts: Account) {
+        AccountService::class.java.getDeclaredField("mAccountList").apply {
+            isAccessible = true
+            set(service, accounts.toList())
+        }
+    }
+
+    @Test
+    fun networkChangesLeaveBackgroundProxyAsleepUntilRestore() {
+        val proxy = Account(
+            "proxy", mapOf(ConfigKey.PROXY_ENABLED.key to "true", ConfigKey.ACCOUNT_ENABLE.key to "true"),
+            emptyList(), mapOf(
+                ConfigKey.ACCOUNT_ACTIVE.key to "true",
+                ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED"
+            )
+        )
+        val direct = listAccount("direct")
+        setCachedAccounts(proxy, direct)
+
+        mockStatic(JamiService::class.java).use { daemon ->
+            service.deactivateProxyAccountsForBackground()
+            daemon.verify { JamiService.setAccountActive("proxy", false, true) }
+            service.setAccountsActive(false)
+            service.setAccountsActive(true)
+            daemon.verify { JamiService.setAccountActive("direct", false) }
+            daemon.verify { JamiService.setAccountActive("direct", true) }
+            daemon.verifyNoMoreInteractions()
+
+            service.restoreProxyAccountsAfterBackground()
+            service.restoreProxyAccountsAfterBackground()
+            daemon.verify { JamiService.setAccountActive("proxy", true) }
+
+            daemon.clearInvocations()
+            service.setAccountsActive(false)
+            daemon.verify { JamiService.setAccountActive("proxy", true) }
+        }
+    }
+
     @Test
     fun bootstrapActivationCannotFallBehindAlreadyQueuedPushWork() {
         val account = Account("account", emptyMap(), emptyList(),
             mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED"))
-        AccountService::class.java.getDeclaredField("mAccountList").apply {
-            isAccessible = true
-            set(service, listOf(account))
-        }
+        setCachedAccounts(account)
         val queue = ArrayDeque<Runnable>()
         doAnswer { queue.addLast(it.getArgument(0)); null }
             .`when`(executor).execute(any(Runnable::class.java))
