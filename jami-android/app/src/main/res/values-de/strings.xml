@@ -51,7 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Einladungen erhalten</string>
+  <string name="joinable_feeds">Beitretbare Feeds</string>
   <string name="join_feed">Beitreten</string>
+  <string name="joinable_feed_message">Sie wurden eingeladen, dem Feed %1$s beizutreten.</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d Unterhaltung</item>
     <item quantity="other">%d Unterhaltungen</item>
@@ -144,9 +146,55 @@
   <string name="qr_code">QR-Code</string>
   <string name="qr_code_not_contact">Kein QR-Code eines Jami-Kontakts</string>
   <string name="conversation_filter_all">Alle</string>
+  <string name="contact_lists">Kontaktlisten</string>
+  <string name="contact_lists_none">Keine Kontaktlisten</string>
+  <string name="contact_lists_description">Organisieren Sie Ihre Kontakte in Listen, z. B. Freunde oder Familie. Kontaktlisten sind privat und werden geräteübergreifend mit Ihrem Konto synchronisiert.</string>
+  <string name="contact_lists_summary">Kontaktlisten: %1$s</string>
+  <string name="contact_lists_more">+%1$d</string>
+  <string name="contact_lists_new">Neuer Listenname</string>
+  <string name="contact_lists_add">Neue Kontaktliste</string>
   <string name="contact_lists_save">Speichern</string>
+  <string name="contact_lists_invalid">Listennamen sind zu lang oder enthalten ungültige Zeichen.</string>
+  <string name="contact_lists_save_error">Kontaktlisten konnten nicht gespeichert werden. Bitte versuchen Sie es erneut.</string>
+  <string name="contact_lists_assign">Kontakte zu %1$s hinzufügen</string>
+  <string name="contact_lists_apply">Zur Liste hinzufügen</string>
+  <string name="contact_lists_name_required">Einen Listennamen eingeben.</string>
+  <string name="contact_lists_share_title">Mit einer Kontaktliste teilen</string>
+  <string name="contact_lists_share_chip">Mit %1$s teilen</string>
+  <string name="contact_lists_share_action">An alle senden</string>
+  <string name="contact_lists_share_empty">Diese Liste enthält keine verfügbaren Empfänger.</string>
+  <string name="contact_lists_sharing">Wird mit den Kontakten in der Liste geteilt…</string>
+  <string name="contact_lists_share_failure">Teilen konnte nicht abgeschlossen werden. Einige Elemente wurden möglicherweise bereits gesendet. Überprüfen Sie die Unterhaltungen, bevor Sie es erneut versuchen.</string>
+  <plurals name="contact_lists_share_partial">
+    <item quantity="one">Mit %1$d Kontakt geteilt; %2$d konnte nicht alles empfangen. Einige Elemente wurden möglicherweise bereits an diesen Kontakt gesendet. Überprüfen Sie die Unterhaltungen, bevor Sie es erneut versuchen.</item>
+    <item quantity="other">Mit %1$d Kontakten geteilt; %2$d konnten nicht alles empfangen. Einige Elemente wurden möglicherweise bereits an sie gesendet. Überprüfen Sie die Unterhaltungen, bevor Sie es erneut versuchen.</item>
+  </plurals>
+  <plurals name="contact_lists_share_confirm">
+    <item quantity="one">Den geteilten Inhalt einzeln an %1$d Kontakt in „%2$s“ senden? Es wird keine Gruppe erstellt.</item>
+    <item quantity="other">Den geteilten Inhalt einzeln an %1$d Kontakte in „%2$s“ senden? Es wird keine Gruppe erstellt.</item>
+  </plurals>
+  <plurals name="contact_lists_share_success">
+    <item quantity="one">Mit %d Kontakt geteilt</item>
+    <item quantity="other">Mit %d Kontakten geteilt</item>
+  </plurals>
   <string name="conversation_filter_groups">Gruppen</string>
+  <string name="conversation_filter_feeds">Feeds</string>
   <string name="new_group">Neue Gruppe</string>
+  <string name="new_feed">Neuer Feed</string>
+  <string name="feed_creation_hint">Ein eigener Bereich zum Teilen von Ankündigungen und Neuigkeiten.</string>
+  <string name="feed_conversation_name">Feed: %1$s</string>
+  <string name="feed_created">Feed erstellt</string>
+  <string name="feed_created_at">Feed erstellt, %1$s</string>
+  <string name="feed_name">Name des Feeds</string>
+  <string name="create_feed">Feed erstellen</string>
+  <string name="feed_details">Details des Feeds</string>
+  <string name="conversation_type_feed">Feed</string>
+  <string name="leave_feed">Feed verlassen</string>
+  <string name="leave_feed_title">Diesen Feed verlassen?</string>
+  <string name="leave_feed_message">Dadurch wird der Feed aus Ihrer Unterhaltungsliste entfernt.</string>
+  <string name="feed_edit_title">Titel des Feeds bearbeiten</string>
+  <string name="feed_edit_description">Beschreibung des Feeds bearbeiten</string>
+  <string name="feed_not_admin">Nur Administratoren können die Informationen dieses Feeds bearbeiten</string>
   <string name="ab_action_flipcamera">Kamera wechseln</string>
   <string name="ab_action_hidepreview">Vorschau ausblenden</string>
   <string name="remote_recording">Aufnahme läuft bei %s</string>

@@ -48,6 +48,7 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Meghívások megérkeztek</string>
+  <string name="join_feed">Csatlakozás</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d beszélgetés</item>
     <item quantity="other">%dbeszélgetés</item>
@@ -135,6 +136,7 @@
   <string name="scan_qr">QR-kód beolvasása</string>
   <string name="qr_code">QR-kód</string>
   <string name="qr_code_not_contact">Nem Jami kapcsolati QR-kód</string>
+  <string name="contact_lists_save">Mentés</string>
   <string name="new_group">Új csoport</string>
   <string name="ab_action_flipcamera">Fényképezőgép tükrözése</string>
   <string name="ab_action_hidepreview">Előnézet elrejtése</string>

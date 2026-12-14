@@ -36,6 +36,7 @@
   <!--Dialing Fragment-->
   <!--History Fragment-->
   <!--Home Fragment-->
+  <string name="join_feed">Gabung</string>
   <plurals name="home_conferences_title">
     <item quantity="other">%dPerkapakan</item>
   </plurals>
@@ -106,6 +107,7 @@
   <string name="share_via">Bagikan melalui</string>
   <string name="scan_qr">Pindai QR Code</string>
   <string name="qr_code">Kode QR</string>
+  <string name="contact_lists_save">Simpan</string>
   <string name="ab_action_flipcamera">Tukar kamera</string>
   <string name="ab_action_hidepreview">Sembunyikan pratinjau</string>
   <string name="remote_recording">%smerekam...</string>

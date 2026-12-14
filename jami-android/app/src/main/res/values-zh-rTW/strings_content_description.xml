@@ -12,7 +12,7 @@
   <string name="control_pause">暫停</string>
   <string name="searchbar_navigation_account">選擇帳號</string>
   <string name="add_conversation_member">新增交談成員</string>
-  <string name="qrcode_to_scan">二維條碼進行掃描</string>
+  <string name="qrcode_to_scan">QR碼進行掃瞄</string>
   <string name="collab_format_bold">粗體</string>
   <string name="collab_format_italic">斜體</string>
   <string name="collab_format_underline">底線</string>

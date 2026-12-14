@@ -51,7 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Sulle on kutseid</string>
+  <string name="joinable_feeds">Uudisvood, millega saad liituda</string>
   <string name="join_feed">Liitu</string>
+  <string name="joinable_feed_message">Said kutse liitumiseks „%1$s“ uudisvooga.</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d vestlus</item>
     <item quantity="other">%d vestlust</item>
@@ -144,9 +146,55 @@
   <string name="qr_code">QR-kood</string>
   <string name="qr_code_not_contact">See pole Jami kontakti QR-kood</string>
   <string name="conversation_filter_all">Kõik</string>
+  <string name="contact_lists">Kontaktiloendid</string>
+  <string name="contact_lists_none">Kontaktiloendeid pole</string>
+  <string name="contact_lists_description">Loendid võimaldavad hallata kontakte, näiteks sõprade ja perena. Kontaktiloendid on privaatsed ja sünkroniseeruvad sinu kasutajakonto kõikidesse seadmetesse.</string>
+  <string name="contact_lists_summary">Kontaktiloendid: %1$s</string>
+  <string name="contact_lists_more">+%1$d</string>
+  <string name="contact_lists_new">Uue loendi nimi</string>
+  <string name="contact_lists_add">Uus kontaktiloend</string>
   <string name="contact_lists_save">Salvesta</string>
+  <string name="contact_lists_invalid">Loendite nimed on kas liiga pikad või neis leidub keelatud tähemärke.</string>
+  <string name="contact_lists_save_error">Kontaktiloendite salvestamine ei õnnestunud. Palun proovi uuesti.</string>
+  <string name="contact_lists_assign">Lisa kontakte „%1$s“ loendisse</string>
+  <string name="contact_lists_apply">Lisa loendisse</string>
+  <string name="contact_lists_name_required">Sisesta loendi nimi.</string>
+  <string name="contact_lists_share_title">Jaga kontaktiloendiga</string>
+  <string name="contact_lists_share_chip">Jaga „%1$s“ sildi alusel</string>
+  <string name="contact_lists_share_action">Saada kõigile</string>
+  <string name="contact_lists_share_empty">Selles loendis ei leidu ühtegi adressaati.</string>
+  <string name="contact_lists_sharing">Jagan loendis leiduvate kontaktidega…</string>
+  <string name="contact_lists_share_failure">Jagamise lõpuleviimine ei õnnestunud. Osa sisust võib juba olla edastatud. Enne uuesti proovimist vaata vestlused üle.</string>
+  <plurals name="contact_lists_share_partial">
+    <item quantity="one">Jagatud %1$d kontaktiga, neist %2$d ei saanud kogu teavet. Osa sisust võib juba olla neile edastatud. Enne uuesti proovimist vaata vestlused üle.</item>
+    <item quantity="other">Jagatud %1$d kontaktiga, neist %2$d ei saanud kogu teavet. Osa sisust võib juba olla neile edastatud. Enne uuesti proovimist vaata vestlused üle.</item>
+  </plurals>
+  <plurals name="contact_lists_share_confirm">
+    <item quantity="one">Kas edastad jagatava sisu eraldi %1$d-le kontaktile, kes leiduvad märgitud „%2$s“ loendis? Selleks ei looda eraldi gruppi.</item>
+    <item quantity="other">Kas edastad jagatava sisu eraldi %1$d-le kontaktile, kes leiduvad märgitud „%2$s“ loendis? Selleks ei looda eraldi gruppi.</item>
+  </plurals>
+  <plurals name="contact_lists_share_success">
+    <item quantity="one">Jagatud %d kontaktiga</item>
+    <item quantity="other">Jagatud %d kontaktiga</item>
+  </plurals>
   <string name="conversation_filter_groups">Grupid</string>
+  <string name="conversation_filter_feeds">Uudisvood</string>
   <string name="new_group">Uus grupp</string>
+  <string name="new_feed">Uus uudisvoog</string>
+  <string name="feed_creation_hint">Konkreetne suhtlusvorm teavituste, teadaannete ja uudiste jagamiseks.</string>
+  <string name="feed_conversation_name">Uudisvoog: %1$s</string>
+  <string name="feed_created">Uudisvoog on loodud</string>
+  <string name="feed_created_at">Uusisvoog on loodud, %1$s</string>
+  <string name="feed_name">Uudisvoo nimi</string>
+  <string name="create_feed">Loo uudisvoog</string>
+  <string name="feed_details">Uudisvoo üksikasjad</string>
+  <string name="conversation_type_feed">Uudisvoog</string>
+  <string name="leave_feed">Lahku uudisvoost</string>
+  <string name="leave_feed_title">Kas lahkud sellest uudisvoost?</string>
+  <string name="leave_feed_message">Sellega eemaldad uudisvoo ka vestluste loendist.</string>
+  <string name="feed_edit_title">Muuda uudisvoo nime</string>
+  <string name="feed_edit_description">Muuda uudisvoo kirjeldust</string>
+  <string name="feed_not_admin">Ainult peakasutajad saavad selle uudisvoo andmeid muuta</string>
   <string name="ab_action_flipcamera">Pööra kaamerat</string>
   <string name="ab_action_hidepreview">Peida eelvaade</string>
   <string name="remote_recording">%s on salvestamas...</string>

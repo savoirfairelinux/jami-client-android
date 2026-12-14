@@ -33,7 +33,9 @@
   <!--Dialing Fragment-->
   <!--History Fragment-->
   <!--Home Fragment-->
+  <string name="joinable_feeds">Alimentación unificada</string>
   <string name="join_feed">Unirse</string>
+  <string name="joinable_feed_message">Te han invitado a unirte a la transmisión%1$s.</string>
   <!--ContactList Fragment-->
   <string name="searchbar_hint">Buscar o agregar</string>
   <!--FileExplorerDFragement-->
@@ -107,9 +109,43 @@
   <string name="scan_qr">Escanear código QR</string>
   <string name="qr_code">Código QR</string>
   <string name="conversation_filter_all">Todo</string>
+  <string name="contact_lists">Listas de contactos</string>
+  <string name="contact_lists_none">Sin listas de contactos</string>
+  <string name="contact_lists_description">Organiza tus contactos en listas, como amigos o familiares. Las listas de contactos son privadas y se sincronizan en todos los dispositivos de tu cuenta.</string>
+  <string name="contact_lists_summary">Listas de contactos: %1$s</string>
+  <string name="contact_lists_more">+%1$d</string>
+  <string name="contact_lists_new">Nuevo nombre de la lista</string>
+  <string name="contact_lists_add">Nueva lista de contactos</string>
   <string name="contact_lists_save">Guardar</string>
+  <string name="contact_lists_invalid">Los nombres de las listas son demasiado largos o contienen caracteres no válidos.</string>
+  <string name="contact_lists_save_error">No se pudieron guardar las listas de contactos. Por favor, inténtelo de nuevo.</string>
+  <string name="contact_lists_assign">Añadir contactos a %1$s</string>
+  <string name="contact_lists_apply">Añadir a la lista</string>
+  <string name="contact_lists_name_required">Ingrese un nombre de la lista.</string>
+  <string name="contact_lists_share_title">Compartir con una lista de contactos</string>
+  <string name="contact_lists_share_chip">Compartir con %1$s</string>
+  <string name="contact_lists_share_action">Enviar a todos</string>
+  <string name="contact_lists_share_empty">Esta lista no tiene destinatarios disponibles.</string>
+  <string name="contact_lists_sharing">Compartir con contactos en la lista..</string>
+  <string name="contact_lists_share_failure">No se pudo completar el intercambio. Es posible que algunos puntos ya se hayan enviado. Revisa las conversaciones antes de volver a intentarlo.</string>
   <string name="conversation_filter_groups">Grupos</string>
+  <string name="conversation_filter_feeds">Feeds</string>
   <string name="new_group">Nuevo grupo</string>
+  <string name="new_feed">Nueva alimentación</string>
+  <string name="feed_creation_hint">Un espacio dedicado para compartir anuncios y actualizaciones.</string>
+  <string name="feed_conversation_name">Alimentación: %1$s</string>
+  <string name="feed_created">Alimentación creada</string>
+  <string name="feed_created_at"> Alimentación creada, %1$s</string>
+  <string name="feed_name">Nombre alimentación</string>
+  <string name="create_feed">Crear alimentación</string>
+  <string name="feed_details">Detalles alimentación</string>
+  <string name="conversation_type_feed">Alimentación</string>
+  <string name="leave_feed">Dejar alimentación</string>
+  <string name="leave_feed_title">¿Dejar esta alimentación?</string>
+  <string name="leave_feed_message">Esto eliminará la alimentación de tu lista de conversaciones.</string>
+  <string name="feed_edit_title">Editar título de alimentación</string>
+  <string name="feed_edit_description">Editar descripción de Alimentación</string>
+  <string name="feed_not_admin">Solo los administradores pueden editar la información de este Feed</string>
   <string name="ab_action_flipcamera">Cambiar de cámara</string>
   <string name="ab_action_hidepreview">Ocultar vista previa</string>
   <string name="remote_recording">%s grabando...</string>

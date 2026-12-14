@@ -111,6 +111,7 @@
   <string name="share_via">共有...</string>
   <string name="scan_qr">QR コードをスキャン</string>
   <string name="qr_code">QRコード</string>
+  <string name="contact_lists_save">保存</string>
   <string name="new_group">新しいグループ</string>
   <string name="ab_action_flipcamera">カメラを押す</string>
   <string name="ab_action_hidepreview">プレビューを隠す</string>
