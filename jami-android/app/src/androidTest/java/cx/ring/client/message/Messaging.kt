@@ -190,18 +190,12 @@ class Messaging {
         // Trick to click on the reply button which is a popup window.
         onView(withId(R.id.conv_action_reply)).inRoot(not(isFocusable())).perform(click())
 
-        // Type text message.
+        // Tap send before dismissing the keyboard moves the composer.
         onView(withId(R.id.msg_input_txt))
-            .perform(waitUntil(isDisplayed()), replaceText(TEST_MESSAGE_2), closeSoftKeyboard())
+            .perform(waitUntil(isDisplayed()), replaceText(TEST_MESSAGE_2))
+        onView(withId(R.id.msg_send)).perform(waitUntil(isDisplayed()), click(), closeSoftKeyboard())
 
-        // Click send button.
-        onView(withId(R.id.msg_send)).check(matches(isDisplayed())).perform(click())
-
-        // Check if the message is displayed (with reply).
-        onView(allOf(withText(equalToIgnoringCase(TEST_MESSAGE_2)), withId(R.id.bubble_message_text)))
-            .perform(waitUntil(isDisplayed()))
-        onView(allOf(withId(R.id.reply_text), isDisplayed()))
-            .check(matches(withText(equalToIgnoringCase(TEST_MESSAGE_1))))
+        checkReplyDisplayed()
     }
 
     @Test
@@ -218,10 +212,12 @@ class Messaging {
             )
         )
 
-        // Check if the replied message is displayed.
-        // Check if the message is displayed (with reply).
-        onView(allOf(withText(equalToIgnoringCase(TEST_MESSAGE_2)), withId(R.id.bubble_message_text)))
-            .perform(waitUntil(isDisplayed()))
+        checkReplyDisplayed()
+    }
+
+    private fun checkReplyDisplayed() {
+        val reply = allOf(withId(R.id.bubble_message_text), withText(equalToIgnoringCase(TEST_MESSAGE_2)), isDisplayed())
+        onView(isRoot()).perform(waitUntil(hasDescendant(reply)))
         onView(allOf(withId(R.id.reply_text), isDisplayed()))
             .check(matches(withText(equalToIgnoringCase(TEST_MESSAGE_1))))
     }
@@ -475,12 +471,9 @@ class Messaging {
         )
 
         // Click on the symbol button.
-        onView(withId(R.id.emoji_send)).perform(click())
+        onView(withId(R.id.emoji_send)).perform(waitUntil(isDisplayed()), click())
 
-        // Check if the symbol is displayed.
-        onView(isRoot()).perform(
-            waitUntil(hasDescendant(allOf(withText(R.string.default_emoji_5), isDisplayed())))
-        )
+        checkSymbolDisplayed()
     }
 
     @Test
@@ -497,10 +490,12 @@ class Messaging {
             )
         )
 
-        // Check if the symbol is displayed.
-        onView(isRoot()).perform(
-            waitUntil(hasDescendant(allOf(withText(R.string.default_emoji_5), isDisplayed())))
-        )
+        checkSymbolDisplayed()
+    }
+
+    private fun checkSymbolDisplayed() {
+        val symbol = allOf(withId(R.id.bubble_message_text), withText(R.string.default_emoji_5), isDisplayed())
+        onView(isRoot()).perform(waitUntil(hasDescendant(symbol)))
     }
 
     @Test
