@@ -141,9 +141,10 @@ links are not followed. Push tokens, Android Keystore-bound biometric preference
 logs, and other application-local state outside the account directories are not copied.
 
 The daemon must be stopped throughout export, restore, and replay. Backup-agent
-activation and native startup share a lock, and a queued startup from before backup
-is invalidated. If Android binds the agent into a process with a running daemon,
-the transfer fails rather than copying live data or stopping an active session.
+activation and native startup share a lock, and backup invalidates queued starts.
+Service and push requests made during backup are dropped, while activity startup
+can resume afterward. If Android binds the agent into a process with a running
+daemon, the transfer fails rather than copying live data or stopping an active session.
 The manifest opts out of restricted backup mode on Android 16 and later. On
 older devices that ignore the manifest backup opt-out for device transfers, the
 data-extraction rules exclude all app data. Legacy full-backup rules are disabled.
