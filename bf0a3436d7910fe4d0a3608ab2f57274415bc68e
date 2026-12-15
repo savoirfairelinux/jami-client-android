@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4e3604_e4559dc6",
+        "filename": "jami-android/app/src/main/java/cx/ring/adapters/ConversationMessageMotion.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-15T21:43:36Z",
+      "side": 1,
+      "message": "[warning] Line 88: 🟡 A message or batch taller than half the viewport is clamped, so the previous last row jumps upward before the animation starts instead of remaining at its captured edge; if it is taller still, the anchor is recycled and the whole stack falls back to a fade. Retain enough history and derive the motion from the full displacement, including for tall messages and batches.",
+      "revId": "bf0a3436d7910fe4d0a3608ab2f57274415bc68e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10f1fb1_f1dafbcb",
+        "filename": "jami-android/app/src/main/java/cx/ring/adapters/ConversationMessageMotion.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-15T21:43:36Z",
+      "side": 1,
+      "message": "[warning] Line 93: 🟡 When the reply/multiline composer collapses by more than the new row\u0027s height, `shift` is negative: old rows start at that negative offset but the entering row starts at a positive offset. This opens a visible gap between them instead of moving the stack together. Preserve a shared anchored offset for this case too, and cover a short reply sent from an expanded composer.",
+      "revId": "bf0a3436d7910fe4d0a3608ab2f57274415bc68e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
