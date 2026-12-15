@@ -170,12 +170,17 @@ abstract class JamiApplication : Application() {
     }
 
     fun bootstrapDaemon(deferUntilAfterBackup: Boolean = true): Boolean {
+        val backupGeneration = JamiBackupAgent.generation
         if (Looper.myLooper() != mainLooper) {
-            val startup = FutureTask { bootstrapDaemon(deferUntilAfterBackup) }
+            if (!deferUntilAfterBackup && JamiBackupAgent.isActive) return false
+            val startup = FutureTask {
+                // A whole backup can run while the request waits on the main looper.
+                (deferUntilAfterBackup || JamiBackupAgent.canStartRuntime(backupGeneration)) &&
+                    bootstrapDaemon(deferUntilAfterBackup)
+            }
             Handler(mainLooper).post(startup)
             return startup.get()
         }
-        val backupGeneration = JamiBackupAgent.generation
         val ready = prepareRuntime()
         if (ready || deferUntilAfterBackup) runtimeRequested = true
         if (!ready) return false

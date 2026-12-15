@@ -38,6 +38,8 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter
 import java.io.ByteArrayInputStream
 import java.io.EOFException
 import java.io.File
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
 import org.xmlpull.v1.XmlPullParser
 
 @RunWith(RobolectricTestRunner::class)
@@ -422,6 +424,21 @@ class PortableSettingsBackupTest {
             assertFalse(RuntimeServiceGuard.canInitialize(application))
             assertFalse(application.isRuntimeReady)
         } finally {
+            agent.onDestroy()
+        }
+        assertFalse(application.isRuntimeReady)
+    }
+
+    @Test
+    fun workerServiceStartDuringBackupIsRejectedWithoutWaitingForMainThread() {
+        val application = application()
+        val agent = agent(application)
+        agent.onCreate()
+        try {
+            val start = CompletableFuture.supplyAsync { RuntimeServiceGuard.canInitialize(application) }
+            assertFalse(start.get(5, TimeUnit.SECONDS))
+        } finally {
+            shadowOf(application.mainLooper).idle()
             agent.onDestroy()
         }
         assertFalse(application.isRuntimeReady)
