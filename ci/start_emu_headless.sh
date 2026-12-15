@@ -43,16 +43,14 @@ function launch_emulator () {
     if [[ "$OSTYPE" == *linux* ]]; then
         echo "${OSTYPE}: emulator ${options} -gpu off"
         nohup emulator $options -gpu off &
-    fi
-    if [[ "$OSTYPE" == *darwin* ]] || [[ "$OSTYPE" == *macos* ]]; then
+    elif [[ "$OSTYPE" == *darwin* ]] || [[ "$OSTYPE" == *macos* ]]; then
         echo "${OSTYPE}: emulator ${options} -gpu swiftshader_indirect"
         nohup emulator $options -gpu swiftshader_indirect &
-    fi
-
-    if [ $? -ne 0 ]; then
-        echo "Error launching emulator"
+    else
+        echo "Unsupported emulator host: $OSTYPE" >&2
         return 1
     fi
+    emulator_pid=$!
 }
 
 
@@ -65,6 +63,11 @@ function check_emulator_status () {
     timeout=${EMULATOR_TIMEOUT:-300}
 
     while true; do
+        if ! kill -0 "$emulator_pid" 2>/dev/null; then
+            wait "$emulator_pid"
+            echo "Emulator exited before boot completed (status $?)" >&2
+            return 1
+        fi
         result=$(adb shell getprop sys.boot_completed 2>&1)
 
         if [ "$result" == "1" ]; then
@@ -83,7 +86,7 @@ function check_emulator_status () {
         elapsed_time=$((current_time - start_time))
         if [ $elapsed_time -gt $timeout ]; then
             printf "${RED}==> Timeout after ${timeout} seconds elapsed 🕛.. ${NC}\n"
-            break
+            return 1
         fi
         sleep 4
     done
@@ -100,7 +103,7 @@ function hidden_policy() {
     adb shell "settings put global hidden_api_policy_pre_p_apps 1;settings put global hidden_api_policy_p_apps 1;settings put global hidden_api_policy 1"
 };
 
-launch_emulator
-check_emulator_status
+launch_emulator || exit 1
+check_emulator_status || exit 1
 disable_animation
 hidden_policy
