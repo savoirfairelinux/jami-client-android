@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123a79d3_28c1eb01",
+        "filename": "jami-android/app/src/main/java/cx/ring/utils/ContentUri.kt",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-15T16:50:48Z",
+      "side": 1,
+      "message": "[warning] Line 270: 🟡 `EXTRA_TEXT` is only appended when `mediaList` is empty, so a share containing both a file/URI and a separate `EXTRA_TEXT` silently loses the text. This contradicts the mixed-share behavior this change intends to preserve. Collect the extra text independently (while avoiding duplicates when it merely mirrors text already present in `ClipData`).",
+      "revId": "861890d51ec3932c9d9cb910f70a2e64cd5aca95",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
