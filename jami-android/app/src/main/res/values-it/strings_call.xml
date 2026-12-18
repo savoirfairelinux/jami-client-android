@@ -23,7 +23,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="screen_sharing_error">Si è verificato un errore durante l\'avvio della condivisione dello schermo.</string>
 
     <!-- SipCalls -->
-    <string name="call_human_state_searching">Ricerca in corso...</string>
+    <string name="call_human_state_searching">Ricerca in corso</string>
     <string name="call_human_state_incoming">In arrivo</string>
     <string name="call_human_state_connecting">Connessione in corso</string>
     <string name="call_human_state_ringing">Squilla</string>

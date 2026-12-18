@@ -23,10 +23,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="screen_sharing_error">Une erreur s\'est produite en démarrant le partage de l\'écran.</string>
 
     <!-- SipCalls -->
-    <string name="call_human_state_searching">Recherche en cours</string>
+    <string name="call_human_state_searching">Recherche</string>
     <string name="call_human_state_incoming">Appel entrant</string>
     <string name="call_human_state_connecting">En cours de connexion</string>
-    <string name="call_human_state_ringing">Sonnerie en cours</string>
+    <string name="call_human_state_ringing">Appel en cours</string>
     <string name="call_human_state_current">Appel en cours</string>
     <string name="call_human_state_hungup">Terminé</string>
     <string name="call_human_state_busy">Occupé</string>
