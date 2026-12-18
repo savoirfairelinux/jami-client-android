@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">Mipangilio ya juu</string>
   <string name="ic_blacklist_menu">Mawasiliano yaliyopigwa</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">Ongeza akaunti</string>
   <string name="add_sip_account_title">Ongeza akaunti ya SIP</string>
   <string name="ring_account_default_name">Akaunti ya Jami %1$s</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Jina la mwenyeji</string>
   <string name="prompt_username">Jina la mtumiaji</string>
   <string name="prompt_password">Nambari</string>
-  <string name="action_create">Unda akaunti</string>
-  <string name="action_create_short">Kujenga</string>
   <string name="action_register">Kujiandikisha</string>
   <string name="action_settings">Mipangilio</string>
   <string name="error_field_required">Sehemu hii inahitajika</string>
@@ -153,7 +150,6 @@
   <string name="account_link_device">Unganisha kutoka kifaa kingine</string>
   <string name="account_link_button">Kuunganisha kutoka mtandao</string>
   <string name="account_link_archive_button">Kuunganisha kutoka salama</string>
-  <string name="account_new_button">Unda akaunti ya Jami</string>
   <string name="account_link_export_button">Unganisha kifaa kipya</string>
   <string name="account_link_show_button">Onyesha %d zaidi kifaa kilichounganishwa</string>
   <string name="account_link_hide_button">Funga kifaa kilichounganishwa</string>
@@ -182,9 +178,6 @@
   <string name="account_status_offline">Nje ya mtandao</string>
   <string name="account_status_error">Kosa</string>
   <!--Create account-->
-  <string name="account_creation_home">Karibu Jami</string>
-  <string name="account_creation_profile">Unda wasifu wako</string>
-  <string name="account_creation_ring">Unda akaunti yako ya Jami</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">Ingiza password ili kuthibitisha</string>

@@ -284,19 +284,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Dodaj %1$s?</string>
   <string name="prompt_new_password">Nova lozinka</string>
-  <string name="prompt_new_password_optional">Nova lozinka (opciono)</string>
   <string name="prompt_new_password_repeat">Potvrdi novu lozinku</string>
-  <string name="account_create_title">Napravite Jami nalog</string>
   <string name="prompt_new_username">Unesi novo korisničko ime</string>
-  <string name="prompt_hint_username">Korisničko ime</string>
   <string name="help_password_choose">Izaberite jaku lozinku koju ćete zapamtiti da biste zaštitili svoj Jami nalog.</string>
   <string name="help_password_enter">Unesite svoju glavnu lozinku za Jami nalog.</string>
   <string name="help_server_enter">Unesite URL servera za upravljanje.</string>
   <string name="pin_copied">Kod za potvrdu identiteta kopiran u privremenu memoriju.</string>
   <string name="copied_clipboard">Kopirano u privremenu memoriju.</string>
   <string name="wizard_next">Napred</string>
-  <string name="wizard_back">Nazad</string>
-  <string name="wizard_skip">Preskoči</string>
   <string name="hist_contact_invited">Kontakt je pozvan</string>
   <string name="hist_contact_added">Kontakt je dodat</string>
   <string name="hist_contact_left">Kontakt je napustio</string>
@@ -305,7 +300,6 @@
   <string name="hist_invitation_received">Pozivnica je primljena</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Ime profila</string>
   <string name="profile_message_warning">Profil se jedino deli sa kontaktima</string>
   <string name="custom_profile_message_warning">Prilagođeni profil je vidljiv samo nalogu na ovom uređaju</string>
   <string name="open_the_gallery">Otvori galeriju</string>
@@ -316,7 +310,6 @@
   <string name="no_registered_name">Nema registrovanog imena</string>
   <string name="identity">Identitet</string>
   <string name="identifier">Identifikator</string>
-  <string name="account">Nalog</string>
   <string name="link_new_device">Poveži novi uređaj</string>
   <string name="devices_header">Uređaji</string>
   <string name="devices">Povezani uređaji</string>
@@ -351,8 +344,6 @@
   <string name="start_conversation">Započnite razgovor</string>
   <string name="search_results">Rezultati pretrage</string>
   <string name="tv_contact_row_header">Kontakti</string>
-  <string name="gallery_error_title">Nije pronađena aplikacija za galeriju</string>
-  <string name="gallery_error_message">Nije pronađena aplikacija koja će otvoriti galeriju</string>
   <string name="generic_error">Došlo je do nepoznate greške.</string>
   <!--File Transfer-->
   <string name="invalid_file">Nevažeća datoteka.</string>
@@ -393,7 +384,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Razgovori</string>
   <string name="navigation_item_contact_request">Pozivnice</string>
-  <string name="navigation_item_account">Nalog</string>
   <string name="search_results_public_directory">Javni imenik</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Da li želiš da pošalješ audio poruku?</string>
@@ -420,18 +410,9 @@
   <string name="error_sharing_file">Došlo je do greške prilikom deljenja datoteke.</string>
   <string name="error_opening_file">Došlo je do greške prilikom otvaranja datoteke.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Preporučeno</string>
   <string name="wizard_status_optional">Opciono</string>
   <string name="wizard_status_required">Obavezno</string>
-  <string name="wizard_username_info">Izaberi korisničko ime za svoj nalog</string>
-  <string name="wizard_username_button">Izaberi korisničko ime</string>
-  <string name="wizard_username_skip">Preskoči izbor korisničkog imena</string>
   <string name="wizard_password_info">Lozinka za nalog</string>
-  <string name="wizard_password_placeholder">Izaberi lozinku za šifrovanje ključa naloga na ovom uređaju</string>
-  <string name="wizard_password_button">Izaberi lozinku</string>
-  <string name="wizard_password_skip">Napravi nalog</string>
-  <string name="wizard_password_switch">Šifrujte nalog sa lozinkom</string>
-  <string name="wizard_password_warning">Imaj na umu da se lozinka ne može povratiti</string>
   <string name="wizard_profile_info">Profil se jedino deli sa kontaktima</string>
   <string name="wizard_profile_button">Sačuvaj profil</string>
   <string name="wizard_profile_skip">Preskoči i uradi ovo kasnije</string>
@@ -557,10 +538,6 @@
   <string name="link_device_error_bad_password">Proverite akreditive i pokušajte ponovo.</string>
   <string name="test_push">Testiraj Push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Napravi korisničko ime</string>
-  <string name="step_title_set_password">Postavi lozinku</string>
-  <string name="step_title_create_profile">Napravi profil</string>
-  <string name="step_format">Korak %1$d od %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Deljene usluge</string>
   <string name="peer_services_refresh">Osveži usluge</string>

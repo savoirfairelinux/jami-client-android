@@ -228,24 +228,18 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">¿Agregar %1$s?</string>
   <string name="prompt_new_password">Nueva contraseña</string>
-  <string name="prompt_new_password_optional">Nueva contraseña (opcional)</string>
   <string name="prompt_new_password_repeat">Confirmar la contraseña nueva</string>
-  <string name="account_create_title">Crear cuenta Jami</string>
   <string name="prompt_new_username">Introducir un nuevu nome d\' usuariu</string>
-  <string name="prompt_hint_username">Nombre d\'usuariu</string>
   <string name="help_password_choose">Escueye una contraseña fuerte que recordar pa protexer la so cuenta Jami.</string>
   <string name="help_password_enter">Entra la contraseña principal de la cuenta Jami.</string>
   <string name="help_server_enter">Introduza la URL del servidor de xestión.</string>
   <string name="wizard_next">El siguiente</string>
-  <string name="wizard_back">El so fíu, el so fíu,</string>
-  <string name="wizard_skip">Saltar</string>
   <string name="hist_contact_invited">Contactu convidáu</string>
   <string name="hist_contact_added">Añedióse\'l contacto</string>
   <string name="hist_contact_left">La so direición orixinal ye:</string>
   <string name="hist_invitation_received">La invitación recibida</string>
   <!--Account summary-->
   <string name="profile">Perfil</string>
-  <string name="profile_name">Nome de perfil</string>
   <string name="profile_message_warning">El perfil ye compartidu solamente con contactos</string>
   <string name="open_the_gallery">Abri la galería.</string>
   <string name="take_a_photo">Ye una fotografía.</string>
@@ -255,7 +249,6 @@
   <string name="no_registered_name">Nun hai nome rexistráu</string>
   <string name="identity">Identidá</string>
   <string name="identifier">Identificador</string>
-  <string name="account">Cuenta</string>
   <string name="link_new_device">Enlazar un nuevu dispositivu</string>
   <string name="devices_header">Dispositivos</string>
   <string name="devices">Dispositivos enllazaos</string>
@@ -290,8 +283,6 @@
   <string name="start_conversation">Comienza la conversación</string>
   <string name="search_results">Resultáu de la búsqueda.</string>
   <string name="tv_contact_row_header">Contactos</string>
-  <string name="gallery_error_title">Nun se atopó l\' aplicación Galería</string>
-  <string name="gallery_error_message">Nun se atopó aplicación nel dispositivu pa abrir Galería</string>
   <string name="generic_error">Un error desconocíu ocurrió.</string>
   <!--File Transfer-->
   <string name="invalid_file">Ficheru inválidu</string>
@@ -320,7 +311,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversaciones</string>
   <string name="navigation_item_contact_request">Les invitaciones</string>
-  <string name="navigation_item_account">Cuenta</string>
   <string name="search_results_public_directory">El directoriu públicu</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">¿Enviar un mensaxe d\'audiu?</string>
@@ -337,18 +327,9 @@
   <string name="tv_action_more">Más</string>
   <string name="conversation_input_speech_hint">Di algo.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomendáu</string>
   <string name="wizard_status_optional">Opcional</string>
   <string name="wizard_status_required">Requisitos</string>
-  <string name="wizard_username_info">Escueye un nome d\'usuariu pa la cuenta</string>
-  <string name="wizard_username_button">Escueye Nómenu d\' Usuariu</string>
-  <string name="wizard_username_skip">Salta la elección del nome d\' usuariu</string>
   <string name="wizard_password_info">Paez de cuenta</string>
-  <string name="wizard_password_placeholder">Escueye una contraseña pa cifrar la clave de la cuenta d\' este dispositivu</string>
-  <string name="wizard_password_button">Escueye contraseña</string>
-  <string name="wizard_password_skip">Crear cuenta</string>
-  <string name="wizard_password_switch">Encripta la cuenta con contraseña</string>
-  <string name="wizard_password_warning">Nota que la contraseña nun se puede recuperar</string>
   <string name="wizard_profile_info">El perfil ye compartidu solamente con contactos</string>
   <string name="wizard_profile_button">Archiváu dende l\' oxetivu</string>
   <string name="wizard_profile_skip">Salta y fai esto más tarde.</string>

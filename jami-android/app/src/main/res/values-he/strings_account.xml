@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">הגדרות מתקדמות</string>
   <string name="ic_blacklist_menu">אנשי קשר חסומים</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">הוספת חשבון</string>
   <string name="add_sip_account_title">הוסף חשבון SIP</string>
   <string name="ring_account_default_name">חשבון ג\'מי %1$s</string>
   <string name="prompt_alias">כינוי</string>
   <string name="prompt_hostname">שם מארח</string>
   <string name="prompt_username">שם משתמש</string>
   <string name="prompt_password">סיסמה</string>
-  <string name="action_create">ליצור חשבון</string>
-  <string name="action_create_short">צור</string>
   <string name="action_register">הירשם</string>
   <string name="action_settings">הגדרות</string>
   <string name="error_field_required">שדה זה הינו חובה</string>
@@ -152,7 +149,6 @@
   <string name="account_link_device">חיבור ממכשיר אחר</string>
   <string name="account_link_button">חיבור ממערכת</string>
   <string name="account_link_archive_button">חיבור ממחזקה</string>
-  <string name="account_new_button">ליצור חשבון Jami</string>
   <string name="account_link_export_button">קישור מכשיר חדש</string>
   <string name="account_link_show_button">הראה %d יותר מכשיר מקושר</string>
   <string name="account_link_hide_button">חבוי מכשיר מחובר</string>
@@ -181,9 +177,6 @@
   <string name="account_status_offline">לא מקוונים</string>
   <string name="account_status_error">שגיאה</string>
   <!--Create account-->
-  <string name="account_creation_home">ברוך בואך אל Jami</string>
-  <string name="account_creation_profile">יצירת הפרופיל שלך</string>
-  <string name="account_creation_ring">ליצור חשבון ג\'מי שלך</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">הכניסו סיסמה כדי לאשר</string>

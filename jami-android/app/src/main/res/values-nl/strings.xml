@@ -284,19 +284,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s toevoegen?</string>
   <string name="prompt_new_password">Nieuw wachtwoord</string>
-  <string name="prompt_new_password_optional">Nieuw wachtwoord (optioneel)</string>
   <string name="prompt_new_password_repeat">Bevestig het nieuwe wachtwoord</string>
-  <string name="account_create_title">Maak een account op Jami</string>
   <string name="prompt_new_username">Voer nieuwe gebruikersnaam in</string>
-  <string name="prompt_hint_username">Gebruikersnaam</string>
   <string name="help_password_choose">Kies een sterk wachtwoord om uw Jami-account te beschermen.</string>
   <string name="help_password_enter">Voer het wachtwoord van uw Jami-account in.</string>
   <string name="help_server_enter">Voer URL van beheerserver in.</string>
   <string name="pin_copied">Authenticatiecode gekopieerd naar het klembord.</string>
   <string name="copied_clipboard">Gekopieerd naar klembord.</string>
   <string name="wizard_next">Volgende</string>
-  <string name="wizard_back">Terug</string>
-  <string name="wizard_skip">Overslaan</string>
   <string name="hist_contact_invited">Contact wordt uitgenodigd</string>
   <string name="hist_contact_added">Contact toegevoegd</string>
   <string name="hist_contact_left">Links contact</string>
@@ -305,7 +300,6 @@
   <string name="hist_invitation_received">Uitnodiging ontvangen</string>
   <!--Account summary-->
   <string name="profile">Profiel</string>
-  <string name="profile_name">Profielnaam</string>
   <string name="profile_message_warning">Uw profiel wordt enkel gedeeld met uw contacten</string>
   <string name="custom_profile_message_warning">Het aangepaste profiel is alleen zichtbaar voor de account op dit apparaat</string>
   <string name="open_the_gallery">Galerij openen</string>
@@ -316,7 +310,6 @@
   <string name="no_registered_name">Geen naam geregistreerd</string>
   <string name="identity">Identiteit</string>
   <string name="identifier">Identificatie</string>
-  <string name="account">Account</string>
   <string name="link_new_device">Een nieuw apparaat koppelen</string>
   <string name="devices_header">Apparaten</string>
   <string name="devices">Gekoppelde apparaten</string>
@@ -351,8 +344,6 @@
   <string name="start_conversation">Gesprek beginnen</string>
   <string name="search_results">Zoekresultaten</string>
   <string name="tv_contact_row_header">Contacten</string>
-  <string name="gallery_error_title">Geen Galerij-app gevonden</string>
-  <string name="gallery_error_message">Geen app om Galerij te openen gevonden op dit apparaat</string>
   <string name="generic_error">Er is een onbekende fout opgetreden.</string>
   <!--File Transfer-->
   <string name="invalid_file">Ongeldig bestand.</string>
@@ -393,7 +384,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Gesprekken</string>
   <string name="navigation_item_contact_request">Uitnodigingen</string>
-  <string name="navigation_item_account">Account</string>
   <string name="search_results_public_directory">Openbare catalogus</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Een audio opname versturen?</string>
@@ -420,18 +410,9 @@
   <string name="error_sharing_file">Er is een fout opgetreden bij het delen van het bestand.</string>
   <string name="error_opening_file">Er is een fout opgetreden bij het openen van het bestand.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Aanbevolen</string>
   <string name="wizard_status_optional">Optioneel</string>
   <string name="wizard_status_required">Vereist</string>
-  <string name="wizard_username_info">Kies een unieke naam waarop men u kan zoeken</string>
-  <string name="wizard_username_button">Registreer gebruikersnaam</string>
-  <string name="wizard_username_skip">Gebruikersnaam registratie overslaan</string>
   <string name="wizard_password_info">Account wachtwoord</string>
-  <string name="wizard_password_placeholder">Kies een sterk wachtwoord om uw Jami-account te beschermen</string>
-  <string name="wizard_password_button">Kies wachtwoord</string>
-  <string name="wizard_password_skip">Account aanmaken</string>
-  <string name="wizard_password_switch">Account versleutelen met wachtwoord</string>
-  <string name="wizard_password_warning">Let op! Het wachtwoord kan niet worden opgevraagd. Bewaar het goed</string>
   <string name="wizard_profile_info">Uw profiel wordt enkel gedeeld met uw contacten</string>
   <string name="wizard_profile_button">Profiel opslaan</string>
   <string name="wizard_profile_skip">Overslaan en dit later doen</string>
@@ -559,10 +540,6 @@
   <string name="link_device_error_bad_password">Controleer de inloggegevens en probeer het opnieuw.</string>
   <string name="test_push">Push testen</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Gebruikersnaam aanmaken</string>
-  <string name="step_title_set_password">Wachtwoord instellen</string>
-  <string name="step_title_create_profile">Profiel aanmaken</string>
-  <string name="step_format">Stap %1$d van %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Gedeelde diensten</string>
   <string name="peer_services_refresh">Diensten vernieuwen</string>

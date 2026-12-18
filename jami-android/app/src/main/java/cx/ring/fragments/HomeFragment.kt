@@ -612,7 +612,13 @@ class HomeFragment: BaseSupportFragment<HomePresenter, HomeView>(),
             .subscribe {
                 mBinding?.newSwarm?.isVisible = !it.isSip
                 mBinding?.newFeed?.isVisible = !it.isSip
-                mBinding?.searchBar?.menu?.findItem(R.id.menu_account_settings)?.isEnabled = true
+                mBinding?.searchBar?.setNavigationContentDescription(
+                    if (it.isJami) R.string.identity_choose else R.string.searchbar_navigation_account
+                )
+                mBinding?.searchBar?.menu?.findItem(R.id.menu_account_settings)?.apply {
+                    isEnabled = true
+                    setTitle(if (it.isJami) R.string.identity_manage else R.string.menu_item_account_settings)
+                }
             }
         )
 

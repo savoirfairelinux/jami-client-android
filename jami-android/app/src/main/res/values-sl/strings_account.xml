@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Blokirani stiki</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Izberite račun</string>
-  <string name="add_ring_account_title">Dodajanje računa</string>
   <string name="add_sip_account_title">Dodaj račun SIP</string>
   <string name="ring_account_default_name">Račun Jami %1$s</string>
-  <string name="account_creation_error">Pri ustvarjanju računa je prišlo do napake.</string>
   <string name="prompt_alias">Vzdevek</string>
   <string name="prompt_hostname">Ime strežnika gostitelja</string>
   <string name="prompt_username">Uporabniško ime</string>
   <string name="prompt_password">Geslo</string>
-  <string name="action_create">Ustvari račun</string>
-  <string name="action_create_short">Ustvari</string>
   <string name="action_register">Registracija</string>
   <string name="action_settings">Nastavitve</string>
   <string name="error_field_required">To polje je zahtevano</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Poveži se z druge naprave</string>
   <string name="account_link_button">Poveži se iz omrežja</string>
   <string name="account_link_archive_button">Poveži se se iz varnostne kopije</string>
-  <string name="account_new_button">Ustvarite račun Jami</string>
   <string name="account_link_export_button">Poveži novo napravo</string>
   <string name="account_link_show_button">Prikaži %d več povezanih naprav</string>
   <string name="account_link_hide_button">Skrij povezano napravo</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Brez povezave</string>
   <string name="account_status_error">Napaka</string>
   <!--Create account-->
-  <string name="account_creation_home">Dobrodošli v Jami</string>
-  <string name="account_creation_profile">Ustvari profil</string>
-  <string name="account_creation_ring">Ustvari račun Jami</string>
   <string name="account_sip_cannot_be_registered">Pri registraciji računa SIP je prišlo do napake.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Uredi profil</string>

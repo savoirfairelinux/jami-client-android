@@ -284,19 +284,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Tilføj %1$s?</string>
   <string name="prompt_new_password">Ny adgangskode</string>
-  <string name="prompt_new_password_optional">Ny adgangskode (valgfrit)</string>
   <string name="prompt_new_password_repeat">bekræft nyt adgangskode</string>
-  <string name="account_create_title">Opret Jami-konto</string>
   <string name="prompt_new_username">Indtast nyt brugernavn</string>
-  <string name="prompt_hint_username">Brugernavn</string>
   <string name="help_password_choose">Vælg et stærkt kodeord som du kan huske, til at beskytte din Jami-konto.</string>
   <string name="help_password_enter">Indtast kodeordet til din overordnede Jami-konto</string>
   <string name="help_server_enter">Skriv URL\'en af management serveren.</string>
   <string name="pin_copied">Godkendelseskode kopieret.</string>
   <string name="copied_clipboard">Kopieret.</string>
   <string name="wizard_next">Næste</string>
-  <string name="wizard_back">Tilbage</string>
-  <string name="wizard_skip">Spring over</string>
   <string name="hist_contact_invited">Kontakt inviteret</string>
   <string name="hist_contact_added">Kontakt tilføjet</string>
   <string name="hist_contact_left">Kontakt til venstre</string>
@@ -305,7 +300,6 @@
   <string name="hist_invitation_received">Invitation modtaget</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Profilnavn</string>
   <string name="profile_message_warning">Profilen bliver kun delt med kontakterne</string>
   <string name="custom_profile_message_warning">Den tilpassede profil er kun synlig for kontoen på denne enhed</string>
   <string name="open_the_gallery">Åbn galleriet</string>
@@ -316,7 +310,6 @@
   <string name="no_registered_name">Intet navn registreret</string>
   <string name="identity">Identitet</string>
   <string name="identifier">Identifikator</string>
-  <string name="account">Konto</string>
   <string name="link_new_device">Tilknyt en ny enhed</string>
   <string name="devices_header">Enheder</string>
   <string name="devices">Sammenkædede enheder</string>
@@ -351,8 +344,6 @@
   <string name="start_conversation">Start en samtale</string>
   <string name="search_results">Søgeresultater</string>
   <string name="tv_contact_row_header">Kontakter</string>
-  <string name="gallery_error_title">Ingen Galleri-applikation fundet</string>
-  <string name="gallery_error_message">Der blev ikke funden nogen applikation på enheden der kan vise Galleriet</string>
   <string name="generic_error">Ukendt fejl.</string>
   <!--File Transfer-->
   <string name="invalid_file">Ugyldig fil.</string>
@@ -393,7 +384,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Samtaler</string>
   <string name="navigation_item_contact_request">Invitationer</string>
-  <string name="navigation_item_account">Konto</string>
   <string name="search_results_public_directory">Offentlig mappe</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Send lydbesked?</string>
@@ -420,18 +410,9 @@
   <string name="error_sharing_file">Der opstod en fejl under deling af filen.</string>
   <string name="error_opening_file">Der opstod en fejl under åbning af filen.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Anbefalet</string>
   <string name="wizard_status_optional">Valgfri</string>
   <string name="wizard_status_required">Krævet</string>
-  <string name="wizard_username_info">Vælg et brugernavn til din konto</string>
-  <string name="wizard_username_button">Vælg et brugernavn</string>
-  <string name="wizard_username_skip">Spring over at vælge et brugernavn</string>
   <string name="wizard_password_info">Kontoens adgangskode</string>
-  <string name="wizard_password_placeholder">Vælg et kodeord, for at kryptere konto-nøglen på denne enhed</string>
-  <string name="wizard_password_button">Vælg adgangskode</string>
-  <string name="wizard_password_skip">Opret konto</string>
-  <string name="wizard_password_switch">Krypter konto med kodeord</string>
-  <string name="wizard_password_warning">Vær opmærksom på, at kodeordet ikke kan genfindes</string>
   <string name="wizard_profile_info">Profilen bliver kun delt med kontakterne</string>
   <string name="wizard_profile_button">Gem profil</string>
   <string name="wizard_profile_skip">Springer over og gør det senere</string>
@@ -560,10 +541,6 @@
   <string name="link_device_error_bad_password">Kontrollér legitimationsoplysningerne, og prøv igen.</string>
   <string name="test_push">Test push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Opret brugernavn</string>
-  <string name="step_title_set_password">Indstil adgangskode</string>
-  <string name="step_title_create_profile">Opret profil</string>
-  <string name="step_format">Trin %1$d af %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Delte tjenester</string>
   <string name="peer_services_refresh">Opdater tjenester</string>

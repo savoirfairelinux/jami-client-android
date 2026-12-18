@@ -199,18 +199,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Gehitu %1$s?</string>
   <string name="prompt_new_password">Pasahitz berria</string>
-  <string name="prompt_new_password_optional">Pasahitz berria (aukerakoa)</string>
   <string name="prompt_new_password_repeat">Baieztatu pasahitza berria</string>
-  <string name="account_create_title">Jarri kontu bat Jami-n</string>
   <string name="prompt_new_username">Sartu erabiltzaile-izen berria</string>
-  <string name="prompt_hint_username">Erabiltzaile-izena</string>
   <string name="help_password_choose">Hautatu gogoratuko duzun pasahitz sendo bat zure Jami kontua babesteko.</string>
   <string name="help_password_enter">Sartu zure Jami kontuaren pasahitza.</string>
   <string name="help_server_enter">Sartu kudeaketa zerbitzariaren URLa</string>
   <string name="copied_clipboard">Arbelera kopiatu da.</string>
   <string name="wizard_next">Hurrengoa</string>
-  <string name="wizard_back">Atzera</string>
-  <string name="wizard_skip">Jauzi</string>
   <string name="hist_contact_invited">Harremanetan jarri behar dugu.</string>
   <string name="hist_contact_added">Kontaktua gehituta</string>
   <string name="hist_contact_left">Ezkerreko kontaktuak</string>
@@ -225,7 +220,6 @@
   <string name="no_registered_name">Ez dago erregistratutako konturik</string>
   <string name="identity">Identitatea</string>
   <string name="identifier">Identifikatzailea</string>
-  <string name="account">Kontua</string>
   <string name="link_new_device">Estekatu gailu berria</string>
   <string name="devices_header">Gailuak</string>
   <string name="devices">Estekatuta dauden gailuak</string>
@@ -253,8 +247,6 @@
   <string name="start_conversation">Hasi elkarrizketa</string>
   <string name="search_results">Bilaketaren emaitzak</string>
   <string name="tv_contact_row_header">Kontaktuak</string>
-  <string name="gallery_error_title">Ez da galeria aplikaziorik aurkitu</string>
-  <string name="gallery_error_message">Galeri-errorearen mezua</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Fitxategi baliogabea</string>
   <string name="file_transfer_status_unjoinable_peer">Pare eskuraezina</string>
@@ -277,7 +269,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Elkarrizketak</string>
   <string name="navigation_item_contact_request">Gonbidapenak</string>
-  <string name="navigation_item_account">Kontua</string>
   <string name="search_results_public_directory">Zerrenda publikoa</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Bidali audio mezua?</string>
@@ -294,18 +285,9 @@
   <string name="tv_action_more">Gehiago</string>
   <string name="conversation_input_speech_hint">Esan zerbait.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">gomendatzen da</string>
   <string name="wizard_status_optional">Aukerazkoak</string>
   <string name="wizard_status_required">Beharrezkoa</string>
-  <string name="wizard_username_info">Aukeratu zure kontuaren erabiltzaile izena</string>
-  <string name="wizard_username_button">Erabiltzaile izena aukeratu</string>
-  <string name="wizard_username_skip">Erabiltzaile izena ez erabiltzea</string>
   <string name="wizard_password_info">Kontuaren pasahitza</string>
-  <string name="wizard_password_placeholder">Aukeratu pasahitza tresna honetan kontua enkriptatzeko</string>
-  <string name="wizard_password_button">Pasahitza aukeratu</string>
-  <string name="wizard_password_skip">Sortu kontua</string>
-  <string name="wizard_password_switch">Kontua pasahitzarekin enkriptatu</string>
-  <string name="wizard_password_warning">Kontuan izan pasahitza ezin dela berreskuratu.</string>
   <string name="wizard_profile_info">Perfil bat kontaktuekin soilik partekatzen da.</string>
   <string name="wizard_profile_button">Aurreztu Profila</string>
   <string name="wizard_profile_skip">Utzi eta gero egin.</string>
@@ -370,7 +352,6 @@
   <string name="link_device_error_authentication">Autentifikazio-errore bat gertatu da gailua estekatzean. Egiaztatu kredentzialak eta saiatu berriro.</string>
   <string name="link_device_error_canceled">Erabiltzaileak eragiketa bertan behera utzi du.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Ezarri pasahitza</string>
   <!--Peer services-->
   <string name="peer_services_connect">Konektatu</string>
   <string name="peer_services_disconnect">Deskonektatu</string>

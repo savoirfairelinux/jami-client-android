@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Letiltott kapcsolattartók</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Fiók kijelölése</string>
-  <string name="add_ring_account_title">Fiók hozzáadása</string>
   <string name="add_sip_account_title">SIP-fiók hozzáadása</string>
   <string name="ring_account_default_name">Jami-fiók: %1$s</string>
-  <string name="account_creation_error">Hiba történt a fiók létrehozásakor.</string>
   <string name="prompt_alias">Álnév</string>
   <string name="prompt_hostname">Állomásnév</string>
   <string name="prompt_username">Felhasználónév</string>
   <string name="prompt_password">Jelszó</string>
-  <string name="action_create">Fiók létrehozása</string>
-  <string name="action_create_short">Létrehozás</string>
   <string name="action_register">Regisztráció</string>
   <string name="action_settings">Beállítások</string>
   <string name="error_field_required">Ez a mező kötelező</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Fiók létrehozása más eszközről</string>
   <string name="account_link_button">Kapcsolódás a hálózatról</string>
   <string name="account_link_archive_button">Kapcsolódás biztonsági másolatból</string>
-  <string name="account_new_button">Jami-fiók létrehozása</string>
   <string name="account_link_export_button">Új eszköz összekapcsolása</string>
   <string name="account_link_show_button">További %d összekapcsolt eszköz megjelenítése</string>
   <string name="account_link_hide_button">Összekapcsolt eszköz elrejtése</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Nem elérhető</string>
   <string name="account_status_error">Hiba</string>
   <!--Create account-->
-  <string name="account_creation_home">Üdvözli a Jami</string>
-  <string name="account_creation_profile">Saját névjegy létrehozása</string>
-  <string name="account_creation_ring">Jami-fiók létrehozása</string>
   <string name="account_sip_cannot_be_registered">Hiba történt a SIP-fiók regisztrálásakor.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Névjegy szerkesztése</string>

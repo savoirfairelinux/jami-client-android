@@ -199,18 +199,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s ಅನ್ನು ಸೇರಿಸುವುದೇ?</string>
   <string name="prompt_new_password">ಹೊಸ ಪಾಸ್ವರ್ಡ್</string>
-  <string name="prompt_new_password_optional">ಹೊಸ ಪಾಸ್ವರ್ಡ್ (ಐಚ್ಛಿಕ)</string>
   <string name="prompt_new_password_repeat">ಹೊಸ ಪಾಸ್ವರ್ಡ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ</string>
-  <string name="account_create_title">ಜಾಮಿ ಖಾತೆಯನ್ನು ರಚಿಸಿ</string>
   <string name="prompt_new_username">ಹೊಸ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
-  <string name="prompt_hint_username">ಬಳಕೆದಾರ ಹೆಸರು</string>
   <string name="help_password_choose">ನಿಮ್ಮ ಜಾಮಿ ಖಾತೆಯನ್ನು ರಕ್ಷಿಸಲು ನೀವು ನೆನಪಿಟ್ಟುಕೊಳ್ಳುವ ಬಲವಾದ ಪಾಸ್ವರ್ಡ್ ಅನ್ನು ಆರಿಸಿ.</string>
   <string name="help_password_enter">ನಿಮ್ಮ ಮುಖ್ಯ ಜಾಮಿ ಖಾತೆ ಪಾಸ್ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
   <string name="help_server_enter">ನಿರ್ವಹಣಾ ಸರ್ವರ್ನ URL ಅನ್ನು ನಮೂದಿಸಿ.</string>
   <string name="copied_clipboard">ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ.</string>
   <string name="wizard_next">ಮುಂದಿನದು</string>
-  <string name="wizard_back">ಹಿಂದಕ್ಕೆ</string>
-  <string name="wizard_skip">ಸ್ಕಿಪ್</string>
   <string name="hist_contact_invited">ಸಂಪರ್ಕಕ್ಕೆ ಆಹ್ವಾನ</string>
   <string name="hist_contact_added">ಸಂಪರ್ಕ ಸೇರಿಸಲಾಗಿದೆ</string>
   <string name="hist_contact_left">ಸಂಪರ್ಕ ಎಡ</string>
@@ -225,7 +220,6 @@
   <string name="no_registered_name">ನೋಂದಾಯಿತ ಹೆಸರು ಇಲ್ಲ</string>
   <string name="identity">ಗುರುತಿನ</string>
   <string name="identifier">ಗುರುತಿನ ಚೀಟಿ</string>
-  <string name="account">ಖಾತೆ</string>
   <string name="link_new_device">ಹೊಸ ಸಾಧನವನ್ನು ಸಂಪರ್ಕಿಸಿ</string>
   <string name="devices_header">ಉಪಕರಣಗಳು</string>
   <string name="devices">ಸಂಪರ್ಕಿತ ಸಾಧನಗಳು</string>
@@ -253,8 +247,6 @@
   <string name="start_conversation">ಸಂಭಾಷಣೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ</string>
   <string name="search_results">ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು</string>
   <string name="tv_contact_row_header">ಸಂಪರ್ಕಗಳು</string>
-  <string name="gallery_error_title">ಗ್ಯಾಲರಿ ಅಪ್ಲಿಕೇಶನ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
-  <string name="gallery_error_message">ಗ್ಯಾಲರಿ ತೆರೆಯಲು ಸಾಧನದಲ್ಲಿ ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">ಅಮಾನ್ಯ ಕಡತ</string>
   <string name="file_transfer_status_unjoinable_peer">ತಲುಪಲಾಗದ ಪೀರ್</string>
@@ -277,7 +269,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">ಸಂಭಾಷಣೆ</string>
   <string name="navigation_item_contact_request">ಆಹ್ವಾನಗಳು</string>
-  <string name="navigation_item_account">ಖಾತೆ</string>
   <string name="search_results_public_directory">ಸಾರ್ವಜನಿಕ ಡೈರೆಕ್ಟರಿ</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">ಆಡಿಯೋ ಸಂದೇಶ ಕಳುಹಿಸಲು?</string>
@@ -294,18 +285,9 @@
   <string name="tv_action_more">ಇನ್ನಷ್ಟು</string>
   <string name="conversation_input_speech_hint">ಏನಾದ್ರೂ ಹೇಳು.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ</string>
   <string name="wizard_status_optional">ಐಚ್ಛಿಕ</string>
   <string name="wizard_status_required">ಅಗತ್ಯ</string>
-  <string name="wizard_username_info">ನಿಮ್ಮ ಖಾತೆಗಾಗಿ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
-  <string name="wizard_username_button">ಬಳಕೆದಾರ ಹೆಸರು ಆಯ್ಕೆಮಾಡಿ</string>
-  <string name="wizard_username_skip">ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಆಯ್ಕೆಮಾಡುವುದನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
   <string name="wizard_password_info">ಖಾತೆ ಪಾಸ್ವರ್ಡ್</string>
-  <string name="wizard_password_placeholder">ಈ ಸಾಧನದಲ್ಲಿ ಖಾತೆ ಕೀಲಿಗಳನ್ನು ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಪಾಸ್ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ</string>
-  <string name="wizard_password_button">ಪಾಸ್ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ</string>
-  <string name="wizard_password_skip">ಖಾತೆಯನ್ನು ರಚಿಸಿ</string>
-  <string name="wizard_password_switch">ಪಾಸ್ವರ್ಡ್ನೊಂದಿಗೆ ಖಾತೆಯನ್ನು ಎನ್ಕ್ರಿಪ್ಟ್ ಮಾಡಿ</string>
-  <string name="wizard_password_warning">ಪಾಸ್ವರ್ಡ್ ಅನ್ನು ಮರುಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ ಎಂಬುದನ್ನು ಗಮನಿಸಿ</string>
   <string name="wizard_profile_info">ಪ್ರೊಫೈಲ್ ಅನ್ನು ಸಂಪರ್ಕಗಳೊಂದಿಗೆ ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ</string>
   <string name="wizard_profile_button">ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ</string>
   <string name="wizard_profile_skip">ಸ್ಕಿಪ್ ಮಾಡಿ ಮತ್ತು ನಂತರ ಇದನ್ನು ಮಾಡಿ</string>
@@ -369,7 +351,6 @@
   <string name="link_device_error_authentication">ಸಾಧನವನ್ನು ಲಿಂಕ್ ಮಾಡುವಾಗ ದೃಢೀಕರಣ ದೋಷ ಸಂಭವಿಸಿದೆ. ದಯವಿಟ್ಟು ರುಜುವಾತುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
   <string name="link_device_error_canceled">ಕಾರ್ಯಾಚರಣೆಯನ್ನು ಬಳಕೆದಾರರು ರದ್ದುಗೊಳಿಸಿದ್ದಾರೆ.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ</string>
   <!--Peer services-->
   <string name="peer_services_connect">ಸಂಪರ್ಕ</string>
   <string name="peer_services_disconnect">ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ</string>

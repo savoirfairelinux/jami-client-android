@@ -184,17 +184,12 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s ను జోడించాలా?</string>
   <string name="prompt_new_password">కొత్త పాస్వర్డ్</string>
-  <string name="prompt_new_password_optional">కొత్త పాస్వర్డ్ (ఐచ్ఛికం)</string>
   <string name="prompt_new_password_repeat">కొత్త పాస్వర్డ్ను నిర్ధారించు</string>
-  <string name="account_create_title">జమి ఖాతాను సృష్టించు</string>
   <string name="prompt_new_username">కొత్త వాడుకరి పేరును నమోదు చేయండి</string>
-  <string name="prompt_hint_username">వాడుకరి పేరు</string>
   <string name="help_password_choose">మీ జమీ ఖాతాను రక్షించడానికి మీరు గుర్తుంచుకోగల బలమైన పాస్వర్డ్ను ఎంచుకోండి.</string>
   <string name="help_password_enter">మీ ప్రధాన జమీ ఖాతా పాస్వర్డ్ను నమోదు చేయండి.</string>
   <string name="help_server_enter">నిర్వహణ సర్వర్ యొక్క URL ను నమోదు చేయండి.</string>
   <string name="wizard_next">తదుపరి</string>
-  <string name="wizard_back">తిరిగి</string>
-  <string name="wizard_skip">స్కిప్</string>
   <string name="hist_contact_invited">సంప్రదింపులు ఆహ్వానించబడ్డాయి</string>
   <string name="hist_contact_added">పరిచయం జోడించబడింది</string>
   <string name="hist_contact_left">ఎడమవైపున పరిచయం</string>
@@ -209,7 +204,6 @@
   <string name="no_registered_name">నమోదు చేయని పేరు</string>
   <string name="identity">గుర్తింపు</string>
   <string name="identifier">గుర్తింపు</string>
-  <string name="account">ఖాతా</string>
   <string name="link_new_device">కొత్త పరికరాన్ని లింక్ చేయండి</string>
   <string name="devices_header">పరికరాలు</string>
   <string name="devices">లింక్ చేయబడిన పరికరాలు</string>
@@ -234,8 +228,6 @@
   <string name="contact_request_sent">సంప్రదింపు అభ్యర్థన పంపబడింది</string>
   <string name="start_conversation">సంభాషణ ప్రారంభించండి</string>
   <string name="tv_contact_row_header">పరిచయాలు</string>
-  <string name="gallery_error_title">గ్యాలరీ యాప్ దొరకలేదు</string>
-  <string name="gallery_error_message">గ్యాలరీని తెరవడానికి పరికరంలో ఏ అప్లికేషన్ కనుగొనబడలేదు</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">చెల్లుబాటు అయ్యే ఫైల్</string>
   <string name="file_transfer_status_canceled">రద్దు చేయబడినది</string>
@@ -257,7 +249,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">సంభాషణలు</string>
   <string name="navigation_item_contact_request">ఆహ్వానాలు</string>
-  <string name="navigation_item_account">ఖాతా</string>
   <string name="search_results_public_directory">పబ్లిక్ డైరెక్టరీ</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">ఆడియో సందేశాన్ని పంపండి?</string>
@@ -274,18 +265,9 @@
   <string name="tv_action_more">మరిన్ని</string>
   <string name="conversation_input_speech_hint">ఏదో చెప్పండి.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">సిఫార్సు</string>
   <string name="wizard_status_optional">ఐచ్ఛికం</string>
   <string name="wizard_status_required">అవసరము</string>
-  <string name="wizard_username_info">మీ ఖాతా కోసం ఒక వినియోగదారు పేరును ఎంచుకోండి</string>
-  <string name="wizard_username_button">వినియోగదారు పేరును ఎంచుకోండి</string>
-  <string name="wizard_username_skip">వినియోగదారు పేరును ఎంచుకోవడం ద్వారా స్కిప్ చేయండి</string>
   <string name="wizard_password_info">ఖాతా పాస్వర్డ్</string>
-  <string name="wizard_password_placeholder">ఈ పరికరంలో ఖాతా కీని గుప్తీకరించడానికి పాస్వర్డ్ను ఎంచుకోండి</string>
-  <string name="wizard_password_button">పాస్వర్డ్ను ఎంచుకోండి</string>
-  <string name="wizard_password_skip">ఖాతాను సృష్టించు</string>
-  <string name="wizard_password_switch">పాస్వర్డ్తో ఖాతాను గుప్తీకరించండి</string>
-  <string name="wizard_password_warning">పాస్వర్డ్ను తిరిగి పొందలేమని గమనించండి</string>
   <string name="wizard_profile_info">ప్రొఫైల్ పరిచయాలతో మాత్రమే పంచుకోబడుతుంది</string>
   <string name="wizard_profile_button">ప్రొఫైల్ ని సేవ్ చేయండి</string>
   <string name="wizard_profile_skip">స్కిప్ మరియు తరువాత దీన్ని</string>

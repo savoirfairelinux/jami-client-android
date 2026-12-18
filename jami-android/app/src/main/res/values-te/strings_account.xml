@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">అధునాతన సెట్టింగులు</string>
   <string name="ic_blacklist_menu">అడ్డుకున్న పరిచయాలు</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">ఖాతా జోడించండి</string>
   <string name="add_sip_account_title">SIP ఖాతాను జోడించండి</string>
   <string name="ring_account_default_name">జామి ఖాతా %1$s</string>
   <string name="prompt_alias">అలియాస్</string>
   <string name="prompt_hostname">హోస్ట్ పేరు</string>
   <string name="prompt_username">వాడుకరి పేరు</string>
   <string name="prompt_password">పాస్వర్డ్</string>
-  <string name="action_create">ఖాతాను సృష్టించు</string>
-  <string name="action_create_short">సృష్టించు</string>
   <string name="action_register">నమోదు</string>
   <string name="action_settings">సెట్టింగులు</string>
   <string name="error_field_required">ఈ ఫీల్డ్ అవసరం</string>
@@ -146,7 +143,6 @@
   <string name="account_link_device">మరొక పరికరము నుండి కనెక్ట్</string>
   <string name="account_link_button">నెట్వర్క్ నుండి కనెక్ట్</string>
   <string name="account_link_archive_button">బ్యాకప్ నుండి కనెక్ట్</string>
-  <string name="account_new_button">జమి ఖాతాను సృష్టించు</string>
   <string name="account_link_export_button">కొత్త పరికరానికి లింక్</string>
   <string name="account_link_show_button">%d మరింత లింక్ చేయబడిన పరికరాన్ని చూపించు</string>
   <string name="account_link_hide_button">లింక్ చేయబడిన పరికరాన్ని దాచండి</string>
@@ -174,9 +170,6 @@
   <string name="account_status_offline">ఆఫ్లైన్</string>
   <string name="account_status_error">తప్పు</string>
   <!--Create account-->
-  <string name="account_creation_home">జామికి స్వాగతం</string>
-  <string name="account_creation_profile">మీ ప్రొఫైల్ను సృష్టించండి</string>
-  <string name="account_creation_ring">మీ జామి ఖాతాను సృష్టించండి</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">నిర్ధారించడానికి పాస్వర్డ్ను నమోదు చేయండి</string>

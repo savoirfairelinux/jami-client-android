@@ -320,19 +320,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Të shtohet %1$s?</string>
   <string name="prompt_new_password">Fjalëkalim i ri</string>
-  <string name="prompt_new_password_optional">Fjalëkalim i ri (opsional)</string>
   <string name="prompt_new_password_repeat">Ripohoni fjalëkalimin e ri</string>
-  <string name="account_create_title">Krijoni një llogari Jami</string>
   <string name="prompt_new_username">Jepni emër përdoruesi të ri</string>
-  <string name="prompt_hint_username">Emër përdoruesi</string>
   <string name="help_password_choose">Për të mbrojtur llogarinë tuaj Jami, zgjidhni fjalëkalim të fuqishëm që do ta mbani mend.</string>
   <string name="help_password_enter">Jepni fjalëkalimin e llogarisë tuaj kryesore Jami.</string>
   <string name="help_server_enter">Jepni URL-në e shërbyesit të administrimeve.</string>
   <string name="pin_copied">Kodi i mirëfilltësimit u kopjua në të papastër.</string>
   <string name="copied_clipboard">U kopjua në të papastër.</string>
   <string name="wizard_next">Pasuesi</string>
-  <string name="wizard_back">Mbrapsht</string>
-  <string name="wizard_skip">Anashkaloje</string>
   <string name="hist_contact_invited">Kontakti u ftua</string>
   <string name="hist_contact_added">Kontakti u shtua</string>
   <string name="hist_contact_left">Kontakti iku</string>
@@ -343,7 +338,6 @@
   <string name="contact_removed_date">U hoq</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Emër profili</string>
   <string name="profile_message_warning">Profili ndahet vetëm me kontaktet</string>
   <string name="custom_profile_message_warning">Profili vetjak është i dukshëm vetëm për llogarinë në këtë pajisje</string>
   <string name="open_the_gallery">Hape galerinë</string>
@@ -354,7 +348,6 @@
   <string name="no_registered_name">Pa emër të regjistruar</string>
   <string name="identity">Identitet</string>
   <string name="identifier">Identifikues</string>
-  <string name="account">Llogari</string>
   <string name="link_new_device">Lidhni një pajisje të re</string>
   <string name="devices_header">Pajisje</string>
   <string name="devices">Pajisje të lidhura</string>
@@ -389,8 +382,6 @@
   <string name="start_conversation">Nisni bisedë</string>
   <string name="search_results">Përfundime kërkimi</string>
   <string name="tv_contact_row_header">Kontakte</string>
-  <string name="gallery_error_title">S\’u gjet aplikacion galerie</string>
-  <string name="gallery_error_message">Në këtë pajisje s\’u gjet aplikacion për të hapur Galerinë</string>
   <string name="generic_error">Ndodhi një gabim i panjohur.</string>
   <!--File Transfer-->
   <string name="invalid_file">Kartelë e pavlefshme.</string>
@@ -431,7 +422,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Biseda</string>
   <string name="navigation_item_contact_request">Ftesa</string>
-  <string name="navigation_item_account">Llogari</string>
   <string name="search_results_public_directory">Drejtori publike</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Të dërgohet mesazh audio?</string>
@@ -458,18 +448,9 @@
   <string name="error_sharing_file">Ndodhi një gabim teksa ndahej kartela me të tjerë.</string>
   <string name="error_opening_file">Ndodhi një gabim teksa hapej kartela.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">E rekomanduar</string>
   <string name="wizard_status_optional">Opsionale</string>
   <string name="wizard_status_required">E domosdoshme</string>
-  <string name="wizard_username_info">Zgjidhni një emër përdoruesi për llogarinë tuaj</string>
-  <string name="wizard_username_button">Zgjidhni Emër Përdoruesi</string>
-  <string name="wizard_username_skip">Anashkaloje zgjedhjen e emrit të përdoruesit</string>
   <string name="wizard_password_info">Fjalëkalim llogarie</string>
-  <string name="wizard_password_placeholder">Zgjidhni një fjalëkalim për fshehtëzimin e kyçit të llogarisë në këtë pajisje</string>
-  <string name="wizard_password_button">Zgjidhni fjalëkalim</string>
-  <string name="wizard_password_skip">Krijoni llogari</string>
-  <string name="wizard_password_switch">Fshehtëzojeni llogarinë me fjalëkalim</string>
-  <string name="wizard_password_warning">Mbani parasysh se fjalëkalimi s’mund të rimerret</string>
   <string name="wizard_profile_info">Profili ndahet vetëm me kontaktet</string>
   <string name="wizard_profile_button">Ruaje Profilin</string>
   <string name="wizard_profile_skip">Anashakalojeni dhe bëjeni këtë më vonë</string>
@@ -608,10 +589,6 @@
   <string name="link_device_error_unknown">Ndodhi një gabim.</string>
   <string name="link_device_error_bad_password">Ju lutemi, kontrolloni kredencialet dhe riprovoni.</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Krijoni emër përdoruesi</string>
-  <string name="step_title_set_password">Caktoni fjalëkalimin</string>
-  <string name="step_title_create_profile">Krijoni profil</string>
-  <string name="step_format">Hapi %1$d nga %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Shërbime të Përbashkëta</string>
   <string name="peer_services_refresh">Rifreskoji shërbimet</string>

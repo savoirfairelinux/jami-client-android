@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Blokirani kontakti</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Izaberi nalog</string>
-  <string name="add_ring_account_title">Dodaj nalog</string>
   <string name="add_sip_account_title">Dodaj SIP nalog</string>
   <string name="ring_account_default_name">Jami nalog %1$s</string>
-  <string name="account_creation_error">Desila se greška prilikom pravljenja naloga.</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Ime hosta</string>
   <string name="prompt_username">Korisničko ime</string>
   <string name="prompt_password">Lozinka</string>
-  <string name="action_create">Napravi nalog</string>
-  <string name="action_create_short">Napravi</string>
   <string name="action_register">Registruj se</string>
   <string name="action_settings">Podešavanja</string>
   <string name="error_field_required">Ovo polje je neophodno</string>
@@ -193,7 +189,6 @@
   <string name="account_link_device">Poveži se sa drugog uređaja</string>
   <string name="account_link_button">Poveži se sa mreže</string>
   <string name="account_link_archive_button">Poveži se sa rezervne kopije</string>
-  <string name="account_new_button">Napravite Jami nalog</string>
   <string name="account_link_export_button">Povežite novi uređaj</string>
   <string name="account_link_show_button">Prikaži %d više povezanih uređaja</string>
   <string name="account_link_hide_button">Sakri povezane uređaje</string>
@@ -229,9 +224,6 @@
   <string name="account_status_offline">Nije na vezi</string>
   <string name="account_status_error">Greška</string>
   <!--Create account-->
-  <string name="account_creation_home">Dobrodošli na Jami</string>
-  <string name="account_creation_profile">Napravi svoj profil</string>
-  <string name="account_creation_ring">Napravi svoj Jami nalog</string>
   <string name="account_sip_cannot_be_registered">Došlo je do greške pri registraciji SIP naloga.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Uredi profil</string>

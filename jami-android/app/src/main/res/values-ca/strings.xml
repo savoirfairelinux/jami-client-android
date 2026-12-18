@@ -284,19 +284,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Afegir %1$s?</string>
   <string name="prompt_new_password">Contrasenya nova</string>
-  <string name="prompt_new_password_optional">Contrasenya nova (opcional)</string>
   <string name="prompt_new_password_repeat">Confirmar la nova contrasenya</string>
-  <string name="account_create_title">Creació de compte Jami</string>
   <string name="prompt_new_username">Escriviu un nom d\'usuari</string>
-  <string name="prompt_hint_username">Nom d\'usuari</string>
   <string name="help_password_choose">Escull una contrasenya forta que puguis recordar per protegir el teu compte Jami.</string>
   <string name="help_password_enter">Introdueix la contrassenya principal de Jami</string>
   <string name="help_server_enter">Introdueix la URL del servidor de manegament</string>
   <string name="pin_copied">S\'ha copiat el codi d\'autenticació al porta-retalls.</string>
   <string name="copied_clipboard">S\'ha copiat al porta-retalls.</string>
   <string name="wizard_next">Endavant</string>
-  <string name="wizard_back">Enrere</string>
-  <string name="wizard_skip">Salta</string>
   <string name="hist_contact_invited">Contacte convidat</string>
   <string name="hist_contact_added">Contacte afegit</string>
   <string name="hist_contact_left">El contacte ha marxat</string>
@@ -305,7 +300,6 @@
   <string name="hist_invitation_received">S\'ha rebut una invitació</string>
   <!--Account summary-->
   <string name="profile">Perfil</string>
-  <string name="profile_name">Nom de perfil</string>
   <string name="profile_message_warning">El perfil només és compartit entre contactes</string>
   <string name="custom_profile_message_warning">El perfil personalitzat només és visible per al compte d\'aquest dispositiu</string>
   <string name="open_the_gallery">Obre la galeria</string>
@@ -316,7 +310,6 @@
   <string name="no_registered_name">Sense nom registrat</string>
   <string name="identity">Identitat</string>
   <string name="identifier">Identificador</string>
-  <string name="account">Compte</string>
   <string name="link_new_device">Enllaça un nou dispositiu</string>
   <string name="devices_header">Dispositius</string>
   <string name="devices">Dispositius enllaçats</string>
@@ -351,8 +344,6 @@
   <string name="start_conversation">Inicia conversa</string>
   <string name="search_results">Resultats de la cerca</string>
   <string name="tv_contact_row_header">Contactes</string>
-  <string name="gallery_error_title">No s\'ha trobat cap applicació de Galeria</string>
-  <string name="gallery_error_message">No s\'ha trobat cap aplicació al dispositiu per obrir Galeria</string>
   <string name="generic_error">S\'ha produït un error desconegut.</string>
   <!--File Transfer-->
   <string name="invalid_file">Fitxer no vàlid.</string>
@@ -393,7 +384,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Converses</string>
   <string name="navigation_item_contact_request">Invitacions</string>
-  <string name="navigation_item_account">Compte</string>
   <string name="search_results_public_directory">Directori públic</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Enviar missatge d\'àudio?</string>
@@ -420,18 +410,9 @@
   <string name="error_sharing_file">S\'ha produït un error en compartir el fitxer.</string>
   <string name="error_opening_file">S\'ha produït un error en obrir el fitxer.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomanat</string>
   <string name="wizard_status_optional">Opcional</string>
   <string name="wizard_status_required">Requerit</string>
-  <string name="wizard_username_info">Escull un nom d\'usuari pel teu compte</string>
-  <string name="wizard_username_button">Escull un nom d\'usuari</string>
-  <string name="wizard_username_skip">Salta l\'elecció de nom d\'usuari</string>
   <string name="wizard_password_info">Contrassenya de compte</string>
-  <string name="wizard_password_placeholder">Tria una contrassenya per xifrar la clau del compte en aquest dispositiu</string>
-  <string name="wizard_password_button">Tria la contrassenya</string>
-  <string name="wizard_password_skip">Crea compte</string>
-  <string name="wizard_password_switch">Xifra el compte amb una constrassenya</string>
-  <string name="wizard_password_warning">Tingues en compte que la contrassenya no es podrà recuperar</string>
   <string name="wizard_profile_info">El perfil només és compartit entre contactes</string>
   <string name="wizard_profile_button">Desa el Perfil</string>
   <string name="wizard_profile_skip">Salta i fes-ho després</string>
@@ -559,10 +540,6 @@
   <string name="link_device_error_bad_password">Comproveu les credencials i torneu-ho a provar.</string>
   <string name="test_push">Prova de push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Crea un nom d\'usuari</string>
-  <string name="step_title_set_password">Estableix contrasenya</string>
-  <string name="step_title_create_profile">Crea un perfil</string>
-  <string name="step_format">Pas %1$d de %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Serveis compartits</string>
   <string name="peer_services_refresh">Actualitza els serveis</string>

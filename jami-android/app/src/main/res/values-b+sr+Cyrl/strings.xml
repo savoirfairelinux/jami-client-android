@@ -284,19 +284,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Додај %1$s?</string>
   <string name="prompt_new_password">Нова лозинка</string>
-  <string name="prompt_new_password_optional">Нова лозинка (опционо)</string>
   <string name="prompt_new_password_repeat">Потврди нову лозинку</string>
-  <string name="account_create_title">Направите Јами налог</string>
   <string name="prompt_new_username">Унеси ново корисничко име</string>
-  <string name="prompt_hint_username">Корисничко име</string>
   <string name="help_password_choose">Изаберите јаку лозинку коју ћете запамтити да бисте заштитили свој Јами налог.</string>
   <string name="help_password_enter">Унесите своју главну лозинку за Јами налог.</string>
   <string name="help_server_enter">Унесите УРЛ сервера за управљање.</string>
   <string name="pin_copied">Код за потврду идентитета копиран у привремену меморију.</string>
   <string name="copied_clipboard">Копирано у привремену меморију.</string>
   <string name="wizard_next">Напред</string>
-  <string name="wizard_back">Назад</string>
-  <string name="wizard_skip">Прескочи</string>
   <string name="hist_contact_invited">Контакт је позван</string>
   <string name="hist_contact_added">Контакт је додат</string>
   <string name="hist_contact_left">Контакт је напустио</string>
@@ -305,7 +300,6 @@
   <string name="hist_invitation_received">Позивница је примљена</string>
   <!--Account summary-->
   <string name="profile">Профил</string>
-  <string name="profile_name">Ime profila</string>
   <string name="profile_message_warning">Профил се дели само са контактима</string>
   <string name="custom_profile_message_warning">Прилагођени профил је видљив само налогу на овом уређају</string>
   <string name="open_the_gallery">Отвори галерију</string>
@@ -316,7 +310,6 @@
   <string name="no_registered_name">Нема регистрованог имена</string>
   <string name="identity">Идентитет</string>
   <string name="identifier">Идентификатор</string>
-  <string name="account">Налог</string>
   <string name="link_new_device">Повежи нови уређај</string>
   <string name="devices_header">Уређаји</string>
   <string name="devices">Повезани уређаји</string>
@@ -351,8 +344,6 @@
   <string name="start_conversation">Започните разговор</string>
   <string name="search_results">Резултати претраге</string>
   <string name="tv_contact_row_header">Контакти</string>
-  <string name="gallery_error_title">Није пронађена апликација за галерију</string>
-  <string name="gallery_error_message">Није пронађена апликација која ће отворити галерију</string>
   <string name="generic_error">Дошло је до непознате грешке.</string>
   <!--File Transfer-->
   <string name="invalid_file">Неважећа датотека.</string>
@@ -393,7 +384,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Разговори</string>
   <string name="navigation_item_contact_request">Позивнице</string>
-  <string name="navigation_item_account">Налог</string>
   <string name="search_results_public_directory">Јавни именик</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Да ли желиш да пошаљеш аудио поруку?</string>
@@ -420,18 +410,9 @@
   <string name="error_sharing_file">Дошло је до грешке приликом дељења датотеке.</string>
   <string name="error_opening_file">Дошло је до грешке приликом отварања датотеке.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Препоручено</string>
   <string name="wizard_status_optional">Опционо</string>
   <string name="wizard_status_required">Обавезно</string>
-  <string name="wizard_username_info">Изабери корисничко име за свој налог</string>
-  <string name="wizard_username_button">Изабери корисничко име</string>
-  <string name="wizard_username_skip">Прескочи избор корисничког имена</string>
   <string name="wizard_password_info">Лозинка за налог</string>
-  <string name="wizard_password_placeholder">Изабери лозинку за шифровање кључа налога на овом уређају</string>
-  <string name="wizard_password_button">Изабери лозинку</string>
-  <string name="wizard_password_skip">Направи налог</string>
-  <string name="wizard_password_switch">Шифрујте налог лозинком</string>
-  <string name="wizard_password_warning">Имај на уму да се лозинка не може повратити</string>
   <string name="wizard_profile_info">Профил се дели само са контактима</string>
   <string name="wizard_profile_button">Сачувај профил</string>
   <string name="wizard_profile_skip">Прескочи и уради ово касније</string>
@@ -557,10 +538,6 @@
   <string name="link_device_error_bad_password">Проверите акредитиве и покушајте поново.</string>
   <string name="test_push">Тестирај Push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Направи корисничко име</string>
-  <string name="step_title_set_password">Постави лозинку</string>
-  <string name="step_title_create_profile">Направи профил</string>
-  <string name="step_format">Корак %1$d од %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Дељене услуге</string>
   <string name="peer_services_refresh">Освежи услуге</string>

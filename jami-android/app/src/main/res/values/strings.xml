@@ -512,19 +512,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- Contacts -->
     <string name="add_call_contact_number_to_contacts">Add %1$s?</string>
     <string name="prompt_new_password">New password</string>
-    <string name="prompt_new_password_optional">New password (optional)</string>
     <string name="prompt_new_password_repeat">Confirm new password</string>
-    <string name="account_create_title">Create Jami account</string>
     <string name="prompt_new_username">Enter new username</string>
-    <string name="prompt_hint_username">Username</string>
-    <string name="help_password_choose">Choose a strong password you will remember to protect your Jami account.</string>
-    <string name="help_password_enter">Enter your main Jami account password.</string>
+    <string name="help_password_choose">Choose a strong password you will remember to protect your Jami identity.</string>
+    <string name="help_password_enter">Enter your Jami identity password.</string>
     <string name="help_server_enter">Enter URL of management server.</string>
     <string name="pin_copied">Authentication code copied to clipboard.</string>
     <string name="copied_clipboard">Copied to clipboard.</string>
     <string name="wizard_next">Next</string>
-    <string name="wizard_back">Back</string>
-    <string name="wizard_skip">Skip</string>
     <string name="hist_contact_invited">Contact invited</string>
     <string name="hist_contact_added">Contact added</string>
     <string name="hist_contact_left">Contact left</string>
@@ -537,7 +532,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
     <!-- Account summary -->
     <string name="profile">Profile</string>
-    <string name="profile_name">Profile name</string>
     <string name="profile_message_warning">Profile is only shared with contacts</string>
     <string name="custom_profile_message_warning">The custom profile is only visible to the account on this device</string>
     <string name="open_the_gallery">Open the gallery</string>
@@ -548,7 +542,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="no_registered_name">No name registered</string>
     <string name="identity">Identity</string>
     <string name="identifier">Identifier</string>
-    <string name="account">Account</string>
     <string name="link_new_device">Link a new device</string>
     <string name="devices_header">Devices</string>
     <string name="devices">Linked devices</string>
@@ -588,8 +581,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
     <string name="search_results">Search results</string>
     <string name="tv_contact_row_header">Contacts</string>
-    <string name="gallery_error_title">No Gallery app found</string>
-    <string name="gallery_error_message">No application found on device to open Gallery</string>
 
     <string name="generic_error">An unknown error occurred.</string>
 
@@ -633,7 +624,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- Bottom Navigation -->
     <string name="navigation_item_conversation">Conversations</string>
     <string name="navigation_item_contact_request">Invitations</string>
-    <string name="navigation_item_account">Account</string>
     <string name="search_results_public_directory">Public directory</string>
 
     <!-- TV -->
@@ -662,18 +652,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="error_opening_file">An error occurred while opening the file.</string>
 
     <!-- Wizard -->
-    <string name="wizard_status_recommended">Recommended</string>
     <string name="wizard_status_optional">Optional</string>
     <string name="wizard_status_required">Required</string>
-    <string name="wizard_username_info">Choose a username for your account</string>
-    <string name="wizard_username_button">Choose Username</string>
-    <string name="wizard_username_skip">Skip choosing username</string>
     <string name="wizard_password_info">Account password</string>
-    <string name="wizard_password_placeholder">Choose a password to encrypt the account key on this device</string>
-    <string name="wizard_password_button">Choose password</string>
-    <string name="wizard_password_skip">Create account</string>
-    <string name="wizard_password_switch">Encrypt account with password</string>
-    <string name="wizard_password_warning">Note that the password cannot be recovered</string>
     <string name="wizard_profile_info">Profile is only shared with contacts</string>
     <string name="wizard_profile_button">Save Profile</string>
     <string name="wizard_profile_skip">Skip and do this later</string>
@@ -837,10 +818,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="test_push">Test Push</string>
 
     <!--  Accessibility  -->
-    <string name="step_title_create_username">Create username</string>
-    <string name="step_title_set_password">Set password</string>
-    <string name="step_title_create_profile">Create profile</string>
-    <string name="step_format">Step %1$d of %2$d: %3$s</string>
 
 
     <!-- Peer services -->

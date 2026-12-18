@@ -199,18 +199,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Ongeza %1$s?</string>
   <string name="prompt_new_password">Nambari mpya</string>
-  <string name="prompt_new_password_optional">Nywele mpya (zaidi)</string>
   <string name="prompt_new_password_repeat">Thibitisha password mpya</string>
-  <string name="account_create_title">Unda akaunti ya Jami</string>
   <string name="prompt_new_username">Ingiza jina jipya la mtumiaji</string>
-  <string name="prompt_hint_username">Jina la mtumiaji</string>
   <string name="help_password_choose">Chagua nenosiri lenye nguvu ambalo utakumbuka kulinda akaunti yako ya Jami.</string>
   <string name="help_password_enter">Ingiza nenosiri lako kuu la akaunti ya Jami.</string>
   <string name="help_server_enter">Ingiza URL ya usimamizi wa seva.</string>
   <string name="copied_clipboard">Imenakiliwa kwenye ubao wa kunakili.</string>
   <string name="wizard_next">Yafuatayo</string>
-  <string name="wizard_back">Kurudi</string>
-  <string name="wizard_skip">Kwenda</string>
   <string name="hist_contact_invited">Wasiliana na walioalikwa</string>
   <string name="hist_contact_added">Kuongezewa mawasiliano</string>
   <string name="hist_contact_left">Wasiliana na kushoto</string>
@@ -225,7 +220,6 @@
   <string name="no_registered_name">Hakuna jina lililosajiliwa</string>
   <string name="identity">Utambulisho</string>
   <string name="identifier">Kitambulisho</string>
-  <string name="account">Akaunti</string>
   <string name="link_new_device">Unganisha kifaa kipya</string>
   <string name="devices_header">Vifaa</string>
   <string name="devices">Vifaa vilivyounganishwa</string>
@@ -253,8 +247,6 @@
   <string name="start_conversation">Anza mazungumzo</string>
   <string name="search_results">Matokeo ya utafutaji</string>
   <string name="tv_contact_row_header">Mawasiliano</string>
-  <string name="gallery_error_title">Hakuna programu ya Galeria iliyopatikana</string>
-  <string name="gallery_error_message">Hakuna programu iliyopatikana kwenye kifaa cha kufungua Galeria</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Faili isiyofaa</string>
   <string name="file_transfer_status_unjoinable_peer">Mwenza asiyefikika</string>
@@ -277,7 +269,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Mazungumzo</string>
   <string name="navigation_item_contact_request">Maombi</string>
-  <string name="navigation_item_account">Akaunti</string>
   <string name="search_results_public_directory">Orodha ya umma</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Kutuma ujumbe wa sauti?</string>
@@ -294,18 +285,9 @@
   <string name="tv_action_more">Zaidi</string>
   <string name="conversation_input_speech_hint">Sema kitu...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Iliyopendekezwa</string>
   <string name="wizard_status_optional">Kibali</string>
   <string name="wizard_status_required">Lazima</string>
-  <string name="wizard_username_info">Chagua jina la mtumiaji kwa akaunti yako</string>
-  <string name="wizard_username_button">Chagua Jina la Mtumiaji</string>
-  <string name="wizard_username_skip">Kupiga kuchagua jina la mtumiaji</string>
   <string name="wizard_password_info">Nambari ya akaunti</string>
-  <string name="wizard_password_placeholder">Chagua password ya kufungua akaunti kwenye kifaa hiki</string>
-  <string name="wizard_password_button">Chagua nenosiri</string>
-  <string name="wizard_password_skip">Unda akaunti</string>
-  <string name="wizard_password_switch">Encrypt akaunti na password</string>
-  <string name="wizard_password_warning">Kumbuka kwamba password haiwezi kupatikana</string>
   <string name="wizard_profile_info">Profile ni kushiriki tu na wawasiliani</string>
   <string name="wizard_profile_button">Hifadhi Profile</string>
   <string name="wizard_profile_skip">Skip na kufanya hivyo baadaye</string>
@@ -369,7 +351,6 @@
   <string name="link_device_error_authentication">Hitilafu ya uthibitishaji imetokea wakati wa kuunganisha kifaa. Tafadhali angalia stakabadhi na ujaribu tena.</string>
   <string name="link_device_error_canceled">Operesheni imeghairiwa na mtumiaji.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Weka nenosiri</string>
   <!--Peer services-->
   <string name="peer_services_connect">Unganisha</string>
   <string name="peer_services_disconnect">Tenganisha</string>

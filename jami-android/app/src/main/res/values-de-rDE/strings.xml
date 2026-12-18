@@ -217,7 +217,6 @@
   <string name="no_native_crash">Kein kürzlicher nativer Absturz</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">Neues Passwort bestätigen</string>
-  <string name="account_create_title">Erstellen Sie ein Jami-Konto</string>
   <string name="help_server_enter">URL des Verwaltungsservers eingeben.</string>
   <string name="pin_copied">Authentifizierungscode in die Zwischenablage kopiert.</string>
   <string name="copied_clipboard">In die Zwischenablage kopiert.</string>
@@ -225,7 +224,6 @@
   <string name="hist_contact_blocked">Kontakt blockiert</string>
   <string name="hist_contact_unblocked">Blockierung des Kontaktes aufgehoben</string>
   <!--Account summary-->
-  <string name="profile_name">Profilname</string>
   <string name="profile_message_warning">Profil wird nur mit Kontakten geteilt</string>
   <string name="custom_profile_message_warning">Das benutzerdefinierte Profil ist nur für das Konto auf diesem Gerät sichtbar</string>
   <string name="take_a_photo">Bild aufnehmen</string>
@@ -254,7 +252,6 @@
   <!--Blacklist-->
   <!--Smartlist-->
   <string name="search_results">Suchergebnisse</string>
-  <string name="gallery_error_message">Keine App auf dem Gerät gefunden, um die Galerie zu öffnen</string>
   <string name="generic_error">Ein unbekannter Fehler ist aufgetreten.</string>
   <!--File Transfer-->
   <string name="invalid_file">Ungültige Datei.</string>
@@ -293,7 +290,6 @@
   <string name="error_sharing_file">Beim Teilen der Datei ist ein Fehler aufgetreten.</string>
   <string name="error_opening_file">Beim Öffnen der Datei ist ein Fehler aufgetreten.</string>
   <!--Wizard-->
-  <string name="wizard_username_info">Wählen Sie einen Benutzernamen für Ihr Konto.</string>
   <string name="chat_extensions">Chat-Erweiterungen</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">Teilen</string>
@@ -389,10 +385,6 @@
   <string name="link_device_error_bad_password">Bitte überprüfen Sie die Anmeldeinformationen und versuchen Sie es erneut.</string>
   <string name="test_push">Test-Push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Benutzernamen erstellen</string>
-  <string name="step_title_set_password">Passwort festlegen</string>
-  <string name="step_title_create_profile">Profil erstellen</string>
-  <string name="step_format">Schritt %1$d von %2$d: %3$s </string>
   <!--Peer services-->
   <string name="peer_services_title">Gemeinsam genutzte Dienste</string>
   <string name="peer_services_refresh">Dienste aktualisieren</string>

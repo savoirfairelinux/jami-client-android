@@ -166,6 +166,10 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         val fragmentManager = supportFragmentManager
         val fragment = fragmentManager.fragments.firstOrNull() ?: return
         val model: AccountCreationViewModel by viewModels()
+        if (fragment is JamiAccountCreationFragment) {
+            profileCreated(model.model.fullName.isNotBlank() || model.model.photo != null)
+            return
+        }
         if (model.model.managementServer.isNullOrBlank()) {
             biometricEnroll = BiometricHelper.BiometricEnroll(
                 null,
@@ -201,8 +205,8 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         if (display) {
             mProgress = MaterialAlertDialogBuilder(this@AccountWizardActivity)
                 .setView(ItemProgressDialogBinding.inflate(layoutInflater).root)
-                .setTitle(R.string.dialog_wait_create)
-                .setMessage(getString(R.string.dialog_wait_create_details))
+                .setTitle(R.string.identity_adding)
+                .setMessage(getString(R.string.identity_adding_details))
                 .setCancelable(false)
                 .show()
         } else {
@@ -216,7 +220,7 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
     override fun displayCreationError() {
         Toast.makeText(
             this@AccountWizardActivity,
-            getString(R.string.account_creation_error),
+            getString(R.string.identity_creation_error),
             Toast.LENGTH_SHORT
         ).show()
     }

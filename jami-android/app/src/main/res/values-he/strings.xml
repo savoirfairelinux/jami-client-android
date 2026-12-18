@@ -124,12 +124,8 @@
   <string name="yesterday">אתמול</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">אישר סיסמה חדשה</string>
-  <string name="account_create_title">ליצור חשבון Jami</string>
-  <string name="prompt_hint_username">שם משתמש</string>
   <string name="copied_clipboard">הועתק ללוח.</string>
   <string name="wizard_next">קדימה</string>
-  <string name="wizard_back">חזרה</string>
-  <string name="wizard_skip">דילוג</string>
   <string name="hist_contact_added">הוספת קשר</string>
   <string name="hist_invitation_received">הזמנה התקבלה</string>
   <!--Account summary-->
@@ -139,7 +135,6 @@
   <string name="profile_name_hint">הכנס את שמך</string>
   <string name="identity">זהות</string>
   <string name="identifier">זיהוי</string>
-  <string name="account">חשבון</string>
   <string name="link_new_device">קישור מכשיר חדש</string>
   <string name="devices_header">התקנים</string>
   <string name="devices">מכשירים מחוברים</string>
@@ -174,18 +169,13 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">דיונים</string>
   <string name="navigation_item_contact_request">הזמנות</string>
-  <string name="navigation_item_account">חשבון</string>
   <!--TV-->
   <string name="tv_media_preview">תצוגה ראשונה</string>
   <string name="tv_dialog_send">שליחה</string>
   <string name="tv_action_more">עוד</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">מומלץ</string>
   <string name="wizard_status_optional">בחופשי</string>
   <string name="wizard_status_required">דרישות</string>
-  <string name="wizard_username_info">בחר שם משתמש לחשבון שלך</string>
-  <string name="wizard_password_skip">ליצור חשבון</string>
-  <string name="wizard_password_switch">לחשוף חשבון עם סיסמה</string>
   <string name="wizard_profile_info">פרופיל משתף רק עם אנשי קשר</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">שיתוף</string>
@@ -240,7 +230,6 @@
   <string name="link_device_error_authentication">אירעה שגיאת אימות בעת קישור המכשיר. אנא בדוק את פרטי הכניסה ונסה שוב.</string>
   <string name="link_device_error_canceled">הפעולה בוטלה על ידי המשתמש.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">הגדר סיסמה</string>
   <!--Peer services-->
   <string name="peer_services_connect">חיבור</string>
   <string name="peer_services_disconnect">נתק</string>

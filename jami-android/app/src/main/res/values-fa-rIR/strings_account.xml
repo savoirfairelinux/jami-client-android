@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">تنظیمات پیشرفته</string>
   <string name="ic_blacklist_menu">مخاطبین مسدود‌شده</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">افزودن حساب</string>
   <string name="add_sip_account_title">افزودن حساب SIP</string>
   <string name="ring_account_default_name">حساب جمی %1$s</string>
   <string name="prompt_alias">نام مستعار</string>
   <string name="prompt_hostname">نام میزبان</string>
   <string name="prompt_username">نام کاربری</string>
   <string name="prompt_password">گذرواژه</string>
-  <string name="action_create">ایجاد حساب</string>
-  <string name="action_create_short">ایجاد</string>
   <string name="action_register">ثبت‌نام</string>
   <string name="action_settings">تنظیمات</string>
   <string name="error_field_required">این بخش موردنیاز است</string>
@@ -154,7 +151,6 @@
   <string name="account_link_device">اتصال از دستگاه دیگر</string>
   <string name="account_link_button">اتصال از طریق شبکه</string>
   <string name="account_link_archive_button">اتصال از طریق پشتیبان</string>
-  <string name="account_new_button">حساب Jami را ایجاد کنید</string>
   <string name="account_link_export_button">پیوند دستگاه جدید</string>
   <string name="account_link_show_button">نمایش %d دستگاه‌های پیوندیافته بیشتر</string>
   <string name="account_link_hide_button">مخفی‌کردن دستگاه پیوند‌داده‌شده</string>
@@ -185,9 +181,6 @@
   <string name="account_status_offline">آفلاین</string>
   <string name="account_status_error">خطا</string>
   <!--Create account-->
-  <string name="account_creation_home">به جمی خوش آمدید</string>
-  <string name="account_creation_profile">نمایه خود را بسازید</string>
-  <string name="account_creation_ring">حساب جمی خود را بسازید</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">گذرواژه خود را دوباره وارد کنید</string>

@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Zablokowane kontakty</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Wybierz konto</string>
-  <string name="add_ring_account_title">Dodaj konto</string>
   <string name="add_sip_account_title">Dodaj konto SIP</string>
   <string name="ring_account_default_name">Konto Jami %1$s</string>
-  <string name="account_creation_error">Wystąpił błąd podczas tworzenia konta.</string>
   <string name="prompt_alias">Nazwa konta</string>
   <string name="prompt_hostname">Nazwa hosta</string>
   <string name="prompt_username">Nazwa użytkownika</string>
   <string name="prompt_password">Hasło</string>
-  <string name="action_create">Stwórz konto</string>
-  <string name="action_create_short">Stwórz</string>
   <string name="action_register">Zarejestruj</string>
   <string name="action_settings">Ustawienia</string>
   <string name="error_field_required">To pole jest wymagane</string>
@@ -195,7 +191,6 @@ Możesz to zmienić później.</string>
   <string name="account_link_device">Połącz z innego urządzenia</string>
   <string name="account_link_button">Połącz z sieci</string>
   <string name="account_link_archive_button">Połącz z kopii zapasowej</string>
-  <string name="account_new_button">Utworz konto Jami</string>
   <string name="account_link_export_button">Połącz nowe urządzenie</string>
   <string name="account_link_show_button">Wyświetlać %d więcej urządzeń połączonych</string>
   <string name="account_link_hide_button">Ukryj urządzenie połączone</string>
@@ -231,9 +226,6 @@ Możesz to zmienić później.</string>
   <string name="account_status_offline">Offline</string>
   <string name="account_status_error">Błąd</string>
   <!--Create account-->
-  <string name="account_creation_home">Witaj w Jami</string>
-  <string name="account_creation_profile">Stwórz swój profil</string>
-  <string name="account_creation_ring">Stwórz swoje konto Jami</string>
   <string name="account_sip_cannot_be_registered">Błąd podczas rejestrowania konta SIP.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Edytuj profil</string>

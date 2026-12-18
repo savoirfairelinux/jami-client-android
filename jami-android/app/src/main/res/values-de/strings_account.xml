@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Blockierte Kontakte</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Konto auswählen</string>
-  <string name="add_ring_account_title">Konto hinzufügen</string>
   <string name="add_sip_account_title">SIP-Konto hinzufügen</string>
   <string name="ring_account_default_name">Jami-Konto %1$s</string>
-  <string name="account_creation_error">Beim Erstellen des Kontos ist ein Fehler aufgetreten.</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Hostname</string>
   <string name="prompt_username">Benutzername</string>
   <string name="prompt_password">Passwort</string>
-  <string name="action_create">Konto erstellen</string>
-  <string name="action_create_short">Erstellen</string>
   <string name="action_register">Registrieren</string>
   <string name="action_settings">Einstellungen</string>
   <string name="error_field_required">Dieses Feld ist erforderlich</string>
@@ -195,7 +191,6 @@ Sie können Ihr Konto später bearbeiten</string>
   <string name="account_link_device">Von einem anderen Gerät aus verbinden</string>
   <string name="account_link_button">Aus Netzwerk verbinden</string>
   <string name="account_link_archive_button">Aus Sicherung verbinden</string>
-  <string name="account_new_button">Jami-Konto erstellen</string>
   <string name="account_link_export_button">Neues Gerät verknüpfen</string>
   <string name="account_link_show_button">Weitere %d verknüpfte Geräte anzeigen</string>
   <string name="account_link_hide_button">Verknüpftes Gerät ausblenden</string>
@@ -231,9 +226,6 @@ Sie können Ihr Konto später bearbeiten</string>
   <string name="account_status_offline">Offline</string>
   <string name="account_status_error">Fehler</string>
   <!--Create account-->
-  <string name="account_creation_home">Willkommen bei Jami</string>
-  <string name="account_creation_profile">Erstellen Sie Ihr Profil</string>
-  <string name="account_creation_ring">Erstellen Sie Ihr Jami-Konto</string>
   <string name="account_sip_cannot_be_registered">Beim Registrieren des SIP-Kontos ist ein Fehler aufgetreten.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Profil bearbeiten</string>

@@ -295,19 +295,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Adaugi %1$s?</string>
   <string name="prompt_new_password">Parola nouă</string>
-  <string name="prompt_new_password_optional">Parola nouă (facultativ)</string>
   <string name="prompt_new_password_repeat">Confirmă parola nouă</string>
-  <string name="account_create_title">Creează un cont Jami</string>
   <string name="prompt_new_username">Introdu un nou nume de utilizator</string>
-  <string name="prompt_hint_username">Nume de utilizator</string>
   <string name="help_password_choose">Alege o parolă complexă pe care să ți-o amintești, pentru a proteja contul tău Jami.</string>
   <string name="help_password_enter">Introdu parola contului tău principal Jami.</string>
   <string name="help_server_enter">Introdu URL-ul serverului de administrare</string>
   <string name="pin_copied">Codul de autentificare a fost copiat.</string>
   <string name="copied_clipboard">Copiat în memorie.</string>
   <string name="wizard_next">Înainte</string>
-  <string name="wizard_back">Înapoi</string>
-  <string name="wizard_skip">Omite</string>
   <string name="hist_contact_invited">Contact invitat</string>
   <string name="hist_contact_added">Contact adăugat</string>
   <string name="hist_contact_left">Contact ignorat</string>
@@ -316,7 +311,6 @@
   <string name="hist_invitation_received">Invitație primită</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Numele profilului</string>
   <string name="profile_message_warning">Profilul este distribuit doar contactelor</string>
   <string name="custom_profile_message_warning">Profilul personalizat este vizibil doar contului din acest aparat</string>
   <string name="open_the_gallery">Deschide galeria</string>
@@ -327,7 +321,6 @@
   <string name="no_registered_name">Niciun nume înscris</string>
   <string name="identity">Identitate</string>
   <string name="identifier">Identificator</string>
-  <string name="account">Cont</string>
   <string name="link_new_device">Asociază alt aparat</string>
   <string name="devices_header">Aparate</string>
   <string name="devices">Aparate asociate</string>
@@ -362,8 +355,6 @@
   <string name="start_conversation">Conversație nouă</string>
   <string name="search_results">Rezultatele căutării</string>
   <string name="tv_contact_row_header">Contacte</string>
-  <string name="gallery_error_title">Aplicația Galerie nu a fost găsită</string>
-  <string name="gallery_error_message">Nu a fost găsită nicio aplicație instalată care să deschidă galeria</string>
   <string name="generic_error">A apărut o eroare necunoscută.</string>
   <!--File Transfer-->
   <string name="invalid_file">Fișier greșit.</string>
@@ -404,7 +395,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversații</string>
   <string name="navigation_item_contact_request">Invitații</string>
-  <string name="navigation_item_account">Cont</string>
   <string name="search_results_public_directory">Lista publică</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Trimiți mesajul vocal?</string>
@@ -431,18 +421,9 @@
   <string name="error_sharing_file">A apărut o eroare în timpul trimiterii fișierului.</string>
   <string name="error_opening_file">A apărut o eroare la deschiderea fișierului.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomandat</string>
   <string name="wizard_status_optional">Facultativ</string>
   <string name="wizard_status_required">Obligatoriu</string>
-  <string name="wizard_username_info">Alege un nume de utilizator pentru contul tău</string>
-  <string name="wizard_username_button">Alege Numele de Utilizator</string>
-  <string name="wizard_username_skip">Saltă alegerea numelui de utilizator</string>
   <string name="wizard_password_info">Parola contului</string>
-  <string name="wizard_password_placeholder">Alege o parolă pentru a cifra contul tău în acest aparat</string>
-  <string name="wizard_password_button">Alege parola</string>
-  <string name="wizard_password_skip">Creează contul</string>
-  <string name="wizard_password_switch">Cifrează contul cu o parolă</string>
-  <string name="wizard_password_warning">Reține că parola nu poate fi recuperată</string>
   <string name="wizard_profile_info">Profilul este distribuit doar contactelor</string>
   <string name="wizard_profile_button">Salvează profilul</string>
   <string name="wizard_profile_skip">Saltă și fă asta mai târziu</string>
@@ -587,10 +568,6 @@
   <string name="link_device_error_bad_password">Verifică datele de acces și încearcă din nou.</string>
   <string name="test_push">Test Notificări</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Creează numele de utilizator</string>
-  <string name="step_title_set_password">Alege parola</string>
-  <string name="step_title_create_profile">Creează profilul</string>
-  <string name="step_format">Pasul %1$d din %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Servicii partajate</string>
   <string name="peer_services_refresh">Reîmprospătează serviciile</string>

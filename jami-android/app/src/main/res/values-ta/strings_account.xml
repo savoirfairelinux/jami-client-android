@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">மேம்பட்ட அமைப்புகள்</string>
   <string name="ic_blacklist_menu">தடுக்கப்பட்ட தொடர்புகள்</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">கணக்கை சேர்க்கவும்</string>
   <string name="add_sip_account_title">SIP கணக்கை சேர்க்கவும்</string>
   <string name="ring_account_default_name">ஜாமி கணக்கு %1$s</string>
   <string name="prompt_alias">அனிமேஷன்</string>
   <string name="prompt_hostname">ஹோஸ்ட் பெயர்</string>
   <string name="prompt_username">பயனர் பெயர்</string>
   <string name="prompt_password">கடவுச்சொல்</string>
-  <string name="action_create">கணக்கை உருவாக்கவும்</string>
-  <string name="action_create_short">உருவாக்கு</string>
   <string name="action_register">பதிவு</string>
   <string name="action_settings">அமைப்புகள்</string>
   <string name="error_field_required">இந்த புலம் தேவை</string>
@@ -146,7 +143,6 @@
   <string name="account_link_device">மற்றொரு சாதனத்திலிருந்து இணைக்கவும்</string>
   <string name="account_link_button">நெட்வொர்க்கிலிருந்து இணைப்பு</string>
   <string name="account_link_archive_button">காப்பு இருந்து இணைக்கவும்</string>
-  <string name="account_new_button">ஜாமி கணக்கை உருவாக்கவும்</string>
   <string name="account_link_export_button">புதிய சாதனத்தை இணைக்கவும்</string>
   <string name="account_link_show_button">%d இணைக்கப்பட்ட சாதனத்தை காட்டவும்</string>
   <string name="account_link_hide_button">இணைக்கப்பட்ட சாதனத்தை மறைக்கவும்</string>
@@ -174,9 +170,6 @@
   <string name="account_status_offline">ஆஃப்லைன்</string>
   <string name="account_status_error">தவறு</string>
   <!--Create account-->
-  <string name="account_creation_home">ஜாமிக்கு வரவேற்கிறோம்</string>
-  <string name="account_creation_profile">உங்கள் சுயவிவரத்தை உருவாக்கவும்</string>
-  <string name="account_creation_ring">உங்கள் ஜாமி கணக்கை உருவாக்கவும்</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">உறுதிப்படுத்த கடவுச்சொல்லை உள்ளிடவும்</string>

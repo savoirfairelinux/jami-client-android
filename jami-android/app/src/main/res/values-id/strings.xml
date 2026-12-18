@@ -199,18 +199,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Tambah %1$s?</string>
   <string name="prompt_new_password">Kata sandi baru</string>
-  <string name="prompt_new_password_optional">Kata sandi baru (opsional)</string>
   <string name="prompt_new_password_repeat">Konfirmasi kata sandi baru</string>
-  <string name="account_create_title">Buat akun Jami</string>
   <string name="prompt_new_username">Masukkan username baru</string>
-  <string name="prompt_hint_username">Nama pengguna</string>
   <string name="help_password_choose">Gunakan kata sandi kuat dan mudah diingat untuk menjaga akun Jami anda.</string>
   <string name="help_password_enter">Masukkan kata sandi utama akun Jami anda</string>
   <string name="help_server_enter">Masukkan URL manajemen peladen.</string>
   <string name="copied_clipboard">Disalin ke papan klip.</string>
   <string name="wizard_next">Selanjutnya</string>
-  <string name="wizard_back">Kembali</string>
-  <string name="wizard_skip">Lewat</string>
   <string name="hist_contact_invited">Kontak diundang</string>
   <string name="hist_contact_added">Kontak ditambahkan</string>
   <string name="hist_contact_left">Kontak keluar</string>
@@ -225,7 +220,6 @@
   <string name="no_registered_name">Nama tidak terdaftar</string>
   <string name="identity">Identitas</string>
   <string name="identifier">Pengidentifikasi</string>
-  <string name="account">Akun</string>
   <string name="link_new_device">Hubungkan perangkat baru</string>
   <string name="devices_header">Perangkat</string>
   <string name="devices">Perangkat yang terhubung</string>
@@ -253,8 +247,6 @@
   <string name="start_conversation">Mulai obrolan</string>
   <string name="search_results">Hasil pencarian</string>
   <string name="tv_contact_row_header">Kontak</string>
-  <string name="gallery_error_title">Aplikasi galeri tidak ditemukan</string>
-  <string name="gallery_error_message">Tidak ada aplikasi yang ditemukan untuk membuka galeri</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Berkas tidak valid</string>
   <string name="file_transfer_status_unjoinable_peer">Rekan tidak dapat dijangkau</string>
@@ -277,7 +269,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Obrolan</string>
   <string name="navigation_item_contact_request">Undangan</string>
-  <string name="navigation_item_account">Akun</string>
   <string name="search_results_public_directory">Direktori publik</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Kirim pesan suara?</string>
@@ -294,18 +285,9 @@
   <string name="tv_action_more">Lainnya</string>
   <string name="conversation_input_speech_hint">Katakan sesuatu...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Rekomendasi</string>
   <string name="wizard_status_optional">Opsional</string>
   <string name="wizard_status_required">Wajib</string>
-  <string name="wizard_username_info">Tentukan nama pengguna untuk akun anda</string>
-  <string name="wizard_username_button">Tentukan nama pengguna</string>
-  <string name="wizard_username_skip">Lewati menentukan nama pengguna</string>
   <string name="wizard_password_info">Kata sandi akun</string>
-  <string name="wizard_password_placeholder">Tentukan kata sandi untuk mengenkripsi kunci akun pada perangkat ini</string>
-  <string name="wizard_password_button">Tentukan kata sandi</string>
-  <string name="wizard_password_skip">Buat akun</string>
-  <string name="wizard_password_switch">Enkripsi akun dengan kata sandi</string>
-  <string name="wizard_password_warning">Harap perhatikan, kata sandi tidak bisa dipulihkan</string>
   <string name="wizard_profile_info">Profil hanya dibagikan dengan kontak</string>
   <string name="wizard_profile_button">Simpan Profil</string>
   <string name="wizard_profile_skip">Nanti saja</string>
@@ -370,7 +352,6 @@
   <string name="link_device_error_authentication">Terjadi kesalahan autentikasi saat menautkan perangkat. Mohon periksa kredensial dan coba lagi.</string>
   <string name="link_device_error_canceled">Operasi dibatalkan oleh pengguna.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Atur kata sandi</string>
   <!--Peer services-->
   <string name="peer_services_connect">Hubungkan</string>
   <string name="peer_services_disconnect">Putuskan sambungan</string>

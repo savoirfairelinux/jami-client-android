@@ -112,12 +112,8 @@
   <string name="yesterday">An-dè</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">Déan pasfhocal nua a dhearbhú</string>
-  <string name="account_create_title">Creidigh cuntas Jami</string>
-  <string name="prompt_hint_username">Ainm úsáideora</string>
   <string name="copied_clipboard">Cóipeáilte chuig an ngearrthaisce.</string>
   <string name="wizard_next">Next</string>
-  <string name="wizard_back">Ar ais</string>
-  <string name="wizard_skip">Skip</string>
   <string name="hist_contact_added">Contaeanna a chur leis</string>
   <string name="hist_invitation_received">Ag iarraidh a fháil</string>
   <!--Account summary-->
@@ -127,7 +123,6 @@
   <string name="profile_name_hint">Cuir isteach do ainm</string>
   <string name="identity">Úinéir</string>
   <string name="identifier">Cluiche</string>
-  <string name="account">Contae</string>
   <string name="link_new_device">Déan nasc a dhéanamh ar ghléas nua</string>
   <string name="devices_header">Iarratais</string>
   <string name="devices">Feistí ceangailte</string>
@@ -161,18 +156,13 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversations</string>
   <string name="navigation_item_contact_request">Ceiliúradh</string>
-  <string name="navigation_item_account">Contae</string>
   <!--TV-->
   <string name="tv_media_preview">Taispeántas réamhshocraithe</string>
   <string name="tv_dialog_send">Cuir isteach</string>
   <string name="tv_action_more">Tuilleadh</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Moltar</string>
   <string name="wizard_status_optional">Roghnach</string>
   <string name="wizard_status_required">Éilítear</string>
-  <string name="wizard_username_info">Roghnaigh ainm úsáideora do chuntas</string>
-  <string name="wizard_password_skip">Cunntas a chruthú</string>
-  <string name="wizard_password_switch">Criosadh cuntas le pasfhocal</string>
   <string name="wizard_profile_info">Ní roinntear próifíl ach le teagmhálacha</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">Comhroinnt</string>
@@ -227,7 +217,6 @@
   <string name="link_device_error_authentication">Tharla earráid fhíordheimhnithe agus an gléas á nascadh. Seiceáil na dintiúir agus bain triail eile as le do thoil.</string>
   <string name="link_device_error_canceled">Chuir an t-úsáideoir an oibríocht ar ceal.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Socraigh pasfhocal</string>
   <!--Peer services-->
   <string name="peer_services_connect">Déan nasc</string>
   <string name="peer_services_disconnect">Dícheangail</string>

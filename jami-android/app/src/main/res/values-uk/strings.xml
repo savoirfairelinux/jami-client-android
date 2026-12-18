@@ -286,19 +286,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Додати %1$s?</string>
   <string name="prompt_new_password">Новий пароль</string>
-  <string name="prompt_new_password_optional">Новий пароль (не обов\'язково)</string>
   <string name="prompt_new_password_repeat">Підтвердити новий пароль</string>
-  <string name="account_create_title">Створення акаунту Jami</string>
   <string name="prompt_new_username">Вкажіть нове ім\'я користувача</string>
-  <string name="prompt_hint_username">Ім’я</string>
   <string name="help_password_choose">Оберіть сильний пароль, який ви запамʼятаєте, щоб захистити свій обліковий запис Jami.</string>
   <string name="help_password_enter">Уведіть свій основний пароль для облікового запису Jami.</string>
   <string name="help_server_enter">Введіть URL сервера управління.</string>
   <string name="pin_copied">Код автентифікації скопійовано в буфер обміну.</string>
   <string name="copied_clipboard">Скопійовано в буфер обміну.</string>
   <string name="wizard_next">Далі</string>
-  <string name="wizard_back">Назад</string>
-  <string name="wizard_skip">Пропустити</string>
   <string name="hist_contact_invited">Контакт запрошено</string>
   <string name="hist_contact_added">Контакт додано</string>
   <string name="hist_contact_left">Контакт вийшов</string>
@@ -307,7 +302,6 @@
   <string name="hist_invitation_received">Отримано запрошення</string>
   <!--Account summary-->
   <string name="profile">Профіль</string>
-  <string name="profile_name">Ім\'я профілю</string>
   <string name="profile_message_warning">Ваш профіль бачитимуть лише ваші контакти</string>
   <string name="custom_profile_message_warning">Користувацький профіль видимий лише для облікового запису на цьому пристрої</string>
   <string name="open_the_gallery">Відкрити галерею</string>
@@ -318,7 +312,6 @@
   <string name="no_registered_name">Немає зареєстрованого ім\'я</string>
   <string name="identity">Особа</string>
   <string name="identifier">Ідентифікатор</string>
-  <string name="account">Обліковий запис</string>
   <string name="link_new_device">Прив\'язати новий пристрій</string>
   <string name="devices_header">Пристрої</string>
   <string name="devices">Привʼязані пристрої</string>
@@ -353,8 +346,6 @@
   <string name="start_conversation">Почати розмову</string>
   <string name="search_results">Результати пошуку</string>
   <string name="tv_contact_row_header">Контакти</string>
-  <string name="gallery_error_title">Не знайдено програми для перегляду світлин</string>
-  <string name="gallery_error_message">На пристрої не знайдено програми, щоб відкрити галерею</string>
   <string name="generic_error">Сталася невідома помилка.</string>
   <!--File Transfer-->
   <string name="invalid_file">Невалідний файл.</string>
@@ -395,7 +386,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Групові чати</string>
   <string name="navigation_item_contact_request">Запрошення</string>
-  <string name="navigation_item_account">Обліковий запис</string>
   <string name="search_results_public_directory">Публічний каталог</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Відправити аудіо повідомлення?</string>
@@ -422,18 +412,9 @@
   <string name="error_sharing_file">Сталася помилка під час поширення файлу.</string>
   <string name="error_opening_file">Сталася помилка під час відкриття файлу.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Рекомендовано</string>
   <string name="wizard_status_optional">За бажанням</string>
   <string name="wizard_status_required">Обов\'язково</string>
-  <string name="wizard_username_info">Оберіть імʼя користувача для свого облікового запису</string>
-  <string name="wizard_username_button">Введіть ім\'я користувача</string>
-  <string name="wizard_username_skip">Обрати ім\'я користувача пізніше</string>
   <string name="wizard_password_info">Пароль від облікового запису</string>
-  <string name="wizard_password_placeholder">Виберіть пароль для шифрування ключа рахунку на цьому пристрої</string>
-  <string name="wizard_password_button">Введіть пароль</string>
-  <string name="wizard_password_skip">Створити обліковий запис</string>
-  <string name="wizard_password_switch">Зашифрувати мій профіль за допомогою пароля</string>
-  <string name="wizard_password_warning">Майте на увазі, що пароль неможливо відновити</string>
   <string name="wizard_profile_info">Ваш профіль бачитимуть лише ваші контакти</string>
   <string name="wizard_profile_button">Зберегти зміни у профілі</string>
   <string name="wizard_profile_skip">Пропустити та нагадати пізніше</string>
@@ -562,10 +543,6 @@
   <string name="link_device_error_bad_password">Будь ласка, перевірте облікові дані та спробуйте знову.</string>
   <string name="test_push">Тестове push-сповіщення</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Створити ім\'я користувача</string>
-  <string name="step_title_set_password">Задати пароль</string>
-  <string name="step_title_create_profile">Створити профіль</string>
-  <string name="step_format">Крок %1$d з %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Спільні сервіси</string>
   <string name="peer_services_refresh">Оновити сервіси</string>

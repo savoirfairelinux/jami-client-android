@@ -285,19 +285,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Adicionar %1$s?</string>
   <string name="prompt_new_password">Nova senha</string>
-  <string name="prompt_new_password_optional">Nova senha (opcional)</string>
   <string name="prompt_new_password_repeat">Confirmar nova senha</string>
-  <string name="account_create_title">Criar conta do Jami</string>
   <string name="prompt_new_username">Digite o novo nome de usuário</string>
-  <string name="prompt_hint_username">Nome de usuário</string>
   <string name="help_password_choose">Escolha uma senha difícil que você poderá lembrar para proteger a sua conta Jami. </string>
   <string name="help_password_enter">Digite a senha principal da sua conta Jami.</string>
   <string name="help_server_enter">Digite o URL do servidor de gerenciamento.</string>
   <string name="pin_copied">Código de autenticação copiado para a área de transferência.</string>
   <string name="copied_clipboard">Copiado para a área de transferência,</string>
   <string name="wizard_next">Próximo</string>
-  <string name="wizard_back">Anterior</string>
-  <string name="wizard_skip">Pular</string>
   <string name="hist_contact_invited">O contato foi convidado</string>
   <string name="hist_contact_added">O contato foi adicionado</string>
   <string name="hist_contact_left">O contato saiu</string>
@@ -306,7 +301,6 @@
   <string name="hist_invitation_received">Convite recebido</string>
   <!--Account summary-->
   <string name="profile">Perfil</string>
-  <string name="profile_name">Nome do perfil</string>
   <string name="profile_message_warning">O perfil é compartilhado apenas com os contatos</string>
   <string name="custom_profile_message_warning">O perfil personalizado é visível apenas para a conta neste dispositivo</string>
   <string name="open_the_gallery">Abrir a galeria</string>
@@ -317,7 +311,6 @@
   <string name="no_registered_name">Nenhum nome registrado</string>
   <string name="identity">Identidade</string>
   <string name="identifier">Identificador</string>
-  <string name="account">Conta</string>
   <string name="link_new_device">Vincular um novo dispositivo</string>
   <string name="devices_header">Dispositivos</string>
   <string name="devices">Dispositivos vinculados</string>
@@ -352,8 +345,6 @@
   <string name="start_conversation">Iniciar conversa</string>
   <string name="search_results">Resultados da pesquisa</string>
   <string name="tv_contact_row_header">Contatos</string>
-  <string name="gallery_error_title">Galeria de aplicativos não encontrada</string>
-  <string name="gallery_error_message">Aplicativo não encontrado no dispositivo para abrir a Galeria</string>
   <string name="generic_error">Ocorreu um erro desconhecido.</string>
   <!--File Transfer-->
   <string name="invalid_file">Arquivo inválido.</string>
@@ -394,7 +385,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversas</string>
   <string name="navigation_item_contact_request">Convites</string>
-  <string name="navigation_item_account">Conta</string>
   <string name="search_results_public_directory">Diretório público</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Enviar mensagem de áudio?</string>
@@ -421,18 +411,9 @@
   <string name="error_sharing_file">Ocorreu um erro ao partilhar o ficheiro.</string>
   <string name="error_opening_file">Ocorreu um erro ao abrir o ficheiro.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomendado</string>
   <string name="wizard_status_optional">Opcional</string>
   <string name="wizard_status_required">Requerido</string>
-  <string name="wizard_username_info">Escolha um nome de usuário para sua conta</string>
-  <string name="wizard_username_button">Escolha o nome de usuário</string>
-  <string name="wizard_username_skip">Pular a escolha do nome do usuário</string>
   <string name="wizard_password_info">Senha da conta</string>
-  <string name="wizard_password_placeholder">Escolha uma senha para criptografar a chave da conta neste dispositivo</string>
-  <string name="wizard_password_button">Escolha a senha</string>
-  <string name="wizard_password_skip">Criar conta</string>
-  <string name="wizard_password_switch">Criptografar conta com senha</string>
-  <string name="wizard_password_warning">Note que a senha não pode ser recuperada</string>
   <string name="wizard_profile_info">O perfil é compartilhado apenas com os contatos</string>
   <string name="wizard_profile_button">Salvar perfil</string>
   <string name="wizard_profile_skip">Pular e fazer depois</string>
@@ -561,10 +542,6 @@
   <string name="link_device_error_bad_password">Por favor verifique as credenciais e tente novamente.</string>
   <string name="test_push">Testar notificação push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Criar nome de utilizador</string>
-  <string name="step_title_set_password">Definir senha</string>
-  <string name="step_title_create_profile">Criar perfil</string>
-  <string name="step_format">Passo %1$d de %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Serviços partilhados</string>
   <string name="peer_services_refresh">Atualizar serviços</string>

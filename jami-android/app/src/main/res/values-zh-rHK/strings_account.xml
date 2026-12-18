@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">已屏蔽的联系人</string>
   <!--Strings related to account creation-->
   <string name="account_selection">选择帐户</string>
-  <string name="add_ring_account_title">添加账户</string>
   <string name="add_sip_account_title">添加 SIP 账户</string>
   <string name="ring_account_default_name">Jami 用户%1$s</string>
-  <string name="account_creation_error">创建帐户时出错</string>
   <string name="prompt_alias">別名</string>
   <string name="prompt_hostname">主机名</string>
   <string name="prompt_username">使用者名</string>
   <string name="prompt_password">密碼</string>
-  <string name="action_create">创建账户</string>
-  <string name="action_create_short">建立</string>
   <string name="action_register">註冊</string>
   <string name="action_settings">設定</string>
   <string name="error_field_required">该字段必填</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">从另一台设备连接</string>
   <string name="account_link_button">从网络关联</string>
   <string name="account_link_archive_button">从备份文件关联</string>
-  <string name="account_new_button">建立 Jami 帳號</string>
   <string name="account_link_export_button">关联新设备</string>
   <string name="account_link_show_button">再显示 %d 个关联设备</string>
   <string name="account_link_hide_button">隐藏关联设备</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">离线</string>
   <string name="account_status_error">错误</string>
   <!--Create account-->
-  <string name="account_creation_home">欢迎来到 Jami</string>
-  <string name="account_creation_profile">创建您的账户资料</string>
-  <string name="account_creation_ring">创建您的 Jami 账户</string>
   <string name="account_sip_cannot_be_registered">无法注册账户</string>
   <!--Edit profile-->
   <string name="account_edit_profile">修改您的账户资料</string>

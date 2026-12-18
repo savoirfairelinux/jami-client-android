@@ -286,19 +286,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Pridať %1$s?</string>
   <string name="prompt_new_password">Nové heslo</string>
-  <string name="prompt_new_password_optional">Nové heslo (voliteľné)</string>
   <string name="prompt_new_password_repeat">Potvrďte nový heslo</string>
-  <string name="account_create_title">Vytvorte účet Jami</string>
   <string name="prompt_new_username">Zadajte nové používateľské meno</string>
-  <string name="prompt_hint_username">Používateľské meno</string>
   <string name="help_password_choose">Zvoľte si silné heslo, ktoré si zapamätáte, na ochranu vášho účtu.</string>
   <string name="help_password_enter">Vložte si heslo na účet Jami.</string>
   <string name="help_server_enter">Vložte URL správneho servera.</string>
   <string name="pin_copied">Overovací kód skopírovaný do schránky.</string>
   <string name="copied_clipboard">Skopírované do schránky.</string>
   <string name="wizard_next">Ďalej</string>
-  <string name="wizard_back">Späť</string>
-  <string name="wizard_skip">Preskočiť</string>
   <string name="hist_contact_invited">Kontaktný pozvaný</string>
   <string name="hist_contact_added">Kontakt pridaný</string>
   <string name="hist_contact_left">Kontakt doľava</string>
@@ -307,7 +302,6 @@
   <string name="hist_invitation_received">Bola prijatá pozvánka</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Profilové meno</string>
   <string name="profile_message_warning">Profil je zdieľaný len s kontaktmi</string>
   <string name="custom_profile_message_warning">Vlastný profil je viditeľný iba pre účet na tomto zariadení</string>
   <string name="open_the_gallery">Otvoriť galériu</string>
@@ -318,7 +312,6 @@
   <string name="no_registered_name">Žiadne registrované meno</string>
   <string name="identity">Identita</string>
   <string name="identifier">Identifikátor</string>
-  <string name="account">Účet</string>
   <string name="link_new_device">Prepojiť nové zariadenie</string>
   <string name="devices_header">Zariadenia</string>
   <string name="devices">Prepojené zariadenia</string>
@@ -353,8 +346,6 @@
   <string name="start_conversation">Začať konverzáciu</string>
   <string name="search_results">Výsledky vyhľadávania</string>
   <string name="tv_contact_row_header">Kontakty</string>
-  <string name="gallery_error_title">Aplikácia Galéria nebola nájdená</string>
-  <string name="gallery_error_message">Nebola nájdená žiadna aplikácia na otvorenie Galérie</string>
   <string name="generic_error">Vyskytla sa neznáma chyba.</string>
   <!--File Transfer-->
   <string name="invalid_file">Neplatný súbor.</string>
@@ -395,7 +386,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Konverzácie</string>
   <string name="navigation_item_contact_request">Pozvánky</string>
-  <string name="navigation_item_account">Účet</string>
   <string name="search_results_public_directory">Verejný adresár</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Poslať zvukovú správu?</string>
@@ -422,18 +412,9 @@
   <string name="error_sharing_file">Pri zdieľaní súboru sa vyskytla chyba.</string>
   <string name="error_opening_file">Pri otváraní súboru sa vyskytla chyba.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Odporúčané</string>
   <string name="wizard_status_optional">Voliteľné</string>
   <string name="wizard_status_required">Vyžadované</string>
-  <string name="wizard_username_info">Vyberte používateľské meno pre svoj účet</string>
-  <string name="wizard_username_button">Vyberte používateľské meno</string>
-  <string name="wizard_username_skip">Preskočiť výber používateľského mena</string>
   <string name="wizard_password_info">Heslo účtu</string>
-  <string name="wizard_password_placeholder">Vyberte heslo na šifrovanie kľúča účtu na tomto zariadení</string>
-  <string name="wizard_password_button">Vyberte heslo</string>
-  <string name="wizard_password_skip">Vytvoriť účet</string>
-  <string name="wizard_password_switch">Zšifrovať účet pomocou hesla</string>
-  <string name="wizard_password_warning">Upozorňujeme, že heslo sa nemôže obnoviť</string>
   <string name="wizard_profile_info">Profil je zdieľaný len s kontaktmi</string>
   <string name="wizard_profile_button">Uloženie profilu</string>
   <string name="wizard_profile_skip">Preskoč a urob to neskôr.</string>
@@ -561,10 +542,6 @@
   <string name="link_device_error_bad_password">Skontrolujte prihlasovacie údaje a skúste to znova.</string>
   <string name="test_push">Testovať push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Vytvoriť používateľské meno</string>
-  <string name="step_title_set_password">Nastaviť heslo</string>
-  <string name="step_title_create_profile">Vytvoriť profil</string>
-  <string name="step_format">Krok %1$d z %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Zdieľané služby</string>
   <string name="peer_services_refresh">Obnoviť služby</string>

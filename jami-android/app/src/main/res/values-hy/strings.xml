@@ -199,18 +199,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s ավելացնել?</string>
   <string name="prompt_new_password">Նոր գաղտնաբառ</string>
-  <string name="prompt_new_password_optional">Նոր գաղտնաբառ (ընտրանքային)</string>
   <string name="prompt_new_password_repeat">Համոզվեք նոր գաղտնաբառը</string>
-  <string name="account_create_title">Ստեղծեք Jami հաշիվ</string>
   <string name="prompt_new_username">Նշեք նոր օգտատերու անուն</string>
-  <string name="prompt_hint_username">Օգտագործողի անունը</string>
   <string name="help_password_choose">Ընտրեք ուժեղ գաղտնաբառ, որը կհիշեք ձեր Ջամի հաշիվը պաշտպանելու համար:</string>
   <string name="help_password_enter">Տեղադրել ձեր հիմնական Ջամի հաշիվի գաղտնաբառը:</string>
   <string name="help_server_enter">Գտեք կառավարման սերվերի URL- ը:</string>
   <string name="copied_clipboard">Պատճենվեց սեղմատախտակին։</string>
   <string name="wizard_next">Հաջորդը</string>
-  <string name="wizard_back">Վերադարձ</string>
-  <string name="wizard_skip">Հեռանալ</string>
   <string name="hist_contact_invited">Հաղորդվում է կապ հաստատել</string>
   <string name="hist_contact_added">Կապակցություն ավելացվել</string>
   <string name="hist_contact_left">Կապը ձախ</string>
@@ -225,7 +220,6 @@
   <string name="no_registered_name">Անուններ չեն գրանցվել</string>
   <string name="identity">Անձնագրություն</string>
   <string name="identifier">Հնազեկիչ</string>
-  <string name="account">Հաշվարկ</string>
   <string name="link_new_device">Կապակցեք նոր սարք</string>
   <string name="devices_header">սարքավորումներ</string>
   <string name="devices">Կապակցված սարքեր</string>
@@ -253,8 +247,6 @@
   <string name="start_conversation">Սկսեք զրույցը</string>
   <string name="search_results">Որոնման արդյունքներ</string>
   <string name="tv_contact_row_header">Կոնտակտներ</string>
-  <string name="gallery_error_title">Գալերիային հավելված չի գտնվել</string>
-  <string name="gallery_error_message">Գալերիա բացելու սարքում չի գտնվել ծրագիր</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Անավերժ ֆայլ</string>
   <string name="file_transfer_status_unjoinable_peer">Անհասանելի հասակից</string>
@@ -277,7 +269,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Զրույցներ</string>
   <string name="navigation_item_contact_request">հրավիրումներ</string>
-  <string name="navigation_item_account">Հաշվարկ</string>
   <string name="search_results_public_directory">Հանրային ցուցակ</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Աուդիո հաղորդագրություն ուղարկել:</string>
@@ -294,18 +285,9 @@
   <string name="tv_action_more">Ավելի շատ</string>
   <string name="conversation_input_speech_hint">Ասա մի բան...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Հրჩევվում է</string>
   <string name="wizard_status_optional">Անվճար</string>
   <string name="wizard_status_required">Պահանջվում է</string>
-  <string name="wizard_username_info">Ընտրեք օգտատերու անուն ձեր հաշիվի համար</string>
-  <string name="wizard_username_button">Ընտրեք օգտատերու անունը</string>
-  <string name="wizard_username_skip">Սքոփել օգտատերու անունը</string>
   <string name="wizard_password_info">Հաշվեի գաղտնաբառ</string>
-  <string name="wizard_password_placeholder">Ընտրեք գաղտնաբառը, որպեսզի կոդավորեք այս սարքի հաշիվի բանալին</string>
-  <string name="wizard_password_button">Ընտրեք գաղտնաբառ</string>
-  <string name="wizard_password_skip">Հաշիվ ստեղծեք</string>
-  <string name="wizard_password_switch">Գաղտնի հաշիվ գաղտնաբառով</string>
-  <string name="wizard_password_warning">Հիշեցնենք, որ գաղտնաբառը չի կարող վերականգնվել</string>
   <string name="wizard_profile_info">Պրոֆիլը միայն բաժանվում է կոնտակտների հետ</string>
   <string name="wizard_profile_button">Պահպանել պրոֆիլ</string>
   <string name="wizard_profile_skip">Հեռացրեք եւ արեք դա ավելի ուշ</string>
@@ -369,7 +351,6 @@
   <string name="link_device_error_authentication">Սարքը կապելիս նույնականացման սխալ տեղի ունեցավ։ Խնդրում ենք ստուգել հավատարմագրերը և կրկին փորձել։</string>
   <string name="link_device_error_canceled">Գործողությունը չեղարկվեց օգտատիրոջ կողմից։</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Սահմանել գաղտնաբառ</string>
   <!--Peer services-->
   <string name="peer_services_connect">Կապակցել</string>
   <string name="peer_services_disconnect">Անջատել</string>

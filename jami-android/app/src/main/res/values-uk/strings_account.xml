@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Заблоковані контакти</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Вибрати обліковий запис</string>
-  <string name="add_ring_account_title">Додати обліковий запис</string>
   <string name="add_sip_account_title">Додати обліковий запис SIP</string>
   <string name="ring_account_default_name">Обліковий запис Jami %1$s</string>
-  <string name="account_creation_error">Сталася помилка під час створення облікового запису.</string>
   <string name="prompt_alias">Додаткове ім’я</string>
   <string name="prompt_hostname">Імʼя хоста</string>
   <string name="prompt_username">Ім’я користувача</string>
   <string name="prompt_password">Пароль</string>
-  <string name="action_create">Створити обліковий запис</string>
-  <string name="action_create_short">Створити</string>
   <string name="action_register">Зареєструватися</string>
   <string name="action_settings">Налаштування</string>
   <string name="error_field_required">Це поле обов’язкове</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Підключити з іншого пристрою</string>
   <string name="account_link_button">Підключення з мережі</string>
   <string name="account_link_archive_button">З\'єднатися з резервної системи</string>
-  <string name="account_new_button">Створення акаунту Jami</string>
   <string name="account_link_export_button">Привʼязати новий пристрій</string>
   <string name="account_link_show_button">Покажіть %d більше пов\'язаних пристроїв</string>
   <string name="account_link_hide_button">Сховати з\'єднане пристрої</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Поза мережею</string>
   <string name="account_status_error">Помилка</string>
   <!--Create account-->
-  <string name="account_creation_home">Вітаємо в Jami</string>
-  <string name="account_creation_profile">Створіть ваш профіль</string>
-  <string name="account_creation_ring">Створіть свій обліковий запис Jami</string>
   <string name="account_sip_cannot_be_registered">Сталася помилка під час реєстрації SIP-облікового запису.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Редагувати профіль</string>

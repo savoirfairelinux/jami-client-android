@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Заблокированные контакты</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Выберите аккаунт</string>
-  <string name="add_ring_account_title">Добавить аккаунт</string>
   <string name="add_sip_account_title">Добавить SIP аккаунт</string>
   <string name="ring_account_default_name">Jami аккаунт %1$s</string>
-  <string name="account_creation_error">При создании аккаунта возникла ошибка.</string>
   <string name="prompt_alias">Псевдоним</string>
   <string name="prompt_hostname">Узел</string>
   <string name="prompt_username">Имя пользователя</string>
   <string name="prompt_password">Пароль</string>
-  <string name="action_create">Создать аккаунт</string>
-  <string name="action_create_short">Создать</string>
   <string name="action_register">Зарегистрировать</string>
   <string name="action_settings">Настройки</string>
   <string name="error_field_required">Это обязательное поле</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Подключиться с другого устройства</string>
   <string name="account_link_button">Подключиться из сети</string>
   <string name="account_link_archive_button">Подключиться через резервную копию</string>
-  <string name="account_new_button">Создать учетную запись Jami</string>
   <string name="account_link_export_button">Привязать новое устройство</string>
   <string name="account_link_show_button">Показать еще %d привязанных устройств</string>
   <string name="account_link_hide_button">Скрыть привязанное устройство</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Не в сети</string>
   <string name="account_status_error">Ошибка</string>
   <!--Create account-->
-  <string name="account_creation_home">Добро пожаловать в Jami</string>
-  <string name="account_creation_profile">Создать свой профиль</string>
-  <string name="account_creation_ring">Создать свой Jami аккаунт</string>
   <string name="account_sip_cannot_be_registered">При регистрации SIP-аккаунта произошла ошибка.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Редактировать профиль</string>

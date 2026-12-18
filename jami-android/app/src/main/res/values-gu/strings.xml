@@ -184,17 +184,12 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s ઉમેરવા?</string>
   <string name="prompt_new_password">નવો પાસવર્ડ</string>
-  <string name="prompt_new_password_optional">નવો પાસવર્ડ (વૈકલ્પિક)</string>
   <string name="prompt_new_password_repeat">નવા પાસવર્ડની પુષ્ટિ કરો</string>
-  <string name="account_create_title">Jami એકાઉન્ટ બનાવો</string>
   <string name="prompt_new_username">નવું વપરાશકર્તાનામ દાખલ કરો</string>
-  <string name="prompt_hint_username">વપરાશકર્તા નામ</string>
   <string name="help_password_choose">તમારા જેમી એકાઉન્ટને સુરક્ષિત કરવા માટે તમે યાદ રાખશો તે મજબૂત પાસવર્ડ પસંદ કરો.</string>
   <string name="help_password_enter">તમારું મુખ્ય જમી એકાઉન્ટ પાસવર્ડ દાખલ કરો.</string>
   <string name="help_server_enter">મેનેજમેન્ટ સર્વરનું URL દાખલ કરો.</string>
   <string name="wizard_next">આગળ</string>
-  <string name="wizard_back">પાછા</string>
-  <string name="wizard_skip">સ્કીપ</string>
   <string name="hist_contact_invited">સંપર્ક આમંત્રિત</string>
   <string name="hist_contact_added">સંપર્ક ઉમેરવામાં આવ્યો</string>
   <string name="hist_contact_left">સંપર્ક ડાબી</string>
@@ -209,7 +204,6 @@
   <string name="no_registered_name">કોઈ નામ નોંધાયેલ નથી</string>
   <string name="identity">ઓળખ</string>
   <string name="identifier">ઓળખકર્તા</string>
-  <string name="account">ખાતું</string>
   <string name="link_new_device">નવી ઉપકરણને લિંક કરો</string>
   <string name="devices_header">ઉપકરણો</string>
   <string name="devices">જોડાયેલ ઉપકરણો</string>
@@ -234,8 +228,6 @@
   <string name="contact_request_sent">સંપર્ક વિનંતી મોકલવામાં આવી</string>
   <string name="start_conversation">વાતચીત શરૂ કરો</string>
   <string name="tv_contact_row_header">સંપર્કો</string>
-  <string name="gallery_error_title">ગેલેરી એપ્લિકેશન મળી નથી</string>
-  <string name="gallery_error_message">ગેલેરી ખોલવા માટે ઉપકરણ પર કોઈ એપ્લિકેશન મળી નથી</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">અમાન્ય ફાઇલ</string>
   <string name="file_transfer_status_canceled">રદ થયેલ છે</string>
@@ -257,7 +249,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">વાતચીત</string>
   <string name="navigation_item_contact_request">આમંત્રણો</string>
-  <string name="navigation_item_account">ખાતું</string>
   <string name="search_results_public_directory">જાહેર ડિરેક્ટરી</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">ઑડિઓ સંદેશ મોકલવા?</string>
@@ -274,18 +265,9 @@
   <string name="tv_action_more">વધુ</string>
   <string name="conversation_input_speech_hint">કંઈક કહો.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">ભલામણ</string>
   <string name="wizard_status_optional">વૈકલ્પિક</string>
   <string name="wizard_status_required">જરૂરી</string>
-  <string name="wizard_username_info">તમારા એકાઉન્ટ માટે વપરાશકર્તા નામ પસંદ કરો</string>
-  <string name="wizard_username_button">વપરાશકર્તા નામ પસંદ કરો</string>
-  <string name="wizard_username_skip">વપરાશકર્તા નામ પસંદ કરવાનું છોડી દો</string>
   <string name="wizard_password_info">એકાઉન્ટ પાસવર્ડ</string>
-  <string name="wizard_password_placeholder">આ ઉપકરણ પર એકાઉન્ટ કી એન્ક્રિપ્ટ કરવા માટે પાસવર્ડ પસંદ કરો</string>
-  <string name="wizard_password_button">પાસવર્ડ પસંદ કરો</string>
-  <string name="wizard_password_skip">એકાઉન્ટ બનાવો</string>
-  <string name="wizard_password_switch">પાસવર્ડ સાથે એકાઉન્ટ એન્ક્રિપ્ટ</string>
-  <string name="wizard_password_warning">નોંધ કરો કે પાસવર્ડ પુનઃપ્રાપ્ત કરી શકાતું નથી</string>
   <string name="wizard_profile_info">પ્રોફાઇલ માત્ર સંપર્કો સાથે શેર કરવામાં આવે છે</string>
   <string name="wizard_profile_button">પ્રોફાઇલ સાચવો</string>
   <string name="wizard_profile_skip">સ્કીપ અને આ પછીથી કરો</string>

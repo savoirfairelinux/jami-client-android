@@ -211,18 +211,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Προσθήκη %1$s;</string>
   <string name="prompt_new_password">Νέο συνθηματικό</string>
-  <string name="prompt_new_password_optional">Νέος κωδικός  (προαιρετικό)</string>
   <string name="prompt_new_password_repeat">Επιβεβαίωση νέου κωδικού</string>
-  <string name="account_create_title">Δημιουργήστε λογαριασμό Jami</string>
   <string name="prompt_new_username">Εισάγετε νέο ψευδώνυμο</string>
-  <string name="prompt_hint_username">Όνομα χρήστη</string>
   <string name="help_password_choose">Επιλέξτε έναν κωδικό που θα θυμάστε για την προστασία του λογαριασμού σας στο Jami.</string>
   <string name="help_password_enter">Καταχώρησε το κωδικό του κύριου λογαριασμού σου Jami.</string>
   <string name="help_server_enter">Εισάγετε το URL του διακομιστή διαχείρισης.</string>
   <string name="copied_clipboard">Αντιγράφηκε στο πρόχειρο.</string>
   <string name="wizard_next">Επόμενο</string>
-  <string name="wizard_back">Πίσω</string>
-  <string name="wizard_skip">Παράληψη</string>
   <string name="hist_contact_invited">Η επαφή προσκλήθηκε</string>
   <string name="hist_contact_added">Η επαφή προστέθηκε</string>
   <string name="hist_contact_left">Η επαφή αποχώρησε</string>
@@ -230,7 +225,6 @@
   <string name="hist_invitation_received">Η πρόσκληση παραλήφθηκε</string>
   <!--Account summary-->
   <string name="profile">Προφίλ</string>
-  <string name="profile_name">Όνομα προφίλ</string>
   <string name="profile_message_warning">Το προφίλ σας διαμοιράζεται μόνο με τις επαφές σας</string>
   <string name="open_the_gallery">Άνοιγμα έκθεσης</string>
   <string name="take_a_photo">Λήψη φωτογραφίας</string>
@@ -239,7 +233,6 @@
   <string name="no_registered_name">Δεν καταχωρήθηκε όνομα</string>
   <string name="identity">Ταυτότητα</string>
   <string name="identifier">Ταυτοποιητής</string>
-  <string name="account">Λογαριασμός</string>
   <string name="link_new_device">Σύνδεση νέας συσκευής</string>
   <string name="devices_header">Συσκευές</string>
   <string name="devices">Συνδεδεμένες συσκευές</string>
@@ -268,8 +261,6 @@
   <string name="start_conversation">Έναρξη συνομιλίας</string>
   <string name="search_results">Αποτελέσματα αναζήτησης</string>
   <string name="tv_contact_row_header">Επαφές</string>
-  <string name="gallery_error_title">Δεν βρέθηκε εφαρμογή συλλογής</string>
-  <string name="gallery_error_message">Δεν βρέθηκε εφαρμογή σε αυτή τη συσκευή για άνοιγμα της Συλλογής</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Μη έγκυρο αρχείο</string>
   <string name="file_transfer_status_unjoinable_peer">Απρόσιτος ομότιμος</string>
@@ -292,7 +283,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Συνομιλίες</string>
   <string name="navigation_item_contact_request">Προσκλήσεις</string>
-  <string name="navigation_item_account">Λογαριασμός</string>
   <string name="search_results_public_directory">Δημόσιος κατάλογος</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Αποστολή ηχητικού μηνύματος;</string>
@@ -310,18 +300,9 @@
   <string name="conversation_input_speech_hint">Πείτε κάτι...</string>
   <string name="error_sharing_file">Παρουσιάστηκε σφάλμα κατά την κοινή χρήση του αρχείου.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Προτεινόμενα</string>
   <string name="wizard_status_optional">Προαιρετικό</string>
   <string name="wizard_status_required">Υποχρεωτικό</string>
-  <string name="wizard_username_info">Επιλέξτε ένα όνομα χρήστη για τον λογαριασμό σας</string>
-  <string name="wizard_username_button">Επιλογή Ονόματος Χρήστη</string>
-  <string name="wizard_username_skip">Παράληψη επιλογής Ονόματος Χρήστη</string>
   <string name="wizard_password_info">Κωδικός λογαριασμού</string>
-  <string name="wizard_password_placeholder">Επιλέξτε έναν κωδικό για την κρυπτογράφηση του κλειδιού του λογαριασμού για αυτή την συσκευή</string>
-  <string name="wizard_password_button">Επιλογή κωδικού</string>
-  <string name="wizard_password_skip">Δημιουργία λογαριασμού</string>
-  <string name="wizard_password_switch">Κρυπτογράφηση λογαριασμού με κωδικό</string>
-  <string name="wizard_password_warning">Σημειώστε ότι ο κωδικός δεν μπορεί να ανακτηθεί</string>
   <string name="wizard_profile_info">Το προφίλ σας διαμοιράζεται μόνο με τις επαφές σας</string>
   <string name="wizard_profile_button">Αποθήκευση προφίλ</string>
   <string name="wizard_profile_skip">Παράλειψε και εκτέλεσε το αργότερα</string>
@@ -395,7 +376,6 @@
   <string name="link_device_error_authentication">Παρουσιάστηκε σφάλμα ελέγχου ταυτότητας κατά τη σύνδεση της συσκευής. Ελέγξτε τα διαπιστευτήρια και δοκιμάστε ξανά.</string>
   <string name="link_device_error_canceled">Η λειτουργία ακυρώθηκε από τον χρήστη.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Ορισμός κωδικού πρόσβασης</string>
   <!--Peer services-->
   <string name="peer_services_title">Κοινόχρηστες υπηρεσίες</string>
   <string name="peer_services_refresh">Ανανέωση υπηρεσιών</string>

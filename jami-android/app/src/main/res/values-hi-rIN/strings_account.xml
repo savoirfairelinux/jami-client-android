@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">अवरुद्ध संपर्क</string>
   <!--Strings related to account creation-->
   <string name="account_selection">खाता चुनें</string>
-  <string name="add_ring_account_title">खाता जोड़ें</string>
   <string name="add_sip_account_title">SIP खाता जोड़ें</string>
   <string name="ring_account_default_name">Jami खाता %1$s</string>
-  <string name="account_creation_error">खाता बनाते समय एक त्रुटि हुई।</string>
   <string name="prompt_alias">उपनाम</string>
   <string name="prompt_hostname">मेजबान नाम</string>
   <string name="prompt_username">उपयोगकर्ता नाम</string>
   <string name="prompt_password">पासवर्ड</string>
-  <string name="action_create">खाता बनाएं</string>
-  <string name="action_create_short">सृजन</string>
   <string name="action_register">पंजी करें</string>
   <string name="action_settings">सेटिंग्स</string>
   <string name="error_field_required">यह फ़ील्ड आवश्यक है</string>
@@ -158,7 +154,6 @@
   <string name="account_link_device">किसी अन्य डिवाइस से कनेक्ट करें</string>
   <string name="account_link_button">नेटवर्क से कनेक्ट करें</string>
   <string name="account_link_archive_button">बैकअप से कनेक्ट करें</string>
-  <string name="account_new_button">Jami खाता बनाएं</string>
   <string name="account_link_export_button">नई डिवाइस लिंक</string>
   <string name="account_link_show_button">%d अधिक जुड़ी हुई डिवाइस दिखाएँ</string>
   <string name="account_link_hide_button">छुपाए हुए कनेक्टेड डिवाइस</string>
@@ -191,9 +186,6 @@
   <string name="account_status_offline">ऑफ़लाइन</string>
   <string name="account_status_error">त्रुटि</string>
   <!--Create account-->
-  <string name="account_creation_home">जामी में आपका स्वागत है</string>
-  <string name="account_creation_profile">अपनी प्रोफ़ाइल बनाएं</string>
-  <string name="account_creation_ring">अपना जेमी खाता बनाएं</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">पुष्टि करने के लिए पासवर्ड दर्ज करें</string>

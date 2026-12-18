@@ -95,11 +95,7 @@
   <string name="yesterday">Кичә</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">Яңа шифәрне раслау</string>
-  <string name="account_create_title">Jami хисабы булдыру</string>
-  <string name="prompt_hint_username">Исем кулланучы</string>
   <string name="wizard_next">Киләсесе</string>
-  <string name="wizard_back">Кайт!</string>
-  <string name="wizard_skip">Карап чык</string>
   <string name="hist_contact_added">Контактлар өстәлгән</string>
   <string name="hist_invitation_received">Чакыру кабул ителгән</string>
   <!--Account summary-->
@@ -109,7 +105,6 @@
   <string name="profile_name_hint">Исемегезне кертегез</string>
   <string name="identity">Идентификация</string>
   <string name="identifier">Идентификатор</string>
-  <string name="account">Хисап</string>
   <string name="link_new_device">Яңа җайланманы тоташтыру</string>
   <string name="devices_header">Кораллар</string>
   <string name="devices">Бәйләнешле җайланмалар</string>
@@ -137,17 +132,12 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Сөйләшүләр</string>
   <string name="navigation_item_contact_request">Чакырулар</string>
-  <string name="navigation_item_account">Хисап</string>
   <!--TV-->
   <string name="tv_media_preview">Көзге күренеш</string>
   <string name="tv_dialog_send">Җибәр</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Тәрбияләү</string>
   <string name="wizard_status_optional">Факультатив</string>
   <string name="wizard_status_required">Кирәкле</string>
-  <string name="wizard_username_info">Аккаунтыгыз өчен кулланучы исемен сайлагыз</string>
-  <string name="wizard_password_skip">Хисапны булдыру</string>
-  <string name="wizard_password_switch">Кулланма белән хисапны шифрлау</string>
   <string name="wizard_profile_info">Профиль контактлар белән генә уртаклашалар</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">Бүләкләү</string>

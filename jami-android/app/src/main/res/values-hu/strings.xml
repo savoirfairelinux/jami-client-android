@@ -285,19 +285,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Hozzáadja %1$s?</string>
   <string name="prompt_new_password">Új jelszó</string>
-  <string name="prompt_new_password_optional">Új jelszó (nem kötelező)</string>
   <string name="prompt_new_password_repeat">Új jelszó megerősítése</string>
-  <string name="account_create_title">Jami-fiók létrehozása</string>
   <string name="prompt_new_username">Új felhasználónév megadása</string>
-  <string name="prompt_hint_username">Felhasználónév</string>
   <string name="help_password_choose">Válasszon erős jelszót, amelyre emlékezni fog, hogy megvédje a Jami-fiókját.</string>
   <string name="help_password_enter">Fő Jami-fiók jelszavának megadása.</string>
   <string name="help_server_enter">Adja meg a felügyeleti kiszolgáló URL-jét.</string>
   <string name="pin_copied">A hitelesítési kód kimásolva a vágólapra.</string>
   <string name="copied_clipboard">A vágólapra másolva.</string>
   <string name="wizard_next">Tovább</string>
-  <string name="wizard_back">Vissza</string>
-  <string name="wizard_skip">Átugrani</string>
   <string name="hist_contact_invited">Kapcsolattartó meghívva</string>
   <string name="hist_contact_added">Kapcsolattartó hozzáadva</string>
   <string name="hist_contact_left">Kapcsolattartó kilépett</string>
@@ -306,7 +301,6 @@
   <string name="hist_invitation_received">Meghívás megérkezett</string>
   <!--Account summary-->
   <string name="profile">Névjegy</string>
-  <string name="profile_name">Névjegynév</string>
   <string name="profile_message_warning">Névjegy megosztása csak a kapcsolattartókkal</string>
   <string name="custom_profile_message_warning">Az egyéni névjegy csak az eszközön lévő fiók számára látható</string>
   <string name="open_the_gallery">Gyűjtemény megnyitása</string>
@@ -317,7 +311,6 @@
   <string name="no_registered_name">Nincs bejegyzett név</string>
   <string name="identity">Személyazonosság</string>
   <string name="identifier">Azonosító</string>
-  <string name="account">Fiók</string>
   <string name="link_new_device">Új eszköz összekapcsolása</string>
   <string name="devices_header">Eszközök</string>
   <string name="devices">Összekapcsolt eszközök</string>
@@ -352,8 +345,6 @@
   <string name="start_conversation">Beszélgetés indítása</string>
   <string name="search_results">Keresési eredmények</string>
   <string name="tv_contact_row_header">Kapcsolattartók</string>
-  <string name="gallery_error_title">Nem található Gyűjtemény alkalmazás</string>
-  <string name="gallery_error_message">Nem található alkalmazás a készüléken a Gyűjtemény megnyitásához</string>
   <string name="generic_error">Ismeretlen hiba történt.</string>
   <!--File Transfer-->
   <string name="invalid_file">Érvénytelen fájl.</string>
@@ -394,7 +385,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Beszélgetések</string>
   <string name="navigation_item_contact_request">Meghívások</string>
-  <string name="navigation_item_account">Fiók</string>
   <string name="search_results_public_directory">Nyilvános címtár</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Hangüzenet küldése?</string>
@@ -421,18 +411,9 @@
   <string name="error_sharing_file">Hiba történt a fájl megosztása közben.</string>
   <string name="error_opening_file">Hiba történt a fájl megnyitásakor.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Ajánlott</string>
   <string name="wizard_status_optional">Nem kötelező</string>
   <string name="wizard_status_required">Szükséges</string>
-  <string name="wizard_username_info">Válasszon felhasználónevet a fiókjához</string>
-  <string name="wizard_username_button">Felhasználónév kiválasztása</string>
-  <string name="wizard_username_skip">Felhasználónév kijelölésének kihagyása</string>
   <string name="wizard_password_info">Fiók jelszava</string>
-  <string name="wizard_password_placeholder">Válasszon egy jelszót az eszköz fiókkulcsának titkosításához</string>
-  <string name="wizard_password_button">Jelszó kiválasztása</string>
-  <string name="wizard_password_skip">Fiók létrehozása</string>
-  <string name="wizard_password_switch">Fiók titkosítása jelszóval</string>
-  <string name="wizard_password_warning">Vegye figyelembe, hogy a jelszó nem lehet helyreállított</string>
   <string name="wizard_profile_info">Névjegy megosztása csak a kapcsolattartókkal</string>
   <string name="wizard_profile_button">Névjegy mentése</string>
   <string name="wizard_profile_skip">Kihagyás és tegye később</string>
@@ -563,10 +544,6 @@ A fiókexportálási művelet folytatásához kattintson a Megerősítés gombra
   <string name="link_device_error_bad_password">Kérjük, ellenőrizze a hitelesítő adatokat, és próbálkozzon újra.</string>
   <string name="test_push">Push-értesítés vizsgálata</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Felhasználónév létrehozása</string>
-  <string name="step_title_set_password">Jelszó beállítása</string>
-  <string name="step_title_create_profile">Profil létrehozása</string>
-  <string name="step_format">%1$d. lépés, összesen: %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Megosztott szolgáltatások</string>
   <string name="peer_services_refresh">Szolgáltatások frissítése</string>

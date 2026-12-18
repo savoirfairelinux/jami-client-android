@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">ブロックした連絡先</string>
   <!--Strings related to account creation-->
   <string name="account_selection">アカウントを選択</string>
-  <string name="add_ring_account_title">アカウントを追加</string>
   <string name="add_sip_account_title">SIPアカウントを追加</string>
   <string name="ring_account_default_name">Jamiアカウント %1$s</string>
-  <string name="account_creation_error">アカウントの作成中にエラーが発生しました。</string>
   <string name="prompt_alias">別名</string>
   <string name="prompt_hostname">ホスト名</string>
   <string name="prompt_username">ユーザー名</string>
   <string name="prompt_password">パスワード</string>
-  <string name="action_create">アカウント作成</string>
-  <string name="action_create_short">作成</string>
   <string name="action_register">登録</string>
   <string name="action_settings">設定</string>
   <string name="error_field_required">このフィールドは必須です</string>
@@ -158,7 +154,6 @@
   <string name="account_link_device">他のデバイスから接続する</string>
   <string name="account_link_button">ネットワークから接続</string>
   <string name="account_link_archive_button">バックアップから接続</string>
-  <string name="account_new_button">Jamiアカウントを作成する</string>
   <string name="account_link_export_button">新しいデバイスを連結する</string>
   <string name="account_link_show_button">さらに%d個のデバイスを表示</string>
   <string name="account_link_hide_button">リンクされたデバイスを隠す</string>
@@ -191,9 +186,6 @@
   <string name="account_status_offline">オフライン</string>
   <string name="account_status_error">エラー</string>
   <!--Create account-->
-  <string name="account_creation_home">Jamiへようこそ</string>
-  <string name="account_creation_profile">プロフィールを作成する</string>
-  <string name="account_creation_ring">Jamiアカウントを作成</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">確認の暗証語を入力</string>
