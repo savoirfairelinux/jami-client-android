@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">Ntọala dị elu</string>
   <string name="ic_blacklist_menu">Ndị a na-egbochi</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">Tinye akaụntụ</string>
   <string name="add_sip_account_title">Tinye akaụntụ SIP</string>
   <string name="ring_account_default_name">Akaụntụ Jami %1$s</string>
   <string name="prompt_alias">Ndị a na-akpọ</string>
   <string name="prompt_hostname">Aha nnabata</string>
   <string name="prompt_username">Aha njirimara</string>
   <string name="prompt_password">Paswọdu</string>
-  <string name="action_create">Mepụta akaụntụ</string>
-  <string name="action_create_short">Mepụta</string>
   <string name="action_register">Debanye aha</string>
   <string name="action_settings">Ntọala</string>
   <string name="error_field_required">A chọrọ ubi a</string>
@@ -152,7 +149,6 @@
   <string name="account_link_device">Jikọọ site na ngwaọrụ ọzọ</string>
   <string name="account_link_button">Jikọọ site na netwọk</string>
   <string name="account_link_archive_button">Jikọọ site nkwado ndabere</string>
-  <string name="account_new_button">Mepụta akaụntụ Jami</string>
   <string name="account_link_export_button">Jikọọ ngwaọrụ ọhụrụ</string>
   <string name="account_link_show_button">Gosi %d ọzọ jikọrọ ngwaọrụ</string>
   <string name="account_link_hide_button">Ochechi njikọ ngwaọrụ</string>
@@ -181,9 +177,6 @@
   <string name="account_status_offline">N\'ịntanetị</string>
   <string name="account_status_error">Njehie</string>
   <!--Create account-->
-  <string name="account_creation_home">Mmadụ Bịa na Jami</string>
-  <string name="account_creation_profile">Mepụta profaịlụ gị</string>
-  <string name="account_creation_ring">Mepụta akaụntụ Jami gị</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">Tinye paswọọdụ iji kwado</string>

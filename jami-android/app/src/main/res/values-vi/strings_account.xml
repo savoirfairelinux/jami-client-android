@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Liên hệ đã chặn</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Chọn tài khoản</string>
-  <string name="add_ring_account_title">Thêm tài khoản</string>
   <string name="add_sip_account_title">Thêm tài khoản SIP</string>
   <string name="ring_account_default_name">Tài khoản Jami %1$s</string>
-  <string name="account_creation_error">Xảy ra lỗi khi tạo tài khoản.</string>
   <string name="prompt_alias">Bí danh:</string>
   <string name="prompt_hostname">Tên host</string>
   <string name="prompt_username">Tên người dùng</string>
   <string name="prompt_password">Mật khẩu</string>
-  <string name="action_create">Tạo tài khoản</string>
-  <string name="action_create_short">Tạo</string>
   <string name="action_register">Đăng ký</string>
   <string name="action_settings">Cài đặt</string>
   <string name="error_field_required">Mục này là bắt buộc</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Kết nối từ thiết bị khác</string>
   <string name="account_link_button">Kết nối từ mạng lưới</string>
   <string name="account_link_archive_button">Kết nối từ bản sao lưu</string>
-  <string name="account_new_button">Tạo tài khoản Jami</string>
   <string name="account_link_export_button">Kết nối thiết bị mới</string>
   <string name="account_link_show_button">Hiện %d thiết bị đã kết nối khác</string>
   <string name="account_link_hide_button">Ẩn thiết bị đã kết nối</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Offline</string>
   <string name="account_status_error">Lỗi</string>
   <!--Create account-->
-  <string name="account_creation_home">Chào mừng đến với Jami.</string>
-  <string name="account_creation_profile">Tạo hồ sơ của bạn</string>
-  <string name="account_creation_ring">Tạo tài khoản Jami</string>
   <string name="account_sip_cannot_be_registered">Xảy ra lỗi trong quá trình đăng ký tài khoản SIP.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Sửa hồ sơ</string>

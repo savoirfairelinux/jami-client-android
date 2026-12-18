@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">ਸੰਪਰਕ ਜਿਨ੍ਹਾਂ \'ਤੇ ਬੰਦਸ਼ ਹੈ</string>
   <!--Strings related to account creation-->
   <string name="account_selection">ਖਾਤਾ ਚੁਣੋ</string>
-  <string name="add_ring_account_title">ਖਾਤਾ ਜੋੜੋ</string>
   <string name="add_sip_account_title">SIP ਖਾਤਾ ਜੋੜੋ</string>
   <string name="ring_account_default_name">Jami ਖਾਤਾ %1$s</string>
-  <string name="account_creation_error">ਖਾਤਾ ਬਣਾਉਣ ਵੇਲੇ ਕੋਈ ਗੜਬੜ ਹੋਈ।</string>
   <string name="prompt_alias">ਦੂਜਾ ਨਾਂ</string>
   <string name="prompt_hostname">ਮੇਜ਼ਬਾਨ ਦਾ ਨਾਂ</string>
   <string name="prompt_username">ਵਰਤੋਂਕਾਰ ਨਾਂ</string>
   <string name="prompt_password">ਪਾਸਵਰਡ</string>
-  <string name="action_create">ਖਾਤਾ ਬਣਾਓ</string>
-  <string name="action_create_short">ਬਣਾਓ</string>
   <string name="action_register">ਦਰਜ ਹੋਵੋ</string>
   <string name="action_settings">ਸੈਟਿੰਗਾਂ</string>
   <string name="error_field_required">ਇਹ ਖੇਤਰ ਲੁੜੀਂਦਾ ਹੈ</string>
@@ -164,9 +160,6 @@
   <string name="account_status_offline">ਆਫ਼ਲਾਈਨ</string>
   <string name="account_status_error">ਗੜਬੜ</string>
   <!--Create account-->
-  <string name="account_creation_home">Jami ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ</string>
-  <string name="account_creation_profile">ਆਪਣਾ ਪ੍ਰੋਫਾਈਲ ਬਣਾਓ</string>
-  <string name="account_creation_ring">ਆਪਣਾ Jami ਖਾਤਾ ਬਣਾਓ</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਪਾਸਵਰਡ ਦਾਖਲ ਕਰੋ</string>

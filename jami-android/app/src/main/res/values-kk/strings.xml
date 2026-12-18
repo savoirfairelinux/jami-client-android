@@ -199,18 +199,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s қосылсын ба?</string>
   <string name="prompt_new_password">Жаңа пароль</string>
-  <string name="prompt_new_password_optional">Жаңа пароль (босөзбен)</string>
   <string name="prompt_new_password_repeat">Жаңа парольді растаңыз</string>
-  <string name="account_create_title">Jami тіркелгісін құру</string>
   <string name="prompt_new_username">Жаңа пайдаланушы атауын келтіріңіз</string>
-  <string name="prompt_hint_username">Пайдаланушы аты</string>
   <string name="help_password_choose">Jami тіркелгіңізді қорғау үшін естен шығармайтын күшті парольді таңдаңыз.</string>
   <string name="help_password_enter">Негізгі Jami тіркелгіңіздің паролін келтіріңіз.</string>
   <string name="help_server_enter">Басқару серверінің URL-ін келтіріңіз.</string>
   <string name="copied_clipboard">Алмасу буферіне көшірілді.</string>
   <string name="wizard_next">Келесі</string>
-  <string name="wizard_back">Қайта оралу</string>
-  <string name="wizard_skip">Кетіңіз</string>
   <string name="hist_contact_invited">Байланыс шақырылды</string>
   <string name="hist_contact_added">Қосылған байланыс</string>
   <string name="hist_contact_left">Сол жаққа байланыс</string>
@@ -225,7 +220,6 @@
   <string name="no_registered_name">Тіркелген аты жоқ</string>
   <string name="identity">Жеке басын анықтау</string>
   <string name="identifier">Тұлғаны анықтау</string>
-  <string name="account">Есеп</string>
   <string name="link_new_device">Жаңа құрылғыны қосу</string>
   <string name="devices_header">Құрылғылар</string>
   <string name="devices">Қосылған құрылғылар</string>
@@ -253,8 +247,6 @@
   <string name="start_conversation">Әңгіме бастаңыз</string>
   <string name="search_results">Іздеу нәтижелері</string>
   <string name="tv_contact_row_header">Байланыстар</string>
-  <string name="gallery_error_title">Галерея қолданбасы табылмады</string>
-  <string name="gallery_error_message">Галереяны ашу үшін құрылғыда қолданба табылмады</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Қате файл</string>
   <string name="file_transfer_status_unjoinable_peer">Қолжетімсіз әріптес</string>
@@ -277,7 +269,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Әңгіме</string>
   <string name="navigation_item_contact_request">Шақырулар</string>
-  <string name="navigation_item_account">Есеп</string>
   <string name="search_results_public_directory">Қоғамдық кітапша</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Аудио хабар жіберу?</string>
@@ -294,18 +285,9 @@
   <string name="tv_action_more">Көбірек</string>
   <string name="conversation_input_speech_hint">Бірдеңе айт...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Ұсынылған</string>
   <string name="wizard_status_optional">Қалай таңдау</string>
   <string name="wizard_status_required">Қажетті</string>
-  <string name="wizard_username_info">Тіркелгіңіздің пайдаланушы атауын таңдаңыз</string>
-  <string name="wizard_username_button">Пайдаланушы атауын таңдау</string>
-  <string name="wizard_username_skip">Пайдаланушы атауын таңдауды өткізіп жіберу</string>
   <string name="wizard_password_info">Тіркелгі паролі</string>
-  <string name="wizard_password_placeholder">Құрылғының кілтісі үшін парольді таңдау</string>
-  <string name="wizard_password_button">Парольді таңдау</string>
-  <string name="wizard_password_skip">Тіркелгі құру</string>
-  <string name="wizard_password_switch">Парольмен тіркелгі шифрлау</string>
-  <string name="wizard_password_warning">Парольді қалпына келтіруге болмайды</string>
   <string name="wizard_profile_info">Профиль тек байланыс ортақтас</string>
   <string name="wizard_profile_button">Профильді сақтау</string>
   <string name="wizard_profile_skip">Сkip және мұны кейін жасаңыз</string>
@@ -369,7 +351,6 @@
   <string name="link_device_error_authentication">Құрылғыны байланыстыру кезінде түпнұсқалық растау қатесі орын алды. Тіркелгі деректерін тексеріп, қайталап көріңіз.</string>
   <string name="link_device_error_canceled">Әрекетті пайдаланушы болдырмады.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Құпия сөзді орнату</string>
   <!--Peer services-->
   <string name="peer_services_connect">Қосылыңыз</string>
   <string name="peer_services_disconnect">Ажырату</string>

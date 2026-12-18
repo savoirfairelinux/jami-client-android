@@ -280,19 +280,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Rnu %1$s?</string>
   <string name="prompt_new_password">Awal n uɛeddi amaynut</string>
-  <string name="prompt_new_password_optional">Awal n uɛeddi amaynut (afrayan)</string>
   <string name="prompt_new_password_repeat">Sentem awal n uɛeddi amaynut</string>
-  <string name="account_create_title">Snulfu-d amiḍan n Jami</string>
   <string name="prompt_new_username">Sekcem isem n useqdac amaynut</string>
-  <string name="prompt_hint_username">Isem n useqdac</string>
   <string name="help_password_choose">Fren awal n u uɛeddi iǧehden i ɣef ara tecfuḍ akken ad temmestneḍ amiḍan-ik-im n Jami.</string>
   <string name="help_password_enter">Sekcem awal n uɛeddi n umiḍan-ik-im Jami agejdan.</string>
   <string name="help_server_enter">Sekcem URL n uqeddac n usefrek.</string>
   <string name="pin_copied">Tangalt n usesteb tettwanɣel ɣer tecfawit.</string>
   <string name="copied_clipboard">Tettwanɣel ɣer tecfawit.</string>
   <string name="wizard_next">Ar zdat</string>
-  <string name="wizard_back">Deffir</string>
-  <string name="wizard_skip">Neggez</string>
   <string name="hist_contact_invited">Anermis yettwaɛreḍ</string>
   <string name="hist_contact_added">Anermis yettwarna</string>
   <string name="hist_contact_left">Anermis yettwaǧǧan</string>
@@ -301,7 +296,6 @@
   <string name="hist_invitation_received">Tewweḍ-d tinnubga</string>
   <!--Account summary-->
   <string name="profile">Amaɣnu</string>
-  <string name="profile_name">Isem n umaɣnu</string>
   <string name="profile_message_warning">Amaɣnu yettwabḍa kan akked inermisen</string>
   <string name="custom_profile_message_warning">Amaɣnu udmawan yettban-d kan deg umiḍan n yibenk-a</string>
   <string name="open_the_gallery">Ldi timidelt</string>
@@ -312,7 +306,6 @@
   <string name="no_registered_name">Ulac isem yettwakelsen</string>
   <string name="identity">Tamagit</string>
   <string name="identifier">Asulay</string>
-  <string name="account">Amiḍan</string>
   <string name="link_new_device">Seɣwen ibenk amaynut</string>
   <string name="devices_header">Ibenkan</string>
   <string name="devices">Ibenkan icudden</string>
@@ -347,8 +340,6 @@
   <string name="start_conversation">Bdu adiwenni</string>
   <string name="search_results">Igmaḍ n unadi</string>
   <string name="tv_contact_row_header">Inermisen</string>
-  <string name="gallery_error_title">Ulac asnas n tmidelt</string>
-  <string name="gallery_error_message">Ulac asnas deg yibenk ara yeldin timidelt</string>
   <string name="generic_error">Teḍra-d tuccḍa tarussint. </string>
   <!--File Transfer-->
   <string name="invalid_file">Afaylu arameɣtu.</string>
@@ -389,7 +380,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Idiwenniten</string>
   <string name="navigation_item_contact_request">Tinubga</string>
-  <string name="navigation_item_account">Amiḍan</string>
   <string name="search_results_public_directory">Akaram azayez</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Azen izen ameslaw?</string>
@@ -416,18 +406,9 @@
   <string name="error_sharing_file">Teḍra-d tuccḍa deg beṭṭu n ufaylu.</string>
   <string name="error_opening_file">Teḍra-d tuccḍa deg ulday n ufaylu. </string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Yettusemter</string>
   <string name="wizard_status_optional">Afrayan</string>
   <string name="wizard_status_required">yettwasra</string>
-  <string name="wizard_username_info">Fren isem n useqdac i umiḍan-ik-im</string>
-  <string name="wizard_username_button">Fren isem n useqdac</string>
-  <string name="wizard_username_skip">Zgel afran n yisem n useqdac</string>
   <string name="wizard_password_info">Awal n uɛeddi n umiḍan</string>
-  <string name="wizard_password_placeholder">Fren awal n uɛeddi i uwgelhen n tsarut n umiḍan deg yibenk-a</string>
-  <string name="wizard_password_button">Fren awal n uɛeddi</string>
-  <string name="wizard_password_skip">Snulfu-d amiḍan</string>
-  <string name="wizard_password_switch">Awgelhan n umidan s wawal n uɛeddi</string>
-  <string name="wizard_password_warning">Ger tamawt dakken awal n uɛeddi ur tezmireḍ ara ad t-id-terreḍ</string>
   <string name="wizard_profile_info">Amaɣnu yettwabḍa kan akked inermisen</string>
   <string name="wizard_profile_button">Sekles amaɣnu</string>
   <string name="wizard_profile_skip">Ngez sakkin eg aya ticki</string>
@@ -551,10 +532,6 @@
   <string name="link_device_error_bad_password">Ma ulac aɣilif, senqed isefka n usnekwu sakin ɛreḍ tikelt nniḍen.</string>
   <string name="test_push">Armed n udemmer</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Snulfu-d isem n useqdac</string>
-  <string name="step_title_set_password">Sbadu awal uffir</string>
-  <string name="step_title_create_profile">Snulfu-d amaɣnu</string>
-  <string name="step_format">Asurif %1$d ɣef %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Imeẓla yemẓallan</string>
   <string name="peer_services_refresh">Smiren imeẓla</string>

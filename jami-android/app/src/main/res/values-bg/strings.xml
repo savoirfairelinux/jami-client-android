@@ -201,18 +201,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Добавяне на %1$s?</string>
   <string name="prompt_new_password">Нова парола</string>
-  <string name="prompt_new_password_optional">Нова парола (незадължително)</string>
   <string name="prompt_new_password_repeat">Потвърди новия парол</string>
-  <string name="account_create_title">Създаване на акаунт Jami</string>
   <string name="prompt_new_username">Въведете ново потребителско име</string>
-  <string name="prompt_hint_username">Потребителско име</string>
   <string name="help_password_choose">Изберете сигурна парола, която ще запомните, за да е защитен профилът ви.</string>
   <string name="help_password_enter">Введете паролата за основната сметка на Джами.</string>
   <string name="help_server_enter">Введете URL на сървъра за управление.</string>
   <string name="copied_clipboard">Копирано в клипборда.</string>
   <string name="wizard_next">Напред</string>
-  <string name="wizard_back">Назад</string>
-  <string name="wizard_skip">Пропускане</string>
   <string name="hist_contact_invited">Контактът е показан</string>
   <string name="hist_contact_added">Контактът е добавен</string>
   <string name="hist_contact_left">Контакт наляво</string>
@@ -227,7 +222,6 @@
   <string name="no_registered_name">Без регистрирано име</string>
   <string name="identity">Идентичност</string>
   <string name="identifier">Идентификатор</string>
-  <string name="account">Профил</string>
   <string name="link_new_device">Свържете ново устройство</string>
   <string name="devices_header">Устройства</string>
   <string name="devices">Свързани устройства</string>
@@ -255,8 +249,6 @@
   <string name="start_conversation">Започнете разговор.</string>
   <string name="search_results">Резултати от търсенето</string>
   <string name="tv_contact_row_header">Контакти</string>
-  <string name="gallery_error_title">Не е намерено приложение на Галерия</string>
-  <string name="gallery_error_message">Не е намерено приложение на устройството, което да отвори Галерия</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Невалиден файл</string>
   <string name="file_transfer_status_unjoinable_peer">Недостъпен абонат</string>
@@ -279,7 +271,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Разговори</string>
   <string name="navigation_item_contact_request">Покани</string>
-  <string name="navigation_item_account">Профил</string>
   <string name="search_results_public_directory">Обществен каталог</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Изпращаш ли аудио съобщение?</string>
@@ -296,18 +287,9 @@
   <string name="tv_action_more">Повече</string>
   <string name="conversation_input_speech_hint">Кажи нещо...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Препоръчително</string>
   <string name="wizard_status_optional">Необходимо</string>
   <string name="wizard_status_required">Необходимо</string>
-  <string name="wizard_username_info">Изберете потребителско име за профила си</string>
-  <string name="wizard_username_button">Изберете потребителско име</string>
-  <string name="wizard_username_skip">Прескочи избора на потребителско име</string>
   <string name="wizard_password_info">Пароле на акаунта</string>
-  <string name="wizard_password_placeholder">Изберете парола, за да шифровате ключа на акаунта на това устройство</string>
-  <string name="wizard_password_button">Изберете парола</string>
-  <string name="wizard_password_skip">Създаване на профил</string>
-  <string name="wizard_password_switch">Криптирайте профила с парола</string>
-  <string name="wizard_password_warning">Забележете, че паролата не може да бъде възстановена.</string>
   <string name="wizard_profile_info">Профилът се споделя само с контактите</string>
   <string name="wizard_profile_button">Запази профила</string>
   <string name="wizard_profile_skip">Прескочи и направи това по-късно.</string>
@@ -372,7 +354,6 @@
   <string name="link_device_error_authentication">Възникна грешка при удостоверяването при свързването на устройството. Моля, проверете идентификационните данни и опитайте отново.</string>
   <string name="link_device_error_canceled">Операцията беше отменена от потребителя.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Задаване на парола</string>
   <!--Peer services-->
   <string name="peer_services_connect">Свържете се</string>
   <string name="peer_services_disconnect">Прекъсване на връзката</string>

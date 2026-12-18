@@ -345,19 +345,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Kas lisame %1$s?</string>
   <string name="prompt_new_password">Uus salasõna</string>
-  <string name="prompt_new_password_optional">Uus salasõna (kui soovid)</string>
   <string name="prompt_new_password_repeat">Korda uut salasõna</string>
-  <string name="account_create_title">Loo Jami konto</string>
   <string name="prompt_new_username">Sisesta uus kasutajanimi</string>
-  <string name="prompt_hint_username">Kasutajanimi</string>
   <string name="help_password_choose">Vali tugev ja korralik salasõna, mida sa hästi mäletad, et kaitsta oma Jami kontot.</string>
   <string name="help_password_enter">Sisesta oma peamine Jami konto salasõna.</string>
   <string name="help_server_enter">Sisesta haldusserveri URL.</string>
   <string name="pin_copied">Tuvastuskood on kopeeritud lõikelauale.</string>
   <string name="copied_clipboard">Kopeeritud lõikelauale.</string>
   <string name="wizard_next">Järgmine</string>
-  <string name="wizard_back">Tagasi</string>
-  <string name="wizard_skip">Jäta vahele</string>
   <string name="hist_contact_invited">Kontakt sai kutse</string>
   <string name="hist_contact_added">Kontakt on lisatud</string>
   <string name="hist_contact_left">Kontakt lahkus</string>
@@ -369,7 +364,6 @@
   <string name="contact_removed_date">Eemaldatud</string>
   <!--Account summary-->
   <string name="profile">Profiil</string>
-  <string name="profile_name">Profiili nimi</string>
   <string name="profile_message_warning">Seda profiili jagatakse ainult kasutajakonto kontaktidega</string>
   <string name="custom_profile_message_warning">Sinu kohendatud profiil on nähtav vaid sellele kasutajakontole selles seadmes</string>
   <string name="open_the_gallery">Ava galerii</string>
@@ -380,7 +374,6 @@
   <string name="no_registered_name">Nime pole registreeritud</string>
   <string name="identity">Identiteet</string>
   <string name="identifier">Tunnus</string>
-  <string name="account">Kasutajakonto</string>
   <string name="link_new_device">Seo uus seade</string>
   <string name="devices_header">Seadmed</string>
   <string name="devices">Seotud seadmed</string>
@@ -415,8 +408,6 @@
   <string name="start_conversation">Alusta vestlust</string>
   <string name="search_results">Otsingutulemused</string>
   <string name="tv_contact_row_header">Kontaktid</string>
-  <string name="gallery_error_title">Galeriirakendust ei leidu</string>
-  <string name="gallery_error_message">Selles nutiseadmes ei leidu galerii avamiseks vajalikku rakendust</string>
   <string name="generic_error">Tekkis tundmatu viga.</string>
   <!--File Transfer-->
   <string name="invalid_file">Vigane fail.</string>
@@ -457,7 +448,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Vestlused</string>
   <string name="navigation_item_contact_request">Kutsed</string>
-  <string name="navigation_item_account">Kasutajakonto</string>
   <string name="search_results_public_directory">Avalik kataloog</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Kas saadame häälsõnumi?</string>
@@ -484,18 +474,9 @@
   <string name="error_sharing_file">Faili jagamisel tekkis viga.</string>
   <string name="error_opening_file">Faili avamisel tekkis viga.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Soovitatav</string>
   <string name="wizard_status_optional">Valikuline</string>
   <string name="wizard_status_required">Nõutav</string>
-  <string name="wizard_username_info">Vali oma kontole kasutajanimi</string>
-  <string name="wizard_username_button">Vali kasutajanimi</string>
-  <string name="wizard_username_skip">Jäta kasutajanime valik vahele</string>
   <string name="wizard_password_info">Kasutajakonto salasõna</string>
-  <string name="wizard_password_placeholder">Selle kontoga seotud võtmete krüptimiseks selles seadmes vali salasõna</string>
-  <string name="wizard_password_button">Vali salasõna</string>
-  <string name="wizard_password_skip">Loo kasutajakonto</string>
-  <string name="wizard_password_switch">Kasuta konto krüptimisel salasõna</string>
-  <string name="wizard_password_warning">Palun arvesta, et hilisemaks salasõna taastamiseks puudub võimalus - palun jäta ta meelde või märgi turvaliselt oma salasõnalaekasse</string>
   <string name="wizard_profile_info">Seda profiili jagatakse ainult kasutajakonto kontaktidega</string>
   <string name="wizard_profile_button">Salvesta profiil</string>
   <string name="wizard_profile_skip">Jäta vahele ja tee seda hiljem.</string>
@@ -641,10 +622,6 @@ Kui klõpsid „Kinnita“, siis jätkame kasutajakonto eksportimisega.</string>
   <string name="link_device_error_bad_password">Palun kontrolli et konto nimi ja salasõna on õiged ja proovi uuesti.</string>
   <string name="test_push">Testi tõuketeenust</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Lisa kasutajanimi</string>
-  <string name="step_title_set_password">Sisesta salasõna</string>
-  <string name="step_title_create_profile">Loo profiil</string>
-  <string name="step_format">Samm %1$d / %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Jagatud teenused</string>
   <string name="peer_services_refresh">Laadi teenused uuesti</string>

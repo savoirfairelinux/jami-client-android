@@ -284,19 +284,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s eklensin mi?</string>
   <string name="prompt_new_password">Yeni parola</string>
-  <string name="prompt_new_password_optional">Yeni parola (isteğe bağlı)</string>
   <string name="prompt_new_password_repeat">Yeni parolayı doğrula</string>
-  <string name="account_create_title">Jami hesabı oluştur</string>
   <string name="prompt_new_username">Yeni kullanıcı adı gir</string>
-  <string name="prompt_hint_username">Kullanıcı adı</string>
   <string name="help_password_choose">Jami hesabını korumak için anımsayacağın güçlü bir parola seç.</string>
   <string name="help_password_enter">Ana Jami hesabının parolasını gir.</string>
   <string name="help_server_enter">Yönetim sunucusunun bağlantısını gir.</string>
   <string name="pin_copied">Kimlik doğrulama kodu panoya kopyalandı.</string>
   <string name="copied_clipboard">Panoya kopyalandı.</string>
   <string name="wizard_next">İleri</string>
-  <string name="wizard_back">Geri</string>
-  <string name="wizard_skip">Atla</string>
   <string name="hist_contact_invited">Kişi davet edildi</string>
   <string name="hist_contact_added">Kişi eklendi</string>
   <string name="hist_contact_left">Kişi ayrıldı</string>
@@ -305,7 +300,6 @@
   <string name="hist_invitation_received">Davetiye alındı</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Profil adı</string>
   <string name="profile_message_warning">Profil, yalnızca kişilerle paylaşılır</string>
   <string name="custom_profile_message_warning">Özel profil yalnızca bu cihazdaki hesap tarafından görülebilir</string>
   <string name="open_the_gallery">Galeriyi aç</string>
@@ -316,7 +310,6 @@
   <string name="no_registered_name">Kayıtlı ad yok</string>
   <string name="identity">Kimlik</string>
   <string name="identifier">Tanımlayıcı</string>
-  <string name="account">Hesap</string>
   <string name="link_new_device">Yeni aygıt bağla</string>
   <string name="devices_header">Aygıtlar</string>
   <string name="devices">Bağlı Aygıtlar</string>
@@ -351,8 +344,6 @@
   <string name="start_conversation">Görüşme başlat </string>
   <string name="search_results">Arama sonuçları</string>
   <string name="tv_contact_row_header">Kişiler</string>
-  <string name="gallery_error_title">Galeri uygulaması bulunamadı</string>
-  <string name="gallery_error_message">Galeriyi açmak için aygıtta herhangi bir uygulama bulunamadı</string>
   <string name="generic_error">Bilinmeyen bir hata oluştu.</string>
   <!--File Transfer-->
   <string name="invalid_file">Geçersiz dosya</string>
@@ -393,7 +384,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Görüşmeler</string>
   <string name="navigation_item_contact_request">Davetiyeler</string>
-  <string name="navigation_item_account">Hesap</string>
   <string name="search_results_public_directory">Genel dizin</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Sesli ileti gönderilsin mi?</string>
@@ -420,18 +410,9 @@
   <string name="error_sharing_file">Dosya paylaşılırken bir hata oluştu.</string>
   <string name="error_opening_file">Dosya açılırken bir hata oluştu.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Önerilen</string>
   <string name="wizard_status_optional">İsteğe bağlı</string>
   <string name="wizard_status_required">Gerekli</string>
-  <string name="wizard_username_info">Hesabın için kullanıcı adı seç</string>
-  <string name="wizard_username_button">Kullanıcı adı seç</string>
-  <string name="wizard_username_skip">Kullanıcı adı seçmeyi atla</string>
   <string name="wizard_password_info">Hesap parolası</string>
-  <string name="wizard_password_placeholder">Bu aygıttaki hesap anahtarını şifrelemek için parola seç</string>
-  <string name="wizard_password_button">Parola seç</string>
-  <string name="wizard_password_skip">Hesap oluştur</string>
-  <string name="wizard_password_switch">Hesabı parola ile şifrele</string>
-  <string name="wizard_password_warning">Unutma parola tekrar kurtarılamaz</string>
   <string name="wizard_profile_info">Profil, yalnızca kişilerle paylaşılır</string>
   <string name="wizard_profile_button">Profili kaydet</string>
   <string name="wizard_profile_skip">Atla ve daha sonra yap</string>
@@ -559,10 +540,6 @@
   <string name="link_device_error_bad_password">Lütfen kimlik bilgilerini kontrol edip tekrar dene.</string>
   <string name="test_push">Deneme Bildirimi</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Kullanıcı adı oluştur</string>
-  <string name="step_title_set_password">Parola ayarla</string>
-  <string name="step_title_create_profile">Profil oluştur</string>
-  <string name="step_format">Adım %1$d/%2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Paylaşılan Hizmetler</string>
   <string name="peer_services_refresh">Hizmetleri yenile</string>

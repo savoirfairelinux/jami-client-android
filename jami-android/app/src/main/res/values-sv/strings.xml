@@ -288,19 +288,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Lägga till %1$s?</string>
   <string name="prompt_new_password">Nytt lösenord</string>
-  <string name="prompt_new_password_optional">Nytt lösenord (ej obligatoriskt)</string>
   <string name="prompt_new_password_repeat">Bekräfta nytt lösenord</string>
-  <string name="account_create_title">Skapa Jami-konto</string>
   <string name="prompt_new_username">Ange nytt användarnamn</string>
-  <string name="prompt_hint_username">Användarnamn</string>
   <string name="help_password_choose">Välj ett starkt lösenord som du kommer ihåg, för att skydda ditt Jami-konto.</string>
   <string name="help_password_enter">Ange ditt huvudlösenord till Jami. </string>
   <string name="help_server_enter">Ange URL för tjänsteservern. </string>
   <string name="pin_copied">Autentiseringskoden kopierades till urklipp.</string>
   <string name="copied_clipboard">Kopierat till urklipp.</string>
   <string name="wizard_next">Nästa</string>
-  <string name="wizard_back">Tillbaka</string>
-  <string name="wizard_skip">Hopa över</string>
   <string name="hist_contact_invited">Mottagaren är inbjuden</string>
   <string name="hist_contact_added">Kontakt tillagt</string>
   <string name="hist_contact_left">Mottagaren lämnade</string>
@@ -309,7 +304,6 @@
   <string name="hist_invitation_received">Inbjudan mottagen</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Profilnamn</string>
   <string name="profile_message_warning">Användarprofilen delas endast med dina kontakter. </string>
   <string name="custom_profile_message_warning">Den anpassade profilen är endast synlig för kontot på den här enheten</string>
   <string name="open_the_gallery">Öppna galleriet</string>
@@ -320,7 +314,6 @@
   <string name="no_registered_name">Inget namn är registrerat</string>
   <string name="identity">Identitet</string>
   <string name="identifier">identifierare</string>
-  <string name="account">Konto</string>
   <string name="link_new_device">Koppla en ny enhet</string>
   <string name="devices_header">Enheter</string>
   <string name="devices">Kopplade enheter</string>
@@ -355,8 +348,6 @@
   <string name="start_conversation">Starta konversation</string>
   <string name="search_results">Sökresultat</string>
   <string name="tv_contact_row_header">Kontakter</string>
-  <string name="gallery_error_title">Ingen galleriapp hittades</string>
-  <string name="gallery_error_message">Ingen app hittades på enheten, för att öppna Galleri</string>
   <string name="generic_error">Ett okänt fel uppstod.</string>
   <!--File Transfer-->
   <string name="invalid_file">Ogiltig fil.</string>
@@ -397,7 +388,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Konversationer</string>
   <string name="navigation_item_contact_request">Inbjudningar</string>
-  <string name="navigation_item_account">Konto</string>
   <string name="search_results_public_directory">Offentlig mapp</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Skicka ljudmeddelande?</string>
@@ -424,18 +414,9 @@
   <string name="error_sharing_file">Ett fel uppstod när filen skulle delas.</string>
   <string name="error_opening_file">Ett fel uppstod när filen skulle öppnas.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Rekommendera</string>
   <string name="wizard_status_optional">Valfri</string>
   <string name="wizard_status_required">Obligatorisk</string>
-  <string name="wizard_username_info">Välj användarnamn för ditt konto</string>
-  <string name="wizard_username_button">Välj användarnamn</string>
-  <string name="wizard_username_skip">Hoppa över användarnamn</string>
   <string name="wizard_password_info">Kontolösenord</string>
-  <string name="wizard_password_placeholder">Välj lösenord för att kryptera kontonyckeln för denna enhet. </string>
-  <string name="wizard_password_button">Välj lösenord</string>
-  <string name="wizard_password_skip">Skapa konto</string>
-  <string name="wizard_password_switch">Kryptera kontot med lösenord</string>
-  <string name="wizard_password_warning">Notera att lösenordet inte går att återställa. </string>
   <string name="wizard_profile_info">Användarprofilen delas endast med dina kontakter. </string>
   <string name="wizard_profile_button">Spara profil</string>
   <string name="wizard_profile_skip">Avbryt och fortsätt senare. </string>
@@ -564,10 +545,6 @@
   <string name="link_device_error_bad_password">Kontrollera autentiseringsuppgifterna och försök igen.</string>
   <string name="test_push">Testa push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Skapa användarnamn</string>
-  <string name="step_title_set_password">Ange lösenord</string>
-  <string name="step_title_create_profile">Skapa profil</string>
-  <string name="step_format">Steg %1$d av %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Delade tjänster</string>
   <string name="peer_services_refresh">Uppdatera tjänster</string>

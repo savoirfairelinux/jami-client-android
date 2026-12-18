@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">ตั้งค่าขั้นสูง</string>
   <string name="ic_blacklist_menu">ผู้ติดต่อที่ถูกบล็อก</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">เพิ่มบัญชี</string>
   <string name="add_sip_account_title">เพิ่มบัญชี SIP</string>
   <string name="ring_account_default_name">%1$sบัญชี Jami</string>
   <string name="prompt_alias">นามแฝง</string>
   <string name="prompt_hostname">ชื่อโฮสต์</string>
   <string name="prompt_username">ชื่อผู้ใช้</string>
   <string name="prompt_password">รหัสผ่าน</string>
-  <string name="action_create">สร้างบัญชี</string>
-  <string name="action_create_short">สร้าง</string>
   <string name="action_register">ลงทะเบียน</string>
   <string name="action_settings">การตั้งค่า</string>
   <string name="error_field_required">ต้องระบุข้อมูลในช่องนี้</string>
@@ -153,7 +150,6 @@
   <string name="account_link_device">เชื่อมต่อจากอุปกรณ์อื่น</string>
   <string name="account_link_button">เชื่อมต่อจากเครือข่าย</string>
   <string name="account_link_archive_button">เชื่อมต่อจากสํารอง</string>
-  <string name="account_new_button">สร้างบัญชี Jami</string>
   <string name="account_link_export_button">เชื่อมโยงอุปกรณ์ใหม่</string>
   <string name="account_link_show_button">แสดง %d หน่วยที่เชื่อมต่อมากกว่า</string>
   <string name="account_link_hide_button">ปิดอุปกรณ์เชื่อมโยง</string>
@@ -182,9 +178,6 @@
   <string name="account_status_offline">ภายนอกระบบ</string>
   <string name="account_status_error">ข้อผิดพลาด</string>
   <!--Create account-->
-  <string name="account_creation_home">ยินดีต้อนรับสู่ Jami</string>
-  <string name="account_creation_profile">สร้างโปรไฟล์ของคุณ</string>
-  <string name="account_creation_ring">สร้างบัญชี Jami</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">กรอกปัสผ่านเพื่อยืนยัน</string>

@@ -341,19 +341,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">新增 %1$s？</string>
   <string name="prompt_new_password">新設密碼</string>
-  <string name="prompt_new_password_optional">新設密碼(選用)</string>
   <string name="prompt_new_password_repeat">確認密碼</string>
-  <string name="account_create_title">建立 Jami 帳號</string>
   <string name="prompt_new_username">輸入新建使用者名稱</string>
-  <string name="prompt_hint_username">使用者名稱</string>
   <string name="help_password_choose">選擇可以記住、用來保護您的 Jami 帳號的強力密碼。</string>
   <string name="help_password_enter">輸入您的主要的 Jami 帳號密碼。</string>
   <string name="help_server_enter">輸入管理伺服器的 URL。</string>
   <string name="pin_copied">驗證碼已經複製至剪貼簿。</string>
   <string name="copied_clipboard">已經複製至剪貼簿。</string>
   <string name="wizard_next">下一個</string>
-  <string name="wizard_back">上一個</string>
-  <string name="wizard_skip">略過</string>
   <string name="hist_contact_invited">已經邀請聯絡人</string>
   <string name="hist_contact_added">已經新增聯絡人</string>
   <string name="hist_contact_left">聯絡人離開</string>
@@ -365,7 +360,6 @@
   <string name="contact_removed_date">已移除</string>
   <!--Account summary-->
   <string name="profile">個人資訊</string>
-  <string name="profile_name">個人資訊名稱</string>
   <string name="profile_message_warning">個人資訊僅與聯絡人分享</string>
   <string name="custom_profile_message_warning">自訂個人資訊僅對該裝置上的帳號呈現</string>
   <string name="open_the_gallery">開啟相簿</string>
@@ -376,7 +370,6 @@
   <string name="no_registered_name">尚無註冊的名稱</string>
   <string name="identity">身份</string>
   <string name="identifier">識別碼</string>
-  <string name="account">帳號</string>
   <string name="link_new_device">連結新裝置</string>
   <string name="devices_header">裝置</string>
   <string name="devices">已經連結的裝置</string>
@@ -411,8 +404,6 @@
   <string name="start_conversation">開啟交談</string>
   <string name="search_results">搜尋結果</string>
   <string name="tv_contact_row_header">聯絡人</string>
-  <string name="gallery_error_title">找無相簿應用程式</string>
-  <string name="gallery_error_message">在裝置上找無可以開啟相簿的應用程式</string>
   <string name="generic_error">發生不明錯誤。</string>
   <!--File Transfer-->
   <string name="invalid_file">無效檔案。</string>
@@ -453,7 +444,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">交談</string>
   <string name="navigation_item_contact_request">邀請</string>
-  <string name="navigation_item_account">帳號</string>
   <string name="search_results_public_directory">公開目錄</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">傳送語音訊息？</string>
@@ -480,18 +470,9 @@
   <string name="error_sharing_file">分享檔案時發生錯誤。</string>
   <string name="error_opening_file">開啟檔案時發生錯誤。</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">建議</string>
   <string name="wizard_status_optional">選用的</string>
   <string name="wizard_status_required">必填的</string>
-  <string name="wizard_username_info">選擇使用者名稱用於自己的帳號</string>
-  <string name="wizard_username_button">選擇使用者名稱</string>
-  <string name="wizard_username_skip">略過選擇使用者名稱</string>
   <string name="wizard_password_info">帳號密碼</string>
-  <string name="wizard_password_placeholder">選擇密碼以加密此裝置上的帳號金鑰</string>
-  <string name="wizard_password_button">選擇密碼</string>
-  <string name="wizard_password_skip">建立帳號</string>
-  <string name="wizard_password_switch">使用密碼加密帳號</string>
-  <string name="wizard_password_warning">注意，此密碼不可被撤銷</string>
   <string name="wizard_profile_info">個人資訊僅與聯絡人分享</string>
   <string name="wizard_profile_button">儲存個人資訊</string>
   <string name="wizard_profile_skip">略過，稍後處理</string>
@@ -634,10 +615,6 @@
   <string name="link_device_error_bad_password">請檢查憑據並重試。</string>
   <string name="test_push">測試推送</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">建立使用者名稱</string>
-  <string name="step_title_set_password">設定密碼</string>
-  <string name="step_title_create_profile">新建個人資訊</string>
-  <string name="step_format">步驟  %1$d /  %2$d ： %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title"> 已設分享的服務</string>
   <string name="peer_services_refresh">重新整理服務</string>

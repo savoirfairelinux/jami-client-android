@@ -19,16 +19,26 @@ package cx.ring.account
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
+import androidx.annotation.StringRes
+import androidx.core.view.ViewCompat
+import androidx.core.view.children
 import androidx.fragment.app.activityViewModels
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import cx.ring.R
 import cx.ring.client.HomeActivity
 import cx.ring.databinding.FragAccHomeCreateBinding
+import cx.ring.databinding.WelcomeChoiceBinding
+import cx.ring.databinding.WelcomeChoicesBinding
 import cx.ring.fragments.SIPAccountCreationFragment
 import cx.ring.mvp.BaseSupportFragment
 import cx.ring.utils.AndroidFileUtils.getCacheFile
@@ -47,6 +57,8 @@ class HomeAccountCreationFragment :
     BaseSupportFragment<HomeAccountCreationPresenter, HomeAccountCreationView>(),
     HomeAccountCreationView {
     private var binding: FragAccHomeCreateBinding? = null
+    private var restoreSystemBars: (() -> Unit)? = null
+    private var choicesDialog: BottomSheetDialog? = null
     private val model: AccountCreationViewModel by activityViewModels()
     private val mCompositeDisposable = CompositeDisposable()
     private val importBackupLauncher: ActivityResultLauncher<Intent> =
@@ -88,15 +100,63 @@ class HomeAccountCreationFragment :
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         FragAccHomeCreateBinding.inflate(inflater, container, false).apply {
-            linkDevice.setOnClickListener { presenter.clickOnLinkAccount() }
             ringCreateBtn.setOnClickListener { presenter.clickOnCreateAccount() }
-            accountConnectServer.setOnClickListener { presenter.clickOnConnectAccount() }
-            ringImportAccount.setOnClickListener { presenter.clickOnBackupAccountLink() }
-            sipAddAccount.setOnClickListener { presenter.clickOnCreateSIPAccount() }
+            existingAccountBtn.setOnClickListener {
+                showChoices(R.string.account_already_have,
+                    R.string.account_link_from_device to { presenter.clickOnLinkAccount() },
+                    R.string.account_link_from_backup to { presenter.clickOnBackupAccountLink() },
+                    R.string.account_link_from_organization to { presenter.clickOnConnectAccount() })
+            }
+            advancedBtn.setOnClickListener {
+                showChoices(R.string.account_advanced_show,
+                    R.string.account_add_phone_line to { presenter.clickOnCreateSIPAccount() })
+            }
+            val claims = welcomeClaims.children.filterIsInstance<TextView>().toList()
+            WelcomeStyle.applyHalo(welcomeTitle, 10f)
+            (claims + existingAccountBtn + advancedBtn).forEach { WelcomeStyle.applyHalo(it, 6f) }
+            ViewCompat.setAccessibilityHeading(welcomeTitle, true)
             binding = this
         }.root
 
+    override fun onResume() {
+        super.onResume()
+        restoreSystemBars = WelcomeStyle.paintSystemBars(requireActivity())
+    }
+
+    override fun onPause() {
+        restoreSystemBars?.invoke()
+        restoreSystemBars = null
+        super.onPause()
+    }
+
+    /** Offers the ways in behind a secondary entry, in a bottom sheet. */
+    private fun showChoices(@StringRes title: Int, vararg choices: Pair<Int, () -> Unit>) {
+        choicesDialog?.dismiss()
+        val dialog = BottomSheetDialog(requireContext(), R.style.Welcome_Sheet)
+        choicesDialog = dialog
+        dialog.setOnDismissListener {
+            if (choicesDialog === dialog) choicesDialog = null
+        }
+        val inflater = LayoutInflater.from(dialog.context)
+        val sheet = WelcomeChoicesBinding.inflate(inflater)
+        sheet.welcomeChoicesTitle.setText(title)
+        ViewCompat.setAccessibilityHeading(sheet.welcomeChoicesTitle, true)
+        for ((label, action) in choices) {
+            WelcomeChoiceBinding.inflate(inflater, sheet.welcomeChoicesList, true).root.apply {
+                setText(label)
+                setOnClickListener {
+                    dialog.dismiss()
+                    action()
+                }
+            }
+        }
+        dialog.setContentView(sheet.root)
+        dialog.show()
+    }
+
     override fun onDestroyView() {
+        choicesDialog?.dismiss()
+        choicesDialog = null
         super.onDestroyView()
         mCompositeDisposable.clear()
         binding = null

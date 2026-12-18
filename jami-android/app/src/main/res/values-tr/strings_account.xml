@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Engellenmiş kişiler</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Hesap seç</string>
-  <string name="add_ring_account_title">Hesap ekle</string>
   <string name="add_sip_account_title">SIP hesabı ekle</string>
   <string name="ring_account_default_name">Jami hesabı %1$s</string>
-  <string name="account_creation_error">Hesap oluşturulurken bir hata oluştu.</string>
   <string name="prompt_alias">Takma ad</string>
   <string name="prompt_hostname">Sunucu adı</string>
   <string name="prompt_username">Kullanıcı adı</string>
   <string name="prompt_password">Parola</string>
-  <string name="action_create">Hesap oluştur</string>
-  <string name="action_create_short">Oluştur</string>
   <string name="action_register">Kaydol</string>
   <string name="action_settings">Ayarlar</string>
   <string name="error_field_required">Bu alan gerekli</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Başka aygıttan bağlan</string>
   <string name="account_link_button">Ağdan bağlan</string>
   <string name="account_link_archive_button">Yedekten bağlan</string>
-  <string name="account_new_button">Jami hesabı oluştur</string>
   <string name="account_link_export_button">Yeni aygıt bağla</string>
   <string name="account_link_show_button">Diğer %d bağlı aygıtı göster</string>
   <string name="account_link_hide_button">Bağlı aygıtı gizle</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Çevrim dışı</string>
   <string name="account_status_error">Hata</string>
   <!--Create account-->
-  <string name="account_creation_home">Jami\'ye Hoş geldin</string>
-  <string name="account_creation_profile">Profilini oluştur</string>
-  <string name="account_creation_ring">Jami hesabını oluştur</string>
   <string name="account_sip_cannot_be_registered">SIP hesabı kaydedilirken bir hata oluştu.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Profili düzenle</string>

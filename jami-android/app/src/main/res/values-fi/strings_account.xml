@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Estetyt henkilöt</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Valitse tili</string>
-  <string name="add_ring_account_title">Lisää tili</string>
   <string name="add_sip_account_title">Lisää SIP-tili</string>
   <string name="ring_account_default_name">Jami-tili %1$s</string>
-  <string name="account_creation_error">Tilin luomisen aikana tapahtui virhe.</string>
   <string name="prompt_alias">Lempinimi</string>
   <string name="prompt_hostname">Yhteysosoite</string>
   <string name="prompt_username">Käyttäjänimi</string>
   <string name="prompt_password">Salasana</string>
-  <string name="action_create">Luo tili</string>
-  <string name="action_create_short">Luo</string>
   <string name="action_register">Rekistöröi</string>
   <string name="action_settings">Asetukset</string>
   <string name="error_field_required">Tämä kenttä on vaadittu</string>
@@ -195,7 +191,6 @@ Voit muokata tiliäsi myöhemmin</string>
   <string name="account_link_device">Yhdistä toisesta laitteesta</string>
   <string name="account_link_button">Yhdistä verkosta</string>
   <string name="account_link_archive_button">Yhdistä varmuuskopiosta</string>
-  <string name="account_new_button">Luo Jami-tili</string>
   <string name="account_link_export_button">Linkitä uusi laite</string>
   <string name="account_link_show_button">Näytä %d muuta linkitettyä laitetta</string>
   <string name="account_link_hide_button">Piilota linkitetty laite</string>
@@ -231,9 +226,6 @@ Voit muokata tiliäsi myöhemmin</string>
   <string name="account_status_offline">Poissa</string>
   <string name="account_status_error">Virhe</string>
   <!--Create account-->
-  <string name="account_creation_home">Tervetuloa Jamiin</string>
-  <string name="account_creation_profile">Luo sinun profiili</string>
-  <string name="account_creation_ring">Luo sinun Jami-tili</string>
   <string name="account_sip_cannot_be_registered">SIP-tilin rekisteröinnin aikana tapahtui virhe.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Muokkaa profiilia</string>

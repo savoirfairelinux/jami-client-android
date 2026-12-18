@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">ಸುಧಾರಿತ ಸೆಟ್ಟಿಂಗ್ಗಳು</string>
   <string name="ic_blacklist_menu">ನಿರ್ಬಂಧಿತ ಸಂಪರ್ಕಗಳು</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">ಖಾತೆಯನ್ನು ಸೇರಿಸಿ</string>
   <string name="add_sip_account_title">SIP ಖಾತೆಯನ್ನು ಸೇರಿಸಿ</string>
   <string name="ring_account_default_name">ಜಾಮಿ ಖಾತೆ %1$s</string>
   <string name="prompt_alias">ಅಲಿಯಾಸ್</string>
   <string name="prompt_hostname">ಆತಿಥೇಯ ಹೆಸರು</string>
   <string name="prompt_username">ಬಳಕೆದಾರ ಹೆಸರು</string>
   <string name="prompt_password">ಪಾಸ್ವರ್ಡ್</string>
-  <string name="action_create">ಖಾತೆಯನ್ನು ರಚಿಸಿ</string>
-  <string name="action_create_short">ರಚಿಸಿ</string>
   <string name="action_register">ನೋಂದಣಿ</string>
   <string name="action_settings">ಸೆಟ್ಟಿಂಗ್ಗಳು</string>
   <string name="error_field_required">ಈ ಕ್ಷೇತ್ರವು ಅಗತ್ಯವಿದೆ</string>
@@ -153,7 +150,6 @@
   <string name="account_link_device">ಮತ್ತೊಂದು ಸಾಧನದಿಂದ ಸಂಪರ್ಕ</string>
   <string name="account_link_button">ನೆಟ್ವರ್ಕ್ನಿಂದ ಸಂಪರ್ಕ</string>
   <string name="account_link_archive_button">ಬ್ಯಾಕ್ಅಪ್ನಿಂದ ಸಂಪರ್ಕ</string>
-  <string name="account_new_button">ಜಾಮಿ ಖಾತೆಯನ್ನು ರಚಿಸಿ</string>
   <string name="account_link_export_button">ಹೊಸ ಸಾಧನ ಲಿಂಕ್</string>
   <string name="account_link_show_button">%d ಹೆಚ್ಚು ಸಂಪರ್ಕಿತ ಸಾಧನವನ್ನು ತೋರಿಸಿ</string>
   <string name="account_link_hide_button">ಸಂಪರ್ಕಿತ ಸಾಧನವನ್ನು ಮರೆಮಾಡಿ</string>
@@ -182,9 +178,6 @@
   <string name="account_status_offline">ಆಫ್ಲೈನ್</string>
   <string name="account_status_error">ದೋಷ</string>
   <!--Create account-->
-  <string name="account_creation_home">ಜಾಮಿಗೆ ಸ್ವಾಗತ</string>
-  <string name="account_creation_profile">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಅನ್ನು ರಚಿಸಿ</string>
-  <string name="account_creation_ring">ನಿಮ್ಮ ಜಾಮಿ ಖಾತೆಯನ್ನು ರಚಿಸಿ</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">ಖಚಿತಪಡಿಸಲು ಪಾಸ್ವರ್ಡ್ ನಮೂದಿಸಿ</string>

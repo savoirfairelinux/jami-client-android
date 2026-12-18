@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Bloka kontakt</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Vel konto</string>
-  <string name="add_ring_account_title">Legg til konto</string>
   <string name="add_sip_account_title">Legg til SIP konto</string>
   <string name="ring_account_default_name">Jami konto %1$s</string>
-  <string name="account_creation_error">Det oppstod ein feil under oppretting av kontoen.</string>
   <string name="prompt_alias">Aliefin</string>
   <string name="prompt_hostname">Namn på vert</string>
   <string name="prompt_username">Bruksnamn</string>
   <string name="prompt_password">Passord</string>
-  <string name="action_create">Skapa konto</string>
-  <string name="action_create_short">Skapa</string>
   <string name="action_register">Registrer</string>
   <string name="action_settings">Innstillingar</string>
   <string name="error_field_required">Dette feltet er nødvendig</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Knytte frå ein annan enhet</string>
   <string name="account_link_button">Knytte frå nettverket</string>
   <string name="account_link_archive_button">Knytte frå backup</string>
-  <string name="account_new_button">Skapa Jami-konto</string>
   <string name="account_link_export_button">Link nytt utstyr</string>
   <string name="account_link_show_button">Visa %d meir knytt til einheten</string>
   <string name="account_link_hide_button">Skjulde tilkobla tilleg</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Offline</string>
   <string name="account_status_error">Feil</string>
   <!--Create account-->
-  <string name="account_creation_home">Velkommen til Jami</string>
-  <string name="account_creation_profile">Skapa profil</string>
-  <string name="account_creation_ring">Skapa kontoen til Jami</string>
   <string name="account_sip_cannot_be_registered">Det oppstod ein feil under registrering av SIP-kontoen.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Rediger profil</string>

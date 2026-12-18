@@ -211,18 +211,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$sを追加しますか？</string>
   <string name="prompt_new_password">新しいパスワード</string>
-  <string name="prompt_new_password_optional">新しいパスワード（オプション）</string>
   <string name="prompt_new_password_repeat">新しいパスワードを確認する</string>
-  <string name="account_create_title">Jamiアカウントを作成する</string>
   <string name="prompt_new_username">新しいユーザー名を入力してください</string>
-  <string name="prompt_hint_username">ユーザー名</string>
   <string name="help_password_choose">あなたのJamiアカウントを守るために強固なパスワードを設定してください。また、このパスワードを忘れないでください。</string>
   <string name="help_password_enter">現在のJamiアカウントのパスワードを入力してください。</string>
   <string name="help_server_enter">管理サーバーのURLを入力してください。</string>
   <string name="copied_clipboard">クリップボードにコピーしました。</string>
   <string name="wizard_next">次へ</string>
-  <string name="wizard_back">戻る</string>
-  <string name="wizard_skip">スキップ</string>
   <string name="hist_contact_invited">連絡先を招待しました</string>
   <string name="hist_contact_added">連絡先を追加しました</string>
   <string name="hist_contact_left">連絡先が退出しました</string>
@@ -230,7 +225,6 @@
   <string name="hist_invitation_received">招待を受信しました</string>
   <!--Account summary-->
   <string name="profile">プロフィール</string>
-  <string name="profile_name">プロフィール名</string>
   <string name="profile_message_warning">個人情報を共有できるのは連絡先だけです</string>
   <string name="open_the_gallery">ギャラリーを開く</string>
   <string name="take_a_photo">撮影</string>
@@ -239,7 +233,6 @@
   <string name="no_registered_name">名前が登録されていません</string>
   <string name="identity">ID</string>
   <string name="identifier">識別子</string>
-  <string name="account">アカウント</string>
   <string name="link_new_device">新しいデバイスをリンク</string>
   <string name="devices_header">デバイス</string>
   <string name="devices">リンクされたデバイス</string>
@@ -268,8 +261,6 @@
   <string name="start_conversation">会話を開始</string>
   <string name="search_results">検索結果</string>
   <string name="tv_contact_row_header">連絡先</string>
-  <string name="gallery_error_title">ギャラリーアプリがありません</string>
-  <string name="gallery_error_message">デバイス上にギャラリーを開くアプリがありません</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">無効なファイル</string>
   <string name="file_transfer_status_unjoinable_peer">到達できないピア</string>
@@ -292,7 +283,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">会話</string>
   <string name="navigation_item_contact_request">招待</string>
-  <string name="navigation_item_account">アカウント</string>
   <string name="search_results_public_directory">公開台帳</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">音声を送信しますか？</string>
@@ -310,18 +300,9 @@
   <string name="conversation_input_speech_hint">何か話してください…</string>
   <string name="error_sharing_file">ファイルの共有中にエラーが発生しました。</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">推奨</string>
   <string name="wizard_status_optional">オプション</string>
   <string name="wizard_status_required">必須</string>
-  <string name="wizard_username_info">アカウントのユーザー名を選択</string>
-  <string name="wizard_username_button">ユーザー名を選択</string>
-  <string name="wizard_username_skip">利用者名選択を飛ばす</string>
   <string name="wizard_password_info">アカウントのパスワード</string>
-  <string name="wizard_password_placeholder">この端末上のアカウント鍵を暗号化する暗証語を選択してください</string>
-  <string name="wizard_password_button">パスワードを選択</string>
-  <string name="wizard_password_skip">アカウント作成</string>
-  <string name="wizard_password_switch">アカウントをパスワードで暗号化</string>
-  <string name="wizard_password_warning">暗証語は元に戻せませんのでご注意ください</string>
   <string name="wizard_profile_info">個人情報を共有できるのは連絡先だけです</string>
   <string name="wizard_profile_button">プロフィールを保存</string>
   <string name="wizard_profile_skip">スキップして後で行う</string>
@@ -395,7 +376,6 @@
   <string name="link_device_error_authentication">デバイスのリンク中に認証エラーが発生しました。認証情報を確認して、もう一度お試しください。</string>
   <string name="link_device_error_canceled">操作がユーザーによってキャンセルされました。</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">パスワードを設定</string>
   <!--Peer services-->
   <string name="peer_services_title">共有サービス</string>
   <string name="peer_services_refresh">サービスを更新</string>

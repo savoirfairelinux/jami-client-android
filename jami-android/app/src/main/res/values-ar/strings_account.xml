@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">جهات إتصال محظورة</string>
   <!--Strings related to account creation-->
   <string name="account_selection">اختيار حساب</string>
-  <string name="add_ring_account_title">أضف حساب</string>
   <string name="add_sip_account_title">إضافة حساب SIP</string>
   <string name="ring_account_default_name">حساب جامي %1$s</string>
-  <string name="account_creation_error">حدث خطأ أثناء إنشاء الحساب.</string>
   <string name="prompt_alias">الاسم المستعار</string>
   <string name="prompt_hostname">اسم المضيف</string>
   <string name="prompt_username">اسم المستخدم</string>
   <string name="prompt_password">كلمة السر</string>
-  <string name="action_create">إنشاء حساب</string>
-  <string name="action_create_short">إنشاء</string>
   <string name="action_register">سجل</string>
   <string name="action_settings">إعدادات</string>
   <string name="error_field_required">هذا الحقل مطلوب</string>
@@ -158,7 +154,6 @@
   <string name="account_link_device">اتصل من جهاز آخر</string>
   <string name="account_link_button">الاتصال من الشبكة</string>
   <string name="account_link_archive_button">الاتصال من النسخ الاحتياطي</string>
-  <string name="account_new_button">إعداد حساب جامي</string>
   <string name="account_link_export_button">اربط جهاز جديد</string>
   <string name="account_link_show_button">إظهار %d المزيد من الأجهزة المرتبطة</string>
   <string name="account_link_hide_button">إخفاء الأجهزة المرتبطة</string>
@@ -191,9 +186,6 @@
   <string name="account_status_offline">خامل</string>
   <string name="account_status_error">خطأ</string>
   <!--Create account-->
-  <string name="account_creation_home">مرحبا بك في جامي</string>
-  <string name="account_creation_profile">أنشئ ملفك الشخصي</string>
-  <string name="account_creation_ring">أنشئ حساب چامى الخاص بك</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">أدخل كلمة المرور للتأكيد</string>

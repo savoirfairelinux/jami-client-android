@@ -287,19 +287,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Добавить %1$s?</string>
   <string name="prompt_new_password">Новый пароль</string>
-  <string name="prompt_new_password_optional">Новый пароль (необязательно)</string>
   <string name="prompt_new_password_repeat">Подтвердите новый пароль</string>
-  <string name="account_create_title">Создать учетную запись Jami</string>
   <string name="prompt_new_username">Введите новое имя пользователя</string>
-  <string name="prompt_hint_username">Имя пользователя</string>
   <string name="help_password_choose">Выберите надежный пароль, который вы запомните, чтобы защитить свою учетную запись Jami.</string>
   <string name="help_password_enter">Введите ваш основной пароль учётной записи Jami </string>
   <string name="help_server_enter">Введите URL сервера управления.</string>
   <string name="pin_copied">Код аутентификации скопирован в буфер обмена.</string>
   <string name="copied_clipboard">Скопировано в буфер обмена.</string>
   <string name="wizard_next">Далее</string>
-  <string name="wizard_back">Назад</string>
-  <string name="wizard_skip">Пропустить</string>
   <string name="hist_contact_invited">Контакт приглашён</string>
   <string name="hist_contact_added">Контакт добавлен</string>
   <string name="hist_contact_left">Контакт вышел</string>
@@ -308,7 +303,6 @@
   <string name="hist_invitation_received">Получено приглашение</string>
   <!--Account summary-->
   <string name="profile">Профиль</string>
-  <string name="profile_name">Имя профиля</string>
   <string name="profile_message_warning">Ваш профиль доступен только вашим контактам</string>
   <string name="custom_profile_message_warning">Пользовательский профиль виден только учетной записи на этом устройстве</string>
   <string name="open_the_gallery">Открыть галерею</string>
@@ -319,7 +313,6 @@
   <string name="no_registered_name">Имя не зарегистрировано</string>
   <string name="identity">Идентификация</string>
   <string name="identifier">Идентификатор</string>
-  <string name="account">Учётная запись</string>
   <string name="link_new_device">Привязать новое устройство</string>
   <string name="devices_header">Устройства</string>
   <string name="devices">Привязанные устройства</string>
@@ -354,8 +347,6 @@
   <string name="start_conversation">Начать беседу</string>
   <string name="search_results">Результаты поиска</string>
   <string name="tv_contact_row_header">Контакты</string>
-  <string name="gallery_error_title">Нет приложения Галереи</string>
-  <string name="gallery_error_message">Не найдено приложений чтобы открыть Галерею</string>
   <string name="generic_error">Произошла неизвестная ошибка.</string>
   <!--File Transfer-->
   <string name="invalid_file">Некорректный файл.</string>
@@ -396,7 +387,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Разговоры</string>
   <string name="navigation_item_contact_request">Приглашения</string>
-  <string name="navigation_item_account">Учётная запись</string>
   <string name="search_results_public_directory">Публичный каталог</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Отправить голосовое сообщение?</string>
@@ -423,18 +413,9 @@
   <string name="error_sharing_file">При обмене файлом произошла ошибка.</string>
   <string name="error_opening_file">Произошла ошибка при открытии файла.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Рекомендуется</string>
   <string name="wizard_status_optional">По желанию</string>
   <string name="wizard_status_required">Требуется</string>
-  <string name="wizard_username_info">Выберите имя пользователя для вашей учётной записи</string>
-  <string name="wizard_username_button">Выберите имя пользователя</string>
-  <string name="wizard_username_skip">Пропустить выбор имени пользователя</string>
   <string name="wizard_password_info">Пароль аккаунта</string>
-  <string name="wizard_password_placeholder">Придумайте пароль для шифрования учётной записи на этом устройстве</string>
-  <string name="wizard_password_button">Выберите пароль</string>
-  <string name="wizard_password_skip">Создать аккаунт</string>
-  <string name="wizard_password_switch">Зашифровать аккаунт с помощью пароля</string>
-  <string name="wizard_password_warning">Учтите, что пароль не может быть восстановлен</string>
   <string name="wizard_profile_info">Ваш профиль доступен только вашим контактам</string>
   <string name="wizard_profile_button">Сохранить профиль</string>
   <string name="wizard_profile_skip">Пропустить и сделать позже</string>
@@ -563,10 +544,6 @@
   <string name="link_device_error_bad_password">Проверьте учетные данные и повторите попытку.</string>
   <string name="test_push">Тестовое push-уведомление</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Создать имя пользователя</string>
-  <string name="step_title_set_password">Задать пароль</string>
-  <string name="step_title_create_profile">Создать профиль</string>
-  <string name="step_format">Шаг %1$d из %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Общие сервисы</string>
   <string name="peer_services_refresh">Обновить сервисы</string>

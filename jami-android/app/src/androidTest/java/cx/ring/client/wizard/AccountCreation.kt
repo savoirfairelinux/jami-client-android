@@ -20,6 +20,7 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.MediaStore
 import androidx.core.os.bundleOf
 import androidx.test.espresso.Espresso.onView
@@ -36,6 +37,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.GrantPermissionRule
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
+import com.google.android.material.search.SearchBar
 import cx.ring.AccountUtils
 import cx.ring.ImageProvider
 import cx.ring.R
@@ -50,10 +52,13 @@ import cx.ring.waitForView
 import cx.ring.withImageUri
 import org.hamcrest.Matchers.allOf
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.hamcrest.Matchers.not
 import org.junit.FixMethodOrder
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TestRule
 import org.junit.runner.RunWith
 import org.junit.runners.MethodSorters
 import java.io.File
@@ -76,8 +81,10 @@ class AccountCreation {
         GrantPermissionRule.grant(android.Manifest.permission.CAMERA)
 
     @get:Rule
-    val grantPermissionRuleLocalNetwork: GrantPermissionRule =
-        GrantPermissionRule.grant(android.Manifest.permission.ACCESS_LOCAL_NETWORK)
+    val grantPermissionRuleLocalNetwork: TestRule =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN)
+            GrantPermissionRule.grant(android.Manifest.permission.ACCESS_LOCAL_NETWORK)
+        else TestRule { base, _ -> base }
 
     @Test
     fun a_setup() {
@@ -99,7 +106,18 @@ class AccountCreation {
      * Checks if an account can be created by skipping all the steps.
      */
     @Test
-    fun accountCreation_SkipAllSteps() = createDefaultAccount()
+    fun accountCreation_SkipAllSteps() {
+        createDefaultAccount()
+        waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
+    }
+
+    @Test
+    fun accountCreation_GetStartedOpensUnifiedForm() {
+        clickCreateAccountBtn()
+        onView(withId(R.id.profile_photo)).check(matches(isDisplayed()))
+        onView(withId(R.id.display_name)).check(matches(isDisplayed()))
+        onView(withId(R.id.input_username)).perform(scrollTo()).check(matches(isDisplayed()))
+    }
 
     /**
      * Checks if an account can be created by specifying a username only.
@@ -112,54 +130,6 @@ class AccountCreation {
     }
 
     /**
-     * Checks if an account can be created by specifying a password only.
-     * Skip others steps.
-     */
-    @Test
-    fun accountCreation_SpecifyPasswordOnly() {
-        clickCreateAccountBtn()
-
-        onView(allOf(withId(R.id.skip), isDisplayed())).perform(closeSoftKeyboard(), click())
-
-        onView(allOf(withId(R.id.ring_password_switch), isDisplayed())).perform(click())
-
-        specifyPassword()
-
-        onView(withId(R.id.create_account_password))
-            .perform(waitUntil(allOf(isDisplayed(), isEnabled())), click())
-
-        skipBiometrics()
-
-        onView(allOf(withId(R.id.skip_create_account), isDisplayed())).perform(click())
-    }
-
-    /**
-     * Checks if an account can be created by specifying a username and a password.
-     */
-    @Test
-    fun accountCreation_SpecifyUsernameAndPassword() {
-        clickCreateAccountBtn()
-
-        val randomUsername = "JamiTest_" + System.currentTimeMillis()
-        onView(allOf(withId(R.id.input_username), isDisplayed()))
-            .perform(replaceText(randomUsername), closeSoftKeyboard())
-
-        onView(withId(R.id.create_account_username))
-            .perform(waitUntil(allOf(isDisplayed(), isEnabled())), click())
-
-        onView(allOf(withId(R.id.ring_password_switch), isDisplayed())).perform(click())
-
-        specifyPassword()
-
-        onView(withId(R.id.create_account_password))
-            .perform(waitUntil(allOf(isDisplayed(), isEnabled())), click())
-
-        skipBiometrics()
-
-        onView(allOf(withId(R.id.skip_create_account), isDisplayed())).perform(click())
-    }
-
-    /**
      * Checks if an account can be created by specifying a profile name.
      * Skip others steps.
      */
@@ -167,23 +137,21 @@ class AccountCreation {
     fun accountCreation_SpecifyProfileName() {
         clickCreateAccountBtn()
 
-        onView(allOf(withId(R.id.skip), isDisplayed())).perform(closeSoftKeyboard(), click())
-
-        onView(allOf(withId(R.id.create_account_password), isDisplayed())).perform(click())
-
-        onView(allOf(withId(R.id.username), isDisplayed()))
-            .perform(replaceText("Bonjour"))
-
-        onView(allOf(withId(R.id.next_create_account), isDisplayed())).perform(click())
+        onView(withId(R.id.display_name)).perform(scrollTo(), replaceText("Bonjour"), closeSoftKeyboard())
+        clickCreateIdentityBtn()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
 
-        // Go to account settings. Click on search bar menu.
-        onView(withId(R.id.menu_overflow)).perform(click())
-
-        // Click on account settings. Don't know why but doesn't work to select by ID.
-        onView(allOf(withText(R.string.menu_item_account_settings), isDisplayed())).perform(click())
+        waitForView(withContentDescription(R.string.identity_choose)).perform(waitUntil(isDisplayed()))
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val home = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
+                .filterIsInstance<HomeActivity>().single()
+            val menu = home.findViewById<SearchBar>(R.id.search_bar).menu
+            assertEquals(home.getString(R.string.identity_manage),
+                menu.findItem(R.id.menu_account_settings).title.toString())
+            assertTrue(menu.performIdentifierAction(R.id.menu_account_settings, 0))
+        }
 
         // Check if name is changed.
         onView(withId(R.id.username)).check(matches(withText("Bonjour")))
@@ -197,12 +165,8 @@ class AccountCreation {
     fun accountCreation_SpecifyProfilePictureViaCamera() {
         clickCreateAccountBtn()
 
-        onView(allOf(withId(R.id.skip), isDisplayed())).perform(closeSoftKeyboard(), click())
-
-        onView(allOf(withId(R.id.create_account_password), isDisplayed())).perform(click())
-
         // Click on camera (should launch a camera intent).
-        onView(withId(R.id.camera)).perform(click())
+        onView(withId(R.id.camera)).perform(scrollTo(), click())
 
         returnPhotoFromProfilePhotoFragment(downloadedImagesUri[0])
 
@@ -211,7 +175,7 @@ class AccountCreation {
         // Check if the image is displayed.
         onView(withId(R.id.profile_photo)).check(matches(withImageUri(downloadedImagesUri[0])))
 
-        onView(allOf(withId(R.id.next_create_account), isDisplayed())).perform(click())
+        clickCreateIdentityBtn()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -222,7 +186,7 @@ class AccountCreation {
         onView(withId(R.id.menu_overflow)).perform(click())
 
         // Click on account settings. Don't know why but doesn't work to select by ID.
-        onView(allOf(withText(R.string.menu_item_account_settings), isDisplayed())).perform(click())
+        onView(allOf(withText(R.string.identity_manage), isDisplayed())).perform(click())
 
         // Check if picture is changed in profile.
         onView(withId(R.id.user_photo)).check(matches(withImageUri(downloadedImagesUri[0])))
@@ -235,10 +199,6 @@ class AccountCreation {
     fun accountCreation_SpecifyProfilePictureViaGallery() {
         clickCreateAccountBtn()
 
-        onView(allOf(withId(R.id.skip), isDisplayed())).perform(closeSoftKeyboard(), click())
-
-        onView(allOf(withId(R.id.create_account_password), isDisplayed())).perform(click())
-
         // Start recording intents and subscribe to the callback.
         Intents.init()
         try {
@@ -251,7 +211,7 @@ class AccountCreation {
                 )
 
             // Click on camera (should launch a gallery explorer).
-            onView(withId(R.id.gallery)).perform(click())
+            onView(withId(R.id.gallery)).perform(scrollTo(), click())
         } finally {
             Intents.release()
         }
@@ -259,7 +219,7 @@ class AccountCreation {
         // Check if the image is displayed.
          onView(withId(R.id.profile_photo)).check(matches(withImageUri(downloadedImagesUri[1])))
 
-        onView(allOf(withId(R.id.next_create_account), isDisplayed())).perform(click())
+        clickCreateIdentityBtn()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -270,7 +230,7 @@ class AccountCreation {
         onView(withId(R.id.menu_overflow)).perform(click())
 
         // Click on account settings. Don't know why but doesn't work to select by ID.
-        onView(allOf(withText(R.string.menu_item_account_settings), isDisplayed())).perform(click())
+        onView(allOf(withText(R.string.identity_manage), isDisplayed())).perform(click())
 
         // Check if picture is changed in profile.
         onView(withId(R.id.user_photo)).check(matches(withImageUri(downloadedImagesUri[1])))
@@ -283,10 +243,6 @@ class AccountCreation {
     fun accountCreation_SpecifyProfilePicture_CanCancel(){
         clickCreateAccountBtn()
 
-        onView(allOf(withId(R.id.skip), isDisplayed())).perform(closeSoftKeyboard(), click())
-
-        onView(allOf(withId(R.id.create_account_password), isDisplayed())).perform(click())
-
         // Start recording intents and subscribe to the callback.
         Intents.init()
         try {
@@ -299,7 +255,7 @@ class AccountCreation {
                 )
 
             // Click on camera (should launch a gallery explorer).
-            onView(withId(R.id.gallery)).perform(click())
+            onView(withId(R.id.gallery)).perform(scrollTo(), click())
         } finally {
             Intents.release()
         }
@@ -326,29 +282,19 @@ class AccountCreation {
 
     private fun createDefaultAccount() {
         clickCreateAccountBtn()
-
-        onView(allOf(withId(R.id.skip), isDisplayed())).perform(closeSoftKeyboard(), click())
-
-        onView(allOf(withId(R.id.create_account_password), isDisplayed())).perform(click())
-
-        onView(allOf(withId(R.id.skip_create_account), isDisplayed())).perform(click())
+        clickCreateIdentityBtn()
     }
 
-
-    private fun specifyPassword() {
-        onView(allOf(withId(R.id.password), isDisplayed()))
-            .perform(replaceText("123456"), closeSoftKeyboard())
-
-        onView(allOf(withId(R.id.ring_password_repeat), isDisplayed()))
-            .perform(replaceText("123456"), closeSoftKeyboard())
+    private fun clickCreateIdentityBtn() {
+        onView(withId(R.id.create_identity_btn)).perform(scrollTo(), waitUntil(isEnabled()), click())
     }
 
     private fun moveToWizard() {
         JamiApplication.instance!!.mAccountService.customNameServer = "https://ns-test.jami.net/"
 
         try {
-            onView(withContentDescription(R.string.searchbar_navigation_account)).perform(click())
-            onView(withText(R.string.add_ring_account_title)).perform(click())
+            onView(withContentDescription(R.string.identity_choose)).perform(click())
+            onView(withText(R.string.identity_add)).perform(click())
         } catch (_: Exception) { // Already in the wizard ?
             // Todo: Should check before exception where we are.
         }
@@ -357,15 +303,8 @@ class AccountCreation {
     private fun createAccountWithUsername(username: String) {
         clickCreateAccountBtn()
 
-        onView(allOf(withId(R.id.input_username), isDisplayed()))
-            .perform(replaceText(username), closeSoftKeyboard())
-
-        onView(withId(R.id.create_account_username))
-            .perform(waitUntil(allOf(isDisplayed(), isEnabled())), click())
-
-        onView(allOf(withId(R.id.create_account_password), isDisplayed())).perform(click())
-
-        onView(allOf(withId(R.id.skip_create_account), isDisplayed())).perform(click())
+        onView(withId(R.id.input_username)).perform(scrollTo(), replaceText(username), closeSoftKeyboard())
+        clickCreateIdentityBtn()
 
         Log.d(TAG, "Account created: $username")
     }

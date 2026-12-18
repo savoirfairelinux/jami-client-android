@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Inermisen iwaḥlen</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Fren amiḍan</string>
-  <string name="add_ring_account_title">Rnu amiḍan</string>
   <string name="add_sip_account_title">Rnu amiḍan SIP</string>
   <string name="ring_account_default_name">Amiḍan n Jami %1$s</string>
-  <string name="account_creation_error">Teḍra-d tuccḍa deg tmerna n umiḍan.</string>
   <string name="prompt_alias">Mefferisem </string>
   <string name="prompt_hostname">isem n usenneftaɣ</string>
   <string name="prompt_username">Isem n useqdac</string>
   <string name="prompt_password">Awal n uɛeddi</string>
-  <string name="action_create">Rnu amiḍan</string>
-  <string name="action_create_short">Snulfu</string>
   <string name="action_register"> Jerred</string>
   <string name="action_settings">Iɣewwaṛen</string>
   <string name="error_field_required">Urti-a yettwasra</string>
@@ -195,7 +191,6 @@ Tzemreḍ ad tẓergeḍ amiḍan-ik-im ticki</string>
   <string name="account_link_device">Qqen seg yibenk-nniḍen</string>
   <string name="account_link_button">Qqen seg uẓeṭṭa</string>
   <string name="account_link_archive_button">Qqen seg uḥraz</string>
-  <string name="account_new_button">Snulfu-d amiḍan n Jami</string>
   <string name="account_link_export_button">Aseɣwen n yibenk amaynut</string>
   <string name="account_link_show_button">Sken %d ugar n yibenk icudden</string>
   <string name="account_link_hide_button">Ffer ibenk icudden</string>
@@ -231,9 +226,6 @@ Tzemreḍ ad tẓergeḍ amiḍan-ik-im ticki</string>
   <string name="account_status_offline">Ur iqqin ara</string>
   <string name="account_status_error">Tuccḍa</string>
   <!--Create account-->
-  <string name="account_creation_home">Ansuf yis-k/m ɣer Jami</string>
-  <string name="account_creation_profile">Snulfu-d amaɣnu-inek-inem</string>
-  <string name="account_creation_ring">Snulfu-d amiḍan-ik-im Jami</string>
   <string name="account_sip_cannot_be_registered">Teḍra-d tuccḍa deg usekles n umiḍan SIP. </string>
   <!--Edit profile-->
   <string name="account_edit_profile">Ẓreg amaɣnu</string>

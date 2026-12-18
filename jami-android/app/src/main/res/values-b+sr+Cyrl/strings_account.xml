@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Блокирани контакти</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Изабери налог</string>
-  <string name="add_ring_account_title">Додај налог</string>
   <string name="add_sip_account_title">Додај SIP налог</string>
   <string name="ring_account_default_name">Јами налог %1$s</string>
-  <string name="account_creation_error">Дошло је до грешке при креирању налога.</string>
   <string name="prompt_alias">Алиас</string>
   <string name="prompt_hostname">Име hosta</string>
   <string name="prompt_username">Корисничко име</string>
   <string name="prompt_password">Лозинка</string>
-  <string name="action_create">Направи налог</string>
-  <string name="action_create_short">Направи</string>
   <string name="action_register">Региструј се</string>
   <string name="action_settings">Подешавања</string>
   <string name="error_field_required">Ово поље је неопходно</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Повежи се са другог уређаја</string>
   <string name="account_link_button">Повежи са мреже</string>
   <string name="account_link_archive_button">Повежи из резервне копије</string>
-  <string name="account_new_button">Направите Јами налог</string>
   <string name="account_link_export_button">Сврнути ново уређај</string>
   <string name="account_link_show_button">Прикажи %d више повезаних уређаја</string>
   <string name="account_link_hide_button">Сакриј повезани уређај</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Ван мреже</string>
   <string name="account_status_error">Грешка</string>
   <!--Create account-->
-  <string name="account_creation_home">Добродошли у Јами</string>
-  <string name="account_creation_profile">Креирај свој профил</string>
-  <string name="account_creation_ring">Креирај свој Јами налог</string>
   <string name="account_sip_cannot_be_registered">Дошло је до грешке при регистрацији SIP налога.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Уреди профил</string>

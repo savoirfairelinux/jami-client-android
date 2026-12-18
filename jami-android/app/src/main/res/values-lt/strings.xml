@@ -225,17 +225,12 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Pridėti %1$s?</string>
   <string name="prompt_new_password">Naujas slaptažodis</string>
-  <string name="prompt_new_password_optional">Naujas slaptažodis (nebūtina)</string>
   <string name="prompt_new_password_repeat">Pakartokite naują slaptažodį</string>
-  <string name="account_create_title">Susikurkite Jami paskyrą</string>
   <string name="prompt_new_username">Įveskite naują naudotojo vardą</string>
-  <string name="prompt_hint_username">Naudotojo vardas</string>
   <string name="help_password_choose">Pasirinkite stiprų slaptažodį, kurį prisiminsite, kad apsaugotumėte savo Jami paskyrą.</string>
   <string name="pin_copied">Tapatybės nustatymo kodas nukopijuotas į iškarpinę.</string>
   <string name="copied_clipboard">Nukopijuota į iškarpinę.</string>
   <string name="wizard_next">Kitas</string>
-  <string name="wizard_back">Atgal</string>
-  <string name="wizard_skip">Praleisti</string>
   <string name="hist_contact_invited">Adresatas pakviestas</string>
   <string name="hist_contact_added">Adresatas pridėtas</string>
   <string name="hist_contact_left">Adresatas išėjo</string>
@@ -244,7 +239,6 @@
   <string name="hist_invitation_received">Gautas pakvietimas</string>
   <!--Account summary-->
   <string name="profile">Profilis</string>
-  <string name="profile_name">Profilio pavadinimas</string>
   <string name="profile_message_warning">Profilis yra bendrinamas tik su adresatais</string>
   <string name="open_the_gallery">Atverti galeriją</string>
   <string name="take_a_photo">Padaryti nuotrauką</string>
@@ -254,7 +248,6 @@
   <string name="no_registered_name">Nėra registruoto vardo</string>
   <string name="identity">Tapatybė</string>
   <string name="identifier">Identifikatorius</string>
-  <string name="account">Paskyra</string>
   <string name="link_new_device">Susieti naują įrenginį</string>
   <string name="devices_header">Įrenginiai</string>
   <string name="devices">Susieti įrenginiai</string>
@@ -284,8 +277,6 @@
   <string name="start_conversation">Pradėti pokalbį</string>
   <string name="search_results">Paieškos rezultatai</string>
   <string name="tv_contact_row_header">Adresatai</string>
-  <string name="gallery_error_title">Nerasta jokios Galerijos programėlės</string>
-  <string name="gallery_error_message">Įrenginyje nerasta jokios programėlės atverti Galeriją</string>
   <string name="generic_error">Įvyko nežinoma klaida.</string>
   <!--File Transfer-->
   <string name="file_transfer_status_created">Inicijuojama</string>
@@ -314,7 +305,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Pokalbiai</string>
   <string name="navigation_item_contact_request">Pakvietimai</string>
-  <string name="navigation_item_account">Paskyra</string>
   <string name="search_results_public_directory">Viešasis katalogas</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Siųsti garso žinutę?</string>
@@ -333,16 +323,8 @@
   <string name="error_sharing_file">Bendrinant failą įvyko klaida.</string>
   <string name="error_opening_file">Atveriant failą įvyko klaida.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Rekomenduojama</string>
   <string name="wizard_status_optional">Nebūtina</string>
-  <string name="wizard_username_info">Pasirinkite paskyrai naudotojo vardą</string>
-  <string name="wizard_username_button">Pasirinkti naudotojo vardą</string>
-  <string name="wizard_username_skip">Praleisti naudotojo vardo pasirinkimą</string>
   <string name="wizard_password_info">Paskyros slaptažodis</string>
-  <string name="wizard_password_placeholder">Pasirinkite slaptažodį, skirtą šifruoti paskyros raktą šiame įrenginyje</string>
-  <string name="wizard_password_skip">Sukurti paskyrą</string>
-  <string name="wizard_password_switch">Šifruoti paskyrą slaptažodžiu</string>
-  <string name="wizard_password_warning">Turėkite omenyje, kad slaptažodis negali būti atkurtas</string>
   <string name="wizard_profile_info">Profilis yra bendrinamas tik su adresatais</string>
   <string name="wizard_profile_button">Įrašyti profilį</string>
   <string name="wizard_profile_skip">Praleisti ir atlikti tai vėliau</string>
@@ -422,9 +404,6 @@
   <string name="link_device_error_unknown">Įvyko klaida.</string>
   <string name="link_device_error_bad_password">Patikrinkite prisijungimo duomenis ir bandykite dar kartą.</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Sukurti naudotojo vardą</string>
-  <string name="step_title_set_password">Nustatyti slaptažodį</string>
-  <string name="step_format">Žingsnis %1$d iš %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_link_copied">Nuoroda nukopijuota į iškarpinę</string>
   <!--Exposed/Hosted services-->

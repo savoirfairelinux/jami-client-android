@@ -205,17 +205,12 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s சேர்க்க?</string>
   <string name="prompt_new_password">புதிய கடவுச்சொல்</string>
-  <string name="prompt_new_password_optional">புதிய கடவுச்சொல் (விரும்பினால்)</string>
   <string name="prompt_new_password_repeat">புதிய கடவுச்சொல்லை உறுதிப்படுத்தவும்</string>
-  <string name="account_create_title">ஜாமி கணக்கை உருவாக்கவும்</string>
   <string name="prompt_new_username">புதிய பயனர்பெயரை உள்ளிடவும்</string>
-  <string name="prompt_hint_username">பயனர் பெயர்</string>
   <string name="help_password_choose">ஜாமி கணக்கை பாதுகாக்க நீங்கள் நினைவில் வைத்திருக்கும் வலுவான கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்.</string>
   <string name="help_password_enter">உங்கள் முக்கிய ஜாமி கணக்கு கடவுச்சொல்லை உள்ளிடவும்.</string>
   <string name="help_server_enter">நிர்வாக சேவையகத்தின் URL ஐ உள்ளிடவும்.</string>
   <string name="wizard_next">அடுத்தது</string>
-  <string name="wizard_back">திரும்பி</string>
-  <string name="wizard_skip">தப்பி</string>
   <string name="hist_contact_invited">தொடர்பு அழைப்பு</string>
   <string name="hist_contact_added">தொடர்பு சேர்க்கப்பட்டது</string>
   <string name="hist_contact_left">தொடர்பு இடது</string>
@@ -230,7 +225,6 @@
   <string name="no_registered_name">பதிவு செய்யப்படாத பெயர்</string>
   <string name="identity">அடையாளம்</string>
   <string name="identifier">அடையாளங்காட்டி</string>
-  <string name="account">கணக்கு</string>
   <string name="link_new_device">புதிய சாதனத்தை இணைக்கவும்</string>
   <string name="devices_header">சாதனங்கள்</string>
   <string name="devices">இணைக்கப்பட்ட சாதனங்கள்</string>
@@ -255,8 +249,6 @@
   <string name="contact_request_sent">தொடர்பு கோரிக்கை அனுப்பப்பட்டது</string>
   <string name="start_conversation">உரையாடலைத் தொடங்குங்கள்</string>
   <string name="tv_contact_row_header">தொடர்புகள்</string>
-  <string name="gallery_error_title">எந்த கேலரி பயன்பாடு காணப்படவில்லை</string>
-  <string name="gallery_error_message">கேலரியை திறக்க சாதனத்தில் எந்த பயன்பாடும் காணப்படவில்லை</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">செல்லாத கோப்பு</string>
   <string name="file_transfer_status_canceled">ரத்து செய்யப்பட்டது</string>
@@ -278,7 +270,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">உரையாடல்கள்</string>
   <string name="navigation_item_contact_request">அழைப்பிதழ்கள்</string>
-  <string name="navigation_item_account">கணக்கு</string>
   <string name="search_results_public_directory">பொதுப் பட்டியல்</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">ஒலி செய்தியை அனுப்ப?</string>
@@ -295,18 +286,9 @@
   <string name="tv_action_more">மேலும்</string>
   <string name="conversation_input_speech_hint">ஏதாவது சொல்லுங்கள்.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">பரிந்துரைக்கப்படுகிறது</string>
   <string name="wizard_status_optional">விருப்பம்</string>
   <string name="wizard_status_required">தேவை</string>
-  <string name="wizard_username_info">உங்கள் கணக்கிற்கு பயனர்பெயரைத் தேர்ந்தெடுக்கவும்</string>
-  <string name="wizard_username_button">பயனர்பெயரைத் தேர்ந்தெடுக்கவும்</string>
-  <string name="wizard_username_skip">பயனர்பெயரைத் தேர்ந்தெடுப்பதைத் தவிர்க்கவும்</string>
   <string name="wizard_password_info">கணக்கு கடவுச்சொல்</string>
-  <string name="wizard_password_placeholder">இந்த சாதனத்தில் கணக்கு விசையை குறியாக்க கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்</string>
-  <string name="wizard_password_button">கடவுச்சொல்லைத் தேர்ந்தெடுக்கவும்</string>
-  <string name="wizard_password_skip">கணக்கை உருவாக்கவும்</string>
-  <string name="wizard_password_switch">கடவுச்சொல் கொண்ட கணக்கை குறியாக்கம் செய்யவும்</string>
-  <string name="wizard_password_warning">கடவுச்சொல்லை மீட்டெடுக்க முடியாது என்பதை நினைவில் கொள்க</string>
   <string name="wizard_profile_info">சுயவிவரம் தொடர்புகளுடன் மட்டுமே பகிரப்படுகிறது</string>
   <string name="wizard_profile_button">சுயவிவரத்தை சேமிக்கவும்</string>
   <string name="wizard_profile_skip">தள்ளிவிட்டு இதை பின்னர் செய்யவும்</string>

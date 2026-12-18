@@ -184,17 +184,12 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s нэмнэ үү?</string>
   <string name="prompt_new_password">Шинэ нууц үг</string>
-  <string name="prompt_new_password_optional">Шинэ нууц үг (болдлоо)</string>
   <string name="prompt_new_password_repeat">Шинэ нууц үг батлах</string>
-  <string name="account_create_title">Jami-ийн дансыг бий болгох</string>
   <string name="prompt_new_username">Шинэ хэрэглэгчдийн нэрийг оруул</string>
-  <string name="prompt_hint_username">Хэрэглэгчийн нэр</string>
   <string name="help_password_choose">Jami-ийн дансыг хамгаалахын тулд санаж болох хүчтэй нууц үг сонгох.</string>
   <string name="help_password_enter">Таны \"Jami\" дансны нууц үгсийг оруул.</string>
   <string name="help_server_enter">Захиргааны серверний URL-ийг оруул.</string>
   <string name="wizard_next">Дараа нь</string>
-  <string name="wizard_back">Хурд</string>
-  <string name="wizard_skip">Улаанбаатар</string>
   <string name="hist_contact_invited">Байлцаагч урьж байна</string>
   <string name="hist_contact_added">Байлцаагч нэмэгдсэн</string>
   <string name="hist_contact_left">Зүүн талд холбогдох</string>
@@ -209,7 +204,6 @@
   <string name="no_registered_name">Үүнд бүртгэлтэй нэр байхгүй</string>
   <string name="identity">Хууль зүйн</string>
   <string name="identifier">Төлөөлөгч</string>
-  <string name="account">Санхүүжилт</string>
   <string name="link_new_device">Шинэ төхөөрөмжийг холбох</string>
   <string name="devices_header">Утасны хэрэгсэл</string>
   <string name="devices">Хөгжлийн багаж хэрэгсэл</string>
@@ -234,8 +228,6 @@
   <string name="contact_request_sent">Байлдан авах хүсэлтийг ирүүлсэн</string>
   <string name="start_conversation">Хэлэлцүүлэг эхлүүлэх</string>
   <string name="tv_contact_row_header">Байлцаагч</string>
-  <string name="gallery_error_title">Галерийн хэрэгсэл олдохгүй</string>
-  <string name="gallery_error_message">Галерея нээлтэд хэрэгсэл байхгүй</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Үндсэн хуулийн бус файл</string>
   <string name="file_transfer_status_canceled">Цуцаллаа</string>
@@ -257,7 +249,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Хэлэлцүүлэг</string>
   <string name="navigation_item_contact_request">Нэрлэг</string>
-  <string name="navigation_item_account">Санхүүжилт</string>
   <string name="search_results_public_directory">Нийтийн захиалг</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Зөгнөлийн мэдээ ирүүлнэ үү?</string>
@@ -274,18 +265,9 @@
   <string name="tv_action_more">Үүнээс илүү</string>
   <string name="conversation_input_speech_hint">Ямар нэгэн зүйл хэл...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Зөвлөмж</string>
   <string name="wizard_status_optional">Үндсэн хуулийн дагуу</string>
   <string name="wizard_status_required">Шаардлагатай</string>
-  <string name="wizard_username_info">Таны дансны хэрэглэгчдийн нэрийг сонго</string>
-  <string name="wizard_username_button">Хэрэглэгчийн нэрийг сонго</string>
-  <string name="wizard_username_skip">Хэрэглэгчийн нэрийг сонгох</string>
   <string name="wizard_password_info">Нягтлан бодох бүртгэлийн нууц үг</string>
-  <string name="wizard_password_placeholder">Энэ төхөөрөмжийн дансны түлхүүрээ нууцлах нууц үг сонгох</string>
-  <string name="wizard_password_button">Хууль нууц тов сонго</string>
-  <string name="wizard_password_skip">Хэтгэлэг бий болгох</string>
-  <string name="wizard_password_switch">Хууль нууц үгтэй дансыг нууцлах</string>
-  <string name="wizard_password_warning">Хууль нууц товг сэргээж чадахгүй гэдгийг анхаарна уу</string>
   <string name="wizard_profile_info">Профиль зөвхөн холбоотонтой хуваалцдаг</string>
   <string name="wizard_profile_button">Профиль хадгалах</string>
   <string name="wizard_profile_skip">Энэ ажлыг дараа нь хий</string>

@@ -7,7 +7,6 @@
   <!--Strings related to account creation-->
   <string name="account_selection">Velg konto</string>
   <string name="add_sip_account_title">Legg til SIP-konto</string>
-  <string name="account_creation_error">Det oppstod en feil under opprettelse av kontoen.</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_username">Brukernavn</string>
   <string name="prompt_password">Passord</string>
@@ -105,7 +104,6 @@
   <string name="account_tv_advance_settings_header">Avanserte innstillinger</string>
   <string name="account_tv_about">Om Jami</string>
   <string name="tv_about_version">Versjon</string>
-  <string name="account_new_button">opprette Jami-konto</string>
   <string name="account_link_export_button">Tilknytt ny enhet</string>
   <string name="account_start_export_button">Generer autentiseringskode</string>
   <string name="account_connect_button">Koble til</string>
@@ -122,7 +120,6 @@
   <string name="account_status_connecting">Kobler opp</string>
   <string name="account_status_error">Feil</string>
   <!--Create account-->
-  <string name="account_creation_home">Velkommen til Jami</string>
   <string name="account_sip_cannot_be_registered">Det oppstod en feil under registrering av SIP-kontoen.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Rediger profil</string>

@@ -219,18 +219,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s जोड़ें?</string>
   <string name="prompt_new_password">नया पासवर्ड</string>
-  <string name="prompt_new_password_optional">नया पासवर्ड (वैकल्पिक)</string>
   <string name="prompt_new_password_repeat">नया पासवर्ड पुष्टि करें</string>
-  <string name="account_create_title">Jami खाता बनाएं</string>
   <string name="prompt_new_username">नया उपयोगकर्ता नाम दर्ज करें</string>
-  <string name="prompt_hint_username">उपयोगकर्ता नाम</string>
   <string name="help_password_choose">अपने जेमी खाते की सुरक्षा के लिए एक मजबूत पासवर्ड चुनें जिसे आप याद रखेंगे।</string>
   <string name="help_password_enter">अपने मुख्य जेमी खाते का पासवर्ड दर्ज करें।</string>
   <string name="help_server_enter">प्रबंधन सर्वर का URL दर्ज करें।</string>
   <string name="copied_clipboard">क्लिपबोर्ड पर कॉपी किया गया।</string>
   <string name="wizard_next">अगला</string>
-  <string name="wizard_back">वापस</string>
-  <string name="wizard_skip">स्किप</string>
   <string name="hist_contact_invited">संपर्क आमंत्रित</string>
   <string name="hist_contact_added">संपर्क जोड़ा गया</string>
   <string name="hist_contact_left">संपर्क बाएं</string>
@@ -238,7 +233,6 @@
   <string name="hist_invitation_received">प्राप्त निमंत्रण</string>
   <!--Account summary-->
   <string name="profile">प्रोफ़ाइल</string>
-  <string name="profile_name">प्रोफ़ाइल नाम</string>
   <string name="profile_message_warning">प्रोफ़ाइल केवल संपर्कों के साथ साझा की जाती है</string>
   <string name="open_the_gallery">गैलरी खोलें</string>
   <string name="take_a_photo">तस्वीरें लें</string>
@@ -247,7 +241,6 @@
   <string name="no_registered_name">कोई नाम पंजीकृत नहीं</string>
   <string name="identity">पहचान</string>
   <string name="identifier">पहचानकर्ता</string>
-  <string name="account">खाता</string>
   <string name="link_new_device">एक नई डिवाइस को लिंक करें</string>
   <string name="devices_header">उपकरण</string>
   <string name="devices">जुड़े हुए उपकरण</string>
@@ -276,8 +269,6 @@
   <string name="start_conversation">बातचीत शुरू करें</string>
   <string name="search_results">खोज परिणाम</string>
   <string name="tv_contact_row_header">संपर्क</string>
-  <string name="gallery_error_title">कोई गैलरी ऐप नहीं मिला</string>
-  <string name="gallery_error_message">गैलरी खोलने के लिए डिवाइस पर कोई एप्लिकेशन नहीं मिला</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">अमान्य फ़ाइल</string>
   <string name="file_transfer_status_unjoinable_peer">अगम्य सहकर्मी</string>
@@ -301,7 +292,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">वार्तालाप</string>
   <string name="navigation_item_contact_request">आमंत्रण</string>
-  <string name="navigation_item_account">खाता</string>
   <string name="search_results_public_directory">सार्वजनिक निर्देशिका</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">ऑडियो संदेश भेजें?</string>
@@ -323,18 +313,9 @@
   <string name="unable_to_start_recorder">ऑडियो रिकॉर्डिंग शुरू करने में असमर्थ</string>
   <string name="error_sharing_file">फ़ाइल साझा करते समय एक त्रुटि हुई।</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">अनुशंसित</string>
   <string name="wizard_status_optional">वैकल्पिक</string>
   <string name="wizard_status_required">आवश्यक</string>
-  <string name="wizard_username_info">अपने खाते के लिए एक उपयोगकर्ता नाम चुनें</string>
-  <string name="wizard_username_button">उपयोगकर्ता नाम चुनें</string>
-  <string name="wizard_username_skip">उपयोगकर्ता नाम चुनना छोड़ें</string>
   <string name="wizard_password_info">खाता पासवर्ड</string>
-  <string name="wizard_password_placeholder">इस डिवाइस पर खाता कुंजी को एन्क्रिप्ट करने के लिए पासवर्ड चुनें</string>
-  <string name="wizard_password_button">पासवर्ड चुनें</string>
-  <string name="wizard_password_skip">खाता बनाएं</string>
-  <string name="wizard_password_switch">पासवर्ड के साथ खाता एन्क्रिप्ट करें</string>
-  <string name="wizard_password_warning">ध्यान दें कि पासवर्ड को पुनर्प्राप्त नहीं किया जा सकता है</string>
   <string name="wizard_profile_info">प्रोफ़ाइल केवल संपर्कों के साथ साझा की जाती है</string>
   <string name="wizard_profile_button">प्रोफ़ाइल सहेजें</string>
   <string name="wizard_profile_skip">छोड़ और बाद में यह करें</string>
@@ -421,7 +402,6 @@
   <string name="link_device_error_authentication">डिवाइस को लिंक करते समय एक प्रमाणीकरण त्रुटि हुई। कृपया क्रेडेंशियल जांचें और पुनः प्रयास करें।</string>
   <string name="link_device_error_canceled">संचालन उपयोगकर्ता द्वारा रद्द कर दिया गया।</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">पासवर्ड सेट करें</string>
   <!--Peer services-->
   <string name="peer_services_title">साझा सेवाएँ</string>
   <string name="peer_services_refresh">सेवाएँ ताज़ा करें</string>

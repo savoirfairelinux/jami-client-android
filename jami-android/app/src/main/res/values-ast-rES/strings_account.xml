@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">Axustes avanzaos</string>
   <string name="ic_blacklist_menu">Contautus bloquiados</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">Aúna cuenta</string>
   <string name="add_sip_account_title">Aúna de les páxines siguientes:</string>
   <string name="ring_account_default_name">Cuenta Jami %1$s</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Nome de host</string>
   <string name="prompt_username">Nome d\'usuariu</string>
   <string name="prompt_password">Contraseña</string>
-  <string name="action_create">Crear cuenta</string>
-  <string name="action_create_short">Crear</string>
   <string name="action_register">Rexistru</string>
   <string name="action_settings">Axustes</string>
   <string name="error_field_required">Esti campu ye necesariu</string>
@@ -147,7 +144,6 @@
   <string name="account_link_device">Conectar dende otru dispositivu</string>
   <string name="account_link_button">Conectar dende la rede</string>
   <string name="account_link_archive_button">Conectar dende l\' respaldu</string>
-  <string name="account_new_button">Crear cuenta Jami</string>
   <string name="account_link_export_button">Enlaza\'l nuevu dispositivu</string>
   <string name="account_link_show_button">Mostrar %d más dispositivos enllazaos</string>
   <string name="account_link_hide_button">Dispositivu de ocultar conectáu</string>
@@ -175,9 +171,6 @@
   <string name="account_status_offline">La llinia</string>
   <string name="account_status_error">Error de cita</string>
   <!--Create account-->
-  <string name="account_creation_home">Bienveníu a Jami.</string>
-  <string name="account_creation_profile">Crea\'l teu perfil</string>
-  <string name="account_creation_ring">Crear la so cuenta Jami</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">Entra contraseña pa confirmar</string>

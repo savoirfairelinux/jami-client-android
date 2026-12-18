@@ -112,12 +112,8 @@
   <string name="yesterday">Учора</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">Пацвердзіце новы пароль</string>
-  <string name="account_create_title">Стварэнне ўліковага запісу Jami</string>
-  <string name="prompt_hint_username">Назва карыстальніка</string>
   <string name="copied_clipboard">Скапіравана ў буфер абмену.</string>
   <string name="wizard_next">Далей</string>
-  <string name="wizard_back">Звярніцеся назад</string>
-  <string name="wizard_skip">Скінг</string>
   <string name="hist_contact_added">Дададзены кантакт</string>
   <string name="hist_invitation_received">Атрыманая запрашэнне</string>
   <!--Account summary-->
@@ -127,7 +123,6 @@
   <string name="profile_name_hint">Увядзіце сваё імя</string>
   <string name="identity">Пазначэнне</string>
   <string name="identifier">Ідэнтыфікатар</string>
-  <string name="account">Рахунак</string>
   <string name="link_new_device">Злучыць новае прылада</string>
   <string name="devices_header">Прылады</string>
   <string name="devices">Злучаныя прылады</string>
@@ -161,18 +156,13 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Размовы</string>
   <string name="navigation_item_contact_request">Запрашэнні</string>
-  <string name="navigation_item_account">Рахунак</string>
   <!--TV-->
   <string name="tv_media_preview">Перагляд</string>
   <string name="tv_dialog_send">Пашляць</string>
   <string name="tv_action_more">Больш</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Рэкамендуецца</string>
   <string name="wizard_status_optional">Неабходнае</string>
   <string name="wizard_status_required">Патрабаваная</string>
-  <string name="wizard_username_info">Выберыце імя карыстальніка для вашага ўліку</string>
-  <string name="wizard_password_skip">Стварэнне ўліковага запісу</string>
-  <string name="wizard_password_switch">Зашыфраваць рахунак з паролем</string>
   <string name="wizard_profile_info">Профіль падзяляецца толькі з кантактамі</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">Падзяліцца</string>
@@ -227,7 +217,6 @@
   <string name="link_device_error_authentication">Адбылася памылка аўтэнтыфікацыі пры далучэнні прылады. Калі ласка, праверце ўліковыя даныя і паспрабуйце зноў.</string>
   <string name="link_device_error_canceled">Аперацыя была скасавана карыстальнікам.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Задаць пароль</string>
   <!--Peer services-->
   <string name="peer_services_connect">Злучэнне</string>
   <string name="peer_services_disconnect">Адлучыцца</string>

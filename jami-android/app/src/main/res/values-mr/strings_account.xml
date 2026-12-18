@@ -5,15 +5,12 @@
   <string name="ic_advanced_menu">प्रगत सेटिंग्ज</string>
   <string name="ic_blacklist_menu">अवरोधित संपर्क</string>
   <!--Strings related to account creation-->
-  <string name="add_ring_account_title">खाते जोडा</string>
   <string name="add_sip_account_title">SIP खाते जोडा</string>
   <string name="ring_account_default_name">जामी खाते %1$s</string>
   <string name="prompt_alias">इतर नाव</string>
   <string name="prompt_hostname">यजमान नाव</string>
   <string name="prompt_username">नाव</string>
   <string name="prompt_password">पासवर्ड</string>
-  <string name="action_create">खाते तयार करा</string>
-  <string name="action_create_short">तयार करा</string>
   <string name="action_register">नोंदणी</string>
   <string name="action_settings">सेटिंग्ज</string>
   <string name="error_field_required">या फील्डची आवश्यकता आहे</string>
@@ -147,7 +144,6 @@
   <string name="account_link_device">दुसर्या डिव्हाइसवरून कनेक्ट करा</string>
   <string name="account_link_button">नेटवर्कवरून कनेक्ट</string>
   <string name="account_link_archive_button">बॅकअप पासून कनेक्ट</string>
-  <string name="account_new_button">Jami खाते तयार करा</string>
   <string name="account_link_export_button">नवीन डिव्हाइस लिंक करा</string>
   <string name="account_link_show_button">%d अधिक जोडलेले डिव्हाइस दाखवा</string>
   <string name="account_link_hide_button">कनेक्ट केलेले डिव्हाइस लपवा</string>
@@ -175,9 +171,6 @@
   <string name="account_status_offline">ऑफलाइन</string>
   <string name="account_status_error">त्रुटी</string>
   <!--Create account-->
-  <string name="account_creation_home">जामी येथे आपले स्वागत आहे</string>
-  <string name="account_creation_profile">आपला प्रोफाइल तयार करा</string>
-  <string name="account_creation_ring">आपले जेमी खाते तयार करा</string>
   <!--Edit profile-->
   <!--Devices-->
   <string name="account_revoke_device_hint">पुष्टी करण्यासाठी पासवर्ड प्रविष्ट करा</string>

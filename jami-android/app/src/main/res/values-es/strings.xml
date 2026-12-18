@@ -349,19 +349,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Añadir %1$s?</string>
   <string name="prompt_new_password">Contraseña nueva</string>
-  <string name="prompt_new_password_optional">Contraseña nueva (opcional)</string>
   <string name="prompt_new_password_repeat">Confirme la nueva contraseña</string>
-  <string name="account_create_title">Crear una cuenta en Jami</string>
   <string name="prompt_new_username">Ingresa un nuevo nombre de usuario</string>
-  <string name="prompt_hint_username">Nombre de usuario</string>
   <string name="help_password_choose">Elige una contraseña robusta que recuerdes para proteger tu cuenta de Jami.</string>
   <string name="help_password_enter">Ingresa la contraseña maestra de tu cuenta de Jami</string>
   <string name="help_server_enter">Ingrese la URL del servidor de gestión</string>
   <string name="pin_copied">Código de autenticación copiado en el portapapeles.</string>
   <string name="copied_clipboard">Copiado al portapapeles.</string>
   <string name="wizard_next">Siguiente</string>
-  <string name="wizard_back">Volver</string>
-  <string name="wizard_skip">Saltar</string>
   <string name="hist_contact_invited">Contacto invitado</string>
   <string name="hist_contact_added">Contacto añadido</string>
   <string name="hist_contact_left">El contacto se ha ido</string>
@@ -373,7 +368,6 @@
   <string name="contact_removed_date">Eliminado</string>
   <!--Account summary-->
   <string name="profile">Perfil</string>
-  <string name="profile_name">Nombre de perfil</string>
   <string name="profile_message_warning">El perfil solamente es compartido con los contactos</string>
   <string name="custom_profile_message_warning">El perfil personalizado solo es visible para la cuenta en este dispositivo</string>
   <string name="open_the_gallery">Abrir la galería</string>
@@ -384,7 +378,6 @@
   <string name="no_registered_name">Ningún nombre registrado</string>
   <string name="identity">Identidad</string>
   <string name="identifier">Identificador</string>
-  <string name="account">Cuenta</string>
   <string name="link_new_device">Vincular un nuevo dispositivo</string>
   <string name="devices_header">Dispositivos</string>
   <string name="devices">Dispositivos vinculados</string>
@@ -419,8 +412,6 @@
   <string name="start_conversation">¡Comienza la conversación!</string>
   <string name="search_results">Resultados de la búsqueda</string>
   <string name="tv_contact_row_header">Contactos</string>
-  <string name="gallery_error_title">No se encontró una aplicación de galería</string>
-  <string name="gallery_error_message">No se encontró una aplicación en el dispositivo para abrir la galería</string>
   <string name="generic_error">Ocurrió un error desconocido.</string>
   <!--File Transfer-->
   <string name="invalid_file">Archivo inválidado.</string>
@@ -461,7 +452,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversaciones</string>
   <string name="navigation_item_contact_request">Invitaciones</string>
-  <string name="navigation_item_account">Cuenta</string>
   <string name="search_results_public_directory">Directorio público</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">¿Enviar mensaje de audio?</string>
@@ -488,18 +478,9 @@
   <string name="error_sharing_file">Ocurrió un error mientras cdompartía el archivo:</string>
   <string name="error_opening_file">Se produjo un error al abrir el archivo.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomendado</string>
   <string name="wizard_status_optional">Opcional</string>
   <string name="wizard_status_required">Requerido</string>
-  <string name="wizard_username_info">Elija un nombre de usuario para su cuenta</string>
-  <string name="wizard_username_button">Elija un nombre de usuario</string>
-  <string name="wizard_username_skip">Omitir elección de nombre de usuario</string>
   <string name="wizard_password_info">Contraseña de cuenta</string>
-  <string name="wizard_password_placeholder">Elija una contraseña para cifrar la clave de la cuenta en este dispositivo</string>
-  <string name="wizard_password_button">Elija una contraseña</string>
-  <string name="wizard_password_skip">Crear cuenta</string>
-  <string name="wizard_password_switch">Cifrar cuenta con contraseña</string>
-  <string name="wizard_password_warning">Tenga en cuenta que la contraseña no se puede recuperar</string>
   <string name="wizard_profile_info">El perfil solamente es compartido con los contactos</string>
   <string name="wizard_profile_button">Guardar perfil</string>
   <string name="wizard_profile_skip">Omitir y hacerlo más tarde</string>
@@ -644,10 +625,6 @@
   <string name="link_device_error_bad_password">Comprobar las credenciales e intentarlo de nuevo.</string>
   <string name="test_push">Pulsar Prueba</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Crear nombre de usuario</string>
-  <string name="step_title_set_password">Establecer Contraseña</string>
-  <string name="step_title_create_profile">Crear perfil</string>
-  <string name="step_format">Paso %1$d de %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Servicios Compartidos</string>
   <string name="peer_services_refresh">Servicios de actualización</string>

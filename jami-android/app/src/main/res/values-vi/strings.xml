@@ -179,20 +179,15 @@
   <string name="yesterday">Hôm qua</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">Xác nhận mật khẩu mới</string>
-  <string name="account_create_title">Tạo tài khoản Jami</string>
-  <string name="prompt_hint_username">Tên người dùng</string>
   <string name="help_password_choose">Hãy chọn một mật khẩu mạnh, dễ nhớ để bảo vệ tài khoản Jami của bạn.</string>
   <string name="pin_copied">Đã sao chép mã xác thực vào clipboard.</string>
   <string name="copied_clipboard">Đã sao chép vào clipboard.</string>
   <string name="wizard_next">Tiếp theo</string>
-  <string name="wizard_back">Trở lại</string>
-  <string name="wizard_skip">Bỏ qua</string>
   <string name="hist_contact_added">Đã thêm liên hệ</string>
   <string name="hist_contact_blocked">Đã chặn liên hệ</string>
   <string name="hist_invitation_received">Nhận được lời mời</string>
   <!--Account summary-->
   <string name="profile">Hồ sơ</string>
-  <string name="profile_name">Tên hiển thị</string>
   <string name="profile_message_warning">Hồ sơ chỉ được chia sẻ với các liên hệ</string>
   <string name="custom_profile_message_warning">Hồ sơ tùy chỉnh chỉ hiển thị cho tài khoản trên thiết bị này.</string>
   <string name="take_a_photo">Chụp ảnh</string>
@@ -201,7 +196,6 @@
   <string name="no_registered_name">Chưa đặt</string>
   <string name="identity">Mã định danh</string>
   <string name="identifier">Người định danh</string>
-  <string name="account">Tài khoản</string>
   <string name="link_new_device">Kết nối một thiết bị mới</string>
   <string name="devices_header">Thiết bị</string>
   <string name="devices">Thiết bị đã liên kết</string>
@@ -241,7 +235,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Các cuộc trò chuyện</string>
   <string name="navigation_item_contact_request">Lời mời</string>
-  <string name="navigation_item_account">Tài khoản</string>
   <string name="search_results_public_directory">Danh bạ công khai</string>
   <!--TV-->
   <string name="tv_media_preview">Xem trước</string>
@@ -253,17 +246,8 @@
   <string name="error_sharing_file">Xảy ra lỗi khi chia sẻ tệp.</string>
   <string name="error_opening_file">Xảy ra lỗi khi mở tệp.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Đề xuất</string>
   <string name="wizard_status_optional">Tùy chọn</string>
   <string name="wizard_status_required">Bắt buộc</string>
-  <string name="wizard_username_info">Chọn tên người dùng cho tài khoản của bạn</string>
-  <string name="wizard_username_button">Chọn tên người dùng</string>
-  <string name="wizard_username_skip">Bỏ qua bước chọn tên người dùng</string>
-  <string name="wizard_password_placeholder">Hãy chọn một mật khẩu để mã hóa khóa tài khoản trên thiết bị này.</string>
-  <string name="wizard_password_button">Chọn mật khẩu</string>
-  <string name="wizard_password_skip">Tạo tài khoản</string>
-  <string name="wizard_password_switch">Mã hóa tài khoản với mật khẩu</string>
-  <string name="wizard_password_warning">Lưu ý rằng mật khẩu không thể khôi phục được</string>
   <string name="wizard_profile_info">Hồ sơ chỉ được chia sẻ với các liên hệ</string>
   <string name="wizard_profile_button">Lưu hồ sơ</string>
   <string name="wizard_profile_skip">Bỏ qua để làm sau</string>
@@ -341,7 +325,6 @@
   <string name="link_device_error_canceled">Thao tác đã bị người dùng hủy.</string>
   <string name="link_device_error_unknown">Đã xảy ra lỗi.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Đặt mật khẩu</string>
   <!--Peer services-->
   <string name="peer_services_title">Dịch vụ chia sẻ</string>
   <string name="peer_services_refresh">Làm mới dịch vụ</string>

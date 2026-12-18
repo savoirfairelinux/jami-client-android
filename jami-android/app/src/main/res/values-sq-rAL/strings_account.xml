@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Kontakte të bllokuar</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Përzgjidhni llogari</string>
-  <string name="add_ring_account_title">Shtoni llogari</string>
   <string name="add_sip_account_title">Shtoni llogari SIP</string>
   <string name="ring_account_default_name">Llogari Jami %1$s</string>
-  <string name="account_creation_error">Ndodhi një gabim teksa krijohej llogaria.</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Strehëemër</string>
   <string name="prompt_username">Emër përdoruesi</string>
   <string name="prompt_password">Fjalëkalim</string>
-  <string name="action_create">Krijoni llogari</string>
-  <string name="action_create_short">Krijoje</string>
   <string name="action_register">Regjistrohuni</string>
   <string name="action_settings">Rregullime</string>
   <string name="error_field_required">Kjo fushë është e domosdoshme</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Lidhuni prej një pajisje tjetër</string>
   <string name="account_link_button">Lidhu prej rrjeti</string>
   <string name="account_link_archive_button">Lidhje prej kopjeruajtjeje</string>
-  <string name="account_new_button">Krijoni një llogari Jami</string>
   <string name="account_link_export_button">Lidhni pajisje të re</string>
   <string name="account_link_show_button">Shfaq %d pajisje të tjera të lidhura</string>
   <string name="account_link_hide_button">Fshihe pajisjen e lidhur</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Jo në linjë</string>
   <string name="account_status_error">Gabim</string>
   <!--Create account-->
-  <string name="account_creation_home">Mirë se vini te Jami</string>
-  <string name="account_creation_profile">Krijoni profilin tuaj</string>
-  <string name="account_creation_ring">Krijoni llogarinë tuaj Jami</string>
   <string name="account_sip_cannot_be_registered">Ndodhi një gabim teksa regjistrohej llogaria SIP.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Përpunoni profil</string>

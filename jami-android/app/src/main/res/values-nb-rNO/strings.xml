@@ -174,25 +174,19 @@
   <string name="yesterday">Igår</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">Bekreft nytt passord</string>
-  <string name="account_create_title">opprette Jami-konto</string>
-  <string name="prompt_hint_username">Brukernavn</string>
   <string name="pin_copied">Autentiseringskoden er kopiert til utklippstavlen.</string>
   <string name="copied_clipboard">Kopiert til utklippstavlen.</string>
-  <string name="wizard_back">Tilbake</string>
-  <string name="wizard_skip">Hopp over</string>
   <string name="hist_contact_added">Kontakt lagt til</string>
   <string name="hist_contact_blocked">Kontakt blokkert</string>
   <string name="hist_contact_unblocked">Kontakt avblokkert</string>
   <string name="hist_invitation_received">Invitasjon mottatt</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Profilnavn</string>
   <string name="custom_profile_message_warning">Den tilpassede profilen er bare synlig for kontoen på denne enheten</string>
   <string name="take_a_photo">Ta bilde</string>
   <string name="remove_photo">Fjern bilde</string>
   <string name="identity">Identitet</string>
   <string name="identifier">Identifikator</string>
-  <string name="account">Konto</string>
   <string name="devices">Tilknyttede enheter</string>
   <!--Share fragment-->
   <string name="share_contact_information">Del kontaktinformasjon</string>
@@ -244,7 +238,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Samtaler</string>
   <string name="navigation_item_contact_request">Invitasjoner</string>
-  <string name="navigation_item_account">Konto</string>
   <!--TV-->
   <string name="tv_dialog_send">Send</string>
   <string name="audio_permission_denied">Mikrofontillatelsen er deaktivert. Aktiver den i enhetsinnstillingene for å bruke denne funksjonen.</string>
@@ -370,10 +363,6 @@
   <string name="link_device_error_bad_password">Kontroller påloggingsinformasjonen og prøv igjen.</string>
   <string name="test_push">Test push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Opprett brukernavn</string>
-  <string name="step_title_set_password">Lagre passord</string>
-  <string name="step_title_create_profile">Opprett profil</string>
-  <string name="step_format">Trinn %1$d av %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Delte tjenester</string>
   <string name="peer_services_refresh">Oppdater tjenester</string>

@@ -118,7 +118,6 @@ Sie können Ihr Konto später bearbeiten</string>
   <string name="account_link_device">Von einem anderen Gerät aus verbinden</string>
   <string name="account_link_button">Über Netzwerk verbinden</string>
   <string name="account_link_archive_button">Aus Sicherung verbinden</string>
-  <string name="account_new_button">Erstellen Sie ein Jami-Konto</string>
   <string name="account_link_export_button">Ein neues Gerät verknüpfen</string>
   <string name="account_link_show_button">Weitere %d verbundene Geräte anzeigen</string>
   <string name="account_link_hide_button">Verknüpftes Gerät ausblenden</string>

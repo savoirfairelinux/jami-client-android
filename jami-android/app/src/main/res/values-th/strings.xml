@@ -198,18 +198,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">เพิ่ม%1$s?</string>
   <string name="prompt_new_password">รหัสผ่านใหม่</string>
-  <string name="prompt_new_password_optional">รหัสผ่านใหม่ (ไม่บังคับ)</string>
   <string name="prompt_new_password_repeat">ยืนยันคําว่าใหม่</string>
-  <string name="account_create_title">สร้างบัญชี Jami</string>
   <string name="prompt_new_username">ใส่ชื่อผู้ใช้ใหม่</string>
-  <string name="prompt_hint_username">ชื่อผู้ใช้</string>
   <string name="help_password_choose">เลือกรหัสผ่านที่รัดกุมซึ่งคุณจะต้องจำไว้เพื่อปกป้องบัญชี Jami ของคุณ</string>
   <string name="help_password_enter">ป้อนรหัสผ่านบัญชี Jami หลักของคุณ</string>
   <string name="help_server_enter">ป้อน URL ของเซิร์ฟเวอร์การจัดการ</string>
   <string name="copied_clipboard">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
   <string name="wizard_next">ต่อไป</string>
-  <string name="wizard_back">กลับ</string>
-  <string name="wizard_skip">ข้าม</string>
   <string name="hist_contact_invited">เชิญติดต่อ</string>
   <string name="hist_contact_added">เพิ่มผู้ติดต่อ</string>
   <string name="hist_contact_left">ติดต่อซ้าย</string>
@@ -224,7 +219,6 @@
   <string name="no_registered_name">ไม่ระบุชื่อ</string>
   <string name="identity">ตัวตน</string>
   <string name="identifier">ตัวประจําตัว</string>
-  <string name="account">บัญชี</string>
   <string name="link_new_device">เชื่อมโยงอุปกรณ์ใหม่</string>
   <string name="devices_header">อุปกรณ์</string>
   <string name="devices">อุปกรณ์ที่เชื่อมโยง</string>
@@ -252,8 +246,6 @@
   <string name="start_conversation">เริ่มการสนทนา</string>
   <string name="search_results">ผลการค้นหา</string>
   <string name="tv_contact_row_header">ติดต่อ</string>
-  <string name="gallery_error_title">ไม่พบแอปแกลเลอรี</string>
-  <string name="gallery_error_message">ไม่พบแอปพลิเคชันบนอุปกรณ์ที่จะเปิด Gallery</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">ไฟล์ไม่ถูกต้อง</string>
   <string name="file_transfer_status_unjoinable_peer">เพื่อนที่เข้าถึงไม่ได้</string>
@@ -276,7 +268,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">บทสนทนา</string>
   <string name="navigation_item_contact_request">คำเชิญ</string>
-  <string name="navigation_item_account">บัญชี</string>
   <string name="search_results_public_directory">ไดเรกทอรีสาธารณะ</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">ส่งข้อความเสียงไหม</string>
@@ -293,18 +284,9 @@
   <string name="tv_action_more">มากกว่า</string>
   <string name="conversation_input_speech_hint">พูดอะไรสักอย่าง…</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">ข้อเสนอแนะ</string>
   <string name="wizard_status_optional">ทางเลือก</string>
   <string name="wizard_status_required">ที่จำเป็น</string>
-  <string name="wizard_username_info">เลือกชื่อผู้ใช้สำหรับบัญชีของคุณ</string>
-  <string name="wizard_username_button">เลือกชื่อผู้ใช้</string>
-  <string name="wizard_username_skip">ข้ามการเลือกชื่อผู้ใช้</string>
   <string name="wizard_password_info">รหัสผ่านบัญชี</string>
-  <string name="wizard_password_placeholder">เลือกรหัสผ่านเพื่อเข้ารหัสคีย์บัญชีในอุปกรณ์นี้</string>
-  <string name="wizard_password_button">เลือกรหัสผ่าน</string>
-  <string name="wizard_password_skip">สร้างบัญชี</string>
-  <string name="wizard_password_switch">เข้ารหัสบัญชีด้วยรหัสผ่าน</string>
-  <string name="wizard_password_warning">โปรดทราบว่ารหัสผ่านไม่สามารถกู้คืนได้</string>
   <string name="wizard_profile_info">โปรไฟล์ถูกแชร์กับผู้ติดต่อเท่านั้น</string>
   <string name="wizard_profile_button">เก็บประวัติโดยย่อ</string>
   <string name="wizard_profile_skip">ข้ามไปทำทีหลัง</string>
@@ -368,7 +350,6 @@
   <string name="link_device_error_authentication">เกิดข้อผิดพลาดการตรวจสอบสิทธิ์ขณะเชื่อมโยงอุปกรณ์ โปรดตรวจสอบข้อมูลรับรองแล้วลองอีกครั้ง</string>
   <string name="link_device_error_canceled">ผู้ใช้ยกเลิกการดำเนินการ</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">ตั้งรหัสผ่าน</string>
   <!--Peer services-->
   <string name="peer_services_connect">เชื่อมต่อ</string>
   <string name="peer_services_disconnect">ตัดการเชื่อมต่อ</string>

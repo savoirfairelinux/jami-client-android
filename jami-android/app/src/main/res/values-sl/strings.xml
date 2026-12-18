@@ -286,19 +286,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Želite dodati %1$s?</string>
   <string name="prompt_new_password">Novo geslo</string>
-  <string name="prompt_new_password_optional">Novo geslo (neobvezno)</string>
   <string name="prompt_new_password_repeat">Potrdite novo geslo</string>
-  <string name="account_create_title">Ustvarite račun Jami</string>
   <string name="prompt_new_username">Vpiši novo uporabniško ime</string>
-  <string name="prompt_hint_username">Uporabniško ime</string>
   <string name="help_password_choose">Izberite močno geslo, ki si ga boste zapomnili in z njim zaščitili svoj račun Jami.</string>
   <string name="help_password_enter">Vnesite glavno geslo svojega Jami računa.</string>
   <string name="help_server_enter">Vnesite URL upravljalnega strežnika.</string>
   <string name="pin_copied">Overitvena koda je kopirana na odložišče.</string>
   <string name="copied_clipboard">Kopirano na odložišče.</string>
   <string name="wizard_next">Naprej</string>
-  <string name="wizard_back">Nazaj</string>
-  <string name="wizard_skip">Preskoči</string>
   <string name="hist_contact_invited">Stik povabljen</string>
   <string name="hist_contact_added">Stik je dodan</string>
   <string name="hist_contact_left">Stik je odšel</string>
@@ -307,7 +302,6 @@
   <string name="hist_invitation_received">Povabilo je sprejeto</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Ime profila</string>
   <string name="profile_message_warning">Profil se deli le s stiki</string>
   <string name="custom_profile_message_warning">Profil po meri je viden samo računom na tej napravi</string>
   <string name="open_the_gallery">Odpri galerijo</string>
@@ -318,7 +312,6 @@
   <string name="no_registered_name">Ni registriranega imena</string>
   <string name="identity">Identiteta</string>
   <string name="identifier">identifikator</string>
-  <string name="account">Račun</string>
   <string name="link_new_device">Poveži novo napravo</string>
   <string name="devices_header">Naprave</string>
   <string name="devices">Povezane naprave</string>
@@ -353,8 +346,6 @@
   <string name="start_conversation">Začni pogovor</string>
   <string name="search_results">Rezultati iskanja</string>
   <string name="tv_contact_row_header">Stiki</string>
-  <string name="gallery_error_title">Ni aplikacije za galerijo</string>
-  <string name="gallery_error_message">Na napravi ni bilo mogoče najti aplikacije za odpiranje galerije</string>
   <string name="generic_error">Prišlo je do neznane napake.</string>
   <!--File Transfer-->
   <string name="invalid_file">Neveljavna datoteka.</string>
@@ -395,7 +386,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Pogovori</string>
   <string name="navigation_item_contact_request">Povabila</string>
-  <string name="navigation_item_account">Račun</string>
   <string name="search_results_public_directory">Javni imenik</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Želite poslati zvočno sporočilo?</string>
@@ -422,18 +412,9 @@
   <string name="error_sharing_file">Pri skupni rabi datoteke je prišlo do napake.</string>
   <string name="error_opening_file">Pri odpiranju datoteke je prišlo do napake.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Priporočeno</string>
   <string name="wizard_status_optional">Neobvezno</string>
   <string name="wizard_status_required">Zahtevano</string>
-  <string name="wizard_username_info">Izberite uporabniško ime za svoj račun</string>
-  <string name="wizard_username_button">Izberite uporabniško ime</string>
-  <string name="wizard_username_skip">Preskočite izbiro uporabniškega imena</string>
   <string name="wizard_password_info">Geslo računa</string>
-  <string name="wizard_password_placeholder">Izberite geslo za šifriranje ključa računa na tej napravi</string>
-  <string name="wizard_password_button">Izberite geslo</string>
-  <string name="wizard_password_skip">Ustvari račun</string>
-  <string name="wizard_password_switch">Šifriraj račun z geslom</string>
-  <string name="wizard_password_warning">Zapomnite si, da gesel ni mogoče obnoviti</string>
   <string name="wizard_profile_info">Profil se deli le s stiki</string>
   <string name="wizard_profile_button">Shrani profil</string>
   <string name="wizard_profile_skip">Preskoči in to naredi kasneje</string>
@@ -563,10 +544,6 @@
   <string name="link_device_error_bad_password">Preverite poverilnice in poskusite znova.</string>
   <string name="test_push">Preizkusi potisk</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Ustvari uporabniško ime</string>
-  <string name="step_title_set_password">Določi geslo</string>
-  <string name="step_title_create_profile">Ustvari profil</string>
-  <string name="step_format">Korak %1$d od %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Skupne storitve</string>
   <string name="peer_services_refresh">Osveži storitve</string>

@@ -94,11 +94,7 @@
   <string name="yesterday">ديري</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">ڤڠاتسكن ڤرسودن بارو</string>
-  <string name="account_create_title">منوليس ايكون Jami</string>
-  <string name="prompt_hint_username">نام ڤڠڬونا</string>
   <string name="wizard_next">ڤد ماس يڠ لاين</string>
-  <string name="wizard_back">ڤرنه</string>
-  <string name="wizard_skip">سكيڤ</string>
   <string name="hist_contact_added">ڤڠاجين دڤرچايا?? ي</string>
   <string name="hist_invitation_received">ڤڠاجين يڠ دڤرچايا?? ي</string>
   <!--Account summary-->
@@ -108,7 +104,6 @@
   <string name="profile_name_hint">نامت ڤدڤن</string>
   <string name="identity">ادينتيتي</string>
   <string name="identifier">ڤڠڬونا</string>
-  <string name="account">حساب</string>
   <string name="link_new_device">منچيلكن ڤڠڬونا?? ن بارو</string>
   <string name="devices_header">ڤرودوک</string>
   <string name="devices">ڤڠڬيلن يڠ دڤرچايا?? ي</string>
@@ -136,17 +131,12 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">ڤڠاجرن</string>
   <string name="navigation_item_contact_request">ڤڠاجين</string>
-  <string name="navigation_item_account">حساب</string>
   <!--TV-->
   <string name="tv_media_preview">ڤرسمڤڠن</string>
   <string name="tv_dialog_send">مڠهادڤ</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">مڠمبيل</string>
   <string name="wizard_status_optional">ڤرليندوڠ</string>
   <string name="wizard_status_required">ڤرلو</string>
-  <string name="wizard_username_info">ڤيليه نام ڤڠڬونا اونتوق ايكون</string>
-  <string name="wizard_password_skip">منوليسكن ايكون</string>
-  <string name="wizard_password_switch">ايكوڤد ايكون دڠن ڤرسود</string>
   <string name="wizard_profile_info">ڤروڤيل دڤرچايا?? يكن دڠن ڤڠاجرن</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">ڤڠاجين</string>

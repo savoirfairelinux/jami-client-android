@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Užblokuoti adresatai</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Pasirinkite paskyrą</string>
-  <string name="add_ring_account_title">Pridėti paskyrą</string>
   <string name="add_sip_account_title">Pridėti SIP paskyrą</string>
   <string name="ring_account_default_name">Jami paskyra %1$s</string>
-  <string name="account_creation_error">Kuriant paskyrą įvyko klaida.</string>
   <string name="prompt_alias">Slapyvardis</string>
   <string name="prompt_hostname">Kompiuterio vardas</string>
   <string name="prompt_username">Naudotojo vardas</string>
   <string name="prompt_password">Slaptažodis</string>
-  <string name="action_create">Sukurti paskyrą</string>
-  <string name="action_create_short">Sukurti</string>
   <string name="action_register">Registruoti</string>
   <string name="action_settings">Nustatymai</string>
   <string name="error_field_required">Šis laukas yra būtinas</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Prisijungti iš kito įrenginio</string>
   <string name="account_link_button">Prijungti iš tinklo</string>
   <string name="account_link_archive_button">Prijungti iš atsarginės kopijos</string>
-  <string name="account_new_button">Susikurkite Jami paskyrą</string>
   <string name="account_link_export_button">Susieti naują įrenginį</string>
   <string name="account_link_show_button">Rodyti dar %d susietą įrenginį</string>
   <string name="account_link_hide_button">Slėpti susietą įrenginį</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Atsijungęs</string>
   <string name="account_status_error">Klaida</string>
   <!--Create account-->
-  <string name="account_creation_home">Sveiki atvykę į Jami</string>
-  <string name="account_creation_profile">Susikurkite profilį</string>
-  <string name="account_creation_ring">Susikurkite Jami paskyrą</string>
   <string name="account_sip_cannot_be_registered">Registruojant SIP paskyrą įvyko klaida.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Taisyti profilį</string>

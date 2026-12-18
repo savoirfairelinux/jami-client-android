@@ -186,17 +186,12 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Ĉu aldoni %1$s?</string>
   <string name="prompt_new_password">Nova pasvorto</string>
-  <string name="prompt_new_password_optional">Nova pasvorto (favora)</string>
   <string name="prompt_new_password_repeat">Konfirmu novan pasvorton</string>
-  <string name="account_create_title">Kreu konto Jami</string>
   <string name="prompt_new_username">Enigu novan uzantnomon</string>
-  <string name="prompt_hint_username">Uzantnomo</string>
   <string name="help_password_choose">Elektu fortan pasvorton, kiun vi memorigos por protekti vian konto Jami.</string>
   <string name="help_password_enter">Enigu vian ĉefan pasvorton de la konto Jami.</string>
   <string name="help_server_enter">Enigu la URL-adreson de administradservilo.</string>
   <string name="wizard_next">Sekva</string>
-  <string name="wizard_back">Reiri</string>
-  <string name="wizard_skip">Skip</string>
   <string name="hist_contact_invited">Invitita Kontakto</string>
   <string name="hist_contact_added">Aldoni kontakton</string>
   <string name="hist_contact_left">Kontakto maldekstre</string>
@@ -211,7 +206,6 @@
   <string name="no_registered_name">Neniu nomo registrita</string>
   <string name="identity">Identigo</string>
   <string name="identifier">Identigilo</string>
-  <string name="account">Konto</string>
   <string name="link_new_device">Ligigu novan aparaton</string>
   <string name="devices_header">Aparatoj</string>
   <string name="devices">Interligitaj aparatoj</string>
@@ -236,8 +230,6 @@
   <string name="contact_request_sent">Sendita kontakto-peto</string>
   <string name="start_conversation">Ekkonversaciu</string>
   <string name="tv_contact_row_header">Kontaktoj</string>
-  <string name="gallery_error_title">Neniu Galerio-apliko trovita</string>
-  <string name="gallery_error_message">Neniu apliko trovita en la aparato por malfermi Galerion</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Nelaŭdata dosiero</string>
   <string name="file_transfer_status_canceled">Nuligita</string>
@@ -259,7 +251,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Konversacioj</string>
   <string name="navigation_item_contact_request">Invitoj</string>
-  <string name="navigation_item_account">Konto</string>
   <string name="search_results_public_directory">Publika adresaro</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Ĉu vi sendas aŭdajn mesaĝojn?</string>
@@ -276,18 +267,9 @@
   <string name="tv_action_more">Pli</string>
   <string name="conversation_input_speech_hint">Diru ion...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomandita</string>
   <string name="wizard_status_optional">Elektebla</string>
   <string name="wizard_status_required">Rezultoj</string>
-  <string name="wizard_username_info">Elektu uzantnomon por via konto</string>
-  <string name="wizard_username_button">Elektu uzantnomon</string>
-  <string name="wizard_username_skip">Ne elektu uzantnomon</string>
   <string name="wizard_password_info">Pasvorton de konto</string>
-  <string name="wizard_password_placeholder">Elektu pasvorton por ĉifradi la ŝlosilon de la konto sur ĉi tiu aparato</string>
-  <string name="wizard_password_button">Elektu pasvorton</string>
-  <string name="wizard_password_skip">Kreu konton</string>
-  <string name="wizard_password_switch">Enkriptu konton kun pasvorto</string>
-  <string name="wizard_password_warning">Notu ke la pasvorto ne povas esti reakirita</string>
   <string name="wizard_profile_info">Profilo estas dividita nur kun kontaktoj</string>
   <string name="wizard_profile_button">Savu profilon</string>
   <string name="wizard_profile_skip">Ne faru tion poste.</string>

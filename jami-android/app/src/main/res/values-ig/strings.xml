@@ -113,12 +113,8 @@
   <string name="yesterday">N\'ụbọchị gara aga</string>
   <!--Contacts-->
   <string name="prompt_new_password_repeat">Nyochaa paswọọdụ ọhụrụ</string>
-  <string name="account_create_title">Mepụta akaụntụ Jami</string>
-  <string name="prompt_hint_username">Aha njirimara</string>
   <string name="copied_clipboard">Edetuola ya na klipbọọdụ.</string>
   <string name="wizard_next">Nke na-abịa</string>
-  <string name="wizard_back">Ịlaghachi azụ</string>
-  <string name="wizard_skip">Ịpụ</string>
   <string name="hist_contact_added">E gbakwunyere kọntaktị</string>
   <string name="hist_invitation_received">Òkù a kpọrọ</string>
   <!--Account summary-->
@@ -128,7 +124,6 @@
   <string name="profile_name_hint">Tinye aha gị</string>
   <string name="identity">Ihe Ndị A Kpọrọ Mmadụ</string>
   <string name="identifier">Ihe Nkọwapụta</string>
-  <string name="account">Ihe ndekọ</string>
   <string name="link_new_device">Jikọọ ngwaọrụ ọhụrụ</string>
   <string name="devices_header">Ngwaọrụ</string>
   <string name="devices">Ngwaọrụ jikọtara</string>
@@ -162,18 +157,13 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Mkparịta ụka</string>
   <string name="navigation_item_contact_request">Akwụkwọ ịkpọ òkù</string>
-  <string name="navigation_item_account">Ihe ndekọ</string>
   <!--TV-->
   <string name="tv_media_preview">Nlele</string>
   <string name="tv_dialog_send">Zie</string>
   <string name="tv_action_more">Ọzọ</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">A Na-atụ aro ya</string>
   <string name="wizard_status_optional">N\'enweghị Mmasị</string>
   <string name="wizard_status_required">Ihe a chọrọ</string>
-  <string name="wizard_username_info">Họrọ aha njirimara maka akaụntụ gị</string>
-  <string name="wizard_password_skip">Mepụta akaụntụ</string>
-  <string name="wizard_password_switch">Encrypt akaụntụ na paswọọdụ</string>
   <string name="wizard_profile_info">Profaịlụ na-akọrọ naanị na kọntaktị</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">Ịkekọrịta</string>
@@ -228,7 +218,6 @@
   <string name="link_device_error_authentication">Njehie nkwado mere mgbe a na-ejikọ ngwaọrụ. Biko lelee nzere ma nwaa ọzọ.</string>
   <string name="link_device_error_canceled">Onye ọrụ kagburu ọrụ ahụ.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">Tọọ paswọọdụ</string>
   <!--Peer services-->
   <string name="peer_services_connect">Jikọọ</string>
   <string name="peer_services_disconnect">Kwụsị njikọ</string>

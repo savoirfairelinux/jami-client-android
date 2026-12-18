@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Contactos bloqueados</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Seleccionar conta</string>
-  <string name="add_ring_account_title">Engadir conta</string>
   <string name="add_sip_account_title">Engadir conta SIP</string>
   <string name="ring_account_default_name">Conta Jami %1$s</string>
-  <string name="account_creation_error">Produciuse un erro ao crear a conta.</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Servidor</string>
   <string name="prompt_username">Nome de usuaria</string>
   <string name="prompt_password">Contrasinal</string>
-  <string name="action_create">Crear conta</string>
-  <string name="action_create_short">Crar</string>
   <string name="action_register">Rexistro</string>
   <string name="action_settings">Axuste</string>
   <string name="error_field_required">Este campo é requerido</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Conectar desde outro dispositivo</string>
   <string name="account_link_button">Conectar desde a rede</string>
   <string name="account_link_archive_button">Conectar desde copia de apoio</string>
-  <string name="account_new_button">Crea unha conta Jami</string>
   <string name="account_link_export_button">Ligar novo dispositivo</string>
   <string name="account_link_show_button">Mostar %d dispositivo ligado</string>
   <string name="account_link_hide_button">Agochar dispositivo ligado</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Desconectado</string>
   <string name="account_status_error">Erro</string>
   <!--Create account-->
-  <string name="account_creation_home">Benvida/o a Jami</string>
-  <string name="account_creation_profile">Crea o teu perfil</string>
-  <string name="account_creation_ring">Crea a túa conta Jami</string>
   <string name="account_sip_cannot_be_registered">Produciuse un erro ao rexistrar a conta SIP.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Editar o perfil</string>

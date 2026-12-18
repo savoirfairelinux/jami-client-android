@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Blokkerte kontakter</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Velg konto</string>
-  <string name="add_ring_account_title">Legg til konto</string>
   <string name="add_sip_account_title">Legg til SIP-konto</string>
   <string name="ring_account_default_name">Jami konto %1$s</string>
-  <string name="account_creation_error">Det oppstod en feil under opprettelse av kontoen.</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Vertsnavn</string>
   <string name="prompt_username">Brukernavn</string>
   <string name="prompt_password">Passord</string>
-  <string name="action_create">Opprett konto</string>
-  <string name="action_create_short">Lag</string>
   <string name="action_register">Registrer</string>
   <string name="action_settings">Innstillinger</string>
   <string name="error_field_required">Dette feltet er obligatorisk</string>
@@ -195,7 +191,6 @@
   <string name="account_link_device">Koble til fra en annen enhet</string>
   <string name="account_link_button">Koble til fra nettverk</string>
   <string name="account_link_archive_button">Koble til fra sikkerhetskopi</string>
-  <string name="account_new_button">opprette Jami-konto</string>
   <string name="account_link_export_button">Tilknytt ny enhet</string>
   <string name="account_link_show_button">Vis %d flere tilknyttede enheter</string>
   <string name="account_link_hide_button">Skjul tilknyttet enhet</string>
@@ -231,9 +226,6 @@
   <string name="account_status_offline">Frakoblet</string>
   <string name="account_status_error">Feil</string>
   <!--Create account-->
-  <string name="account_creation_home">Velkommen til Jami</string>
-  <string name="account_creation_profile">Opprett din profil</string>
-  <string name="account_creation_ring">Opprett din Jami konto</string>
   <string name="account_sip_cannot_be_registered">Det oppstod en feil under registrering av SIP-kontoen.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Rediger profil</string>

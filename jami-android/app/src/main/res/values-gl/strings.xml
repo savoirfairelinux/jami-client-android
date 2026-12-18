@@ -284,19 +284,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Engadir %1$s?</string>
   <string name="prompt_new_password">Novo contrasinal</string>
-  <string name="prompt_new_password_optional">Novo contrasinal (optativo)</string>
   <string name="prompt_new_password_repeat">Confirmar a nova contrasinal</string>
-  <string name="account_create_title">Crea unha conta Jami</string>
   <string name="prompt_new_username">Escribir novo nome de usuaria</string>
-  <string name="prompt_hint_username">Nome de usuaria</string>
   <string name="help_password_choose">Escolle un contrasinal forte e gárdao para protexer a túa conta Jami.</string>
   <string name="help_password_enter">Escribe o contrasinal da conta Jami</string>
   <string name="help_server_enter">Escribe o URL do servidor de xestión.</string>
   <string name="pin_copied">Copiouse o código de autenticación no portapapeis.</string>
   <string name="copied_clipboard">Copiado ao portapapeis.</string>
   <string name="wizard_next">Seguinte</string>
-  <string name="wizard_back">Atrás</string>
-  <string name="wizard_skip">Saltar</string>
   <string name="hist_contact_invited">Contacto convidado</string>
   <string name="hist_contact_added">Contacto engadido</string>
   <string name="hist_contact_left">Contacto desbotado</string>
@@ -305,7 +300,6 @@
   <string name="hist_invitation_received">Convite recibido</string>
   <!--Account summary-->
   <string name="profile">Perfil</string>
-  <string name="profile_name">Nome do perfil</string>
   <string name="profile_message_warning">O perfil só se comparte cos contactos</string>
   <string name="custom_profile_message_warning">O perfil personalizado só é visible para a conta deste dispositivo</string>
   <string name="open_the_gallery">Abrir a galería</string>
@@ -316,7 +310,6 @@
   <string name="no_registered_name">Sen nome rexistrado</string>
   <string name="identity">Identidade</string>
   <string name="identifier">Identificador</string>
-  <string name="account">Conta</string>
   <string name="link_new_device">Ligar un novo dispositio</string>
   <string name="devices_header">Dispositivos</string>
   <string name="devices">Dispositivos ligados</string>
@@ -351,8 +344,6 @@
   <string name="start_conversation">Comezar conversa</string>
   <string name="search_results">Resultados da busca</string>
   <string name="tv_contact_row_header">Contactos</string>
-  <string name="gallery_error_title">Non se atopa app Galería</string>
-  <string name="gallery_error_message">Non se atopa unha app no dispositivo para abrir Galería</string>
   <string name="generic_error">Produciuse un erro descoñecido.</string>
   <!--File Transfer-->
   <string name="invalid_file">Ficheiro non válido.</string>
@@ -393,7 +384,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversas</string>
   <string name="navigation_item_contact_request">Convites</string>
-  <string name="navigation_item_account">Conta</string>
   <string name="search_results_public_directory">Directorio público</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Enviar mensaxe de audio?</string>
@@ -420,18 +410,9 @@
   <string name="error_sharing_file">Produciuse un erro ao compartir o ficheiro.</string>
   <string name="error_opening_file">Produciuse un erro ao abrir o ficheiro.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomendado</string>
   <string name="wizard_status_optional">Opcional</string>
   <string name="wizard_status_required">Requerido</string>
-  <string name="wizard_username_info">Escolle un nome de usuaria para a conta</string>
-  <string name="wizard_username_button">Escolle un Nome de Usuaria</string>
-  <string name="wizard_username_skip">Saltar Establecer nome de usuaria</string>
   <string name="wizard_password_info">Contrasinal da conta</string>
-  <string name="wizard_password_placeholder">Escolle un contrasinal para cifrar a chave da conta neste dispositivo</string>
-  <string name="wizard_password_button">Escolle un contrasinal</string>
-  <string name="wizard_password_skip">Crear conta</string>
-  <string name="wizard_password_switch">Cifra a conta cun contrasinal</string>
-  <string name="wizard_password_warning">Lembra que o contrasinal non pode ser recuperado</string>
   <string name="wizard_profile_info">O perfil só se comparte cos contactos</string>
   <string name="wizard_profile_button">Gardar perfil</string>
   <string name="wizard_profile_skip">Saltar e facer esto máis tarde</string>
@@ -559,10 +540,6 @@
   <string name="link_device_error_bad_password">Comproba as credenciais e téntao de novo.</string>
   <string name="test_push">Proba de push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Crear nome de usuario</string>
-  <string name="step_title_set_password">Escribe contrasinal</string>
-  <string name="step_title_create_profile">Crear perfil</string>
-  <string name="step_format">Paso %1$d de %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Servizos compartidos</string>
   <string name="peer_services_refresh">Actualizar os servizos</string>

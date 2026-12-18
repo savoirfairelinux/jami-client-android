@@ -77,7 +77,11 @@ class AccountFragment : Fragment() {
                 binding.settingsChangePassword.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
                 binding.settingsExport.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
                 binding.systemChangePasswordTitle.setText(if (hasPassword) R.string.account_password_change else R.string.account_password_set)
-                binding.settingsDeleteAccount.setOnClickListener { createDeleteDialog(account.accountId).show() }
+                binding.systemDeleteAccountTitle.setText(if (account.isJami) R.string.identity_delete else R.string.pref_delete_account_title)
+                binding.systemDeleteAccountSummary.setText(
+                    if (account.isJami) R.string.identity_delete_summary else R.string.pref_delete_account_summary
+                )
+                binding.settingsDeleteAccount.setOnClickListener { createDeleteDialog(account).show() }
                 binding.settingsBlackList.setOnClickListener {
                     (parentFragment as? JamiAccountSummaryFragment)?.goToBlockList(account.accountId)
                 }
@@ -91,10 +95,11 @@ class AccountFragment : Fragment() {
             })
     }
 
-    private fun createDeleteDialog(accountId: String): AlertDialog {
+    private fun createDeleteDialog(account: Account): AlertDialog {
+        val accountId = account.accountId
         val alertDialog = MaterialAlertDialogBuilder(requireContext())
             .setMessage(R.string.account_delete_dialog_message)
-            .setTitle(R.string.account_delete_dialog_title)
+            .setTitle(if (account.isJami) R.string.identity_delete_dialog_title else R.string.account_delete_dialog_title)
             .setPositiveButton(R.string.menu_delete) { dialog: DialogInterface?, whichButton: Int ->
                 mAccountService.removeAccount(accountId)
                 BiometricHelper.deleteAccountKey(requireContext(), accountId)

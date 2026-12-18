@@ -217,18 +217,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">إضافة %1$s؟</string>
   <string name="prompt_new_password">كلمة مرور جديدة</string>
-  <string name="prompt_new_password_optional">كلمة مرور جديدة (إختياري)</string>
   <string name="prompt_new_password_repeat">تأكيد كلمة المرور الجديدة</string>
-  <string name="account_create_title">إعداد حساب جامي</string>
   <string name="prompt_new_username">إدخال إسم مستخدم جديد</string>
-  <string name="prompt_hint_username">اسم المستخدم</string>
   <string name="help_password_choose">إختيار كلمة مرور قوية يمكن تذكرها لحماية حساب جامي الخاص بك.</string>
   <string name="help_password_enter">إدخال كلمة مرور حسابك الرئيسي على جامي.</string>
   <string name="help_server_enter">إدخال رابط خادم الإدارة.</string>
   <string name="copied_clipboard">تم النسخ إلى الحافظة.</string>
   <string name="wizard_next">التالي</string>
-  <string name="wizard_back">السابق</string>
-  <string name="wizard_skip">تخطي</string>
   <string name="hist_contact_invited">الاتصال مدعو</string>
   <string name="hist_contact_added">تم إضافة جهة إتصال</string>
   <string name="hist_contact_left">الاتصال يسارا</string>
@@ -236,7 +231,6 @@
   <string name="hist_invitation_received">تم تلقي دعوة</string>
   <!--Account summary-->
   <string name="profile">الملف الشخصى</string>
-  <string name="profile_name">اسم الملف الشخصي</string>
   <string name="profile_message_warning">الملف الشخصي تتم مشاركته فقط مع جهات الإتصال</string>
   <string name="open_the_gallery">فتح المعرض</string>
   <string name="take_a_photo">التقاط صورة</string>
@@ -245,7 +239,6 @@
   <string name="no_registered_name">لا يوجد اسم مسجل</string>
   <string name="identity">الهوية</string>
   <string name="identifier">المعرف</string>
-  <string name="account">حساب</string>
   <string name="link_new_device">ربط جهاز جديد</string>
   <string name="devices_header">الأجهزة</string>
   <string name="devices">الأجهزة المتصلة</string>
@@ -274,8 +267,6 @@
   <string name="start_conversation">بدء محادثة</string>
   <string name="search_results">نتائج البحث</string>
   <string name="tv_contact_row_header">جهات الاتصال</string>
-  <string name="gallery_error_title">لا يوجد برنامج المعرض</string>
-  <string name="gallery_error_message">لم يتم إيجاد برنامج على الجهاز لفتح المعرض</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">ملف غير صالح</string>
   <string name="file_transfer_status_unjoinable_peer">نظير غير قابل للوصول</string>
@@ -298,7 +289,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">محادثات</string>
   <string name="navigation_item_contact_request">الدعوات</string>
-  <string name="navigation_item_account">الحساب</string>
   <string name="search_results_public_directory">الدليل عام</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">إرسال رسالة صوتية؟</string>
@@ -316,18 +306,9 @@
   <string name="conversation_input_speech_hint">قل شيئا...</string>
   <string name="error_sharing_file">حدث خطأ أثناء مشاركة الملف.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">موصى به</string>
   <string name="wizard_status_optional">اختياري</string>
   <string name="wizard_status_required">مطلوب</string>
-  <string name="wizard_username_info">إختار إسم مستخدم لحسابك</string>
-  <string name="wizard_username_button">إختار إسم مستخدم</string>
-  <string name="wizard_username_skip">تخطي إختيار إسم مستخدم</string>
   <string name="wizard_password_info">كلمة مرور الحساب</string>
-  <string name="wizard_password_placeholder">إختيار كلمة مرور لتشفير مفتاح الحساب على هذا الجهاز</string>
-  <string name="wizard_password_button">إختيار كلمة مرور</string>
-  <string name="wizard_password_skip">إنشاء حساب</string>
-  <string name="wizard_password_switch">تشفير الحساب بكلمة مرور</string>
-  <string name="wizard_password_warning">لاحظ أنه لا يمكن استعادة كلمة المرور</string>
   <string name="wizard_profile_info">الملف الشخصي تتم مشاركته فقط مع جهات الإتصال</string>
   <string name="wizard_profile_button">حفظ الملف الشخصي</string>
   <string name="wizard_profile_skip">تخطي وعمل ذلك فيما بعد</string>
@@ -401,7 +382,6 @@
   <string name="link_device_error_authentication">حدث خطأ في المصادقة أثناء ربط الجهاز. يُرجى التحقق من بيانات الاعتماد والمحاولة مجددًا.</string>
   <string name="link_device_error_canceled">أُلغيت العملية من قِبل المستخدم.</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">تعيين كلمة المرور</string>
   <!--Peer services-->
   <string name="peer_services_title">الخدمات المشتركة</string>
   <string name="peer_services_refresh">تحديث الخدمات</string>

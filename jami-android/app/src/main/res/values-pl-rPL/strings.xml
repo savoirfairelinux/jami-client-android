@@ -285,19 +285,14 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Dodać %1$s?</string>
   <string name="prompt_new_password">Nowe hasło</string>
-  <string name="prompt_new_password_optional">Nowe hasło (opcjonalnie)</string>
   <string name="prompt_new_password_repeat">Potwierdź nowe hasło</string>
-  <string name="account_create_title">Utworz konto Jami</string>
   <string name="prompt_new_username">Wprowadź nową nazwę użytkownika</string>
-  <string name="prompt_hint_username">Nazwa użytkownika</string>
   <string name="help_password_choose">Wybierz silne hasło, które zapamiętasz, by chronić swoje konto Jami.</string>
   <string name="help_password_enter">Wprowadź hasło do swojego głównego konta Jami</string>
   <string name="help_server_enter">Wprowadź URL serwera zarządzania.</string>
   <string name="pin_copied">Kod autentykacji został skopiowany do schowka.</string>
   <string name="copied_clipboard">Skopiowane do schowka.</string>
   <string name="wizard_next">Następne</string>
-  <string name="wizard_back">Wstecz</string>
-  <string name="wizard_skip">Pomiń</string>
   <string name="hist_contact_invited">Kontakt zaproszony</string>
   <string name="hist_contact_added">Kontakt dodany</string>
   <string name="hist_contact_left">Kontakt opuścił</string>
@@ -306,7 +301,6 @@
   <string name="hist_invitation_received">Otrzymano zaproszenie</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
-  <string name="profile_name">Nazwa profilu</string>
   <string name="profile_message_warning">Profil jest udostępniany wyłącznie kontaktom</string>
   <string name="custom_profile_message_warning">Profil dopasowany jest widoczny jedynie w tym urządzeniu</string>
   <string name="open_the_gallery">Otwórz galerię</string>
@@ -317,7 +311,6 @@
   <string name="no_registered_name">Brak zarejestrowanej nazwy</string>
   <string name="identity">Tożsamość</string>
   <string name="identifier">Identyfikator</string>
-  <string name="account">Konto</string>
   <string name="link_new_device">Połącz nowe urządzenie</string>
   <string name="devices_header">Urządzenia</string>
   <string name="devices">Połączone urządzenia</string>
@@ -352,8 +345,6 @@
   <string name="start_conversation">Rozpocznij rozmowę</string>
   <string name="search_results">Wyniki wyszukiwania</string>
   <string name="tv_contact_row_header">Kontakty</string>
-  <string name="gallery_error_title">Nie znaleziono aplikacji Galeria</string>
-  <string name="gallery_error_message">Nie znaleziono aplikacji do otworzenia Galerii</string>
   <string name="generic_error">Wystąpił nieznany błąd.</string>
   <!--File Transfer-->
   <string name="invalid_file">Niepoprawny plik.</string>
@@ -394,7 +385,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Rozmowy</string>
   <string name="navigation_item_contact_request">Zaproszenia</string>
-  <string name="navigation_item_account">Konto</string>
   <string name="search_results_public_directory">Publiczny katalog</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Wysłać wiadomość dźwiękową?</string>
@@ -421,18 +411,9 @@
   <string name="error_sharing_file">Błąd w udostępnianiu pliku.</string>
   <string name="error_opening_file">Błąd podczas otwierania pliku.</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Zalecane</string>
   <string name="wizard_status_optional">Opcjonalne</string>
   <string name="wizard_status_required">Wymagane</string>
-  <string name="wizard_username_info">Wybierz nazwę użytkownika dla swojego konta</string>
-  <string name="wizard_username_button">Wybierz Nazwę Użytkownika</string>
-  <string name="wizard_username_skip">Pomiń wybieranie nazwy użytkownika</string>
   <string name="wizard_password_info">Hasło konta</string>
-  <string name="wizard_password_placeholder">Wybierz hasło, by zaszyfrować klucz konta na tym urządzeniu</string>
-  <string name="wizard_password_button">Wybierz hasło</string>
-  <string name="wizard_password_skip">Stwórz konto</string>
-  <string name="wizard_password_switch">Zaszyfruj konto przy pomocy hasła</string>
-  <string name="wizard_password_warning">Zwróć uwagę, że hasła nie da się odzyskać</string>
   <string name="wizard_profile_info">Profil jest udostępniany wyłącznie kontaktom</string>
   <string name="wizard_profile_button">Zapisz Profil</string>
   <string name="wizard_profile_skip">Pomiń i zrób to później</string>
@@ -561,10 +542,6 @@
   <string name="link_device_error_bad_password">Sprawdź poprawność hasła i spróbuj ponownie.</string>
   <string name="test_push">Test powiadomienia Push</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Utwórz nazwę użytkownika</string>
-  <string name="step_title_set_password">Ustaw hasło</string>
-  <string name="step_title_create_profile">Utwórz profil</string>
-  <string name="step_format">Krok %1$d z %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Usługi współdzielone</string>
   <string name="peer_services_refresh">Odśwież usługi</string>

@@ -16,124 +16,151 @@
  */
 package cx.ring.tv.account
 
+import android.Manifest
 import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.os.Bundle
-import android.text.Editable
-import android.text.InputFilter
-import android.text.TextWatcher
-import android.util.Log
+import android.provider.MediaStore
+import android.text.InputType
 import android.view.View
-import android.view.ViewGroup
-import android.widget.EditText
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.activityViewModels
 import androidx.leanback.widget.GuidanceStylist.Guidance
 import androidx.leanback.widget.GuidedAction
+import androidx.leanback.widget.GuidedActionsStylist
 import cx.ring.R
 import cx.ring.account.AccountCreationViewModel
+import cx.ring.tv.camera.CustomCameraActivity
+import cx.ring.utils.AndroidFileUtils.loadBitmap
+import cx.ring.utils.ContentUri.getUri
 import cx.ring.utils.RegisteredNameFilter
+import cx.ring.views.AvatarDrawable
 import dagger.hilt.android.AndroidEntryPoint
 import net.jami.account.JamiAccountCreationPresenter
 import net.jami.account.JamiAccountCreationView
 import net.jami.account.JamiAccountCreationView.UsernameAvailabilityStatus
-import net.jami.utils.StringUtils
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
+import io.reactivex.rxjava3.disposables.CompositeDisposable
 
 @AndroidEntryPoint
 class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreationPresenter, JamiAccountCreationView>(), JamiAccountCreationView {
     private val model: AccountCreationViewModel by activityViewModels()
-    private var mIsPasswordCorrect = true
-    private var mPassword: String? = null
-    private var mPasswordConfirm: String? = null
-    private val mUsernameWatcher: TextWatcher = object : TextWatcher {
-        override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
-        override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
-        override fun afterTextChanged(s: Editable) {
-            val newName = s.toString()
-            if (newName != resources.getString(R.string.register_username)) {
-                val empty = newName.isEmpty()
-                /* If the username is empty make sure to set isRegisterUsernameChecked
-                 *  to False, this allows to create an account with an empty username */
-                presenter.registerUsernameChanged(!empty)
-                /* Send the newName even when empty (in order to reset the views) */
-                presenter.userNameChanged(newName)
+    private val disposables = CompositeDisposable()
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        uri?.let { presenter.photoUpdated(loadBitmap(requireContext(), it)) }
+    }
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            result.data?.extras?.getUri(MediaStore.EXTRA_OUTPUT)?.let {
+                presenter.photoUpdated(loadBitmap(requireContext(), it))
             }
         }
+    }
+    private val requestCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) launchCamera()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         presenter.init(model.model)
-        presenter.registerUsernameChanged(false)
+        disposables.add(model.model.profileUpdates
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe {
+                guidanceStylist.iconView?.setImageDrawable(avatar())
+                findActionById(REMOVE)?.let { action ->
+                    action.isEnabled = model.model.photo != null
+                    notifyActionChanged(findActionPositionById(REMOVE))
+                }
+            })
     }
+
+    override fun onDestroyView() {
+        disposables.clear()
+        super.onDestroyView()
+    }
+
+    private fun avatar() = AvatarDrawable.Builder()
+        .withPhoto(model.model.photo as? Bitmap)
+        .withNameData(model.model.fullName, model.model.username)
+        .withCircleCrop(true)
+        .withPresence(false)
+        .build(requireContext())
 
     override fun onCreateGuidance(savedInstanceState: Bundle?): Guidance {
-        val title = getString(R.string.account_create_title)
-        val breadcrumb = ""
-        val description = getString(R.string.help_ring)
-        val icon = resources.getDrawable(R.drawable.ic_contact_picture_fallback)
-        return Guidance(title, description, breadcrumb, icon)
+        return Guidance(getString(R.string.identity_create_title),
+            getString(R.string.identity_create_subtitle), "", avatar())
     }
 
-    override fun onCreateActions(actions: MutableList<GuidedAction>, savedInstanceState: Bundle?) {
-        val context = requireContext()
-        addEditTextAction(context, actions, USERNAME, R.string.register_username, R.string.prompt_new_username)
-        addDisabledNonFocusableAction(context, actions, CHECK)
-        addPasswordAction(context,actions, PASSWORD, getString(R.string.prompt_new_password_optional), getString(R.string.enter_password))
-        addPasswordAction(context, actions,PASSWORD_CONFIRMATION, getString(R.string.prompt_new_password_repeat),getString(R.string.enter_password))
-        addAction(context, actions, CONTINUE, getString(R.string.action_create), "", true)
-    }
+    override fun onCreateActionsStylist(): GuidedActionsStylist = object : GuidedActionsStylist() {
+        private val usernameFilter = RegisteredNameFilter()
 
-    override fun onGuidedActionFocused(action: GuidedAction) {
-        val view = getActionItemView(findActionPositionById(USERNAME)) as ViewGroup?
-        if (view != null) {
-            val text = view.findViewById<EditText>(androidx.leanback.R.id.guidedactions_item_title)
-            text.removeTextChangedListener(mUsernameWatcher)
-            if (action.id == USERNAME) {
-                text.filters = arrayOf<InputFilter>(RegisteredNameFilter())
-                text.addTextChangedListener(mUsernameWatcher)
+        override fun onBindViewHolder(viewHolder: ViewHolder, action: GuidedAction) {
+            clearUsernameFilter(viewHolder)
+            super.onBindViewHolder(viewHolder, action)
+        }
+
+        override fun onEditingModeChange(viewHolder: ViewHolder, editing: Boolean, withTransition: Boolean) {
+            // The same title view displays the localized label when not editing.
+            if (!editing) clearUsernameFilter(viewHolder)
+            super.onEditingModeChange(viewHolder, editing, withTransition)
+            if (editing && viewHolder.action?.id == USERNAME) {
+                viewHolder.editableTitleView?.let { it.filters = it.filters + usernameFilter }
+            }
+        }
+
+        private fun clearUsernameFilter(viewHolder: ViewHolder) {
+            viewHolder.editableTitleView?.let { title ->
+                if (usernameFilter in title.filters)
+                    title.filters = title.filters.filterNot { it === usernameFilter }.toTypedArray()
             }
         }
     }
 
+    override fun onCreateActions(actions: MutableList<GuidedAction>, savedInstanceState: Bundle?) {
+        val context = requireContext()
+        if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY))
+            addAction(context, actions, CAMERA, R.string.take_a_photo)
+        addAction(context, actions, GALLERY, R.string.open_the_gallery)
+        actions.add(GuidedAction.Builder(context)
+            .id(REMOVE)
+            .title(R.string.identity_photo_remove)
+            .enabled(model.model.photo != null)
+            .build())
+        actions.add(GuidedAction.Builder(context)
+            .id(DISPLAY_NAME)
+            .title(R.string.identity_display_name)
+            .description(model.model.fullName)
+            .editDescription(model.model.fullName)
+            .descriptionEditable(true)
+            .descriptionEditInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+            .build())
+        addEditTextAction(context, actions, USERNAME, R.string.identity_username_hint, R.string.identity_username_helper).apply {
+            editTitle = model.model.username
+            title = model.model.username.ifEmpty { getString(R.string.identity_username_hint) }
+        }
+        addDisabledNonFocusableAction(context, actions, CHECK)
+        addAction(context, actions, CONTINUE, R.string.identity_create_cta)
+    }
+
     override fun onGuidedActionEditedAndProceed(action: GuidedAction): Long {
-        onGuidedActionChange(action)
-        return GuidedAction.ACTION_ID_NEXT
-    }
-
-    override fun onGuidedActionEditCanceled(action: GuidedAction) {
-        onGuidedActionChange(action)
-    }
-
-    private fun onGuidedActionChange(action: GuidedAction) {
         when (action.id) {
-            USERNAME -> usernameChanged(action)
-            PASSWORD -> passwordChanged(action)
-            PASSWORD_CONFIRMATION -> confirmPasswordChanged(action)
+            DISPLAY_NAME -> {
+                presenter.fullNameUpdated(action.editDescription?.toString().orEmpty())
+                action.description = model.model.fullName
+            }
+            USERNAME -> {
+                val username = action.editTitle?.toString()?.trim().orEmpty()
+                action.title = username.ifEmpty { getString(R.string.identity_username_hint) }
+                presenter.userNameChanged(username)
+            }
         }
-    }
-
-    private fun usernameChanged(action: GuidedAction) {
-        val username = action.editTitle.toString()
-        val view = getActionItemView(findActionPositionById(USERNAME)) as ViewGroup?
-        if (view != null) {
-            val text = view.findViewById<EditText>(androidx.leanback.R.id.guidedactions_item_title)
-            text.removeTextChangedListener(mUsernameWatcher)
-        }
-        action.title = username.ifEmpty { getString(R.string.register_username) }
-        notifyActionChanged(findActionPositionById(PASSWORD))
-    }
-
-    private fun passwordChanged(action: GuidedAction) {
-        val password = action.editDescription.toString().apply { mPassword = this }
-        action.description = if (password.isNotEmpty()) StringUtils.toPassword(password) else getString(R.string.account_enter_password)
-        notifyActionChanged(findActionPositionById(PASSWORD))
-        presenter.passwordChanged(password)
-    }
-
-    private fun confirmPasswordChanged(action: GuidedAction) {
-        val passwordConfirm = action.editDescription.toString().apply { mPasswordConfirm = this }
-        action.description = if (passwordConfirm.isNotEmpty()) StringUtils.toPassword(passwordConfirm) else getText(R.string.account_enter_password)
-        notifyActionChanged(findActionPositionById(PASSWORD_CONFIRMATION))
-        presenter.passwordConfirmChanged(passwordConfirm)
+        notifyActionChanged(findActionPositionById(action.id))
+        return GuidedAction.ACTION_ID_NEXT
     }
 
     override fun onProvideTheme(): Int {
@@ -146,76 +173,38 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
             UsernameAvailabilityStatus.ERROR -> {
                 actionCheck.title = resources.getString(R.string.generic_error)
                 displayErrorIconTitle(actionCheck, getString(R.string.unknown_error))
-                enableNextButton(false)
             }
             UsernameAvailabilityStatus.ERROR_USERNAME_INVALID -> {
                 displayErrorIconTitle(actionCheck, getString(R.string.invalid_username))
-                enableNextButton(false)
             }
             UsernameAvailabilityStatus.ERROR_USERNAME_TAKEN -> {
                 displayErrorIconTitle(
                     actionCheck,
                     getString(R.string.username_already_taken)
                 )
-                enableNextButton(false)
             }
             UsernameAvailabilityStatus.LOADING -> {
                 actionCheck.icon = null
                 actionCheck.title = resources.getString(R.string.looking_for_username_availability)
-                enableNextButton(false)
             }
             UsernameAvailabilityStatus.AVAILABLE -> {
                 actionCheck.title = getString(R.string.username_available)
                 actionCheck.icon = requireContext().getDrawable(R.drawable.ic_good_green)
-                enableNextButton(true)
             }
             UsernameAvailabilityStatus.RESET -> {
                 actionCheck.icon = null
                 actionCheck.title = ""
-                enableNextButton(true)
-                actionCheck.icon = null
             }
-            else -> actionCheck.icon = null
         }
         notifyActionChanged(findActionPositionById(CHECK))
     }
 
-    override fun showInvalidPasswordError(display: Boolean) {
-        val action = findActionById(CONTINUE) ?: return
-        if (display) {
-            displayErrorIconDescription(action, getString(R.string.error_password_char_count))
-            mIsPasswordCorrect = false
-            action.isEnabled = false
-        } else {
-            action.description = ""
-            mIsPasswordCorrect = true
-            action.isEnabled = true
-        }
-        notifyActionChanged(findActionPositionById(CONTINUE))
-    }
-
-    override fun showNonMatchingPasswordError(display: Boolean) {
-        val action = findActionById(CONTINUE) ?: return
-        if (display) {
-            displayErrorIconDescription(action, getString(R.string.error_passwords_not_equals))
-            mIsPasswordCorrect = false
-            action.isEnabled = false
-        } else {
-            action.description = ""
-            mIsPasswordCorrect = true
-            action.isEnabled = true
-        }
-        notifyActionChanged(findActionPositionById(CONTINUE))
+    override fun showPhotoError() {
+        Toast.makeText(requireContext(), R.string.identity_photo_error, Toast.LENGTH_SHORT).show()
     }
 
     override fun enableNextButton(enabled: Boolean) {
-        if (mPassword.isNullOrEmpty() && mPasswordConfirm.isNullOrEmpty()) {
-            mIsPasswordCorrect = true
-        }
-        val enabled = mIsPasswordCorrect && enabled
-        Log.d(TAG, "enableNextButton: $enabled")
         val actionContinue = findActionById(CONTINUE) ?: return
-        if (enabled) actionContinue.icon = null
         actionContinue.isEnabled = enabled
         notifyActionChanged(findActionPositionById(CONTINUE))
     }
@@ -229,9 +218,27 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
     }
 
     override fun onGuidedActionClicked(action: GuidedAction) {
-        if (action.id == CONTINUE) {
-            presenter.createAccount()
+        try {
+            when (action.id) {
+                CAMERA -> {
+                    if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) ==
+                        PackageManager.PERMISSION_GRANTED) {
+                        launchCamera()
+                    } else {
+                        requestCamera.launch(Manifest.permission.CAMERA)
+                    }
+                }
+                GALLERY -> pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                REMOVE -> presenter.photoRemoved()
+                CONTINUE -> presenter.createAccount()
+            }
+        } catch (_: android.content.ActivityNotFoundException) {
+            showPhotoError()
         }
+    }
+
+    private fun launchCamera() {
+        takePhoto.launch(Intent(requireContext(), CustomCameraActivity::class.java))
     }
 
     private fun displayErrorIconTitle(action: GuidedAction, title: String) {
@@ -239,17 +246,13 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
         action.title = title
     }
 
-    private fun displayErrorIconDescription(action: GuidedAction, description: String) {
-        action.icon = requireContext().getDrawable(R.drawable.ic_error_red)
-        action.description = description
-    }
-
     companion object {
-        private val TAG = TVJamiAccountCreationFragment::class.simpleName!!
         private const val USERNAME = 0L
-        private const val PASSWORD = 1L
-        private const val PASSWORD_CONFIRMATION = 2L
+        private const val DISPLAY_NAME = 1L
+        private const val CAMERA = 2L
         private const val CHECK = 3L
         private const val CONTINUE = 4L
+        private const val GALLERY = 5L
+        private const val REMOVE = 6L
     }
 }

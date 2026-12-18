@@ -184,17 +184,12 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s थप्नु?</string>
   <string name="prompt_new_password">नयाँ पासवर्ड</string>
-  <string name="prompt_new_password_optional">नयाँ पासवर्ड (वैकल्पिक)</string>
   <string name="prompt_new_password_repeat">नयाँ पासवर्ड पुष्टि गर्नुहोस्</string>
-  <string name="account_create_title">Jami खाता सिर्जना गर्नुहोस्</string>
   <string name="prompt_new_username">नयाँ प्रयोगकर्ता नाम प्रविष्ट गर्नुहोस्</string>
-  <string name="prompt_hint_username">प्रयोगकर्ता नाम</string>
   <string name="help_password_choose">तपाईंको जेमी खाताको सुरक्षा गर्न तपाईंले सम्झने बलियो पासवर्ड छनौट गर्नुहोस्।</string>
   <string name="help_password_enter">आफ्नो मुख्य जेमी खाता पासवर्ड प्रविष्ट गर्नुहोस्।</string>
   <string name="help_server_enter">व्यवस्थापन सर्भरको URL प्रविष्ट गर्नुहोस्।</string>
   <string name="wizard_next">अर्को</string>
-  <string name="wizard_back">पछाडि</string>
-  <string name="wizard_skip">स्किप</string>
   <string name="hist_contact_invited">सम्पर्क निम्तो</string>
   <string name="hist_contact_added">सम्पर्क थपियो</string>
   <string name="hist_contact_left">सम्पर्क बायाँ</string>
@@ -209,7 +204,6 @@
   <string name="no_registered_name">कुनै नाम दर्ता गरिएको छैन</string>
   <string name="identity">पहिचान</string>
   <string name="identifier">पहिचानकर्ता</string>
-  <string name="account">खाता</string>
   <string name="link_new_device">नयाँ उपकरण जडान गर्नुहोस्</string>
   <string name="devices_header">उपकरणहरू</string>
   <string name="devices">जोडिएका यन्त्रहरू</string>
@@ -234,8 +228,6 @@
   <string name="contact_request_sent">सम्पर्क अनुरोध पठाइयो</string>
   <string name="start_conversation">कुराकानी सुरु गर्नुहोस्</string>
   <string name="tv_contact_row_header">सम्पर्कहरू</string>
-  <string name="gallery_error_title">कुनै ग्यालरी अनुप्रयोग भेटिएन</string>
-  <string name="gallery_error_message">Gallery खोल्नका लागि कुनै अनुप्रयोग उपकरणमा फेला परेन</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">अवैध फाइल</string>
   <string name="file_transfer_status_canceled">रद्द गरियो</string>
@@ -257,7 +249,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">वार्तालाप</string>
   <string name="navigation_item_contact_request">निमन्त्रणाहरू</string>
-  <string name="navigation_item_account">खाता</string>
   <string name="search_results_public_directory">सार्वजनिक निर्देशिका</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">अडियो सन्देश पठाउन?</string>
@@ -274,18 +265,9 @@
   <string name="tv_action_more">थप</string>
   <string name="conversation_input_speech_hint">केही भन...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">सिफारिस गरिएको</string>
   <string name="wizard_status_optional">वैकल्पिक</string>
   <string name="wizard_status_required">आवश्यक</string>
-  <string name="wizard_username_info">आफ्नो खाताको लागि प्रयोगकर्ता नाम चयन गर्नुहोस्</string>
-  <string name="wizard_username_button">प्रयोगकर्ता नाम चयन गर्नुहोस्</string>
-  <string name="wizard_username_skip">प्रयोगकर्ता नाम चयन गर्न स्किप गर्नुहोस्</string>
   <string name="wizard_password_info">खाता पासवर्ड</string>
-  <string name="wizard_password_placeholder">यो उपकरणमा खाता कुञ्जी गुप्तिकरण गर्न पासवर्ड चयन गर्नुहोस्</string>
-  <string name="wizard_password_button">पासवर्ड चयन गर्नुहोस्</string>
-  <string name="wizard_password_skip">खाता सिर्जना गर्नुहोस्</string>
-  <string name="wizard_password_switch">पासवर्डको साथ खाता गुप्तिकरण</string>
-  <string name="wizard_password_warning">नोट गर्नुहोस् कि पासवर्ड पुनः प्राप्ति गर्न सकिदैन</string>
   <string name="wizard_profile_info">प्रोफाइल सम्पर्कहरूसँग मात्र साझा गरिन्छ</string>
   <string name="wizard_profile_button">प्रोफाइल बचत गर्नुहोस्</string>
   <string name="wizard_profile_skip">स्किप गर्नुहोस् र पछि यो गर्नुहोस्</string>

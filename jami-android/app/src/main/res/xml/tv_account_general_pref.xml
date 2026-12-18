@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/action_settings">
+
+    <Preference
+        android:key="Account.manageIdentity"
+        android:title="@string/identity_manage"
+        android:fragment="cx.ring.tv.account.TVProfileEditingFragment"
+        android:icon="@drawable/baseline_androidtv_account"
+        app:isPreferenceVisible="false" />
 
     <PreferenceCategory android:title="@string/about">
         <Preference

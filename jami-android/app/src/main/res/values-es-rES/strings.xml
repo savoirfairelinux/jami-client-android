@@ -254,18 +254,13 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Añadir %1$s?</string>
   <string name="prompt_new_password">Contraseña nueva</string>
-  <string name="prompt_new_password_optional">Contraseña nueva (opcional)</string>
   <string name="prompt_new_password_repeat">Confirme la nueva contraseña</string>
-  <string name="account_create_title">Crear una cuenta en Jami</string>
   <string name="prompt_new_username">Ingresa un nuevo nombre de usuario</string>
-  <string name="prompt_hint_username">Nombre de usuario</string>
   <string name="help_password_choose">Elige una contraseña robusta que recuerdes para proteger tu cuenta de Jami.</string>
   <string name="help_password_enter">Ingresa la contraseña maestra de tu cuenta de Jami</string>
   <string name="help_server_enter">Ingrese la URL del servidor de gestión</string>
   <string name="copied_clipboard">Copiado al portapapeles.</string>
   <string name="wizard_next">Siguiente</string>
-  <string name="wizard_back">Volver</string>
-  <string name="wizard_skip">Saltar</string>
   <string name="hist_contact_invited">Contacto invitado</string>
   <string name="hist_contact_added">Contacto añadido</string>
   <string name="hist_contact_left">El contacto se ha ido</string>
@@ -282,7 +277,6 @@
   <string name="no_registered_name">Ningún nombre registrado</string>
   <string name="identity">Identidad</string>
   <string name="identifier">Identificador</string>
-  <string name="account">Cuenta</string>
   <string name="link_new_device">Vincular un nuevo dispositivo</string>
   <string name="devices">Dispositivos vinculados</string>
   <string name="total_devices">Dispositivos totales:</string>
@@ -306,8 +300,6 @@
   <string name="contact_request_sent">Solicitud de contacto enviada</string>
   <string name="search_results">Resultados de la búsqueda</string>
   <string name="tv_contact_row_header">Contactos</string>
-  <string name="gallery_error_title">No se encontró una aplicación de galería</string>
-  <string name="gallery_error_message">No se encontró una aplicación en el dispositivo para abrir la galería</string>
   <!--File Transfer-->
   <string name="file_transfer_status_unjoinable_peer">Par inalcanzable</string>
   <string name="file_download">Descargar</string>
@@ -329,7 +321,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Conversaciones</string>
   <string name="navigation_item_contact_request">Invitaciones</string>
-  <string name="navigation_item_account">Cuenta</string>
   <string name="search_results_public_directory">Directorio público</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">¿Enviar mensaje de audio?</string>
@@ -342,12 +333,9 @@
   <string name="tv_send_audio">Enviar audio</string>
   <string name="tv_action_more">Más</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomendado</string>
   <string name="wizard_status_optional">Opcional</string>
   <string name="wizard_status_required">Requerido</string>
   <string name="wizard_password_info">Contraseña de cuenta</string>
-  <string name="wizard_password_skip">Crear cuenta</string>
-  <string name="wizard_password_switch">Cifrar cuenta con contraseña</string>
   <string name="wizard_profile_button">Guardar perfil</string>
   <!--Bottom sheet-->
   <string name="bottomSheet_share_btn">Compartir</string>
@@ -422,10 +410,6 @@
   <string name="link_device_error_authentication">Se produjo un error de autenticación al vincular el dispositivo. Compruebe las credenciales e inténtelo de nuevo.</string>
   <string name="test_push">Pulsar Prueba</string>
   <!--Accessibility-->
-  <string name="step_title_create_username">Crear nombre de usuario</string>
-  <string name="step_title_set_password">Establecer contraseña</string>
-  <string name="step_title_create_profile">Crear perfil</string>
-  <string name="step_format">Paso %1$d de %2$d: %3$s</string>
   <!--Peer services-->
   <string name="peer_services_title">Servicios Compartidos</string>
   <string name="peer_services_refresh">Servicios de actualización</string>

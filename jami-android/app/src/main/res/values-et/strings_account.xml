@@ -6,16 +6,12 @@
   <string name="ic_blacklist_menu">Blokeeritud kontaktid</string>
   <!--Strings related to account creation-->
   <string name="account_selection">Vali kasutajakonto</string>
-  <string name="add_ring_account_title">Lisa kasutajakonto</string>
   <string name="add_sip_account_title">Lisa SIP-konto</string>
   <string name="ring_account_default_name">Jami kasutajakonto %1$s</string>
-  <string name="account_creation_error">Kasutajakonto loomisel tekkis viga.</string>
   <string name="prompt_alias">Alias</string>
   <string name="prompt_hostname">Serveri nimi</string>
   <string name="prompt_username">Kasutajanimi</string>
   <string name="prompt_password">Salasõna</string>
-  <string name="action_create">Loo kasutajakonto</string>
-  <string name="action_create_short">Loo</string>
   <string name="action_register">Registreeri</string>
   <string name="action_settings">Seadistused</string>
   <string name="error_field_required">See väli on nõutav</string>
@@ -195,7 +191,6 @@ Saad oma kontot hiljem muuta</string>
   <string name="account_link_device">Loo ühendus teisest seadmest</string>
   <string name="account_link_button">Loo ühendus võrgust</string>
   <string name="account_link_archive_button">Loo ühendus varukoopia abil</string>
-  <string name="account_new_button">Loo Jami konto</string>
   <string name="account_link_export_button">Seo uus seade</string>
   <string name="account_link_show_button">Näita veel %d seotud seadet</string>
   <string name="account_link_hide_button">Peida seotud seade</string>
@@ -231,9 +226,6 @@ Saad oma kontot hiljem muuta</string>
   <string name="account_status_offline">Pole võrgus</string>
   <string name="account_status_error">Viga</string>
   <!--Create account-->
-  <string name="account_creation_home">Tere tulemast kasutama suhtlusrakendust Jami</string>
-  <string name="account_creation_profile">Loo oma profiil</string>
-  <string name="account_creation_ring">Loo oma Jami kasutajakonto</string>
   <string name="account_sip_cannot_be_registered">SIP-konto loomisel tekkis viga.</string>
   <!--Edit profile-->
   <string name="account_edit_profile">Muuda profiili</string>

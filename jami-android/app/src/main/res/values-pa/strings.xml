@@ -158,15 +158,11 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">%1$s ਨੂੰ ਜੋੜੀਏ?</string>
   <string name="prompt_new_password">ਨਵਾਂ ਪਾਸਵਰਡ</string>
-  <string name="prompt_new_password_optional">ਨਵਾਂ ਪਾਸਵਰਡ (ਮਰਜ਼ੀ ਮੁਤਾਬਕ)</string>
   <string name="prompt_new_username">ਨਵਾਂ ਵਰਤੋਂਕਾਰ ਨਾਂ ਦਾਖਲ ਕਰੋ</string>
-  <string name="prompt_hint_username">ਵਰਤੋਂਕਾਰ ਨਾਂ</string>
   <string name="help_password_choose">ਆਪਣੇ Jami ਖਾਤੇ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਅਜਿਹਾ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਚੁਣੋ ਜੋ ਤੁਹਾਨੂੰ ਯਾਦ ਰਹੇ।</string>
   <string name="help_password_enter">ਆਪਣਾ ਮੁੱਖ Jami ਖਾਤਾ ਪਾਸਵਰਡ ਦਾਖਲ ਕਰੋ।</string>
   <string name="help_server_enter">ਪ੍ਰਬੰਧ ਸਰਵਰ ਦਾ URLਦਾਖਲ ਕਰੋ।</string>
   <string name="wizard_next">ਅੱਗੇ</string>
-  <string name="wizard_back">ਪਿੱਛੇ</string>
-  <string name="wizard_skip">ਛੱਡੋ</string>
   <string name="hist_contact_invited">ਸੰਪਰਕ ਸੱਦਿਆ ਗਿਆ</string>
   <string name="hist_contact_added">ਸੰਪਰਕ ਜੋੜਿਆ ਗਿਆ</string>
   <string name="hist_invitation_received">ਸੱਦਾ ਮਿਲਿਆ</string>
@@ -177,7 +173,6 @@
   <string name="take_a_photo">ਫ਼ੋਟੋ ਖਿੱਚੋ</string>
   <string name="profile_name_hint">ਆਪਣਾ ਨਾਂ ਦਾਖਲ ਕਰੋ</string>
   <string name="identity">ਪਛਾਣ</string>
-  <string name="account">ਖਾਤਾ</string>
   <string name="link_new_device">ਨਵਾਂ ਡੀਵਾਈਸ ਜੋੜੋ</string>
   <string name="devices_header">ਡੀਵਾਈਸ</string>
   <!--Share fragment-->
@@ -199,8 +194,6 @@
   <string name="contact_request_sent">ਸੰਪਰਕ ਬੇਨਤੀ ਭੇਜੀ ਗਈ</string>
   <string name="start_conversation">ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ</string>
   <string name="tv_contact_row_header">ਸੰਪਰਕ</string>
-  <string name="gallery_error_title">ਕੋਈ ਗੈਲਰੀ ਐਪ ਨਹੀਂ ਮਿਲੀ</string>
-  <string name="gallery_error_message">ਗੈਲਰੀ ਖੋਲ੍ਹਣ ਲਈ ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਕੋਈ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ</string>
   <!--File Transfer-->
   <string name="file_transfer_status_created">ਸ਼ੁਰੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
   <string name="file_transfer_status_invalid_file">ਅਢੁਕਵੀਂ ਫ਼ਾਈਲ</string>
@@ -221,7 +214,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">ਗੱਲਾਂਬਾਤਾਂ</string>
   <string name="navigation_item_contact_request">ਸੱਦੇ</string>
-  <string name="navigation_item_account">ਖਾਤਾ</string>
   <string name="search_results_public_directory">ਜਨਤਕ ਨਾਮਾਵਲੀ</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">ਅਵਾਜ਼ੀ ਸੁਨੇਹਾ ਭੇਜੀਏ?</string>
@@ -237,18 +229,9 @@
   <string name="tv_send_video">ਮੀਡੀਆ ਭੇਜੋ</string>
   <string name="conversation_input_speech_hint">ਕੁਝ ਕਹੋ…</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">ਸਿਫ਼ਾਰਸ਼ੀ</string>
   <string name="wizard_status_optional">ਮਰਜ਼ੀ ਮੁਤਾਬਕ</string>
   <string name="wizard_status_required">ਲੁੜੀਂਦਾ</string>
-  <string name="wizard_username_info">ਆਪਣੇ ਖਾਤੇ ਲਈ ਕੋਈ ਵਰਤੋਂਕਾਰ ਨਾਂ ਚੁਣੋ</string>
-  <string name="wizard_username_button">ਵਰਤੋਂਕਾਰ ਨਾਂ ਚੁਣੋ</string>
-  <string name="wizard_username_skip">ਵਰਤੋਂਕਾਰ ਨਾਂ ਚੁਣਨਾ ਛੱਡੋ</string>
   <string name="wizard_password_info">ਖਾਤੇ ਦਾ ਪਾਸਵਰਡ</string>
-  <string name="wizard_password_placeholder">ਇਸ ਡੀਵਾਈਸ \'ਤੇ ਖਾਤਾ ਕੁੰਜੀ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਕੋਈ ਪਾਸਵਰਡ ਚੁਣੋ</string>
-  <string name="wizard_password_button">ਪਾਸਵਰਡ ਚੁਣੋ</string>
-  <string name="wizard_password_skip">ਖਾਤਾ ਬਣਾਓ</string>
-  <string name="wizard_password_switch">ਖਾਤੇ ਨੂੰ ਪਾਸਵਰਡ ਨਾਲ ਸੁਰੱਖਿਅਤ ਰੱਖੋ</string>
-  <string name="wizard_password_warning">ਧਿਆਨ ਰੱਖੋ ਪਾਸਵਰਡ ਮੁੜ-ਹਾਸਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ</string>
   <string name="wizard_profile_info">ਪ੍ਰੋਫ਼ਾਈਲ ਸਿਰਫ਼ ਸੰਪਰਕਾਂ ਨਾਲ ਸਾਂਝੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ</string>
   <string name="wizard_profile_button">ਪ੍ਰੋਫ਼ਾਈਲ ਸਾਂਭੋ</string>
   <string name="wizard_profile_skip">ਛੱਡੋ ਅਤੇ ਇਹ ਬਾਅਦ \'ਚ ਕਰੋ</string>
@@ -276,7 +259,6 @@
   <string name="export_side_step2_cancel">ਰੱਦ ਕਰੋ</string>
   <string name="import_side_step1_share">ਸਾਂਝਾ ਕਰੋ</string>
   <!--Accessibility-->
-  <string name="step_title_set_password">ਪਾਸਵਰਡ ਸੈੱਟ ਕਰੋ</string>
   <!--Peer services-->
   <string name="peer_services_connect">ਜੋੜੋ</string>
   <!--Exposed/Hosted services-->

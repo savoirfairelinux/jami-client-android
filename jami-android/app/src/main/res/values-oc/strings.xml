@@ -185,24 +185,18 @@
   <!--Contacts-->
   <string name="add_call_contact_number_to_contacts">Ajustar %1$s?</string>
   <string name="prompt_new_password">Senhal novèl</string>
-  <string name="prompt_new_password_optional">Nòva contraròtle (opcional)</string>
   <string name="prompt_new_password_repeat">Confirmar lo nòu senhal</string>
-  <string name="account_create_title">Creacion d\' un compte Jami</string>
   <string name="prompt_new_username">Introducir un nòu nom d\' utilizaire</string>
-  <string name="prompt_hint_username">Nom d’utilizaire</string>
   <string name="help_password_choose">Escòli una contraròtle fòrta que te remembraràs per protegir ton compte Jami.</string>
   <string name="help_password_enter">Introducètz lo vòstre mot de passe de compte Jami principal.</string>
   <string name="help_server_enter">Introducir l\'URL del servidor de gestion.</string>
   <string name="wizard_next">Seguent</string>
-  <string name="wizard_back">Tornar</string>
-  <string name="wizard_skip">Saultar</string>
   <string name="hist_contact_invited">Contacte convidat</string>
   <string name="hist_contact_added">Contacte ajustat</string>
   <string name="hist_contact_left">Contacte a esquèrra</string>
   <string name="hist_invitation_received">Invitacion recebuda</string>
   <!--Account summary-->
   <string name="profile">Perfil</string>
-  <string name="profile_name">Nom del perfil</string>
   <string name="profile_message_warning">Lo perfil es pas compartida que amb los contactes</string>
   <string name="open_the_gallery">Ouvre la galeria</string>
   <string name="take_a_photo">Prendre fòto</string>
@@ -211,7 +205,6 @@
   <string name="no_registered_name">Pas de nom inscrich</string>
   <string name="identity">Identificacion</string>
   <string name="identifier">Identificator</string>
-  <string name="account">Compte</string>
   <string name="link_new_device">Ligam un dispositiu novèl</string>
   <string name="devices_header">Aparelhs</string>
   <string name="devices">Dispositius ligats</string>
@@ -236,8 +229,6 @@
   <string name="contact_request_sent">Demanda de contacte enviada</string>
   <string name="start_conversation">Començar la conversacion</string>
   <string name="tv_contact_row_header">Contactes</string>
-  <string name="gallery_error_title">Pas cap d\' aplicacion Galeria trobada</string>
-  <string name="gallery_error_message">Pas cap d\' aplicacion trobada sul dispositiu per dobrir Galeria</string>
   <!--File Transfer-->
   <string name="file_transfer_status_invalid_file">Dossièr invalide</string>
   <string name="file_transfer_status_canceled">Annulèt</string>
@@ -259,7 +250,6 @@
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">Discutidas</string>
   <string name="navigation_item_contact_request">Invitacions</string>
-  <string name="navigation_item_account">Compte</string>
   <string name="search_results_public_directory">Directòria publica</string>
   <!--TV-->
   <string name="tv_send_audio_dialog_message">Enviar un messatge d\'audio?</string>
@@ -276,18 +266,9 @@
   <string name="tv_action_more">Mai d\'un còp</string>
   <string name="conversation_input_speech_hint">Diga un truc...</string>
   <!--Wizard-->
-  <string name="wizard_status_recommended">Recomandat</string>
   <string name="wizard_status_optional">Opcional</string>
   <string name="wizard_status_required">Requisit</string>
-  <string name="wizard_username_info">Escotar un nom d\' utilizaire per lo vòstre compte</string>
-  <string name="wizard_username_button">Seleccion de nom d\' utilizaire</string>
-  <string name="wizard_username_skip">Skip seleccionar lo nom d\' utilizaire</string>
   <string name="wizard_password_info">Password de compte</string>
-  <string name="wizard_password_placeholder">Escotar una contraròtle per encriptar la clau de compte sus aqueste dispositiu</string>
-  <string name="wizard_password_button">Escotar la contraròtle</string>
-  <string name="wizard_password_skip">Crear compte</string>
-  <string name="wizard_password_switch">Encripar compte amb la contraròtle</string>
-  <string name="wizard_password_warning">Remarca que la contrasena pòt pas èsser recuperada</string>
   <string name="wizard_profile_info">Lo perfil es pas compartida que amb los contactes</string>
   <string name="wizard_profile_button">Salvar Profil</string>
   <string name="wizard_profile_skip">S\'escapar e far aquò mai tard</string>
