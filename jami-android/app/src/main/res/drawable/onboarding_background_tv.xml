@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <bitmap android:gravity="fill" android:src="@drawable/onboarding_background" />
+    </item>
+    <item>
+        <shape>
+            <solid android:color="#B3131A35" />
+        </shape>
+    </item>
+</layer-list>

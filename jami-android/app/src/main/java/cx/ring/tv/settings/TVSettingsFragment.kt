@@ -103,7 +103,15 @@ class TVSettingsFragment : LeanbackSettingsFragmentCompat() {
 
         override fun addJamiPreferences(accountId: String) {}
         override fun addSipPreferences() {}
+        private var isJamiAccount = false
+
         override fun accountChanged(account: Account) {
+            isJamiAccount = account.isJami
+            findPreference<Preference>("Account.manageIdentity")?.isVisible = account.isJami
+            findPreference<Preference>(PREF_DELETE_ACCOUNT)?.apply {
+                setTitle(if (account.isJami) R.string.identity_delete else R.string.pref_delete_account_title)
+                setSummary(if (account.isJami) R.string.identity_delete_summary else R.string.pref_delete_account_summary)
+            }
             findPreference<SwitchPreference>(ConfigKey.ACCOUNT_AUTOANSWER.key)?.isChecked = account.config.getBool(ConfigKey.ACCOUNT_AUTOANSWER)
             findPreference<SwitchPreference>(ConfigKey.ACCOUNT_ISRENDEZVOUS.key)?.isChecked = account.config.getBool(ConfigKey.ACCOUNT_ISRENDEZVOUS)
         }
@@ -158,7 +166,7 @@ class TVSettingsFragment : LeanbackSettingsFragmentCompat() {
 
         private fun showDeleteAccountDialog() {
             val dialog = MaterialAlertDialogBuilder(requireContext(), Theme_MaterialComponents_Dialog)
-                .setTitle(R.string.account_delete_dialog_title)
+                .setTitle(if (isJamiAccount) R.string.identity_delete_dialog_title else R.string.account_delete_dialog_title)
                 .setMessage(R.string.account_delete_dialog_message)
                 .setPositiveButton(R.string.menu_delete) { _, _ -> deleteAccount() }
                 .setNegativeButton(android.R.string.cancel, null)

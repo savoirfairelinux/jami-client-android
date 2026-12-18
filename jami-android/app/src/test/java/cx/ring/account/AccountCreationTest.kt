@@ -1,23 +1,30 @@
 package cx.ring.account
 
 import android.os.Looper
+import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.children
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
-import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputLayout
 import cx.ring.R
+import cx.ring.settings.AccountFragment
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltTestApplication
+import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.plugins.RxJavaPlugins
 import io.reactivex.rxjava3.schedulers.TestScheduler
 import net.jami.account.JamiAccountCreationPresenter
+import net.jami.model.Account
+import net.jami.model.AccountConfig
+import net.jami.model.ConfigKey
 import net.jami.services.AccountService
 import net.jami.services.AccountService.LookupState
 import net.jami.services.AccountService.RegisteredName
@@ -36,6 +43,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowDialog
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
@@ -81,89 +89,133 @@ class AccountCreationTest {
 
     @Test
     fun shortUsernameShowsErrorAndDisablesNext() {
-        val view = show(JamiAccountUsernameFragment())
+        val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("ab")
         finishLookup()
         assertEquals(activity.getString(R.string.invalid_username),
             view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_account_username).isEnabled)
+        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
     }
 
     @Test
     fun takenUsernameShowsErrorAndDisablesNext() {
-        val view = show(JamiAccountUsernameFragment())
+        val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("abc")
         finishLookup()
         assertEquals(activity.getString(R.string.username_already_taken),
             view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_account_username).isEnabled)
+        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
     }
 
     @Test
     fun availableUsernameEnablesNextAfterLookup() {
-        val view = show(JamiAccountUsernameFragment())
+        val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("jamitest_available")
-        assertFalse(view.findViewById<View>(R.id.create_account_username).isEnabled)
+        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
         finishLookup()
         assertFalse(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).isErrorEnabled)
-        assertTrue(view.findViewById<View>(R.id.create_account_username).isEnabled)
+        assertTrue(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
     }
 
     @Test
     fun lookupFailureShowsErrorAndDisablesNext() {
-        val view = show(JamiAccountUsernameFragment())
+        val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("offline")
         finishLookup()
         assertEquals(activity.getString(R.string.unknown_error),
             view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_account_username).isEnabled)
+        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
     }
 
     @Test
-    fun enablingPasswordShowsPasswordAndConfirmationFields() {
-        val view = passwordStep()
-        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.password_txt_box).visibility)
-        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.ring_password_repeat_txt_box).visibility)
-        assertEquals(View.GONE, view.findViewById<View>(R.id.placeholder).visibility)
+    fun clearingUsernameAllowsCreationWithoutOne() {
+        val view = show(JamiAccountCreationFragment())
+        val input = view.findViewById<EditText>(R.id.input_username)
+        input.setText("abc")
+        finishLookup()
+        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
+        input.setText("")
+        assertTrue(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
+        assertNull(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error)
     }
 
     @Test
-    fun shortPasswordShowsErrorAndDisablesNext() {
-        val view = passwordStep()
-        view.findViewById<EditText>(R.id.password).setText("test")
+    fun shortPasswordShowsErrorAndPreventsSubmission() {
+        val dialog = passwordDialog { _, _ -> fail("Short password was accepted") }
+        dialog.findViewById<EditText>(R.id.new_password_txt)!!.setText("test")
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
         assertEquals(activity.getString(R.string.error_password_char_count),
-            view.findViewById<TextInputLayout>(R.id.password_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_account_password).isEnabled)
+            dialog.findViewById<TextInputLayout>(R.id.new_password_txt_box)!!.error.toString())
     }
 
     @Test
-    fun mismatchedPasswordShowsErrorAndDisablesNext() {
-        val view = passwordStep()
-        view.findViewById<EditText>(R.id.password).setText("123456")
-        view.findViewById<EditText>(R.id.ring_password_repeat).setText("12345")
+    fun mismatchedPasswordShowsErrorAndPreventsSubmission() {
+        val dialog = passwordDialog { _, _ -> fail("Mismatched passwords were accepted") }
+        dialog.findViewById<EditText>(R.id.new_password_txt)!!.setText("123456")
+        dialog.findViewById<EditText>(R.id.new_password_repeat_txt)!!.setText("12345")
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
         assertEquals(activity.getString(R.string.error_passwords_not_equals),
-            view.findViewById<TextInputLayout>(R.id.ring_password_repeat_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_account_password).isEnabled)
+            dialog.findViewById<TextInputLayout>(R.id.new_password_repeat_txt_box)!!.error.toString())
     }
 
     @Test
-    fun matchingPasswordEnablesNext() {
-        val view = passwordStep()
-        view.findViewById<EditText>(R.id.password).setText("123456")
-        view.findViewById<EditText>(R.id.ring_password_repeat).setText("123456")
-        assertTrue(view.findViewById<View>(R.id.create_account_password).isEnabled)
-        assertNull(view.findViewById<TextInputLayout>(R.id.password_txt_box).error)
-        assertNull(view.findViewById<TextInputLayout>(R.id.ring_password_repeat_txt_box).error)
+    fun matchingPasswordIsSubmitted() {
+        val passwords = mutableListOf<String>()
+        val dialog = passwordDialog { _, password -> passwords.add(password) }
+        dialog.findViewById<EditText>(R.id.new_password_txt)!!.setText("123456")
+        dialog.findViewById<EditText>(R.id.new_password_repeat_txt)!!.setText("123456")
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        assertEquals(listOf("123456"), passwords)
     }
 
     @Test
-    fun disablingPasswordClearsItAndEnablesSkipping() {
-        val view = passwordStep()
-        view.findViewById<EditText>(R.id.password).setText("test")
-        view.findViewById<MaterialSwitch>(R.id.ring_password_switch).performClick()
-        assertEquals("", ViewModelProvider(activity)[AccountCreationViewModel::class.java].model.password)
-        assertTrue(view.findViewById<View>(R.id.create_account_password).isEnabled)
-        assertEquals(View.GONE, view.findViewById<View>(R.id.password_txt_box).visibility)
+    fun leavingWelcomeDismissesItsChoiceSheet() {
+        val view = show(HomeAccountCreationFragment())
+        view.findViewById<View>(R.id.existing_account_btn).performClick()
+        val sheet = ShadowDialog.getLatestDialog()
+        assertTrue(sheet.isShowing)
+        show(JamiAccountCreationFragment())
+        assertFalse(sheet.isShowing)
+    }
+
+    @Test
+    fun sipSettingsOfferToDeleteAnAccount() {
+        assertDeleteWording(
+            AccountConfig.ACCOUNT_TYPE_SIP,
+            R.string.pref_delete_account_title,
+            R.string.pref_delete_account_summary,
+            R.string.account_delete_dialog_title
+        )
+    }
+
+    @Test
+    fun jamiSettingsOfferToDeleteAnIdentity() {
+        assertDeleteWording(
+            AccountConfig.ACCOUNT_TYPE_JAMI,
+            R.string.identity_delete,
+            R.string.identity_delete_summary,
+            R.string.identity_delete_dialog_title
+        )
+    }
+
+    private fun assertDeleteWording(type: String, rowTitle: Int, rowSummary: Int, dialogTitle: Int) {
+        val account = Account(
+            "settings-account",
+            mapOf(ConfigKey.ACCOUNT_TYPE.key to type),
+            emptyList(),
+            mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")
+        )
+        `when`(accounts.getObservableAccount(account.accountId)).thenReturn(Observable.just(account))
+        val view = show(AccountFragment.newInstance(account.accountId))
+        val row = view.findViewById<ViewGroup>(R.id.settings_delete_account)
+        assertEquals(
+            listOf(activity.getString(rowTitle), activity.getString(rowSummary)),
+            row.children.filterIsInstance<TextView>().map { it.text.toString() }.toList()
+        )
+        row.performClick()
+        val dialog = ShadowDialog.getLatestDialog() as AlertDialog
+        assertEquals(activity.getString(dialogTitle), dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)?.text.toString())
+        dialog.dismiss()
     }
 
     @Test
@@ -195,8 +247,16 @@ class AccountCreationTest {
         assertEquals(listOf("jamitest_available"), names)
     }
 
-    private fun passwordStep(): View = show(JamiAccountPasswordFragment()).also {
-        it.findViewById<MaterialSwitch>(R.id.ring_password_switch).performClick()
+    private fun passwordDialog(listener: ChangePasswordDialog.PasswordChangedListener): AlertDialog {
+        val dialog = ChangePasswordDialog().apply {
+            arguments = Bundle().apply {
+                putBoolean(AccountEditionFragment.ACCOUNT_HAS_PASSWORD_KEY, false)
+            }
+            setListener(listener)
+        }
+        dialog.showNow(activity.supportFragmentManager, "password")
+        shadowOf(Looper.getMainLooper()).idle()
+        return dialog.requireDialog() as AlertDialog
     }
 
     private fun show(fragment: Fragment): View {

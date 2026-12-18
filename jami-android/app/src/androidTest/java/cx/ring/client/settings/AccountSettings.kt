@@ -150,7 +150,7 @@ class AccountSettings {
         onView(withId(R.id.menu_overflow)).perform(click())
 
         // Click on account settings. Don't know why but doesn't work to select by ID.
-        onView(allOf(withText(R.string.menu_item_account_settings), isDisplayed())).perform(click())
+        onView(allOf(withText(R.string.identity_manage), isDisplayed())).perform(click())
     }
 
     /**
@@ -524,7 +524,8 @@ class AccountSettings {
             .respondWith(Instrumentation.ActivityResult(Activity.RESULT_OK, Intent().setData(uri)))
 
         // Click on `Connect from backup`
-        onView(withId(R.id.ring_import_account)).perform(click())
+        onView(withId(R.id.existing_account_btn)).perform(scrollTo(), click())
+        onView(withText(R.string.account_link_from_backup)).perform(click())
 
         // Stop recording intents
         Intents.release()
@@ -554,7 +555,8 @@ class AccountSettings {
             .respondWith(Instrumentation.ActivityResult(Activity.RESULT_OK, Intent().setData(uri)))
 
         // Click on `Connect from backup`
-        onView(withId(R.id.ring_import_account)).perform(click())
+        onView(withId(R.id.existing_account_btn)).perform(scrollTo(), click())
+        onView(withText(R.string.account_link_from_backup)).perform(click())
 
         // Stop recording intents
         Intents.release()

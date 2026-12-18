@@ -245,7 +245,6 @@ class JamiAccountSummaryFragment :
             binding.linkNewDevice.visibility = if (account.hasManager()) View.GONE else View.VISIBLE
             mAccountHasPassword = account.hasPassword()
             mBinding!!.accountSwitch.setCheckedSilent(account.isEnabled)
-            binding.accountAliasTxt.text = getString(R.string.profile)
             binding.identity.setText(account.username)
             val username = account.registeredName
             val currentRegisteredName = account.registeringUsername
@@ -286,6 +285,7 @@ class JamiAccountSummaryFragment :
     private fun profileContainerClicked(account: Account) {
         val inflater = LayoutInflater.from(activity)
         val view = DialogProfileBinding.inflate(inflater).apply {
+            profileMessage.visibility = View.GONE
             camera.setOnClickListener { presenter.cameraClicked() }
             gallery.setOnClickListener { presenter.galleryClicked() }
             removePhoto.setOnClickListener {
@@ -314,7 +314,7 @@ class JamiAccountSummaryFragment :
         }
 
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.profile)
+            .setTitle(R.string.identity_avatar)
             .setView(view.root)
             .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.cancel() }
             .setPositiveButton(android.R.string.ok) { dialog, which ->

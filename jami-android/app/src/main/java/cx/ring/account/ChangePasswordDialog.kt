@@ -30,7 +30,6 @@ import androidx.fragment.app.DialogFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
 import cx.ring.databinding.DialogSetPasswordBinding
-import net.jami.account.JamiAccountCreationPresenter.Companion.PASSWORD_MIN_LENGTH
 
 class ChangePasswordDialog : DialogFragment() {
     private var mListener: PasswordChangedListener? = null
@@ -121,6 +120,7 @@ class ChangePasswordDialog : DialogFragment() {
     }
 
     companion object {
+        private const val PASSWORD_MIN_LENGTH = 6
         val TAG = ChangePasswordDialog::class.simpleName!!
     }
 }

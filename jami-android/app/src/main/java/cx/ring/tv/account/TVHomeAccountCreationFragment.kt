@@ -21,6 +21,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import androidx.fragment.app.activityViewModels
 import androidx.leanback.widget.GuidanceStylist.Guidance
 import androidx.leanback.widget.GuidedAction
@@ -35,6 +36,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import net.jami.account.HomeAccountCreationPresenter
 import net.jami.account.HomeAccountCreationView
+import net.jami.model.AccountCreationModel
 import java.io.File
 
 @AndroidEntryPoint
@@ -108,6 +110,7 @@ class TVHomeAccountCreationFragment : JamiGuidedStepFragment<HomeAccountCreation
     }
 
     override fun goToAccountCreation() {
+        model.model = AccountCreationModel()
         add(parentFragmentManager, TVJamiAccountCreationFragment())
     }
 
@@ -130,8 +133,13 @@ class TVHomeAccountCreationFragment : JamiGuidedStepFragment<HomeAccountCreation
 
     override fun onProvideTheme(): Int = R.style.Theme_Ring_Leanback_GuidedStep_First
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        view.setBackgroundResource(R.drawable.onboarding_background_tv)
+    }
+
     override fun onCreateGuidance(savedInstanceState: Bundle?): Guidance {
-        val title = getString(R.string.account_creation_home)
+        val title = getString(R.string.welcome_title)
         val breadcrumb = ""
         val description = getString(R.string.help_ring)
         val icon = requireContext().getDrawable(R.drawable.ic_jami)
@@ -140,13 +148,24 @@ class TVHomeAccountCreationFragment : JamiGuidedStepFragment<HomeAccountCreation
 
     override fun onCreateActions(actions: MutableList<GuidedAction>, savedInstanceState: Bundle?) {
         val context = requireContext()
-        addAction(context, actions, CREATE_ACCOUNT, getString(R.string.account_create_title), "", true)
-        addAction(context, actions, LINK_ACCOUNT, getString(R.string.account_link_device), "", true)
-        addAction(context, actions, LINK_BACKUP_ACCOUNT, getString(R.string.account_link_archive_button), "", true)
-        addAction(context, actions, CREATE_JAMS_ACCOUNT, getString(R.string.account_connect_server_button), "", true)
+        addAction(context, actions, CREATE_ACCOUNT, R.string.account_new_get_started)
+        actions.add(GuidedAction.Builder(context)
+            .id(EXISTING_IDENTITY)
+            .title(R.string.account_already_have)
+            .subActions(listOf(
+                GuidedAction.Builder(context).id(LINK_ACCOUNT).title(R.string.account_link_from_device).build(),
+                GuidedAction.Builder(context).id(LINK_BACKUP_ACCOUNT).title(R.string.account_link_from_backup).build(),
+                GuidedAction.Builder(context).id(CREATE_JAMS_ACCOUNT).title(R.string.account_link_from_organization).build()
+            ))
+            .build())
     }
 
     override fun onGuidedActionClicked(action: GuidedAction) {
+        if (action.id == CREATE_ACCOUNT)
+            presenter.clickOnCreateAccount()
+    }
+
+    override fun onSubGuidedActionClicked(action: GuidedAction): Boolean {
         when (action.id) {
             LINK_ACCOUNT -> presenter.clickOnLinkAccount()
             LINK_BACKUP_ACCOUNT -> try {
@@ -159,10 +178,10 @@ class TVHomeAccountCreationFragment : JamiGuidedStepFragment<HomeAccountCreation
                     Snackbar.LENGTH_LONG
                 ).show()
             }
-            CREATE_ACCOUNT -> presenter.clickOnCreateAccount()
             CREATE_JAMS_ACCOUNT -> presenter.clickOnConnectAccount()
-            else -> requireActivity().finish()
+            else -> return false
         }
+        return true
     }
 
     companion object {
@@ -172,6 +191,7 @@ class TVHomeAccountCreationFragment : JamiGuidedStepFragment<HomeAccountCreation
         private const val LINK_BACKUP_ACCOUNT = 1L
         private const val CREATE_ACCOUNT = 2L
         private const val CREATE_JAMS_ACCOUNT = 3L
+        private const val EXISTING_IDENTITY = 4L
 
         private const val REQUEST_CODE_IMPORT = 56
     }

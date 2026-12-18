@@ -95,7 +95,6 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
     override fun goToSipCreation() {}
     override fun onBackPressed() {
         when (GuidedStepSupportFragment.getCurrentGuidedStepSupportFragment(supportFragmentManager)) {
-            is TVProfileCreationFragment -> finish()
             is TVHomeAccountCreationFragment -> finishAffinity()
             is TVJamiAccountCreationFragment -> supportFragmentManager.popBackStack()
             is TVJamiAccountConnectFragment -> supportFragmentManager.popBackStack()
@@ -105,7 +104,8 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
 
     override fun goToProfileCreation() {
         if (mIsJamiAccountCreation) {
-            GuidedStepSupportFragment.add(supportFragmentManager, TVProfileCreationFragment())
+            val vm: AccountCreationViewModel by viewModels()
+            profileCreated(vm.model.fullName.isNotBlank() || vm.model.photo != null)
         } else {
             val vm: AccountCreationViewModel by viewModels()
             val archive = vm.model.archive
@@ -132,8 +132,8 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
         if (display) {
             mProgress = MaterialAlertDialogBuilder(this)
                 .setView(ItemProgressDialogBinding.inflate(layoutInflater).root)
-                .setTitle(R.string.dialog_wait_create)
-                .setMessage(R.string.dialog_wait_create_details)
+                .setTitle(R.string.identity_adding)
+                .setMessage(R.string.identity_adding_details)
                 .setCancelable(false)
                 .show()
         } else {
@@ -148,7 +148,7 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
     override fun displayCreationError() {
         Toast.makeText(
             this@TVAccountWizard,
-            getString(R.string.account_creation_error),
+            getString(R.string.identity_creation_error),
             Toast.LENGTH_SHORT
         ).show()
     }

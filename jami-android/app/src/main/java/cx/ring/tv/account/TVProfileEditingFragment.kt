@@ -39,11 +39,18 @@ import dagger.hilt.android.AndroidEntryPoint
 import net.jami.navigation.HomeNavigationPresenter
 import net.jami.navigation.HomeNavigationView
 import net.jami.navigation.HomeNavigationViewModel
+import net.jami.services.AccountService
 import net.jami.utils.VCardUtils
 import java.lang.Exception
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class TVProfileEditingFragment : JamiGuidedStepFragment<HomeNavigationPresenter, HomeNavigationView>(), HomeNavigationView {
+    @Inject lateinit var accountService: AccountService
+
+    private val isJamiIdentity: Boolean
+        get() = accountService.currentAccount?.isJami == true
+
     private var iconSize = -1
 
     private val pickProfilePicture =
@@ -89,7 +96,7 @@ class TVProfileEditingFragment : JamiGuidedStepFragment<HomeNavigationPresenter,
 
     private fun getCurrentDisplayname(): String? {
         val usernameAction = actions.find { it.id == USER_NAME }
-        return usernameAction?.editTitle?.toString()
+        return (if (isJamiIdentity) usernameAction?.editDescription else usernameAction?.editTitle)?.toString()
     }
 
 
@@ -99,8 +106,8 @@ class TVProfileEditingFragment : JamiGuidedStepFragment<HomeNavigationPresenter,
     }
 
     override fun onCreateGuidance(savedInstanceState: Bundle?) = Guidance(
-        getString(R.string.profile),
-        getString(R.string.profile_message_warning),
+        getString(if (isJamiIdentity) R.string.identity_manage else R.string.profile),
+        if (isJamiIdentity) "" else getString(R.string.profile_message_warning),
         "",
         requireContext().getDrawable(R.drawable.ic_contact_picture_fallback)
     )
@@ -109,14 +116,30 @@ class TVProfileEditingFragment : JamiGuidedStepFragment<HomeNavigationPresenter,
 
     override fun onCreateActions(actions: MutableList<GuidedAction>, savedInstanceState: Bundle?) {
         val context = requireContext()
-        addEditTextAction(context, actions, USER_NAME, R.string.account_edit_profile, R.string.profile_name_hint)
-        addAction(context, actions, CAMERA, R.string.take_a_photo)
-        addAction(context, actions, GALLERY, R.string.open_the_gallery)
+        if (isJamiIdentity) {
+            actions.add(GuidedAction.Builder(context)
+                .id(ENABLE_IDENTITY)
+                .title(R.string.identity_enable)
+                .checkSetId(GuidedAction.CHECKBOX_CHECK_SET_ID)
+                .checked(accountService.currentAccount?.isEnabled == true)
+                .build())
+            addAction(context, actions, CAMERA, R.string.take_a_photo)
+            addAction(context, actions, GALLERY, R.string.open_the_gallery)
+            actions.add(GuidedAction.Builder(context)
+                .id(USER_NAME)
+                .title(R.string.identity_display_name)
+                .descriptionEditable(true)
+                .build())
+        } else {
+            addEditTextAction(context, actions, USER_NAME, R.string.account_edit_profile, R.string.profile_name_hint)
+            addAction(context, actions, CAMERA, R.string.take_a_photo)
+            addAction(context, actions, GALLERY, R.string.open_the_gallery)
+        }
     }
 
     override fun onGuidedActionEditedAndProceed(action: GuidedAction): Long {
         when (action.id) {
-            USER_NAME -> presenter.updateProfile(action.editTitle.toString())
+            USER_NAME -> presenter.updateProfile(getCurrentDisplayname().orEmpty())
             CAMERA -> presenter.cameraClicked()
             GALLERY -> presenter.galleryClicked()
         }
@@ -125,26 +148,39 @@ class TVProfileEditingFragment : JamiGuidedStepFragment<HomeNavigationPresenter,
 
     override fun onGuidedActionClicked(action: GuidedAction) {
         when (action.id) {
+            ENABLE_IDENTITY -> accountService.currentAccount?.takeIf { it.isJami }?.let {
+                it.isEnabled = action.isChecked
+                accountService.setAccountEnabled(it.accountId, action.isChecked)
+            }
             CAMERA -> presenter.cameraClicked()
             GALLERY -> presenter.galleryClicked()
         }
     }
 
     override fun showViewModel(viewModel: HomeNavigationViewModel) {
-        val action = actions.let { if (it.isEmpty()) null else it[0] }
-        if (action != null && action.id == USER_NAME) {
-            if (viewModel.profile.displayName.isNullOrEmpty()) {
+        val name = viewModel.profile.displayName.orEmpty()
+        findActionById(USER_NAME)?.let { action ->
+            if (viewModel.account.isJami) {
+                action.description = name
+                action.editDescription = name
+            } else if (name.isEmpty()) {
                 action.editTitle = ""
                 action.title = getString(R.string.account_edit_profile)
             } else {
-                action.editTitle = viewModel.profile.displayName
-                action.title = viewModel.profile.displayName
+                action.editTitle = name
+                action.title = name
             }
-            notifyActionChanged(0)
+            notifyActionChanged(findActionPositionById(USER_NAME))
         }
-        if (viewModel.profile.displayName.isNullOrEmpty())
+        findActionById(ENABLE_IDENTITY)?.let { action ->
+            action.isChecked = viewModel.account.isEnabled
+            notifyActionChanged(findActionPositionById(ENABLE_IDENTITY))
+        }
+        if (viewModel.account.isJami)
+            guidanceStylist.titleView?.setText(R.string.identity_manage)
+        else if (name.isEmpty())
             guidanceStylist.titleView?.setText(R.string.profile)
-        else guidanceStylist.titleView?.text = viewModel.profile.displayName
+        else guidanceStylist.titleView?.text = name
         guidanceStylist.iconView?.setImageDrawable(AvatarDrawable.build(requireContext(), viewModel.account, viewModel.profile, true)
             .apply { setInSize(iconSize) })
     }
@@ -170,6 +206,7 @@ class TVProfileEditingFragment : JamiGuidedStepFragment<HomeNavigationPresenter,
         private const val USER_NAME = 1L
         private const val GALLERY = 2L
         private const val CAMERA = 3L
+        private const val ENABLE_IDENTITY = 4L
         private val TAG = TVProfileEditingFragment::class.simpleName!!
     }
 }
