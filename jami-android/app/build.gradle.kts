@@ -23,8 +23,8 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 37
-        versionCode = 508
-        versionName = "20261208-01"
+        versionCode = 509
+        versionName = "20261218-01"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
