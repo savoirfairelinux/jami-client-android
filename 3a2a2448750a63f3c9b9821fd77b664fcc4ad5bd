@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f094446_82b37258",
+        "filename": "jami-android/app/src/main/java/cx/ring/account/JamiAccountCreationFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T01:26:21Z",
+      "side": 1,
+      "message": "[warning] Line 190: 🟡 paintSystemBars() and halo() are copied almost line for line from HomeAccountCreationFragment. Move them into one shared helper, for example a WelcomeStyle util or a base fragment. Fixes to the system-bar save/restore logic would otherwise have to be made twice.",
+      "revId": "3a2a2448750a63f3c9b9821fd77b664fcc4ad5bd",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe99300d_c0906b40",
+        "filename": "jami-android/app/src/main/java/cx/ring/settings/AccountFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T01:26:21Z",
+      "side": 1,
+      "message": "[warning] Line 97: 🟡 AccountFragment serves SIP accounts too, but the dialog title and the frag_account.xml delete row now always say \"Delete identity\". TVSettingsFragment picks the identity or account wording by account type. Do the same here, using account.isJami, so SIP accounts keep the account wording.",
+      "revId": "3a2a2448750a63f3c9b9821fd77b664fcc4ad5bd",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d8fb5a_d399e24a",
+        "filename": "jami-android/app/src/main/java/cx/ring/tv/account/TVJamiAccountCreationFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T01:26:21Z",
+      "side": 1,
+      "message": "[warning] Line 112: 🟡 The TV username field no longer has RegisteredNameFilter, which the old TV fragment and the phone fragment both apply. Invalid characters can now be typed and only get caught by the lookup. Apply the filter to the field here as well, or confirm the omission is intended.",
+      "revId": "3a2a2448750a63f3c9b9821fd77b664fcc4ad5bd",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
