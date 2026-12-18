@@ -50,6 +50,23 @@
       "message": "Additionally, this issue still exists in the Jami Android app, making consistent translations across all platforms difficult or even impossible:\n\nhttps://git.jami.net/savoirfairelinux/jami-client-android/-/work_items/1959",
       "revId": "50a6c73d5aa18e0caa0f040b01dd30398be81a7f",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e34f729_ad8d24df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 943
+      },
+      "writtenOn": "2026-12-18T21:04:42Z",
+      "side": 1,
+      "message": "On a completely different topic regarding the UI strings:\n\nThe strings for which I proposed a complete renaming of the call recording feature, in order to make the translations in (almost) all languages more literal and closer to the original English wording, are still under review.\n\nNeither me nor the Jami development team have made a decision yet on whether, and to what extent, we want or should change these strings.\n\nCould we revisit this topic and reach a decision?\n\nSee the following issue: https://git.jami.net/savoirfairelinux/jami-client-qt/-/work_items/2250#note_57656\n\nAnd these patches: https://review.jami.net/c/jami-client-android/+/33923 and https://review.jami.net/c/jami-client-qt/+/33922",
+      "revId": "50a6c73d5aa18e0caa0f040b01dd30398be81a7f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }
