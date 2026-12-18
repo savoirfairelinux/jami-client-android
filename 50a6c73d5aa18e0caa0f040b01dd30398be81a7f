@@ -33,6 +33,23 @@
       "message": "Additionally, from what I\u0027ve noticed, Jami consistently uses the single ellipsis character (…) rather than three separate periods (...). The ellipsis is also placed directly after the text, without a preceding space.\n\nFor example: “Example…” instead of “Example ...”.\n\nShould we adopt this convention consistently across all platforms as well?",
       "revId": "50a6c73d5aa18e0caa0f040b01dd30398be81a7f",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a34c901_5527f930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 943
+      },
+      "writtenOn": "2026-12-18T18:46:07Z",
+      "side": 1,
+      "message": "Additionally, this issue still exists in the Jami Android app, making consistent translations across all platforms difficult or even impossible:\n\nhttps://git.jami.net/savoirfairelinux/jami-client-android/-/work_items/1959",
+      "revId": "50a6c73d5aa18e0caa0f040b01dd30398be81a7f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }
