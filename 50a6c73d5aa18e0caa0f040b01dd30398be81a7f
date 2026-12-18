@@ -16,6 +16,23 @@
       "message": "As mentioned in the issue: https://git.jami.net/savoirfairelinux/jami-client-qt/-/work_items/2247#note_57594\n\nFor call state texts such as “searching”, “connecting”, “calling”, and “ringing”, some apps append ellipses (e.g., “searching…”), while apps on other operating systems do not.\n\nShould we use the versions with or without ellipses? Ideally, we should agree on one consistent approach across all platforms (desktop, Android, web, iOS, etc.) rather than having different variations depending on the app.",
       "revId": "50a6c73d5aa18e0caa0f040b01dd30398be81a7f",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f24ba8_f93b1d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 943
+      },
+      "writtenOn": "2026-12-18T18:36:18Z",
+      "side": 1,
+      "message": "Additionally, from what I\u0027ve noticed, Jami consistently uses the single ellipsis character (…) rather than three separate periods (...). The ellipsis is also placed directly after the text, without a preceding space.\n\nFor example: “Example…” instead of “Example ...”.\n\nShould we adopt this convention consistently across all platforms as well?",
+      "revId": "50a6c73d5aa18e0caa0f040b01dd30398be81a7f",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }
