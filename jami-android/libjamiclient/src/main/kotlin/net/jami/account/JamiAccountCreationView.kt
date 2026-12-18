@@ -22,8 +22,7 @@ interface JamiAccountCreationView {
     }
 
     fun updateUsernameAvailability(status: UsernameAvailabilityStatus)
-    fun showInvalidPasswordError(display: Boolean)
-    fun showNonMatchingPasswordError(display: Boolean)
+    fun showPhotoError()
     fun enableNextButton(enabled: Boolean)
     fun goToAccountCreation()
     fun cancel()

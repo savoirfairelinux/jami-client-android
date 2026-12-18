@@ -17,11 +17,14 @@
 package net.jami.account
 
 import io.reactivex.rxjava3.core.Scheduler
+import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.disposables.SerialDisposable
 import io.reactivex.rxjava3.subjects.PublishSubject
 import net.jami.model.AccountCreationModel
 import net.jami.mvp.RootPresenter
 import net.jami.services.AccountService
 import net.jami.services.AccountService.RegisteredName
+import net.jami.utils.Log
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Named
@@ -33,19 +36,26 @@ class JamiAccountCreationPresenter @Inject constructor(
     private val contactQuery = PublishSubject.create<String>()
 
     private var accountCreationModel: AccountCreationModel? = null
-    private var isUsernameCorrect = false
-    private var isPasswordCorrect = true
-    private var isConfirmCorrect = true
+    private var isUsernameCorrect = true
     private var showLoadingAnimation = true
-    private var passwordConfirm: CharSequence = ""
+    private var photoLoading = false
+    private var photoRequest = SerialDisposable()
 
     override fun bindView(view: JamiAccountCreationView) {
         super.bindView(view)
+        photoRequest = SerialDisposable()
+        photoLoading = false
+        mCompositeDisposable.add(photoRequest)
         mCompositeDisposable.add(contactQuery
             .debounce(TYPING_DELAY, TimeUnit.MILLISECONDS)
-            .switchMapSingle { query: String -> accountService.findRegistrationByName("", "", query) }
+            .switchMapSingle { query: String ->
+                if (query.isEmpty())
+                    Single.never()
+                else
+                    accountService.findRegistrationByName("", "", query)
+            }
             .observeOn(uiScheduler)
-            .subscribe { res: RegisteredName -> onLookupResult(res.query, res.address, res.state) })
+            .subscribe { res: RegisteredName -> onLookupResult(res.query, res.state) })
     }
 
     fun init(model: AccountCreationModel?) {
@@ -54,6 +64,35 @@ class JamiAccountCreationPresenter @Inject constructor(
             return
         }
         accountCreationModel = model
+        userNameChanged(model.username)
+    }
+
+    fun fullNameUpdated(fullName: String) {
+        accountCreationModel?.fullName = fullName.trim()
+    }
+
+    fun photoUpdated(bitmap: Single<out Any>) {
+        photoLoading = true
+        checkForms()
+        photoRequest.set(bitmap
+            .observeOn(uiScheduler)
+            .subscribe({ b ->
+                accountCreationModel?.photo = b
+                photoLoading = false
+                checkForms()
+            }, { e ->
+                Log.e(TAG, "Can't load image", e)
+                photoLoading = false
+                view?.showPhotoError()
+                checkForms()
+            }))
+    }
+
+    fun photoRemoved() {
+        photoRequest.set(null)
+        accountCreationModel?.photo = null
+        photoLoading = false
+        checkForms()
     }
 
     /**
@@ -63,66 +102,21 @@ class JamiAccountCreationPresenter @Inject constructor(
      */
     fun userNameChanged(userName: String) {
         accountCreationModel?.username = userName
+        if (userName.isEmpty()) {
+            isUsernameCorrect = true
+            showLoadingAnimation = true
+            contactQuery.onNext("")
+            view?.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.RESET)
+            checkForms()
+            return
+        }
         isUsernameCorrect = false
         if (showLoadingAnimation) {
             view?.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.LOADING)
             showLoadingAnimation = false
         }
+        checkForms()
         contactQuery.onNext(userName)
-    }
-
-    fun registerUsernameChanged(isChecked: Boolean) {
-        accountCreationModel?.let  { model ->
-            if (!isChecked) {
-                model.username = ""
-            }
-            checkForms()
-        }
-    }
-
-    fun passwordUnset() {
-        accountCreationModel?.password = ""
-        isPasswordCorrect = true
-        isConfirmCorrect = true
-        view?.showInvalidPasswordError(false)
-        view?.enableNextButton(true)
-    }
-
-    fun passwordChanged(password: String, repeat: CharSequence) {
-        passwordConfirm = repeat
-        passwordChanged(password)
-    }
-
-    fun passwordChanged(password: String) {
-        accountCreationModel?.password = password
-        if (password.isNotEmpty() && password.length < PASSWORD_MIN_LENGTH) {
-            view?.showInvalidPasswordError(true)
-            isPasswordCorrect = false
-        } else {
-            view?.showInvalidPasswordError(false)
-            isPasswordCorrect = true
-            isConfirmCorrect = if (!password.contentEquals(passwordConfirm)) {
-                if (passwordConfirm.isNotEmpty())
-                    view?.showNonMatchingPasswordError(true)
-                false
-            } else {
-                view?.showNonMatchingPasswordError(false)
-                true
-            }
-        }
-        view?.enableNextButton(isPasswordCorrect && isConfirmCorrect)
-    }
-
-    fun passwordConfirmChanged(passwordConfirm: String) {
-        isConfirmCorrect = if (passwordConfirm != accountCreationModel?.password) {
-            view?.showNonMatchingPasswordError(true)
-            false
-        } else {
-            view?.showNonMatchingPasswordError(false)
-            true
-        }
-        this.passwordConfirm = passwordConfirm
-        view?.enableNextButton(isPasswordCorrect && isConfirmCorrect)
     }
 
     fun createAccount() {
@@ -132,28 +126,26 @@ class JamiAccountCreationPresenter @Inject constructor(
     }
 
     private val isInputValid: Boolean
-        get() {
-            val passwordOk = isPasswordCorrect && isConfirmCorrect
-            val usernameOk = accountCreationModel?.username != null || isUsernameCorrect
-            return passwordOk && usernameOk
-        }
+        get() = accountCreationModel != null && isUsernameCorrect && !photoLoading
 
     private fun checkForms() {
-        val valid = isInputValid
-        if (valid && isUsernameCorrect)
-            view?.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.AVAILABLE)
+        view?.enableNextButton(isInputValid)
     }
 
-    private fun onLookupResult(name: String, address: String?, state: AccountService.LookupState) {
+    private fun onLookupResult(name: String, state: AccountService.LookupState) {
         val view = view
         //Once we get the result, we can show the loading animation again when the user types
         showLoadingAnimation = true
         if (view == null) {
             return
         }
+        val currentUsername = accountCreationModel?.username ?: ""
+        if (name != currentUsername) {
+            return
+        }
         if (name.isEmpty()) {
             view.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.RESET)
-            isUsernameCorrect = false
+            isUsernameCorrect = true
         } else {
             when (state) {
                 AccountService.LookupState.Success -> {
@@ -188,7 +180,6 @@ class JamiAccountCreationPresenter @Inject constructor(
 
     companion object {
         val TAG = JamiAccountCreationPresenter::class.simpleName!!
-        const val PASSWORD_MIN_LENGTH = 6
         const val TYPING_DELAY = 350L
     }
 }
