@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5380cfb3_0a45ff85",
+        "filename": "jami-android/app/src/main/java/cx/ring/adapters/ConversationAdapter.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T21:44:13Z",
+      "side": 1,
+      "message": "[warning] Line 493: 🟡 This condition also treats terminal `FAILURE` and `CANCELLED` states as waiting, so a failed message can display “Awaiting delivery” indefinitely. Distinguish pending states from terminal failures and show an appropriate failure state instead.",
+      "revId": "d3dfc7a4199143245b69985017ed0c892a8b6d8c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f403e12_c19cf9b6",
+        "filename": "jami-android/app/src/main/java/cx/ring/adapters/ConversationAdapter.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-18T21:44:13Z",
+      "side": 1,
+      "message": "[error] Line 494: 🔴 Incoming messages also reach this branch when their peer status map is empty (or only contains the current user), so an already-received message is labelled “Awaiting delivery”. Only show the waiting clock for outgoing interactions; preserve the existing read-receipt handling for incoming messages.",
+      "revId": "d3dfc7a4199143245b69985017ed0c892a8b6d8c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
