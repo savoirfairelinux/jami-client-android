@@ -288,7 +288,17 @@ class MainFragment : BaseBrowseFragment<MainPresenter>(), MainView {
                 }
             }
         }
-        settingsAdapter?.notifyArrayItemRangeChanged(0, settingsAdapter.size())
+        settingsAdapter?.let { adapter ->
+            val managementCard = (0 until adapter.size()).firstOrNull {
+                (adapter[it] as? IconCard)?.type == Card.Type.ACCOUNT_EDIT_PROFILE
+            }
+            if (managementCard != null) {
+                val card = IconCardHelper.getAccountManagementCard(context, account.isJami)
+                if ((adapter[managementCard] as? IconCard)?.title != card.title)
+                    adapter.replace(managementCard, card)
+            }
+            adapter.notifyArrayItemRangeChanged(0, adapter.size())
+        }
         mTitleView?.apply {
             settingsButton.visibility = View.VISIBLE
             logoView.visibility = View.VISIBLE

@@ -43,10 +43,10 @@ object IconCardHelper {
         )
     }
 
-    fun getAccountManagementCard(context: Context): IconCard {
+    fun getAccountManagementCard(context: Context, isJami: Boolean = false): IconCard {
         return IconCard(
             Card.Type.ACCOUNT_EDIT_PROFILE,
-            context.getString(R.string.account_edit_profile),
+            context.getString(if (isJami) R.string.identity_manage else R.string.account_edit_profile),
             "",
             context,
             R.drawable.baseline_androidtv_account

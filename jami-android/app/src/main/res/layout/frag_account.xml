@@ -205,14 +205,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:lines="1"
-                    android:text="@string/pref_delete_account_title"
+                    android:text="@string/identity_delete"
                     android:layout_toEndOf="@+id/system_delete_account_image"/>
 
                 <TextView
                     style="@style/ListSecondary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/pref_delete_account_summary"
+                    android:text="@string/identity_delete_summary"
                     android:layout_toEndOf="@+id/system_delete_account_image"
                     android:layout_below="@id/system_delete_account_title"/>
 
