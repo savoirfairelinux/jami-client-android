@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0919c2_6ffc88a6",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/PushPings.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:41:31Z",
+      "side": 1,
+      "message": "[warning] Line 62: 🟡 The computation scheduler\u0027s delayed task uses a monotonic clock that stops during deep sleep; if no pong arrives, an expired test can remain pending for the rest of the original delay after the device wakes. Reconcile elapsed-realtime deadlines on wake/resume, or use an elapsed-realtime alarm, and cover the no-pong deep-sleep case.",
+      "revId": "3d8c199893c0e114aba6e7ea4031a81f30453afb",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6e1821_74152119",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/PushPings.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:41:31Z",
+      "side": 1,
+      "message": "[error] Line 74: 🔴 A scheme-less or HTTP proxy receives the UnifiedPush endpoint and its `pubKey|auth` topic in plaintext. These are push-delivery credentials, so a network observer can capture or abuse them. Require HTTPS for this request, including scheme-less proxy addresses, rather than falling back to HTTP.",
+      "revId": "3d8c199893c0e114aba6e7ea4031a81f30453afb",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7555164_11f5e7d0",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/PushPings.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:41:31Z",
+      "side": 1,
+      "message": "[warning] Line 77: 🟡 Connect/read timeouts do not bound DNS resolution or writes to `outputStream`, and the pong timeout only removes the pending entry without cancelling the HTTP task. A stalled request can therefore retain an IO worker indefinitely or send a stale ping later. Use a cancellable HTTP call with an overall deadline and cancel it when the ping expires.",
+      "revId": "3d8c199893c0e114aba6e7ea4031a81f30453afb",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9a6724_d275dc5a",
+        "filename": "jami-android/app/src/withFirebase/java/cx/ring/application/JamiApplicationFirebase.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:41:31Z",
+      "side": 1,
+      "message": "[error] Line 236: 🔴 This now performs the foreground-service retry from `serviceScope.launch`, after `FirebaseMessagingService.onMessageReceived` may have returned. Android can kill the process or the high-priority start exemption can expire before that coroutine runs, losing the pending call/transfer notification. Process the pong synchronously inside the FCM callback and leave only diagnostics on the asynchronous path.",
+      "revId": "3d8c199893c0e114aba6e7ea4031a81f30453afb",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
