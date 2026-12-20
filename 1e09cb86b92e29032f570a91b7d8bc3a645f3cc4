@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c156f6b3_3222d0a1",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/NotificationServiceImpl.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T16:29:35Z",
+      "side": 1,
+      "message": "[warning] Line 109: 🟡 `message_failed` is translated for its existing context, not necessarily as a generic failure: in Czech (`values-cs-rCZ`) it says “Call failed”. A rejected push test will therefore report a call failure. Use a push-specific failure string with appropriate translations instead.",
+      "revId": "1e09cb86b92e29032f570a91b7d8bc3a645f3cc4",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
