@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d012ecc_4055dd15",
+        "filename": "jami-android/app/src/main/res/values/strings.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T17:57:05Z",
+      "side": 1,
+      "message": "[warning] Line 838: 🟡 This new result string exists only in the default resources, so users in Czech and other non-English locales now see the failure in English rather than a localized result. Add translations through the project\u0027s localization workflow and test a non-English result rather than comparing against the fallback resource.",
+      "revId": "449d128280615d83f6ff08e2f2515d7640ba4b09",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
