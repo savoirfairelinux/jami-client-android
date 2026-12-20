@@ -1,12 +1,22 @@
 package cx.ring.application
 
+import android.app.Activity
 import android.app.Application
+import android.os.Bundle
 import android.os.Looper
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.startup.InitializationProvider
 import com.huawei.hms.push.HmsMessaging
+import com.huawei.hms.push.RemoteMessage
+import com.huawei.hms.push.RemoteMessage.PRIORITY_HIGH
+import com.huawei.hms.push.RemoteMessage.PRIORITY_NORMAL
+import com.huawei.hms.push.RemoteMessage.PRIORITY_UNKNOWN
 import com.huawei.hms.push.ups.UPSService
 import com.huawei.hms.push.ups.entity.TokenResult
 import com.huawei.hms.push.ups.entity.UPSRegisterCallBack
 import cx.ring.linkdevice.viewmodel.ImportSideViewModel
+import cx.ring.service.PushForegroundService
 import cx.ring.services.JamiHmsMessagingService
 import cx.ring.services.SharedPreferencesServiceImpl
 import io.reactivex.rxjava3.core.Observable
@@ -19,6 +29,8 @@ import net.jami.model.ConfigKey
 import net.jami.services.AccountService
 import net.jami.services.DeviceRuntimeService
 import net.jami.services.HardwareService
+import net.jami.services.NotificationService
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -26,11 +38,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.anyString
 import org.mockito.Mockito.*
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowPowerManager
 import org.robolectric.util.ReflectionHelpers
+import java.io.File
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 
@@ -40,17 +55,21 @@ class HuaweiPushTest {
     private val app = spy(JamiApplicationHuawei())
     private val accounts = mock(AccountService::class.java)
     private val device = mock(DeviceRuntimeService::class.java)
-    private val preferences = SharedPreferencesServiceImpl(RuntimeEnvironment.getApplication(), accounts, device)
-    private val service = JamiHmsMessagingService()
+    private val context = RuntimeEnvironment.getApplication()
+    private val preferences = SharedPreferencesServiceImpl(context, accounts, device)
+    private val service = Robolectric.buildService(JamiHmsMessagingService::class.java).get()
 
     @Before
     fun setUp() {
         JamiApplication.instance = app
         app.mAccountService = accounts
         app.mPreferencesService = preferences
-        app.hardwareService = mock(HardwareService::class.java)
+        app.hardwareService = mock(HardwareService::class.java, CALLS_REAL_METHODS)
+        app.mNotificationService = mock(NotificationService::class.java)
         doReturn(true).`when`(app).isRuntimeReady
         doReturn(true).`when`(app).isDaemonRunning
+        doReturn(true).`when`(app).prepareRuntime()
+        doReturn(true).`when`(app).bootstrapDaemon(false)
         `when`(device.pushPlatform).thenAnswer { app.pushPlatform }
         `when`(device.pushToken).thenAnswer { app.pushToken }
     }
@@ -123,6 +142,61 @@ class HuaweiPushTest {
         preferences.settings = preferences.settings.copy(enablePushNotifications = false)
         verify(accounts).setPushNotificationToken("")
         verify(accounts, never()).setPushNotificationConfig(anyString(), anyString(), anyString())
+    }
+
+    @Test
+    fun downgradedCallKeepsTheWakeLockButDoesNotStartAForegroundService() {
+        val data = mapOf("to" to "private-account", "pt" to "videoCall", "ids" to "873244")
+        val hardware = app.hardwareService
+        doReturn(File(context.cacheDir, "push.log")).`when`(hardware).pushLogFile
+        val log = hardware.startPushLogs().test()
+        deliver(data, PRIORITY_HIGH, PRIORITY_NORMAL)
+        verify(accounts).pushNotificationReceived("", data)
+        assertTrue(ShadowPowerManager.getLatestWakeLock().isHeld)
+        assertNull(shadowOf(context).nextStartedService)
+        assertEquals(1, hardware.normalPriorityPushCount)
+        assertEquals(0, hardware.highPriorityPushCount)
+        log.awaitCount(1).assertValue {
+            it.contains("HIGH") && it.contains("NORMAL") && !it.contains("private-account") && !it.contains("873244")
+        }
+        hardware.stopPushLogs()
+    }
+
+    @Test
+    fun highPriorityMessagesOnlyStartAServiceInTheBackground() {
+        Robolectric.setupContentProvider(InitializationProvider::class.java)
+        val message = mapOf("pt" to "application/invite")
+        deliver(message, PRIORITY_HIGH, PRIORITY_HIGH)
+        assertEquals(PushForegroundService::class.java.name, shadowOf(context).nextStartedService?.component?.className)
+        Robolectric.buildActivity(Activity::class.java).setup().use {
+            assertTrue(ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
+            deliver(message, PRIORITY_HIGH, PRIORITY_HIGH)
+            assertNull(shadowOf(context).nextStartedService)
+        }
+        assertEquals(2, app.hardwareService.highPriorityPushCount)
+    }
+
+    @Test
+    fun normalPresenceReleasesTheLockButRenewalsRemainActionable() {
+        deliver(mapOf("pt" to "presence"), PRIORITY_NORMAL, PRIORITY_NORMAL)
+        assertFalse(ShadowPowerManager.getLatestWakeLock().isHeld)
+        deliver(mapOf("timeout" to "key"), PRIORITY_NORMAL, PRIORITY_NORMAL)
+        assertTrue(ShadowPowerManager.getLatestWakeLock().isHeld)
+        deliver(mapOf("pt" to "audioCall"), PRIORITY_HIGH, PRIORITY_UNKNOWN)
+        assertNull(shadowOf(context).nextStartedService)
+        assertEquals(2, app.hardwareService.normalPriorityPushCount)
+        assertEquals(1, app.hardwareService.unknownPriorityPushCount)
+    }
+
+    private fun deliver(data: Map<String, String>, requested: Int, delivered: Int) {
+        val body = JSONObject()
+            .put("oriUrgency", requested)
+            .put("urgency", delivered)
+            .put("msgContent", JSONObject().put("data", JSONObject(data).toString()))
+        service.onMessageReceived(RemoteMessage(Bundle().apply {
+            putByteArray("message_body", body.toString().toByteArray())
+        }))
+        shadowOf(Looper.getMainLooper()).idle()
     }
 
     private fun enablePush() {

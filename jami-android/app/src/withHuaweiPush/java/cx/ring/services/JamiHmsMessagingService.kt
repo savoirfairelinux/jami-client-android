@@ -21,6 +21,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.util.Log
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
 import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.RemoteMessage
 import cx.ring.application.JamiApplication
@@ -32,8 +34,7 @@ class JamiHmsMessagingService : HmsMessageService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         val app = JamiApplication.instance as? JamiApplicationHuawei ?: return
         if (!app.prepareRuntime()) return
-        // Some devices block during call negotiation without a wake lock. The 10s timeout
-        // is a safety net only: the lock is released as soon as the push is processed.
+        // Keep the device awake during the asynchronous fetch, for at most 10 seconds.
         var wakeLock: PowerManager.WakeLock? = null
         try {
             val pm = getSystemService(POWER_SERVICE) as PowerManager
@@ -46,18 +47,22 @@ class JamiHmsMessagingService : HmsMessageService() {
         }
 
         val data = remoteMessage.dataOfMap ?: emptyMap()
-        // HMS has no equivalent of FCM's original priority: the urgency the proxy asked for
-        // is the only signal. Presence announcements, CRLs and expirations go out normal;
-        // an unknown value fails open, a missed call being worse than a redundant wakeup.
+        // A downgrade does not change the proxy's intent, but only the delivered
+        // priority can qualify the app for a background foreground-service start.
+        val requested = remoteMessage.originalUrgency
+        val delivered = remoteMessage.urgency
         val isRenewal = data.containsKey("timeout")
-        val isActionable = isRenewal || remoteMessage.urgency != RemoteMessage.PRIORITY_NORMAL
+        val isActionable = isRenewal || requested != RemoteMessage.PRIORITY_NORMAL
         val wakeup = if (isActionable) classifyWakeup(data) else PushWakeup(false, false)
-        val needsFgs = (wakeup.isCall || wakeup.isMessage) && remoteMessage.urgency == RemoteMessage.PRIORITY_HIGH
-        Log.d(TAG, "push actionable=$isActionable renewal=$isRenewal call=${wakeup.isCall} message=${wakeup.isMessage} urgency=${remoteMessage.urgency}")
+        val needsFgs = (wakeup.isCall || wakeup.isMessage) && delivered == RemoteMessage.PRIORITY_HIGH
+        val diagnostics = "HMS requested=${priorityName(requested)} delivered=${priorityName(delivered)} " +
+                "actionable=$isActionable renewal=$isRenewal call=${wakeup.isCall} message=${wakeup.isMessage}"
+        Log.d(TAG, diagnostics)
 
         // Calls and messages trigger an async daemon fetch (proxy reconnect + DHT pull).
         if (needsFgs) {
             Handler(Looper.getMainLooper()).post {
+                if (ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@post
                 try {
                     startForegroundService(Intent(this, PushForegroundService::class.java))
                 } catch (e: Exception) {
@@ -67,7 +72,7 @@ class JamiHmsMessagingService : HmsMessageService() {
         }
 
         try {
-            app.onMessage(data)
+            app.onMessage(data, delivered, diagnostics)
         } catch (e: Exception) {
             Log.e(TAG, "Error in processing message", e)
         }
@@ -81,6 +86,12 @@ class JamiHmsMessagingService : HmsMessageService() {
                 Log.w(TAG, "Can't release wake lock", e)
             }
         }
+    }
+
+    private fun priorityName(priority: Int): String = when (priority) {
+        RemoteMessage.PRIORITY_HIGH -> "HIGH"
+        RemoteMessage.PRIORITY_NORMAL -> "NORMAL"
+        else -> "UNKNOWN"
     }
 
     /**
