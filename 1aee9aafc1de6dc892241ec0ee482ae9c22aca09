@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d68156e_fa3513bf",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/NotificationServiceImpl.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:43:30Z",
+      "side": 1,
+      "message": "[error] Line 511: 🔴 Stopping a transfer only invalidates an entry that already exists. `showFileTransferNotification` runs on a worker and can still be queued or blocked in contact lookup when this stop occurs; it then installs a fresh, unstopped entry and may start or retry the service after cancellation. Order stop and show operations together, or record a generation/tombstone when scheduling so work queued before the stop cannot revive it.",
+      "revId": "1aee9aafc1de6dc892241ec0ee482ae9c22aca09",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de163c45_9b89b7e1",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/NotificationServiceImpl.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:43:30Z",
+      "side": 1,
+      "message": "[error] Line 933: 🔴 Every progress refresh replaces the transfer object, invalidating the previous retry even though the same transfer is still active. Progress events occur every 500 ms, so if push latency exceeds that interval every pong can arrive after its retry was superseded and the foreground service never starts. Keep a stable generation for the lifetime of a transfer and update its notification without invalidating its pending retry.",
+      "revId": "1aee9aafc1de6dc892241ec0ee482ae9c22aca09",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87a83a7_2305a395",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/PushPings.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:43:30Z",
+      "side": 1,
+      "message": "[error] Line 119: 🔴 Stopped or superseded retries remain in `pending` until timeout and still match this legacy-pong lookup. For example, stop transfer A, then start transfer B on the same account: B\u0027s only legacy pong can be consumed by A\u0027s now-no-op callback, leaving B without a service start. Remove invalidated retries from `pending`, or exclude them when selecting a legacy pong.",
+      "revId": "1aee9aafc1de6dc892241ec0ee482ae9c22aca09",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
