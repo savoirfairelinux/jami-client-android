@@ -77,6 +77,7 @@ class CallPresenter @Inject constructor(
 
     fun audioPermissionChanged(isGranted: Boolean) {
         if (isGranted && mHardwareService.hasMicrophone()) {
+            mNotificationService.onMicrophonePermissionGranted()
             mCallService.restartAudioLayer()
         }
     }

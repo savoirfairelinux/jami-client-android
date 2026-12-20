@@ -66,6 +66,7 @@ import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.disposables.SerialDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
+import io.reactivex.rxjava3.subjects.PublishSubject
 import net.jami.call.CallPresenter
 import net.jami.model.*
 import net.jami.model.interaction.Interaction.TransferStatus
@@ -127,7 +128,17 @@ class NotificationServiceImpl(
                 .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION))
     }
 
-    private data class CallNotification(val conference: Conference, val notification: Notification)
+    private data class CallNotification(
+        val conference: Conference,
+        val notification: Notification,
+        val state: Call.CallStatus?
+    )
+
+    private var latestCallNotification: CallNotification? = null
+    private val microphoneEvents = PublishSubject.create<Unit>().toSerialized()
+    override val microphoneUpdates = microphoneEvents.hide()
+
+    override fun onMicrophonePermissionGranted() = microphoneEvents.onNext(Unit)
 
     private fun buildCallNotification(conference: Conference): Maybe<CallNotification> {
         val call = conference.firstCall ?: return Maybe.empty()
@@ -148,6 +159,7 @@ class NotificationServiceImpl(
                     .setImportant(true)
                     .build()
 
+                val state = conference.state
                 val hasVideo = conference.hasVideo()
 
                 val messageNotificationBuilder: NotificationCompat.Builder
@@ -242,12 +254,21 @@ class NotificationServiceImpl(
                 Maybe.just(CallNotification(conference, messageNotificationBuilder.build().apply {
                     if (conference.isRinging)
                         flags = flags or NotificationCompat.FLAG_INSISTENT
-                }))
+                }, state))
         }
     }
 
     override fun showCallNotification(notifId: Int): Any? =
         callNotifications.remove(notifId)?.also { callServiceStarted = true }
+
+    override fun hasCallRequiringMicrophone(): Boolean = synchronized(currentCalls) {
+        currentCalls.values.any { it.isOnGoing || (it.isRinging && !it.isIncoming) }
+    }
+
+    override fun getCallNotificationForMicrophone(): Notification? = synchronized(currentCalls) {
+        val latest = latestCallNotification ?: return null
+        latest.notification.takeIf { latest.conference.state == latest.state && hasCallRequiringMicrophone() }
+    }
 
     override fun showLocationNotification(first: Account, contact: Contact, conversation: Conversation) {
         // Ignore new notification if conversation is muted.
@@ -360,7 +381,9 @@ class NotificationServiceImpl(
             callRetry = null
             currentCalls.remove(changed.id)
             if (!remove) currentCalls[changed.id] = changed
+            latestCallNotification = null
         }
+        if (!hasCallRequiringMicrophone()) microphoneEvents.onNext(Unit)
 
         val notificationMaybe = if (!remove) {
             buildCallNotification(changed)
@@ -373,7 +396,14 @@ class NotificationServiceImpl(
                 val latest = synchronized(currentCalls) { currentCalls.values.lastOrNull() }
                 if (latest != null) buildCallNotification(latest) else Maybe.empty()
             })
-            .flatMapCompletable { (conference, notification) ->
+            .flatMapCompletable { built ->
+                val (conference, notification) = built
+                // A microphone retry can become eligible before Android handles the new start.
+                synchronized(currentCalls) {
+                    if (currentCalls.values.lastOrNull() !== conference) return@flatMapCompletable Completable.complete()
+                    latestCallNotification = built
+                }
+                microphoneEvents.onNext(Unit)
                 // A replacement notification belongs to the remaining call, not the one that ended.
                 val id = conference.id
                 Log.w(TAG, "showCallNotification $notification")
