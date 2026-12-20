@@ -42,8 +42,14 @@ abstract class PreferencesService(
             val allowPush = settings.enablePushNotifications
             val previousSettings = userSettings
             if (previousSettings == null || previousSettings.enablePushNotifications != allowPush) {
-                val token = mDeviceService.pushToken
-                mAccountService.setPushNotificationConfig(token?.first ?: "", token?.second ?: "", mDeviceService.pushPlatform)
+                if (allowPush) {
+                    mDeviceService.pushToken?.let { (token, topic) ->
+                        if (token.isNotBlank())
+                            mAccountService.setPushNotificationConfig(token, topic, mDeviceService.pushPlatform)
+                    }
+                } else {
+                    mAccountService.setPushNotificationToken("")
+                }
                 mAccountService.setProxyEnabled(allowPush)
             }
             userSettings = settings
@@ -86,6 +92,7 @@ abstract class PreferencesService(
     )
 
     abstract fun hasNetworkConnected(): Boolean
+    abstract val hasPushNotificationPreference: Boolean
     abstract val isPushAllowed: Boolean
     abstract fun saveRequestPreferences(accountId: String, contactId: String)
     abstract fun loadRequestsPreferences(accountId: String): Set<String>

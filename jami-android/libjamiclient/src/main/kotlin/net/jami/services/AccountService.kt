@@ -1229,7 +1229,7 @@ class AccountService(
         mExecutor.execute { JamiService.setPushNotificationToken(pushNotificationToken) }
     }
     fun setPushNotificationConfig(token: String = "", topic: String = "", platform: String = "") {
-        Log.i(TAG, "setPushNotificationConfig() $token $topic $platform")
+        Log.i(TAG, "setPushNotificationConfig() platform=$platform")
         mExecutor.execute { JamiService.setPushNotificationConfig(StringMap().apply {
             put("token", token)
             put("topic", topic)

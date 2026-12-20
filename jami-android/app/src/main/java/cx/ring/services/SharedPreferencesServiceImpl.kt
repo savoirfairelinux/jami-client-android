@@ -147,6 +147,9 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
 
     override fun hasNetworkConnected(): Boolean = NetworkUtils.isConnectivityAllowed(context)
 
+    override val hasPushNotificationPreference: Boolean
+        get() = preferences.contains(PREF_PUSH_NOTIFICATIONS)
+
     override val isPushAllowed: Boolean
         get() {
             val token = JamiApplication.instance?.pushToken
