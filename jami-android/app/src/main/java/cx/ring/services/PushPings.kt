@@ -19,7 +19,6 @@ package cx.ring.services
 import android.os.SystemClock
 import android.util.JsonWriter
 import android.util.Log
-import cx.ring.R
 import io.reactivex.rxjava3.schedulers.Schedulers
 import net.jami.services.AccountService
 import net.jami.services.DeviceRuntimeService
@@ -35,8 +34,10 @@ internal class PushPings(
     private val accounts: AccountService,
     private val preferences: PreferencesService,
     private val device: DeviceRuntimeService,
-    private val reportTest: (Int) -> Unit
+    private val reportTest: (String, Result) -> Unit
 ) {
+    enum class Result { RECEIVED, FAILED, TIMEOUT }
+
     private class Ping(val accountId: String, val retry: (() -> Unit)?) {
         val id = UUID.randomUUID().toString()
         val deadline = SystemClock.elapsedRealtime() + PONG_TIMEOUT_MS
@@ -45,27 +46,27 @@ internal class PushPings(
     private val pending = linkedMapOf<String, Ping>()
 
     fun send(accountId: String, retry: (() -> Unit)? = null) {
+        val ping = Ping(accountId, retry)
+        val id = ping.id
         val account = accounts.getAccount(accountId)
         val server = account?.dhtProxyUsed
         val token = device.pushToken
         val platform = device.pushPlatform
         if (!preferences.isPushAllowed || account?.isDhtProxyEnabled != true || server.isNullOrBlank() ||
             token == null || token.first.isBlank() || platform.isBlank()) {
-            Log.w(TAG, "Push ping unavailable")
-            if (retry == null) reportTest(R.string.push_test_failed)
+            Log.w(TAG, "Push ping $id unavailable")
+            if (retry == null) reportTest(id, Result.FAILED)
             return
         }
 
-        val ping = Ping(accountId, retry)
-        val id = ping.id
         synchronized(pending) { pending[id] = ping }
-        Schedulers.computation().scheduleDirect({ fail(id, R.string.push_test_timeout) }, PONG_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+        Schedulers.computation().scheduleDirect({ fail(id, Result.TIMEOUT) }, PONG_TIMEOUT_MS, TimeUnit.MILLISECONDS)
         Schedulers.io().scheduleDirect {
             try {
                 post(server, platform, token, ping)
             } catch (e: IOException) {
                 Log.w(TAG, "Cannot send $platform ping $id: ${e.javaClass.simpleName}")
-                fail(id, R.string.push_test_failed)
+                fail(id, Result.FAILED)
             }
         }
     }
@@ -97,16 +98,16 @@ internal class PushPings(
                 return
             }
             Log.d(TAG, "$platform ping ${ping.id} HTTP $status")
-            if (status !in 200..299) fail(ping.id, R.string.push_test_failed)
+            if (status !in 200..299) fail(ping.id, Result.FAILED)
         } finally {
             connection.disconnect()
         }
     }
 
-    private fun fail(id: String, reason: Int) {
+    private fun fail(id: String, reason: Result) {
         val ping = synchronized(pending) { pending.remove(id) } ?: return
-        Log.w(TAG, "Push ping $id failed")
-        if (ping.retry == null) reportTest(reason)
+        Log.w(TAG, "Push ping $id: $reason")
+        if (ping.retry == null) reportTest(id, reason)
     }
 
     fun receive(data: Map<String, String>, allowServiceStart: Boolean) {
@@ -124,12 +125,12 @@ internal class PushPings(
         // Scheduled timeouts can still be suspended when a push wakes the device.
         if (now >= ping.deadline) {
             Log.w(TAG, "Late pong for ping ${ping.id}")
-            if (ping.retry == null) reportTest(R.string.push_test_timeout)
+            if (ping.retry == null) reportTest(ping.id, Result.TIMEOUT)
             return
         }
         Log.d(TAG, "Received pong for ping ${ping.id}")
         if (ping.retry == null) {
-            reportTest(R.string.push_test_received)
+            reportTest(ping.id, Result.RECEIVED)
         } else if (allowServiceStart) {
             try {
                 ping.retry.invoke()

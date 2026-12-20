@@ -115,9 +115,11 @@ class PushPingsTest {
         verify(hardware, never()).pushLogMessage(anyString())
         notifications.processPush(pong)
         notifications.processPush(pong)
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_received))
+        verify(hardware).pushLogMessage(contains(second))
+        verify(hardware, never()).pushLogMessage(contains(first))
         notifications.processPush(pong + ("ping_id" to first))
-        verify(hardware, times(2)).pushLogMessage(context.getString(R.string.push_test_received))
+        verify(hardware).pushLogMessage(contains(first))
+        verify(hardware, times(2)).pushLogMessage(contains(context.getString(android.R.string.ok)))
     }
 
     @Test
@@ -125,12 +127,12 @@ class PushPingsTest {
         val unanswered = ping().getString("ping_id")
         status = NanoHTTPD.Response.Status.SERVICE_UNAVAILABLE
         val rejected = ping().getString("ping_id")
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_failed))
+        verify(hardware).pushLogMessage(contains(context.getString(R.string.message_failed)))
         clock.advanceTimeBy(1, TimeUnit.MINUTES)
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_timeout))
+        verify(hardware).pushLogMessage(contains(context.getString(R.string.peer_services_error_timeout)))
         for (id in listOf(unanswered, rejected))
             notifications.processPush(mapOf("to" to "account", "pong" to "true", "ping_id" to id))
-        verify(hardware, never()).pushLogMessage(context.getString(R.string.push_test_received))
+        verify(hardware, never()).pushLogMessage(contains(context.getString(android.R.string.ok)))
     }
 
     @Test
@@ -139,13 +141,13 @@ class PushPingsTest {
         ShadowSystemClock.simulateDeepSleep(Duration.ofMinutes(1))
         notifications.processPush(mapOf("to" to "account", "pong" to "true", "ping_id" to id))
         clock.advanceTimeBy(1, TimeUnit.MINUTES)
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_timeout))
-        verify(hardware, never()).pushLogMessage(context.getString(R.string.push_test_received))
+        verify(hardware).pushLogMessage(contains(context.getString(R.string.peer_services_error_timeout)))
+        verify(hardware, never()).pushLogMessage(contains(context.getString(android.R.string.ok)))
     }
 
     @Test
     fun legacyPongsOnlyRetryServicesForTheirOwnAccount() {
-        val pings = PushPings(accounts, preferences, device) { fail("No verified test pong") }
+        val pings = PushPings(accounts, preferences, device) { _, _ -> fail("No verified test pong") }
         var retries = 0
         pings.send("account")
         pings.send("account") { retries++ }
@@ -160,7 +162,7 @@ class PushPingsTest {
 
     @Test
     fun expiredRetriesCannotConsumeALegacyPongAfterSleep() {
-        val pings = PushPings(accounts, preferences, device) { fail("Unexpected test result") }
+        val pings = PushPings(accounts, preferences, device) { _, _ -> fail("Unexpected test result") }
         var retries = 0
         pings.send("account") { fail("Expired service retry") }
         ShadowSystemClock.simulateDeepSleep(Duration.ofMinutes(1))
@@ -199,7 +201,7 @@ class PushPingsTest {
 
     @Test
     fun aDowngradedPongCannotStartAService() {
-        val pings = PushPings(accounts, preferences, device) { fail("Unexpected test result") }
+        val pings = PushPings(accounts, preferences, device) { _, _ -> fail("Unexpected test result") }
         pings.send("account") { fail("Foreground start not allowed") }
         val id = requests.remove().getString("ping_id")
         pings.receive(mapOf("to" to "account", "pong" to "true", "ping_id" to id), false)
