@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee9bb01_616d00f0",
+        "filename": "jami-android/app/src/withHuaweiPush/java/cx/ring/services/JamiHmsMessagingService.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T16:24:18Z",
+      "side": 1,
+      "message": "[error] Line 72: 🔴 This disposes the handoff after 10 seconds regardless of whether the asynchronous daemon fetch has finished. If a slow fetch is still running when the last activity stops after that, no service is started; even an earlier handoff stops its service after only 5 seconds. Track fetch completion and keep the handoff/service active until completion (with an appropriate safety timeout), rather than using the wake-lock deadline as a proxy.",
+      "revId": "eaa6f8fedcc54610f59ab2a817b80633e2eff5bf",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
