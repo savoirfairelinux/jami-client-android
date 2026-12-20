@@ -17,44 +17,56 @@
 package cx.ring.application
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import com.huawei.hms.push.HmsMessaging
 import com.huawei.hms.push.ups.UPSService
-import com.huawei.hms.push.ups.entity.TokenResult
-import com.huawei.hms.push.ups.entity.UPSRegisterCallBack
 import dagger.hilt.android.HiltAndroidApp
+import io.reactivex.rxjava3.schedulers.Schedulers
 
 @HiltAndroidApp
 class JamiApplicationHuawei : JamiApplication() {
+    private val mainHandler = Handler(Looper.getMainLooper())
     override val pushPlatform: String = PUSH_PLATFORM
 
+    @Volatile
     override var pushToken: Pair<String, String>? = null
-        set(token) {
-            Log.d(TAG, "setPushToken: $token")
-            field = token
-            if (!isRuntimeReady) return
-            if (token != null && mPreferencesService.settings.enablePushNotifications) {
-                mAccountService.setPushNotificationConfig(token.first, token.second, PUSH_PLATFORM)
-            } else {
-                mAccountService.setPushNotificationToken("")
+        private set
+
+    internal fun onNewToken(token: String, initial: Boolean = false) {
+        if (token.isBlank()) {
+            Log.w(TAG, "Ignoring empty HMS token")
+            return
+        }
+        mainHandler.post {
+            // A rotation from HMS Core takes precedence over a pending startup lookup.
+            if (pushToken?.first == token || (initial && pushToken != null)) return@post
+            pushToken = token to ""
+            if (isRuntimeReady && isDaemonRunning && mPreferencesService.settings.enablePushNotifications) {
+                mAccountService.setPushNotificationConfig(token, "", PUSH_PLATFORM)
             }
         }
+    }
 
     override fun onRuntimeReady() {
         super.onRuntimeReady()
-        try {
-            Log.w(TAG, "onRuntimeReady()")
-            HmsMessaging.getInstance(this).isAutoInitEnabled = true
-            // HMS Core already knows the token on devices where it manages the app; asking
-            // again makes the token available without waiting for a rotation.
-            UPSService.registerToken(this, "", HmsMessaging.DEFAULT_TOKEN_SCOPE, "", object : UPSRegisterCallBack {
-                override fun onResult(result: TokenResult) {
-                    Log.w(TAG, "registerToken result: ${result.returnCode} ${result.reason}")
-                    result.token?.let { pushToken = Pair(it, "") }
+        // UPSService calls the blocking HmsInstanceId.getToken even with a callback.
+        Schedulers.io().scheduleDirect {
+            try {
+                HmsMessaging.getInstance(this).isAutoInitEnabled = true
+                if (pushToken != null) return@scheduleDirect
+                UPSService.registerToken(this, "", HmsMessaging.DEFAULT_TOKEN_SCOPE, "") { result ->
+                    val token = result.token
+                    if (result.returnCode == 0 && !token.isNullOrBlank()) {
+                        onNewToken(token, initial = true)
+                    } else {
+                        Log.w(TAG, "HMS token unavailable (code=${result.returnCode})")
+                    }
                 }
-            })
-        } catch (e: Exception) {
-            Log.e(TAG, "Can't start HMS push", e)
+            } catch (e: RuntimeException) {
+                Log.e(TAG, "Can't start HMS push: ${e.javaClass.simpleName}")
+            }
         }
     }
 

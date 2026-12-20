@@ -81,26 +81,29 @@ class ImportSideViewModel @Inject constructor(
             .firstOrError()
             .flatMapObservable { account ->
                 _tempAccount = account
+                // HMS may deliver the token only after the device has been linked.
+                if (!mPreferencesService.hasPushNotificationPreference &&
+                    (mDeviceService.pushToken != null || mDeviceService.pushPlatform == "huawei")) {
+                    mPreferencesService.settings = mPreferencesService.settings.copy(enablePushNotifications = true)
+                }
                 accountService.authResultObservable.filter { it.accountId == account.accountId }
             }
             .observeOn(mUiScheduler)
             .subscribe(this::updateDeviceAuthState)
             .apply { compositeDisposable.add(this) }
-
-        mDeviceService.pushToken?.let {
-            val settings = mPreferencesService.settings
-            if (!settings.enablePushNotifications) {
-                mPreferencesService.settings = settings.copy(enablePushNotifications = true)
-            }
-        }
     }
 
     private fun setProxyDetails(details: MutableMap<String, String>) {
+        if (mPreferencesService.hasPushNotificationPreference && !mPreferencesService.settings.enablePushNotifications) {
+            details[ConfigKey.PROXY_ENABLED.key] = AccountConfig.FALSE_STR
+            return
+        }
         details[ConfigKey.PROXY_ENABLED.key] = AccountConfig.TRUE_STR
+        if (mDeviceService.pushPlatform.isNotEmpty())
+            details[ConfigKey.PROXY_PUSH_PLATFORM.key] = mDeviceService.pushPlatform
         mDeviceService.pushToken?.let { (pushToken, pushTopic) ->
             details[ConfigKey.PROXY_PUSH_TOKEN.key] = pushToken
             details[ConfigKey.PROXY_PUSH_TOPIC.key] = pushTopic
-            details[ConfigKey.PROXY_PUSH_PLATFORM.key] = mDeviceService.pushPlatform
         }
     }
 

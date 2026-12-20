@@ -129,13 +129,11 @@ class JamiHmsMessagingService : HmsMessageService() {
     private data class PushWakeup(val isCall: Boolean, val isMessage: Boolean)
 
     override fun onNewToken(token: String) {
-        Log.w(TAG, "onNewToken")
-        val app = JamiApplication.instance as? JamiApplicationHuawei
-        app?.pushToken = Pair(token, "")
+        (JamiApplication.instance as? JamiApplicationHuawei)?.onNewToken(token)
     }
 
     override fun onTokenError(e: Exception) {
-        Log.e(TAG, "onTokenError", e)
+        Log.e(TAG, "HMS token error: ${e.javaClass.simpleName}")
     }
 
     override fun onDeletedMessages() {
