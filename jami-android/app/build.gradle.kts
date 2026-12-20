@@ -208,6 +208,7 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.hilt.android.testing)
     testImplementation(libs.mockito.core)
+    testImplementation(libs.okhttpTls)
 
     // Native integration tests
     androidTestImplementation(libs.androidx.test.ext.junit.ktx)
@@ -215,7 +216,6 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso.core)
     androidTestImplementation(libs.androidx.test.espresso.contrib)
     androidTestImplementation(libs.androidx.test.rules)
-    androidTestImplementation(libs.okhttp)
     androidTestImplementation(libs.androidx.test.espresso.intents)
     androidTestImplementation(libs.androidx.test.core)
 
@@ -256,6 +256,7 @@ dependencies {
     "withHuaweiPushImplementation"(libs.huawei.push)
 
     implementation(libs.nanohttpd)
+    implementation(libs.okhttp)
     implementation(libs.androidx.documentfile)
 }
 

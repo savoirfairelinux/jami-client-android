@@ -148,7 +148,7 @@ class JamiFirebaseMessagingService : FirebaseMessagingService() {
     private data class PushWakeup(val isCall: Boolean, val isMessage: Boolean)
 
     override fun onNewToken(refreshedToken: String) {
-        Log.w(TAG, "onNewToken $refreshedToken")
+        Log.d(TAG, "onNewToken")
         val app = JamiApplication.instance as? JamiApplicationFirebase
         app?.pushToken = Pair(refreshedToken, "")
     }
