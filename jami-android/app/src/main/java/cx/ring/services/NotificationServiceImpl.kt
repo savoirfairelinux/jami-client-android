@@ -74,6 +74,7 @@ import net.jami.model.interaction.TextMessage
 import net.jami.services.*
 import net.jami.smartlist.ConversationItemViewModel
 import okhttp3.OkHttpClient
+import java.time.Instant
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 
@@ -102,8 +103,15 @@ class NotificationServiceImpl(
     }
     private val dataTransferNotifications = mutableMapOf<Int, TransferNotification>()
     private val fileTransferNotificationWorker = Schedulers.io().createWorker()
-    private val pushPings = PushPings(mAccountService, mPreferencesService, mDeviceRuntimeService, pingClient) { result ->
-        Schedulers.io().scheduleDirect { mHardwareService.pushLogMessage(mContext.getString(result)) }
+    private val pushPings = PushPings(mAccountService, mPreferencesService, mDeviceRuntimeService, pingClient) { id, result ->
+        val status = when (result) {
+            PushPings.Result.RECEIVED -> android.R.string.ok
+            PushPings.Result.FAILED -> R.string.message_failed
+            PushPings.Result.TIMEOUT -> R.string.push_test_timeout
+        }
+        val label = mContext.getString(R.string.test_push)
+        val entry = "[${Instant.now()}] $label [${mContext.getString(status)}] ping_id=$id"
+        Schedulers.single().scheduleDirect { mHardwareService.pushLogMessage(entry) }
     }
     private var pendingScreenshareCallbacks = HashMap<String, () -> Unit>()
     @Volatile private var callServiceStarted = false

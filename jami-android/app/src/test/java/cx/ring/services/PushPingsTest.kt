@@ -53,6 +53,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSystemClock
 import org.robolectric.util.ReflectionHelpers
 import java.time.Duration
+import java.time.Instant
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
@@ -97,6 +98,7 @@ class PushPingsTest {
         client = OkHttpClient.Builder().sslSocketFactory(trust.sslSocketFactory(), trust.trustManager).build()
         proxy.start()
         RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
+        RxJavaPlugins.setSingleSchedulerHandler { Schedulers.trampoline() }
         RxJavaPlugins.setComputationSchedulerHandler { clock }
         `when`(account.isDhtProxyEnabled).thenReturn(true)
         `when`(account.dhtProxyUsed).thenReturn("127.0.0.1:${proxy.listeningPort}")
@@ -141,7 +143,7 @@ class PushPingsTest {
     fun redirectsCannotResubmitThePing() {
         status = NanoHTTPD.Response.Status.REDIRECT
         ping()
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_failed))
+        verify(hardware).pushLogMessage(contains(context.getString(R.string.message_failed)))
         assertEquals(listOf("/node/pingPush"), paths.toList())
     }
 
@@ -153,7 +155,7 @@ class PushPingsTest {
         val call = client.dispatcher.runningCalls().single()
         clock.advanceTimeBy(1, TimeUnit.MINUTES)
         assertTrue(call.isCanceled())
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_timeout))
+        verify(hardware).pushLogMessage(contains(context.getString(R.string.push_test_timeout)))
     }
 
     @Test
@@ -163,17 +165,17 @@ class PushPingsTest {
         `when`(device.pushToken).thenReturn("https://push.invalid/test" to "public|auth")
         notifications.testPushNotification("account")
         assertTrue(requests.isEmpty())
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_failed))
+        verify(hardware).pushLogMessage(contains(context.getString(R.string.message_failed)))
     }
 
     @Test
     fun resumingAfterDeepSleepExpiresAnUnansweredPingWithoutAnotherPush() {
-        val results = LinkedBlockingQueue<Int>()
-        val pings = PushPings(accounts, preferences, device, client) { results.add(it) }
+        val results = LinkedBlockingQueue<PushPings.Result>()
+        val pings = PushPings(accounts, preferences, device, client) { _, result -> results.add(result) }
         awaitHttp { pings.send("account") }
         ShadowSystemClock.simulateDeepSleep(Duration.ofMinutes(1))
         pings.onResume(ProcessLifecycleOwner.get())
-        assertEquals(listOf(R.string.push_test_timeout), results.toList())
+        assertEquals(listOf(PushPings.Result.TIMEOUT), results.toList())
         clock.advanceTimeBy(1, TimeUnit.MINUTES)
         assertEquals(1, results.size)
     }
@@ -190,22 +192,35 @@ class PushPingsTest {
         verify(hardware, never()).pushLogMessage(anyString())
         notifications.processPush(pong)
         notifications.processPush(pong)
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_received))
+        verify(hardware).pushLogMessage(contains(second))
+        verify(hardware, never()).pushLogMessage(contains(first))
         notifications.processPush(pong + ("ping_id" to first))
-        verify(hardware, times(2)).pushLogMessage(context.getString(R.string.push_test_received))
+        verify(hardware).pushLogMessage(contains(first))
+        verify(hardware, times(2)).pushLogMessage(contains(context.getString(android.R.string.ok)))
     }
 
     @Test
     fun rejectedAndTimedOutTestsIgnoreLatePongs() {
+        val entries = LinkedBlockingQueue<String>()
+        doAnswer { entries.add(it.getArgument(0)); null }.`when`(hardware).pushLogMessage(anyString())
         val unanswered = ping().getString("ping_id")
         status = NanoHTTPD.Response.Status.SERVICE_UNAVAILABLE
         val rejected = ping().getString("ping_id")
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_failed))
+        val failure = entries.remove()
+        assertTrue(failure.contains(context.getString(R.string.message_failed)))
+        assertTrue(failure.contains(rejected))
         clock.advanceTimeBy(1, TimeUnit.MINUTES)
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_timeout))
+        val timeout = entries.remove()
+        assertTrue(timeout.contains(context.getString(R.string.push_test_timeout)))
+        assertTrue(timeout.contains(unanswered))
+        for (line in listOf(failure, timeout)) {
+            Instant.parse(line.substringAfter('[').substringBefore(']'))
+            assertFalse(line.contains("test-token"))
+            assertFalse(line.contains("account"))
+        }
         for (id in listOf(unanswered, rejected))
             notifications.processPush(mapOf("to" to "account", "pong" to "true", "ping_id" to id))
-        verify(hardware, never()).pushLogMessage(context.getString(R.string.push_test_received))
+        assertTrue(entries.isEmpty())
     }
 
     @Test
@@ -214,14 +229,14 @@ class PushPingsTest {
         ShadowSystemClock.simulateDeepSleep(Duration.ofMinutes(1))
         notifications.processPush(mapOf("to" to "account", "pong" to "true", "ping_id" to id))
         clock.advanceTimeBy(1, TimeUnit.MINUTES)
-        verify(hardware).pushLogMessage(context.getString(R.string.push_test_timeout))
-        verify(hardware, never()).pushLogMessage(context.getString(R.string.push_test_received))
+        verify(hardware).pushLogMessage(contains(context.getString(R.string.push_test_timeout)))
+        verify(hardware, never()).pushLogMessage(contains(context.getString(android.R.string.ok)))
     }
 
     @Test
     fun legacyPongsOnlyRetryServicesForTheirOwnAccount() {
-        val results = LinkedBlockingQueue<Int>()
-        val pings = PushPings(accounts, preferences, device, client) { results.add(it) }
+        val results = LinkedBlockingQueue<PushPings.Result>()
+        val pings = PushPings(accounts, preferences, device, client) { _, result -> results.add(result) }
         var retries = 0
         awaitHttp { pings.send("account") }
         awaitHttp { pings.send("account") { retries++ } }
@@ -237,7 +252,7 @@ class PushPingsTest {
 
     @Test
     fun expiredRetriesCannotConsumeALegacyPongAfterSleep() {
-        val pings = PushPings(accounts, preferences, device, client) { fail("Unexpected test result") }
+        val pings = PushPings(accounts, preferences, device, client) { _, _ -> fail("Unexpected test result") }
         var retries = 0
         awaitHttp { pings.send("account") { fail("Expired service retry") } }
         ShadowSystemClock.simulateDeepSleep(Duration.ofMinutes(1))
@@ -409,7 +424,7 @@ class PushPingsTest {
 
     @Test
     fun downgradedPongsLeaveTheRetryForAHighPriorityDelivery() {
-        val pings = PushPings(accounts, preferences, device, client) { fail("Unexpected test result") }
+        val pings = PushPings(accounts, preferences, device, client) { _, _ -> fail("Unexpected test result") }
         var retries = 0
         awaitHttp { pings.send("account") { retries++ } }
         val id = takeRequest().getString("ping_id")
