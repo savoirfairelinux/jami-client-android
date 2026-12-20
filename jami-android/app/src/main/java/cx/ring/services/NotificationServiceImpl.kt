@@ -31,7 +31,6 @@ import android.os.Build
 import android.telecom.Connection
 import android.text.TextUtils
 import android.text.format.Formatter
-import android.util.JsonWriter
 import android.util.Log
 import android.util.SparseArray
 import androidx.car.app.notification.CarAppExtender
@@ -45,7 +44,6 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.IconCompat
 import com.bumptech.glide.Glide
 import cx.ring.R
-import cx.ring.application.JamiApplication
 import cx.ring.client.CallActivity
 import cx.ring.client.ConversationActivity
 import cx.ring.client.HomeActivity
@@ -73,11 +71,6 @@ import net.jami.model.interaction.DataTransfer
 import net.jami.model.interaction.TextMessage
 import net.jami.services.*
 import net.jami.smartlist.ConversationItemViewModel
-import java.io.BufferedInputStream
-import java.io.InputStreamReader
-import java.io.OutputStreamWriter
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 
@@ -99,7 +92,9 @@ class NotificationServiceImpl(
     private val callNotifications = ConcurrentHashMap<Int, Notification>()
     private val dataTransferNotifications = ConcurrentHashMap<Int, Notification>()
     private val fileTransferNotificationWorker = Schedulers.io().createWorker()
-    private var pendingNotificationActions = ArrayList<() -> Unit>()
+    private val pushPings = PushPings(mAccountService, mPreferencesService, mDeviceRuntimeService) { result ->
+        Schedulers.io().scheduleDirect { mHardwareService.pushLogMessage(mContext.getString(result)) }
+    }
     private var pendingScreenshareCallbacks = HashMap<String, () -> Unit>()
     @Volatile private var callServiceStarted = false
 
@@ -375,11 +370,10 @@ class NotificationServiceImpl(
                             .putExtra(NotificationService.KEY_CALL_ID, id)
                     )
                 }
-                var safeStart: () -> Unit = {}
-                safeStart = {
+                fun safeStart(canRetry: Boolean = true) {
                     // The liveness check and the start request are atomic with the stop decision
                     // below, so a start and a stop can never be issued for the same service
-                    // concurrently. pingPush() is kept out of the lock as it takes another monitor.
+                    // concurrently. Request the push outside the lock.
                     val retryOnPush = synchronized(currentCalls) {
                         if (!currentCalls.containsKey(id)) {
                             callNotifications.remove(nid)
@@ -389,17 +383,17 @@ class NotificationServiceImpl(
                             start()
                             false
                         } catch (e: Exception) {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                            callNotifications.remove(nid)
+                            if (canRetry && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                                 && e is ForegroundServiceStartNotAllowedException) {
                                 true
                             } else {
-                                callNotifications.remove(nid)
                                 Log.w(TAG, "Can't show call notification", e)
                                 false
                             }
                         }
                     }
-                    if (retryOnPush) pingPush(conference.accountId, safeStart)
+                    if (retryOnPush) pushPings.send(conference.accountId) { safeStart(canRetry = false) }
                 }
 
                 val call = conference.call
@@ -447,72 +441,10 @@ class NotificationServiceImpl(
         pendingScreenshareCallbacks.remove(confId)
     }
 
-    override fun processPush() {
-        val actions: List<() -> Unit>
-        synchronized(this) {
-            actions = pendingNotificationActions
-            pendingNotificationActions = ArrayList()
-        }
-        for (action in actions)
-            try {
-                action()
-            } catch (e: Exception) {
-                Log.w(TAG, "Error running push action", e)
-            }
-    }
+    override fun processPush(data: Map<String, String>, allowServiceStart: Boolean) =
+        pushPings.receive(data, allowServiceStart)
 
-    override fun testPushNotification(accountId: String) {
-        pingPush(accountId) {
-             mHardwareService.pushLogMessage("Push notification received for account $accountId")
-        }
-    }
-
-    private fun pingPush(accountId: String, start: () -> Unit) {
-        if (mPreferencesService.isPushAllowed) {
-            val account = mAccountService.getAccount(accountId) ?: return
-            if (account.isDhtProxyEnabled) {
-                val server = account.dhtProxyUsed
-                if (server.isEmpty()) return
-                val token = JamiApplication.instance?.pushToken ?: return
-                synchronized(this) {
-                    pendingNotificationActions.add(start)
-                }
-                Schedulers.io().scheduleDirect {
-                    try {
-                        // add sceme to server if not present
-                        val serverUrl = if (server.startsWith("http://") || server.startsWith("https://")) {
-                            server
-                        } else {
-                            "http://$server"
-                        }
-                        val url = URL("$serverUrl/node/pingPush")
-                        Log.w(TAG, "pingPush $url")
-                        val urlConnection: HttpURLConnection = (url.openConnection() as HttpURLConnection).apply {
-                            doOutput = true
-                            instanceFollowRedirects = false
-                            requestMethod = "POST"
-                            setRequestProperty("Content-Type", "application/json")
-                            setRequestProperty("charset", "utf-8")
-                        }
-                        AutoCloseable { urlConnection.disconnect() }.use {
-                            JsonWriter(OutputStreamWriter(urlConnection.outputStream, "UTF-8")).apply {
-                                beginObject()
-                                name("key").value(token.first)
-                                name("client_id").value(accountId)
-                                name("platform").value("android")
-                                endObject()
-                                flush()
-                            }
-                            val i = InputStreamReader(BufferedInputStream(urlConnection.inputStream)).use { it.readText() }
-                            Log.w(TAG, "pingPush Got code ${urlConnection.responseCode} $i")
-                        }
-                    } catch (e: Exception) {
-                        Log.w(TAG, "Error sending push ping", e)
-                    }
-                }
-            }
-        }
-    }
+    override fun testPushNotification(accountId: String) = pushPings.send(accountId)
 
     override fun removeCallNotification() {
         synchronized(currentCalls) {
@@ -1009,7 +941,7 @@ class NotificationServiceImpl(
         catch (e: Exception) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (e is ForegroundServiceStartNotAllowedException) {
-                    pingPush(conversation.accountId, start)
+                    pushPings.send(conversation.accountId, start)
                 } else {
                     Log.w(TAG, "Error starting file transfer service " + e.message)
                 }

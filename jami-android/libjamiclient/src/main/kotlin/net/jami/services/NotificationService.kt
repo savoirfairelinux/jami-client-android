@@ -45,7 +45,7 @@ interface NotificationService {
     fun onConnectionUpdate(b: Boolean)
     fun showLocationNotification(first: Account, contact: Contact, conversation: Conversation)
     fun cancelLocationNotification(first: Account, contact: Contact)
-    fun processPush()
+    fun processPush(data: Map<String, String>, allowServiceStart: Boolean = true)
     fun testPushNotification(accountId: String)
 
     companion object {

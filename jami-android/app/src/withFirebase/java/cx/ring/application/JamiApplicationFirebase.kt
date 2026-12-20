@@ -150,7 +150,6 @@ class JamiApplicationFirebase : JamiApplication() {
 
     override var pushToken: Pair<String, String>? = null
         set(token) {
-            //Log.d(TAG, "setPushToken: $token");
             field = token
             if (!isRuntimeReady) return
             if (token != null && mPreferencesService.settings.enablePushNotifications) {
@@ -234,7 +233,7 @@ class JamiApplicationFirebase : JamiApplication() {
     internal fun processPushDiagnostics(remoteMessage: RemoteMessage) {
         if (!isRuntimeReady) return
         Log.d(TAG, "onMessageReceived: ${remoteMessage.from} ${remoteMessage.priority} ${remoteMessage.originalPriority}")
-        mNotificationService.processPush()
+        mNotificationService.processPush(remoteMessage.data, allowServiceStart = remoteMessage.priority == RemoteMessage.PRIORITY_HIGH)
         when (remoteMessage.priority) {
             RemoteMessage.PRIORITY_HIGH -> hardwareService.highPriorityPushCount++
             RemoteMessage.PRIORITY_NORMAL -> hardwareService.normalPriorityPushCount++

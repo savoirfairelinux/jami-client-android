@@ -28,6 +28,7 @@ import net.jami.model.Call
 import net.jami.model.Conference
 import net.jami.utils.Log
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -254,9 +255,14 @@ abstract class HardwareService(
         get() = pushLogEnabled
 
 
+    @Synchronized
     fun pushLogMessage(message: String) {
         if (pushLogEnabled) {
-            pushLogFile.appendText(message + "\n")
+            try {
+                pushLogFile.appendText(message + "\n")
+            } catch (e: IOException) {
+                Log.w(TAG, "Unable to write push log", e)
+            }
             pushLogEmitter?.onNext(message)
         }
     }
