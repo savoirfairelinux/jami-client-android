@@ -21,6 +21,7 @@ import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import cx.ring.R
+import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.disposables.SerialDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import net.jami.services.AccountService
@@ -89,7 +90,7 @@ internal class PushPings(
 
     private val pending = linkedMapOf<String, Ping>()
 
-    fun send(accountId: String, retry: (() -> Unit)? = null) {
+    fun send(accountId: String, retry: (() -> Unit)? = null): Disposable {
         val id = UUID.randomUUID().toString()
         val account = accounts.getAccount(accountId)
         val server = account?.dhtProxyUsed
@@ -103,7 +104,7 @@ internal class PushPings(
             token == null || token.first.isBlank() || platform.isBlank()) {
             Log.w(TAG, "Push ping $id unavailable: HTTPS proxy and push registration required")
             if (retry == null) reportTest(R.string.push_test_failed)
-            return
+            return Disposable.disposed()
         }
 
         val body = PingBody(JSONObject().apply {
@@ -140,6 +141,12 @@ internal class PushPings(
                 fail(id, R.string.push_test_failed)
             }
         })
+        return object : Disposable {
+            override fun isDisposed() = synchronized(pending) { id !in pending }
+            override fun dispose() {
+                synchronized(pending) { pending.remove(id) }?.cancel()
+            }
+        }
     }
 
     private fun scheduleTimeout(ping: Ping, delayMs: Long) {
@@ -171,17 +178,23 @@ internal class PushPings(
         reconcileDeadlines()
         if (data["pong"] != "true") return
         val accountId = data["to"] ?: return
+        val now = SystemClock.elapsedRealtime()
         val ping = synchronized(pending) {
             // A legacy pong can wake one pending service for its account, but cannot verify a test.
             val id = data["ping_id"] ?: pending.entries.firstOrNull {
-                it.value.accountId == accountId && it.value.retry != null
+                it.value.accountId == accountId && it.value.retry != null && now < it.value.deadline
             }?.key ?: return
-            if (pending[id]?.accountId != accountId) return
+            val candidate = pending[id] ?: return
+            if (candidate.accountId != accountId) return
+            if (candidate.retry != null && !allowServiceStart) {
+                Log.d(TAG, "Keeping service retry for an eligible pong")
+                return
+            }
             pending.remove(id) ?: return
         }
         ping.cancel()
         // Scheduled timeouts can still be suspended when a push wakes the device.
-        if (SystemClock.elapsedRealtime() >= ping.deadline) {
+        if (now >= ping.deadline) {
             Log.w(TAG, "Late pong for ping ${ping.id}")
             if (ping.retry == null) reportTest(R.string.push_test_timeout)
             return
@@ -189,14 +202,12 @@ internal class PushPings(
         Log.d(TAG, "Received pong for ping ${ping.id}")
         if (ping.retry == null) {
             reportTest(R.string.push_test_received)
-        } else if (allowServiceStart) {
+        } else {
             try {
                 ping.retry.invoke()
             } catch (e: RuntimeException) {
                 Log.w(TAG, "Unable to retry foreground service", e)
             }
-        } else {
-            Log.w(TAG, "Skipping foreground service retry for low-priority pong")
         }
     }
 

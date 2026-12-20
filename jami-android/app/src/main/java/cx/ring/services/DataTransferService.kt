@@ -85,7 +85,7 @@ class DataTransferService : Service() {
                         serviceNotificationId = 0
                         Log.w(TAG, "stopping transfer service $intent")
                         stopForeground(true)
-                        stopSelf()
+                        stopSelfResult(startId)
                         started = false
                     } else {
                         serviceNotificationId = serviceNotifications.iterator().next()
@@ -103,6 +103,8 @@ class DataTransferService : Service() {
                 }
             } else {
                 notificationManager.cancel(notificationId)
+                // A cancellation can be the first intent if the queued start was invalidated.
+                if (!started) stopSelfResult(startId)
             }
         }
         return START_NOT_STICKY

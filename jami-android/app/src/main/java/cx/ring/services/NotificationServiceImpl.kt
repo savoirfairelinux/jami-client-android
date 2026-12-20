@@ -16,7 +16,6 @@
  */
 package cx.ring.services
 
-import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
 import android.content.Intent
@@ -64,6 +63,8 @@ import cx.ring.views.AvatarFactory.toBitmap
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Maybe
 import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.disposables.Disposable
+import io.reactivex.rxjava3.disposables.SerialDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
 import net.jami.call.CallPresenter
 import net.jami.model.*
@@ -91,9 +92,15 @@ class NotificationServiceImpl(
     private val random = Random()
     private val avatarSize = (mContext.resources.displayMetrics.density * AvatarFactory.SIZE_NOTIF).toInt()
     private val currentCalls = LinkedHashMap<String, Conference>()
+    private var callRetry: SerialDisposable? = null
 
     private val callNotifications = ConcurrentHashMap<Int, Notification>()
-    private val dataTransferNotifications = ConcurrentHashMap<Int, Notification>()
+    private inner class TransferNotification(val id: Int, val fileId: String, var notification: Notification?) {
+        val builder = NotificationCompat.Builder(mContext, NOTIF_CHANNEL_FILE_TRANSFER)
+        var retry = Disposable.disposed()
+        var stopped = false
+    }
+    private val dataTransferNotifications = mutableMapOf<Int, TransferNotification>()
     private val fileTransferNotificationWorker = Schedulers.io().createWorker()
     private val pushPings = PushPings(mAccountService, mPreferencesService, mDeviceRuntimeService, pingClient) { result ->
         Schedulers.io().scheduleDirect { mHardwareService.pushLogMessage(mContext.getString(result)) }
@@ -120,7 +127,9 @@ class NotificationServiceImpl(
                 .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION))
     }
 
-    private fun buildCallNotification(conference: Conference): Maybe<Notification> {
+    private data class CallNotification(val conference: Conference, val notification: Notification)
+
+    private fun buildCallNotification(conference: Conference): Maybe<CallNotification> {
         val call = conference.firstCall ?: return Maybe.empty()
         val accountId = call.account
         val peer = call.contact ?: return Maybe.empty()
@@ -230,10 +239,10 @@ class NotificationServiceImpl(
                     .setCategory(NotificationCompat.CATEGORY_CALL)
                     .setSmallIcon(R.drawable.ic_ring_logo_white)
                 setContactPicture(contact, messageNotificationBuilder)
-                Maybe.just(messageNotificationBuilder.build().apply {
+                Maybe.just(CallNotification(conference, messageNotificationBuilder.build().apply {
                     if (conference.isRinging)
                         flags = flags or NotificationCompat.FLAG_INSISTENT
-                })
+                }))
         }
     }
 
@@ -336,23 +345,25 @@ class NotificationServiceImpl(
             state == Connection.STATE_ACTIVE ||
             state == Connection.STATE_HOLDING
 
-    private fun manageCallNotification(conference: Conference, remove: Boolean, startScreenshare: Boolean): Completable {
+    private fun manageCallNotification(changed: Conference, remove: Boolean, startScreenshare: Boolean): Completable {
         if (DeviceUtils.isTv(mContext)) {
-            if (!remove) startCallActivity(conference.id)
+            if (!remove) startCallActivity(changed.id)
             return Completable.complete()
         }
 
-        val id = conference.id
         // remove+put is how the entry is moved to the end of the LinkedHashMap iteration order.
         // It must be atomic: the intermediate state is empty, and a concurrent chain reading
         // currentCalls.isEmpty() there would stop the call foreground service we just started.
         synchronized(currentCalls) {
-            currentCalls.remove(id)
-            if (!remove) currentCalls[id] = conference
+            // All calls share one notification. A late retry must not cover a newer incoming call.
+            callRetry?.dispose()
+            callRetry = null
+            currentCalls.remove(changed.id)
+            if (!remove) currentCalls[changed.id] = changed
         }
 
         val notificationMaybe = if (!remove) {
-            buildCallNotification(conference)
+            buildCallNotification(changed)
         } else {
             Maybe.empty()
         }
@@ -362,7 +373,9 @@ class NotificationServiceImpl(
                 val latest = synchronized(currentCalls) { currentCalls.values.lastOrNull() }
                 if (latest != null) buildCallNotification(latest) else Maybe.empty()
             })
-            .flatMapCompletable { notification ->
+            .flatMapCompletable { (conference, notification) ->
+                // A replacement notification belongs to the remaining call, not the one that ended.
+                val id = conference.id
                 Log.w(TAG, "showCallNotification $notification")
                 val nid = random.nextInt()
                 val start = {
@@ -370,34 +383,39 @@ class NotificationServiceImpl(
                     ContextCompat.startForegroundService(mContext,
                         Intent(CallNotificationService.ACTION_START, null, mContext, CallNotificationService::class.java)
                             .putExtra(NotificationService.KEY_NOTIFICATION_ID, nid)
-                            .putExtra(NotificationService.KEY_SCREENSHARE, startScreenshare)
+                            .putExtra(NotificationService.KEY_SCREENSHARE, startScreenshare && id == changed.id)
                             .putExtra(NotificationService.KEY_CALL_ID, id)
                     )
                 }
-                fun safeStart(canRetry: Boolean = true) {
+                fun safeStart(retry: SerialDisposable? = null) {
                     // The liveness check and the start request are atomic with the stop decision
                     // below, so a start and a stop can never be issued for the same service
                     // concurrently. Request the push outside the lock.
-                    val retryOnPush = synchronized(currentCalls) {
-                        if (!currentCalls.containsKey(id)) {
+                    val nextRetry = synchronized(currentCalls) {
+                        if (retry != null && callRetry !== retry) return
+                        if (currentCalls.values.lastOrNull() !== conference) {
                             callNotifications.remove(nid)
-                            Log.w(TAG, "Skipping call foreground service start: call is no longer active")
-                            false
-                        } else try {
+                            Log.w(TAG, "Skipping foreground start for a superseded call notification")
+                            return
+                        }
+                        callRetry?.dispose()
+                        callRetry = null
+                        try {
                             start()
-                            false
+                            return
                         } catch (e: Exception) {
                             callNotifications.remove(nid)
-                            if (canRetry && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                            if (retry == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                                 && e is ForegroundServiceStartNotAllowedException) {
-                                true
+                                SerialDisposable().also { callRetry = it }
                             } else {
                                 Log.w(TAG, "Can't show call notification", e)
-                                false
+                                return
                             }
                         }
                     }
-                    if (retryOnPush) pushPings.send(conference.accountId) { safeStart(canRetry = false) }
+                    if (!nextRetry.isDisposed)
+                        nextRetry.set(pushPings.send(conference.accountId) { safeStart(nextRetry) })
                 }
 
                 val call = conference.call
@@ -448,7 +466,9 @@ class NotificationServiceImpl(
     override fun processPush(data: Map<String, String>, allowServiceStart: Boolean) =
         pushPings.receive(data, allowServiceStart)
 
-    override fun testPushNotification(accountId: String) = pushPings.send(accountId)
+    override fun testPushNotification(accountId: String) {
+        pushPings.send(accountId)
+    }
 
     override fun removeCallNotification() {
         synchronized(currentCalls) {
@@ -509,11 +529,19 @@ class NotificationServiceImpl(
      */
     private fun removeTransferNotification(path: Uri, fileId: String) {
         val id = getFileTransferNotificationId(path, fileId)
-        try {
-            mContext.startService(Intent(DataTransferService.ACTION_STOP, path, mContext, DataTransferService::class.java)
-                    .putExtra(NotificationService.KEY_NOTIFICATION_ID, id))
-        } catch (e: Exception) {
-            Log.d(TAG, "Error stopping transfer service ${e.message}")
+        synchronized(dataTransferNotifications) {
+            // Invalidate retries now, but let an already queued ACTION_START read its notification until ACTION_STOP.
+            dataTransferNotifications[id]?.let {
+                it.stopped = true
+                it.retry.dispose()
+            }
+            try {
+                mContext.startService(Intent(DataTransferService.ACTION_STOP, path, mContext, DataTransferService::class.java)
+                        .putExtra(NotificationService.KEY_NOTIFICATION_ID, id))
+            } catch (e: Exception) {
+                dataTransferNotifications.remove(id)
+                Log.w(TAG, "Error stopping transfer service", e)
+            }
         }
     }
 
@@ -521,9 +549,8 @@ class NotificationServiceImpl(
      * @param notificationId the notification id
      * @return the notification object for a data transfer notification
      */
-    override fun getDataTransferNotification(notificationId: Int): Notification? {
-        return dataTransferNotifications[notificationId]
-    }
+    override fun getDataTransferNotification(notificationId: Int): Notification? =
+        synchronized(dataTransferNotifications) { dataTransferNotifications[notificationId]?.notification }
 
     override fun showTextNotification(conversation: Conversation) {
         val texts = conversation.unreadTextMessages
@@ -812,40 +839,43 @@ class NotificationServiceImpl(
         }
     }
 
-    @SuppressLint("RestrictedApi")
     override fun showFileTransferNotification(conversation: Conversation, info: DataTransfer) {
+        val event = info.transferStatus
+        if (event == TransferStatus.FILE_AVAILABLE) return
+        val path = ConversationPath.toUri(conversation)
+        val fileId = info.fileId ?: info.id.toString()
+        if (event.isOver || event == TransferStatus.FILE_REMOVED) {
+            removeTransferNotification(path, fileId)
+            if (event != TransferStatus.TRANSFER_FINISHED || info.isOutgoing) return
+        }
+        if (!conversation.isNotificationEnabled) return
+
+        // Reserve the generation before queueing or looking up contacts. Progress shares
+        // the same pending retry; a stop invalidates even work which has not run yet.
+        val transfer = if (event.isOver) null else synchronized(dataTransferNotifications) {
+            val id = getFileTransferNotificationId(path, fileId)
+            val previous = dataTransferNotifications[id]
+            previous?.takeUnless { it.stopped } ?: TransferNotification(id, fileId, previous?.notification)
+                .also { dataTransferNotifications[id] = it }
+        }
         fileTransferNotificationWorker.schedule {
             try {
-                showFileTransferNotificationNow(conversation, info)
+                if (synchronized(dataTransferNotifications) { transfer?.stopped == true }) return@schedule
+                showFileTransferNotificationNow(conversation, info, event, path, transfer)
             } catch (e: Exception) {
                 Log.w(TAG, "Error showing file transfer notification", e)
             }
         }
     }
 
-    private fun showFileTransferNotificationNow(conversation: Conversation, info: DataTransfer) {
-        val event = info.transferStatus
-        if (event == TransferStatus.FILE_AVAILABLE)
-            return
-        val path = ConversationPath.toUri(conversation)
-        Log.d(TAG, "showFileTransferNotification $path")
-        val dataTransferId = info.fileId ?: info.id.toString()
-        val notificationId = getFileTransferNotificationId(path, dataTransferId)
+    private fun showFileTransferNotificationNow(
+        conversation: Conversation, info: DataTransfer, event: TransferStatus, path: Uri, transfer: TransferNotification?
+    ) {
         val intentViewConversation = Intent(Intent.ACTION_VIEW, path, mContext, HomeActivity::class.java)
-        //val profile = getProfile(conversation)
         val author = mContactService.getLoadedContact(info.account!!, info.author!!).blockingGet()
-
-        if (event.isOver) {
-            removeTransferNotification(path, dataTransferId)
-            if (info.isOutgoing || info.isError) {
-                return
-            }
-        }
-
-        // Ignore new notification if conversation is muted.
         if (!conversation.isNotificationEnabled) return
 
-        if(event.isOver){
+        if (transfer == null) {
             val notif = NotificationCompat.Builder(mContext, NOTIF_CHANNEL_FILE_TRANSFER)
                 .setSmallIcon(R.drawable.ic_ring_logo_white)
                 .setContentIntent(PendingIntent.getActivity(mContext, random.nextInt(), intentViewConversation, ContentUri.immutable()))
@@ -874,9 +904,9 @@ class NotificationServiceImpl(
             notificationManager.notify(random.nextInt(), notif.build())
             return
         }
-        val messageNotificationBuilder = mNotificationBuilders[notificationId] ?: NotificationCompat.Builder(mContext, NOTIF_CHANNEL_FILE_TRANSFER).apply {
-            mNotificationBuilders.put(notificationId, this)
-        }
+        val notificationId = transfer.id
+        val dataTransferId = transfer.fileId
+        val messageNotificationBuilder = transfer.builder
         val ongoing = event == TransferStatus.TRANSFER_ONGOING || event == TransferStatus.TRANSFER_ACCEPTED
         messageNotificationBuilder.setContentTitle(mContext.getString(R.string.notif_incoming_file_transfer_title, author.displayName))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
@@ -896,20 +926,15 @@ class NotificationServiceImpl(
             .color = ResourcesCompat.getColor(mContext.resources, R.color.color_primary_dark, null)
         val picture = getContactPicture(conversation)
         if (picture != null) messageNotificationBuilder.setLargeIcon(picture)
-        when {
-            event.isOver -> messageNotificationBuilder.setProgress(0, 0, false)
-            ongoing -> messageNotificationBuilder.setProgress(info.totalSize.toInt(), info.bytesProgress.toInt(), false)
-            else -> messageNotificationBuilder.setProgress(0, 0, true)
-        }
+        if (ongoing) messageNotificationBuilder.setProgress(info.totalSize.toInt(), info.bytesProgress.toInt(), false)
+        else messageNotificationBuilder.setProgress(0, 0, true)
         if (event == TransferStatus.TRANSFER_CREATED) {
             messageNotificationBuilder.setDefaults(NotificationCompat.DEFAULT_VIBRATE)
-            mNotificationBuilders.put(notificationId, messageNotificationBuilder)
-            // updateNotification(messageNotificationBuilder.build(), notificationId);
             return
         } else {
             messageNotificationBuilder.setDefaults(NotificationCompat.DEFAULT_LIGHTS)
         }
-        messageNotificationBuilder.mActions.clear()
+        messageNotificationBuilder.clearActions()
         if (event == TransferStatus.TRANSFER_AWAITING_HOST) {
             messageNotificationBuilder
                 .addAction(R.drawable.baseline_call_received_24, mContext.getText(R.string.accept),
@@ -920,37 +945,34 @@ class NotificationServiceImpl(
                     PendingIntent.getService(mContext, random.nextInt(),
                         Intent(DRingService.ACTION_FILE_CANCEL, path, mContext, DRingService::class.java)
                             .putExtra(DRingService.KEY_TRANSFER_ID, dataTransferId), ContentUri.immutable(PendingIntent.FLAG_ONE_SHOT)))
-            updateNotification(messageNotificationBuilder.build(), notificationId)
+            synchronized(dataTransferNotifications) {
+                if (!transfer.stopped) updateNotification(messageNotificationBuilder.build(), notificationId)
+            }
             return
-        } else if (!event.isOver) {
-            messageNotificationBuilder.addAction(R.drawable.baseline_cancel_24, mContext.getText(android.R.string.cancel),
-                PendingIntent.getService(mContext, random.nextInt(),
-                    Intent(DRingService.ACTION_FILE_CANCEL, path, mContext, DRingService::class.java)
-                        .putExtra(DRingService.KEY_TRANSFER_ID, dataTransferId), ContentUri.immutable(PendingIntent.FLAG_ONE_SHOT)))
         }
-        dataTransferNotifications[notificationId] = messageNotificationBuilder.build()
+        messageNotificationBuilder.addAction(R.drawable.baseline_cancel_24, mContext.getText(android.R.string.cancel),
+            PendingIntent.getService(mContext, random.nextInt(),
+                Intent(DRingService.ACTION_FILE_CANCEL, path, mContext, DRingService::class.java)
+                    .putExtra(DRingService.KEY_TRANSFER_ID, dataTransferId), ContentUri.immutable(PendingIntent.FLAG_ONE_SHOT)))
 
-        val start = {
-            ContextCompat.startForegroundService(
-                mContext,
-                Intent(
-                    DataTransferService.ACTION_START, path, mContext,
-                    DataTransferService::class.java
-                ).putExtra(NotificationService.KEY_NOTIFICATION_ID, notificationId))
-        }
-
-        try {
-            start()
-        }
-        catch (e: Exception) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                if (e is ForegroundServiceStartNotAllowedException) {
-                    pushPings.send(conversation.accountId, start)
-                } else {
-                    Log.w(TAG, "Error starting file transfer service " + e.message)
+        val notification = messageNotificationBuilder.build()
+        val intent = Intent(DataTransferService.ACTION_START, path, mContext, DataTransferService::class.java)
+            .putExtra(NotificationService.KEY_NOTIFICATION_ID, notificationId)
+        synchronized(dataTransferNotifications) {
+            if (transfer.stopped) return
+            transfer.notification = notification
+            try {
+                ContextCompat.startForegroundService(mContext, intent)
+                transfer.retry.dispose()
+            } catch (e: IllegalStateException) {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || e !is ForegroundServiceStartNotAllowedException) throw e
+                if (transfer.retry.isDisposed) {
+                    transfer.retry = pushPings.send(conversation.accountId) {
+                        synchronized(dataTransferNotifications) {
+                            if (!transfer.stopped) ContextCompat.startForegroundService(mContext, intent)
+                        }
+                    }
                 }
-            } else {
-                Log.w(TAG, "Error starting file transfer service " + e.message)
             }
         }
     }
@@ -1039,7 +1061,10 @@ class NotificationServiceImpl(
      * @param notificationId the notification ID
      */
     override fun cancelFileNotification(notificationId: Int) {
-        mNotificationBuilders.remove(notificationId)
+        synchronized(dataTransferNotifications) {
+            if (dataTransferNotifications[notificationId]?.stopped == true)
+                dataTransferNotifications.remove(notificationId)
+        }
     }
 
     override fun cancelAll() {
