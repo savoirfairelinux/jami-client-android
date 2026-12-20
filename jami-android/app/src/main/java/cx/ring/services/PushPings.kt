@@ -20,7 +20,6 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
-import cx.ring.R
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.disposables.SerialDisposable
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -47,8 +46,10 @@ internal class PushPings(
     private val preferences: PreferencesService,
     private val device: DeviceRuntimeService,
     baseClient: OkHttpClient?,
-    private val reportTest: (Int) -> Unit
+    private val reportTest: (String, Result) -> Unit
 ) : DefaultLifecycleObserver {
+    enum class Result { RECEIVED, FAILED, TIMEOUT }
+
     private class Ping(val id: String, val accountId: String, val retry: (() -> Unit)?, val call: Call) {
         val deadline = SystemClock.elapsedRealtime() + PONG_TIMEOUT_MS
         val timer = SerialDisposable()
@@ -103,7 +104,7 @@ internal class PushPings(
             base.username.isNotEmpty() || base.password.isNotEmpty() || base.query != null || base.fragment != null ||
             token == null || token.first.isBlank() || platform.isBlank()) {
             Log.w(TAG, "Push ping $id unavailable: HTTPS proxy and push registration required")
-            if (retry == null) reportTest(R.string.push_test_failed)
+            if (retry == null) reportTest(id, Result.FAILED)
             return Disposable.disposed()
         }
 
@@ -126,7 +127,7 @@ internal class PushPings(
             override fun onResponse(call: Call, response: Response) {
                 response.use {
                     Log.d(TAG, "$platform ping $id HTTP ${it.code}")
-                    if (!it.isSuccessful) fail(id, R.string.push_test_failed)
+                    if (!it.isSuccessful) fail(id, Result.FAILED)
                 }
             }
 
@@ -138,7 +139,7 @@ internal class PushPings(
                     return
                 }
                 Log.w(TAG, "Cannot send $platform ping $id: ${e.javaClass.simpleName}")
-                fail(id, R.string.push_test_failed)
+                fail(id, Result.FAILED)
             }
         })
         return object : Disposable {
@@ -151,7 +152,7 @@ internal class PushPings(
 
     private fun scheduleTimeout(ping: Ping, delayMs: Long) {
         ping.timer.set(Schedulers.computation().scheduleDirect({
-            fail(ping.id, R.string.push_test_timeout)
+            fail(ping.id, Result.TIMEOUT)
         }, delayMs, TimeUnit.MILLISECONDS))
     }
 
@@ -162,16 +163,16 @@ internal class PushPings(
         val now = SystemClock.elapsedRealtime()
         for (ping in synchronized(pending) { pending.values.toList() }) {
             val remaining = ping.deadline - now
-            if (remaining <= 0) fail(ping.id, R.string.push_test_timeout)
+            if (remaining <= 0) fail(ping.id, Result.TIMEOUT)
             else if (reschedule) scheduleTimeout(ping, remaining)
         }
     }
 
-    private fun fail(id: String, reason: Int) {
+    private fun fail(id: String, reason: Result) {
         val ping = synchronized(pending) { pending.remove(id) } ?: return
         ping.cancel()
-        Log.w(TAG, "Push ping $id failed")
-        if (ping.retry == null) reportTest(reason)
+        Log.w(TAG, "Push ping $id: $reason")
+        if (ping.retry == null) reportTest(id, reason)
     }
 
     fun receive(data: Map<String, String>, allowServiceStart: Boolean) {
@@ -196,12 +197,12 @@ internal class PushPings(
         // Scheduled timeouts can still be suspended when a push wakes the device.
         if (now >= ping.deadline) {
             Log.w(TAG, "Late pong for ping ${ping.id}")
-            if (ping.retry == null) reportTest(R.string.push_test_timeout)
+            if (ping.retry == null) reportTest(ping.id, Result.TIMEOUT)
             return
         }
         Log.d(TAG, "Received pong for ping ${ping.id}")
         if (ping.retry == null) {
-            reportTest(R.string.push_test_received)
+            reportTest(ping.id, Result.RECEIVED)
         } else {
             try {
                 ping.retry.invoke()
