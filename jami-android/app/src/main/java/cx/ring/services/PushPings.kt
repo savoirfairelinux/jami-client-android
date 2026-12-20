@@ -112,16 +112,17 @@ internal class PushPings(
     fun receive(data: Map<String, String>, allowServiceStart: Boolean) {
         if (data["pong"] != "true") return
         val accountId = data["to"] ?: return
+        val now = SystemClock.elapsedRealtime()
         val ping = synchronized(pending) {
             // A legacy pong can wake one pending service for its account, but cannot verify a test.
             val id = data["ping_id"] ?: pending.entries.firstOrNull {
-                it.value.accountId == accountId && it.value.retry != null
+                it.value.accountId == accountId && it.value.retry != null && now < it.value.deadline
             }?.key ?: return
             if (pending[id]?.accountId != accountId) return
             pending.remove(id) ?: return
         }
         // Scheduled timeouts can still be suspended when a push wakes the device.
-        if (SystemClock.elapsedRealtime() >= ping.deadline) {
+        if (now >= ping.deadline) {
             Log.w(TAG, "Late pong for ping ${ping.id}")
             if (ping.retry == null) reportTest(R.string.push_test_timeout)
             return

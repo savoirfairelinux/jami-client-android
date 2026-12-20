@@ -90,7 +90,8 @@ class NotificationServiceImpl(
     private val currentCalls = LinkedHashMap<String, Conference>()
 
     private val callNotifications = ConcurrentHashMap<Int, Notification>()
-    private val dataTransferNotifications = ConcurrentHashMap<Int, Notification>()
+    private class TransferNotification(val notification: Notification, var stopped: Boolean = false)
+    private val dataTransferNotifications = mutableMapOf<Int, TransferNotification>()
     private val fileTransferNotificationWorker = Schedulers.io().createWorker()
     private val pushPings = PushPings(mAccountService, mPreferencesService, mDeviceRuntimeService) { result ->
         Schedulers.io().scheduleDirect { mHardwareService.pushLogMessage(mContext.getString(result)) }
@@ -505,11 +506,16 @@ class NotificationServiceImpl(
      */
     private fun removeTransferNotification(path: Uri, fileId: String) {
         val id = getFileTransferNotificationId(path, fileId)
-        try {
-            mContext.startService(Intent(DataTransferService.ACTION_STOP, path, mContext, DataTransferService::class.java)
-                    .putExtra(NotificationService.KEY_NOTIFICATION_ID, id))
-        } catch (e: Exception) {
-            Log.d(TAG, "Error stopping transfer service ${e.message}")
+        synchronized(dataTransferNotifications) {
+            // Invalidate retries now, but let an already queued ACTION_START read its notification until ACTION_STOP.
+            dataTransferNotifications[id]?.stopped = true
+            try {
+                mContext.startService(Intent(DataTransferService.ACTION_STOP, path, mContext, DataTransferService::class.java)
+                        .putExtra(NotificationService.KEY_NOTIFICATION_ID, id))
+            } catch (e: Exception) {
+                dataTransferNotifications.remove(id)
+                Log.w(TAG, "Error stopping transfer service", e)
+            }
         }
     }
 
@@ -517,9 +523,8 @@ class NotificationServiceImpl(
      * @param notificationId the notification id
      * @return the notification object for a data transfer notification
      */
-    override fun getDataTransferNotification(notificationId: Int): Notification? {
-        return dataTransferNotifications[notificationId]
-    }
+    override fun getDataTransferNotification(notificationId: Int): Notification? =
+        synchronized(dataTransferNotifications) { dataTransferNotifications[notificationId]?.notification }
 
     override fun showTextNotification(conversation: Conversation) {
         val texts = conversation.unreadTextMessages
@@ -924,15 +929,17 @@ class NotificationServiceImpl(
                     Intent(DRingService.ACTION_FILE_CANCEL, path, mContext, DRingService::class.java)
                         .putExtra(DRingService.KEY_TRANSFER_ID, dataTransferId), ContentUri.immutable(PendingIntent.FLAG_ONE_SHOT)))
         }
-        dataTransferNotifications[notificationId] = messageNotificationBuilder.build()
-
-        val start = {
-            ContextCompat.startForegroundService(
-                mContext,
-                Intent(
-                    DataTransferService.ACTION_START, path, mContext,
-                    DataTransferService::class.java
-                ).putExtra(NotificationService.KEY_NOTIFICATION_ID, notificationId))
+        val transfer = TransferNotification(messageNotificationBuilder.build())
+        synchronized(dataTransferNotifications) { dataTransferNotifications[notificationId] = transfer }
+        val start: () -> Unit = {
+            synchronized(dataTransferNotifications) {
+                if (!transfer.stopped && dataTransferNotifications[notificationId] === transfer) {
+                    ContextCompat.startForegroundService(
+                        mContext,
+                        Intent(DataTransferService.ACTION_START, path, mContext, DataTransferService::class.java)
+                            .putExtra(NotificationService.KEY_NOTIFICATION_ID, notificationId))
+                }
+            }
         }
 
         try {
@@ -1035,6 +1042,10 @@ class NotificationServiceImpl(
      * @param notificationId the notification ID
      */
     override fun cancelFileNotification(notificationId: Int) {
+        synchronized(dataTransferNotifications) {
+            if (dataTransferNotifications[notificationId]?.stopped == true)
+                dataTransferNotifications.remove(notificationId)
+        }
         mNotificationBuilders.remove(notificationId)
     }
 

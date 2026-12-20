@@ -1,12 +1,22 @@
 package cx.ring.services
 
 import android.app.Application
+import android.app.ForegroundServiceStartNotAllowedException
+import android.content.ComponentName
+import android.content.ContextWrapper
+import android.content.Intent
 import cx.ring.R
 import fi.iki.elonen.NanoHTTPD
+import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.plugins.RxJavaPlugins
 import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.schedulers.TestScheduler
 import net.jami.model.Account
+import net.jami.model.ContactViewModel
+import net.jami.model.Conversation
+import net.jami.model.Uri
+import net.jami.model.interaction.DataTransfer
+import net.jami.model.interaction.Interaction.TransferStatus
 import net.jami.services.AccountService
 import net.jami.services.CallService
 import net.jami.services.ContactService
@@ -146,6 +156,45 @@ class PushPingsTest {
         pings.receive(legacy, true)
         pings.receive(legacy, true)
         assertEquals(1, retries)
+    }
+
+    @Test
+    fun expiredRetriesCannotConsumeALegacyPongAfterSleep() {
+        val pings = PushPings(accounts, preferences, device) { fail("Unexpected test result") }
+        var retries = 0
+        pings.send("account") { fail("Expired service retry") }
+        ShadowSystemClock.simulateDeepSleep(Duration.ofMinutes(1))
+        pings.send("account") { retries++ }
+        pings.receive(mapOf("to" to "account", "pong" to "true"), true)
+        assertEquals(1, retries)
+    }
+
+    @Test
+    fun aPongCannotRestartAStoppedTransfer() {
+        val serviceContext = object : ContextWrapper(context) {
+            var attempts = 0
+            override fun startForegroundService(service: Intent): ComponentName? {
+                attempts++
+                if (attempts == 1) throw ForegroundServiceStartNotAllowedException("Background")
+                return service.component
+            }
+        }
+        val contacts = mock(ContactService::class.java)
+        val author = mock(ContactViewModel::class.java)
+        val conversation = Conversation("account", Uri(Uri.SWARM_SCHEME, "test"), Conversation.Mode.OneToOne)
+        `when`(contacts.getLoadedContact("account", "author")).thenReturn(Single.just(author))
+        `when`(contacts.getLoadedConversation(conversation)).thenReturn(Single.error(IllegalStateException("No avatar")))
+        val transfer = DataTransfer("file", "account", "author", "file.txt", false, 0, 100, 50)
+        transfer.transferStatus = TransferStatus.TRANSFER_ONGOING
+        val service = NotificationServiceImpl(
+            serviceContext, accounts, contacts, preferences, device, mock(CallService::class.java), hardware
+        )
+        service.showFileTransferNotification(conversation, transfer)
+        assertEquals(1, serviceContext.attempts)
+        val id = requests.remove().getString("ping_id")
+        service.removeTransferNotification("account", conversation.uri, "file")
+        service.processPush(mapOf("to" to "account", "pong" to "true", "ping_id" to id))
+        assertEquals(1, serviceContext.attempts)
     }
 
     @Test
