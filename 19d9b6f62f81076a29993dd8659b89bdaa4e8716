@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b6bc82_1245526e",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/NotificationServiceImpl.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T16:28:23Z",
+      "side": 1,
+      "message": "[error] Line 393: 🔴 When one of multiple calls ends, the removal branch builds a notification for the remaining latest call, but `conference` still refers to the removed call, so this check always skips the replacement. The foreground notification remains on the ended call, and any pending retry was already cancelled. Carry the selected conference and its ID through the fallback and validate/start that conference instead.",
+      "revId": "19d9b6f62f81076a29993dd8659b89bdaa4e8716",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
