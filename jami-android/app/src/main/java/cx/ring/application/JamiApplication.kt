@@ -33,6 +33,7 @@ import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import android.util.Log
 import android.view.WindowManager
+import androidx.annotation.MainThread
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import com.bumptech.glide.Glide
@@ -140,6 +141,13 @@ abstract class JamiApplication : Application() {
         get() = ::daemon.isInitialized && daemon.isStarted
 
     private val appInForeground = BehaviorSubject.createDefault(true)
+    private var startedActivityCount = 0
+
+    // A cold push can precede the first activity; do not wait for a delayed process ON_STOP.
+    @MainThread
+    internal fun whenBackgrounded(): Observable<Unit> =
+        if (startedActivityCount == 0) Observable.just(Unit)
+        else appInForeground.filter { !it }.take(1).map { Unit }
 
     private var mBound = false
     private lateinit var networkMonitor: DaemonNetworkMonitor
@@ -391,8 +399,6 @@ abstract class JamiApplication : Application() {
     }
 
     private fun setupActivityListener() {
-        var startedActivityCount = 0
-
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityPreCreated(activity: Activity, bundle: Bundle?) {
                 bootstrapDaemon()

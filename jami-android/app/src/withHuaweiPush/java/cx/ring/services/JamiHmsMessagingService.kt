@@ -16,10 +16,12 @@
  */
 package cx.ring.services
 
+import android.content.Context
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.util.Log
 import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.RemoteMessage
@@ -32,42 +34,47 @@ class JamiHmsMessagingService : HmsMessageService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         val app = JamiApplication.instance as? JamiApplicationHuawei ?: return
         if (!app.prepareRuntime()) return
-        // Some devices block during call negotiation without a wake lock. The 10s timeout
-        // is a safety net only: the lock is released as soon as the push is processed.
+        val deadline = SystemClock.elapsedRealtime() + WAKE_LOCK_MS
         var wakeLock: PowerManager.WakeLock? = null
         try {
             val pm = getSystemService(POWER_SERVICE) as PowerManager
             wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "wake:push").apply {
                 setReferenceCounted(false)
-                acquire((10 * 1000).toLong())
+                acquire(WAKE_LOCK_MS)
             }
         } catch (e: Exception) {
             Log.w(TAG, "Can't acquire wake lock", e)
         }
 
         val data = remoteMessage.dataOfMap ?: emptyMap()
-        // HMS has no equivalent of FCM's original priority: the urgency the proxy asked for
-        // is the only signal. Presence announcements, CRLs and expirations go out normal;
-        // an unknown value fails open, a missed call being worse than a redundant wakeup.
+        // A downgrade does not change the proxy's intent, but only the delivered
+        // priority can qualify the app for a background foreground-service start.
+        val requested = remoteMessage.originalUrgency
+        val delivered = remoteMessage.urgency
         val isRenewal = data.containsKey("timeout")
-        val isActionable = isRenewal || remoteMessage.urgency != RemoteMessage.PRIORITY_NORMAL
-        val wakeup = if (isActionable) classifyWakeup(data) else PushWakeup(false, false)
-        val needsFgs = (wakeup.isCall || wakeup.isMessage) && remoteMessage.urgency == RemoteMessage.PRIORITY_HIGH
-        Log.d(TAG, "push actionable=$isActionable renewal=$isRenewal call=${wakeup.isCall} message=${wakeup.isMessage} urgency=${remoteMessage.urgency}")
+        val isActionable = isRenewal || requested != RemoteMessage.PRIORITY_NORMAL
+        val wakeup = if (isActionable) classifyWakeup(data) else PushWakeup()
+        val needsFgs = (wakeup.isCall || wakeup.isMessage) && delivered == RemoteMessage.PRIORITY_HIGH
+        val diagnostics = "HMS requested=${priorityName(requested)} delivered=${priorityName(delivered)} " +
+                "actionable=$isActionable renewal=$isRenewal call=${wakeup.isCall} message=${wakeup.isMessage}"
+        Log.d(TAG, diagnostics)
 
-        // Calls and messages trigger an async daemon fetch (proxy reconnect + DHT pull).
+        // If the last activity stops during the fetch, hand protection over to the service.
         if (needsFgs) {
-            Handler(Looper.getMainLooper()).post {
-                try {
-                    startForegroundService(Intent(this, PushForegroundService::class.java))
-                } catch (e: Exception) {
-                    Log.e(TAG, "Failed to start foreground service", e)
+            val context = applicationContext
+            val main = Handler(Looper.getMainLooper())
+            main.post {
+                val remaining = deadline - SystemClock.elapsedRealtime()
+                if (remaining <= 0) return@post
+                val handoff = app.whenBackgrounded().subscribe {
+                    if (SystemClock.elapsedRealtime() < deadline) wakeup.protect(context)
                 }
+                if (!handoff.isDisposed) main.postDelayed({ handoff.dispose() }, remaining)
             }
         }
 
         try {
-            app.onMessage(data)
+            app.onMessage(data, delivered, diagnostics)
         } catch (e: Exception) {
             Log.e(TAG, "Error in processing message", e)
         }
@@ -83,23 +90,26 @@ class JamiHmsMessagingService : HmsMessageService() {
         }
     }
 
+    private fun priorityName(priority: Int): String = when (priority) {
+        RemoteMessage.PRIORITY_HIGH -> "HIGH"
+        RemoteMessage.PRIORITY_NORMAL -> "NORMAL"
+        else -> "UNKNOWN"
+    }
+
     /**
      * Classifies an actionable proxy wakeup from the "pt" field (the connection request
      * type the proxy copies in): audioCall/videoCall for calls, application/im-gitmessage-id
      * or application/invite for swarm messages and invitations, and sync for multi-device
-     * account sync. Only value ids never seen by this process count, dropping the catch-up
-     * re-deliveries the proxy emits on every fresh listener; the dedupe caches are
-     * in-memory, so after a restart a stale id classifies once.
+     * account sync. Classification alone does not mean the fetch was protected.
      */
     private fun classifyWakeup(data: Map<String, String>): PushWakeup {
-        val pushTypes = data["pt"] ?: return PushWakeup(false, false)
+        val wakeup = PushWakeup()
+        val pushTypes = data["pt"] ?: return wakeup
         val ids = data["ids"]?.split(',') ?: emptyList()
         // Scope the dedupe key by destination client id and DHT key: value ids are random
         // 64-bit values, unique in practice but not across keys. Missing fields degrade to
         // coarser scoping, never to dropping a wakeup.
         val scope = "${data["to"] ?: ""}:${data["key"] ?: ""}"
-        var newCall = false
-        var newMessage = false
         pushTypes.splitToSequence(',').forEachIndexed { i, rawType ->
             val type = rawType.trim().lowercase(Locale.ROOT)
             val isCall = type == "audiocall" || type == "videocall"
@@ -110,23 +120,37 @@ class JamiHmsMessagingService : HmsMessageService() {
                     || type.startsWith("application/invite+")
                     || type == "sync"
             if (!isCall && !isMessage) return@forEachIndexed
-            val id = ids.getOrNull(i)?.trim()
-            val isNew = if (id.isNullOrEmpty()) {
-                true // No id to deduplicate on: fail open, a missed call is worse than a redundant restore.
-            } else {
-                // Per-kind caches so message volume cannot evict call dedupe state.
-                val seen = if (isCall) seenCallIds else seenMessageIds
-                synchronized(seen) { seen.put("$scope:$id", Unit) == null }
-            }
-            if (isNew) {
-                if (isCall) newCall = true
-                if (isMessage) newMessage = true
-            }
+            val id = ids.getOrNull(i)?.trim()?.takeIf { it.isNotEmpty() }
+            val target = if (isCall) wakeup.calls else wakeup.messages
+            target.add(id?.let { "$scope:$it" })
         }
-        return PushWakeup(newCall, newMessage)
+        return wakeup
     }
 
-    private data class PushWakeup(val isCall: Boolean, val isMessage: Boolean)
+    private class PushWakeup {
+        val calls = mutableListOf<String?>()
+        val messages = mutableListOf<String?>()
+        val isCall get() = calls.isNotEmpty()
+        val isMessage get() = messages.isNotEmpty()
+
+        // Main looper only. A missing id or a rejected start must allow redelivery.
+        fun protect(context: Context) {
+            if (calls.all { it != null && seenCallIds[it] != null } &&
+                messages.all { it != null && seenMessageIds[it] != null }) return
+            try {
+                if (context.startForegroundService(Intent(context, PushForegroundService::class.java)) == null) {
+                    Log.w(TAG, "Push foreground service unavailable")
+                    return
+                }
+                calls.filterNotNull().forEach { seenCallIds[it] = Unit }
+                messages.filterNotNull().forEach { seenMessageIds[it] = Unit }
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "Push foreground service start not allowed", e)
+            } catch (e: SecurityException) {
+                Log.w(TAG, "Push foreground service permission denied", e)
+            }
+        }
+    }
 
     override fun onNewToken(token: String) {
         (JamiApplication.instance as? JamiApplicationHuawei)?.onNewToken(token)
@@ -142,6 +166,7 @@ class JamiHmsMessagingService : HmsMessageService() {
 
     companion object {
         private const val TAG = "JamiHmsMessaging"
+        private const val WAKE_LOCK_MS = 10_000L
 
         // Value ids already handled by this process, to drop proxy catch-up re-deliveries.
         // Two bounded LRU caches so frequent message ids cannot evict call dedupe state.

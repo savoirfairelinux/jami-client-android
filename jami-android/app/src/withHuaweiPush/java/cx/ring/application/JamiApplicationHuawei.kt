@@ -21,9 +21,12 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.huawei.hms.push.HmsMessaging
+import com.huawei.hms.push.RemoteMessage
 import com.huawei.hms.push.ups.UPSService
 import dagger.hilt.android.HiltAndroidApp
 import io.reactivex.rxjava3.schedulers.Schedulers
+import java.io.IOException
+import java.time.Instant
 
 @HiltAndroidApp
 class JamiApplicationHuawei : JamiApplication() {
@@ -51,6 +54,7 @@ class JamiApplicationHuawei : JamiApplication() {
 
     override fun onRuntimeReady() {
         super.onRuntimeReady()
+        hardwareService.startTime = Instant.now().toString()
         // UPSService calls the blocking HmsInstanceId.getToken even with a callback.
         Schedulers.io().scheduleDirect {
             try {
@@ -74,10 +78,27 @@ class JamiApplicationHuawei : JamiApplication() {
         // Nothing to select at runtime: the token comes from HMS Core on the device.
     }
 
-    fun onMessage(remoteMessage: Map<String, String>) {
+    fun onMessage(remoteMessage: Map<String, String>, delivered: Int, diagnostics: String) {
         if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
         mAccountService.pushNotificationReceived("", remoteMessage)
         mNotificationService.processPush()
+        mainHandler.post {
+            when (delivered) {
+                RemoteMessage.PRIORITY_HIGH -> hardwareService.highPriorityPushCount++
+                RemoteMessage.PRIORITY_NORMAL -> hardwareService.normalPriorityPushCount++
+                else -> hardwareService.unknownPriorityPushCount++
+            }
+        }
+        if (hardwareService.loggingStatus) {
+            val entry = "[${Instant.now()}] $diagnostics"
+            Schedulers.single().scheduleDirect {
+                try {
+                    hardwareService.pushLogMessage(entry)
+                } catch (e: IOException) {
+                    Log.w(TAG, "Unable to write HMS push diagnostics", e)
+                }
+            }
+        }
     }
 
     companion object {
