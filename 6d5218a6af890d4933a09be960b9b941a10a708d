@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d2b503_3dd623c5",
+        "filename": "jami-android/app/src/withHuaweiPush/java/cx/ring/services/HuaweiPushWork.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T17:52:02Z",
+      "side": 1,
+      "message": "[warning] Line 121: 🟡 Completed values are added to the dedupe cache only when `serviceRequested` is true. When the app stays in the foreground, the matching daemon event removes the pending value without caching its ID, so a proxy redelivery of that same value starts another fetch and can repeat processing. Record successfully matched values for deduplication independently of whether a foreground service was needed; keep unconfirmed/expired work eligible for retry.",
+      "revId": "6d5218a6af890d4933a09be960b9b941a10a708d",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
