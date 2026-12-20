@@ -121,7 +121,7 @@ class NotificationServiceImpl(
                 .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION))
     }
 
-    private fun buildCallNotification(conference: Conference): Maybe<Notification> {
+    private fun buildCallNotification(conference: Conference): Maybe<Pair<Conference, Notification>> {
         val call = conference.firstCall ?: return Maybe.empty()
         val accountId = call.account
         val peer = call.contact ?: return Maybe.empty()
@@ -231,7 +231,7 @@ class NotificationServiceImpl(
                     .setCategory(NotificationCompat.CATEGORY_CALL)
                     .setSmallIcon(R.drawable.ic_ring_logo_white)
                 setContactPicture(contact, messageNotificationBuilder)
-                Maybe.just(messageNotificationBuilder.build().apply {
+                Maybe.just(conference to messageNotificationBuilder.build().apply {
                     if (conference.isRinging)
                         flags = flags or NotificationCompat.FLAG_INSISTENT
                 })
@@ -240,6 +240,10 @@ class NotificationServiceImpl(
 
     override fun showCallNotification(notifId: Int): Any? =
         callNotifications.remove(notifId)?.also { callServiceStarted = true }
+
+    override fun hasCallRequiringMicrophone(): Boolean = synchronized(currentCalls) {
+        currentCalls.values.any { it.isOnGoing || (it.isRinging && !it.isIncoming) }
+    }
 
     override fun showLocationNotification(first: Account, contact: Contact, conversation: Conversation) {
         // Ignore new notification if conversation is muted.
@@ -337,23 +341,22 @@ class NotificationServiceImpl(
             state == Connection.STATE_ACTIVE ||
             state == Connection.STATE_HOLDING
 
-    private fun manageCallNotification(conference: Conference, remove: Boolean, startScreenshare: Boolean): Completable {
+    private fun manageCallNotification(changed: Conference, remove: Boolean, startScreenshare: Boolean): Completable {
         if (DeviceUtils.isTv(mContext)) {
-            if (!remove) startCallActivity(conference.id)
+            if (!remove) startCallActivity(changed.id)
             return Completable.complete()
         }
 
-        val id = conference.id
         // remove+put is how the entry is moved to the end of the LinkedHashMap iteration order.
         // It must be atomic: the intermediate state is empty, and a concurrent chain reading
         // currentCalls.isEmpty() there would stop the call foreground service we just started.
         synchronized(currentCalls) {
-            currentCalls.remove(id)
-            if (!remove) currentCalls[id] = conference
+            currentCalls.remove(changed.id)
+            if (!remove) currentCalls[changed.id] = changed
         }
 
         val notificationMaybe = if (!remove) {
-            buildCallNotification(conference)
+            buildCallNotification(changed)
         } else {
             Maybe.empty()
         }
@@ -363,7 +366,9 @@ class NotificationServiceImpl(
                 val latest = synchronized(currentCalls) { currentCalls.values.lastOrNull() }
                 if (latest != null) buildCallNotification(latest) else Maybe.empty()
             })
-            .flatMapCompletable { notification ->
+            .flatMapCompletable { (conference, notification) ->
+                // When a call ends, the fallback notification belongs to the remaining call.
+                val id = conference.id
                 Log.w(TAG, "showCallNotification $notification")
                 val nid = random.nextInt()
                 val start = {
@@ -371,7 +376,7 @@ class NotificationServiceImpl(
                     ContextCompat.startForegroundService(mContext,
                         Intent(CallNotificationService.ACTION_START, null, mContext, CallNotificationService::class.java)
                             .putExtra(NotificationService.KEY_NOTIFICATION_ID, nid)
-                            .putExtra(NotificationService.KEY_SCREENSHARE, startScreenshare)
+                            .putExtra(NotificationService.KEY_SCREENSHARE, startScreenshare && id == changed.id)
                             .putExtra(NotificationService.KEY_CALL_ID, id)
                     )
                 }
