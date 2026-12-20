@@ -172,7 +172,7 @@ class AccountService(
     }
 
     private val incomingMessageSubject: Subject<Message> = PublishSubject.create()
-    private val incomingSwarmMessageSubject: Subject<Interaction> = PublishSubject.create()
+    private val incomingSwarmMessageSubject: Subject<Interaction> = PublishSubject.create<Interaction>().toSerialized()
     val incomingMessages: Observable<Pair<Account, TextMessage>> = incomingMessageSubject
         .concatMapMaybe { msg -> getAccountSingle(msg.accountId)
           .flatMapMaybe { a: Account ->
@@ -202,7 +202,7 @@ class AccountService(
     private val dataTransfersProcessor = PublishProcessor.create<DataTransfer>().toSerialized()
     val dataTransfers: Flowable<DataTransfer>
         get() = dataTransfersProcessor
-    private val incomingRequestsSubject: Subject<TrustRequest> = PublishSubject.create()
+    private val incomingRequestsSubject: Subject<TrustRequest> = PublishSubject.create<TrustRequest>().toSerialized()
 
     enum class LookupState(state: Int) {
         Success(0),
@@ -247,8 +247,10 @@ class AccountService(
         get() = registeredNameSubject
     private val searchResults: Observable<UserSearchResult>
         get() = searchResultSubject
-    val incomingSwarmMessages: Observable<TextMessage>
+    val incomingSwarmInteractions: Observable<Interaction>
         get() = incomingSwarmMessageSubject
+    val incomingSwarmMessages: Observable<TextMessage>
+        get() = incomingSwarmInteractions
             .filter { i: Interaction -> i is TextMessage }
             .map { i: Interaction -> i as TextMessage }
     val messageStateChanges: Observable<Interaction>
@@ -1924,13 +1926,15 @@ class AccountService(
             accountId, conversationId, metadata["mode"], Conversation.Mode.OneToOne
         ) ?: return
         val from = Uri.fromId(metadata["from"]!!)
-        account.addRequest(TrustRequest(
+        val request = TrustRequest(
             account.accountId,
             from,
             metadata["received"]!!.toLong() * 1000L,
             Uri(Uri.SWARM_SCHEME, conversationId),
             mVCardService.loadConversationProfile(metadata),
-            mode))
+            mode)
+        account.addRequest(request)
+        incomingRequestsSubject.onNext(request)
     }
 
     internal fun swarmMessageReceived(accountId: String, conversationId: String, message: SwarmMessageData) {

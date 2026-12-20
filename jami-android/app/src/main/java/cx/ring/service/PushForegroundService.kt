@@ -7,19 +7,18 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import cx.ring.R
+import cx.ring.application.JamiApplication
 import cx.ring.backup.RuntimeServiceGuard
 import cx.ring.services.NotificationServiceImpl.Companion.NOTIF_CHANNEL_PUSH_SYNC
+import io.reactivex.rxjava3.disposables.Disposable
 
 class PushForegroundService : Service() {
-    private val timeoutMs = 5000L
     private val handler = Handler(Looper.getMainLooper())
-
-    private val stopRunnable = Runnable {
-        stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf()
-    }
+    private var completion: Disposable? = null
+    private var stopRunnable: Runnable? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -51,14 +50,29 @@ class PushForegroundService : Service() {
             startForeground(NOTIFICATION_ID, notification)
         }
 
-        handler.removeCallbacks(stopRunnable)
-        handler.postDelayed(stopRunnable, timeoutMs)
+        stopRunnable?.let(handler::removeCallbacks)
+        completion?.dispose()
+        val stop = Runnable {
+            if (stopSelfResult(startId)) stopForeground(STOP_FOREGROUND_REMOVE)
+        }
+        stopRunnable = stop
+        val work = JamiApplication.from(this)?.pendingPushWork
+        if (work == null) {
+            // Providers without per-delivery tracking retain their existing grace period.
+            handler.postDelayed(stop, 5_000L)
+        } else {
+            completion = work.filter { !it }.take(1).subscribe({ stop.run() }, { error ->
+                Log.e("PushForegroundService", "Unable to observe push completion", error)
+                stop.run()
+            })
+        }
 
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
-        handler.removeCallbacks(stopRunnable)
+        stopRunnable?.let(handler::removeCallbacks)
+        completion?.dispose()
         super.onDestroy()
     }
 

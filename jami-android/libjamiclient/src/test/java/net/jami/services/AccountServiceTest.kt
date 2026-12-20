@@ -630,6 +630,7 @@ class AccountServiceTest {
         val account = Account("account", emptyMap(), emptyList(),
             mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")).apply { setHistoryLoaded() }
         doReturn(account).`when`(service).getAccount("account")
+        val received = service.incomingRequests.test()
         for ((mode, expected) in listOf(
             "5" to Conversation.Mode.Feed,
             "2" to Conversation.Mode.InvitesOnly,
@@ -651,5 +652,7 @@ class AccountServiceTest {
             assertEquals(expected, request.requestMode)
             assertEquals(expected, request.request!!.mode)
         }
+        received.awaitCount(3).assertValueCount(3).assertValueAt(0) { it.accountId == "account" }
+        received.dispose()
     }
 }

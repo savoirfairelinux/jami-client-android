@@ -21,14 +21,20 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.huawei.hms.push.HmsMessaging
+import com.huawei.hms.push.RemoteMessage
 import com.huawei.hms.push.ups.UPSService
+import cx.ring.services.HuaweiPushWork
 import dagger.hilt.android.HiltAndroidApp
 import io.reactivex.rxjava3.schedulers.Schedulers
+import java.io.IOException
+import java.time.Instant
 
 @HiltAndroidApp
 class JamiApplicationHuawei : JamiApplication() {
     private val mainHandler = Handler(Looper.getMainLooper())
     override val pushPlatform: String = PUSH_PLATFORM
+    internal val pushWork by lazy { HuaweiPushWork(this) }
+    override val pendingPushWork get() = pushWork.active
 
     @Volatile
     override var pushToken: Pair<String, String>? = null
@@ -51,6 +57,7 @@ class JamiApplicationHuawei : JamiApplication() {
 
     override fun onRuntimeReady() {
         super.onRuntimeReady()
+        hardwareService.startTime = Instant.now().toString()
         // UPSService calls the blocking HmsInstanceId.getToken even with a callback.
         Schedulers.io().scheduleDirect {
             try {
@@ -74,10 +81,26 @@ class JamiApplicationHuawei : JamiApplication() {
         // Nothing to select at runtime: the token comes from HMS Core on the device.
     }
 
-    fun onMessage(remoteMessage: Map<String, String>) {
-        if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
+    internal fun onMessage(remoteMessage: Map<String, String>, delivered: Int, diagnostics: String) {
         mAccountService.pushNotificationReceived("", remoteMessage)
         mNotificationService.processPush()
+        mainHandler.post {
+            when (delivered) {
+                RemoteMessage.PRIORITY_HIGH -> hardwareService.highPriorityPushCount++
+                RemoteMessage.PRIORITY_NORMAL -> hardwareService.normalPriorityPushCount++
+                else -> hardwareService.unknownPriorityPushCount++
+            }
+        }
+        if (hardwareService.loggingStatus) {
+            val entry = "[${Instant.now()}] $diagnostics"
+            Schedulers.single().scheduleDirect {
+                try {
+                    hardwareService.pushLogMessage(entry)
+                } catch (e: IOException) {
+                    Log.w(TAG, "Unable to write HMS push diagnostics", e)
+                }
+            }
+        }
     }
 
     companion object {
