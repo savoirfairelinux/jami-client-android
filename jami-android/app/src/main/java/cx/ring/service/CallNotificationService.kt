@@ -26,14 +26,19 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.util.Log
-import cx.ring.services.NotificationServiceImpl
+import androidx.annotation.RequiresApi
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
 import cx.ring.backup.RuntimeServiceGuard
+import cx.ring.services.NotificationServiceImpl
 import dagger.hilt.android.AndroidEntryPoint
 import net.jami.services.NotificationService
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class CallNotificationService : Service() {
+class CallNotificationService : Service(), DefaultLifecycleObserver {
+    private var pendingMicrophone = false
 
     private fun PackageManager.hasPermission(permission: String, pn: String = packageName): Boolean =
         checkPermission(permission, pn) == PackageManager.PERMISSION_GRANTED
@@ -48,10 +53,12 @@ class CallNotificationService : Service() {
 
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         if (!::mNotificationService.isInitialized || !RuntimeServiceGuard.canInitialize(this)) {
+            pendingMicrophone = false
             return RuntimeServiceGuard.rejectStart(this, startId)
         }
         super.onStartCommand(intent, flags, startId)
         if (ACTION_START == intent.action) {
+            pendingMicrophone = false
             val confId = intent.getStringExtra(NotificationService.KEY_CALL_ID)
             val notification = mNotificationService.showCallNotification(intent.getIntExtra(NotificationService.KEY_NOTIFICATION_ID, -1)) as Notification?
             val startScreenshare = intent.getBooleanExtra(NotificationService.KEY_SCREENSHARE, false)
@@ -63,7 +70,8 @@ class CallNotificationService : Service() {
                     stopForeground(STOP_FOREGROUND_REMOVE)
                     stopSelf(startId)
                 } else {
-                    startCallForeground(notification, startScreenshare)
+                    val needsMicrophone = Build.VERSION.SDK_INT >= 37 && mNotificationService.hasCallRequiringMicrophone()
+                    startCallForeground(notification, startScreenshare, needsMicrophone)
                     if (startScreenshare && confId != null)
                         mNotificationService.startPendingScreenshare(confId)
                 }
@@ -71,6 +79,7 @@ class CallNotificationService : Service() {
                 Log.e(TAG, "Failed to start foreground service", e)
             }
         } else if (ACTION_STOP == intent.action && mNotificationService.tryCancelCallNotification()) {
+            pendingMicrophone = false
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf(startId)
         }
@@ -78,23 +87,20 @@ class CallNotificationService : Service() {
     }
 
     @SuppressLint("ForegroundServiceType")
-    private fun startCallForeground(notification: Notification, startScreenshare: Boolean) {
+    private fun startCallForeground(notification: Notification, startScreenshare: Boolean, needsMicrophone: Boolean = false) {
         if (Build.VERSION.SDK_INT >= 37) {
-            // API 37+: microphone and camera FGS types require an eligible foreground
-            // state and crash when starting from a background push wakeup. Omit both —
-            // RECORD_AUDIO and CAMERA still work via the foreground activity once the
-            // user answers the call.
+            // A push may start the ringing service before the app can use the microphone.
+            // Once answered, phoneCall alone does not keep capture alive with the screen off.
             val pm = packageManager
             val callServiceType =
                 if (pm.hasPermission(Manifest.permission.FOREGROUND_SERVICE_PHONE_CALL))
                     ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL else 0
             val screenShareType = if (startScreenshare && pm.hasPermission(Manifest.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION))
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
-            startForeground(
-                NotificationServiceImpl.NOTIF_CALL_ID,
-                notification,
-                callServiceType or screenShareType
-            )
+            val types = callServiceType or screenShareType
+            if (needsMicrophone && startWithMicrophone(notification, types)) return
+            startForeground(NotificationServiceImpl.NOTIF_CALL_ID, notification, types)
+            pendingMicrophone = needsMicrophone
             // Since API 34, foreground services
             // should not be specified before user grants permission.
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -137,17 +143,50 @@ class CallNotificationService : Service() {
             startForeground(NotificationServiceImpl.NOTIF_CALL_ID, notification)
     }
 
+    @RequiresApi(37)
+    private fun startWithMicrophone(notification: Notification, types: Int): Boolean {
+        if (!packageManager.hasPermission(Manifest.permission.FOREGROUND_SERVICE_MICROPHONE) ||
+            checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
+            return false
+        return try {
+            startForeground(
+                NotificationServiceImpl.NOTIF_CALL_ID,
+                notification,
+                types or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+            )
+            true
+        } catch (e: SecurityException) {
+            // A Telecom answer can precede the while-in-use grant even with RECORD_AUDIO.
+            Log.w(TAG, "Microphone service type unavailable, deferring until foreground", e)
+            false
+        } catch (e: IllegalStateException) {
+            Log.w(TAG, "Microphone foreground start not allowed yet", e)
+            false
+        }
+    }
+
+    override fun onStart(owner: LifecycleOwner) {
+        if (Build.VERSION.SDK_INT < 37 || !pendingMicrophone) return
+        val notification = mNotificationService.getCallNotificationForMicrophone() as Notification?
+        if (notification == null || startWithMicrophone(notification, foregroundServiceType)) {
+            pendingMicrophone = false
+        }
+    }
+
     override fun onBind(intent: Intent): IBinder? = null
 
     override fun onCreate() {
         if (!RuntimeServiceGuard.canInitialize(this)) return
-        super.onCreate()
+        super<Service>.onCreate()
         ActiveServiceMonitor.onServiceStarted()
+        if (Build.VERSION.SDK_INT >= 37) ProcessLifecycleOwner.get().lifecycle.addObserver(this)
     }
 
     override fun onDestroy() {
+        pendingMicrophone = false
+        if (Build.VERSION.SDK_INT >= 37) ProcessLifecycleOwner.get().lifecycle.removeObserver(this)
         if (::mNotificationService.isInitialized) ActiveServiceMonitor.onServiceStopped()
-        super.onDestroy()
+        super<Service>.onDestroy()
     }
 
     companion object {

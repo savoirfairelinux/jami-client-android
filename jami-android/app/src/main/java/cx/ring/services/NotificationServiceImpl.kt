@@ -121,7 +121,15 @@ class NotificationServiceImpl(
                 .setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION))
     }
 
-    private fun buildCallNotification(conference: Conference): Maybe<Notification> {
+    private data class CallNotification(
+        val conference: Conference,
+        val notification: Notification,
+        val state: Call.CallStatus?
+    )
+
+    private var latestCallNotification: CallNotification? = null
+
+    private fun buildCallNotification(conference: Conference): Maybe<CallNotification> {
         val call = conference.firstCall ?: return Maybe.empty()
         val accountId = call.account
         val peer = call.contact ?: return Maybe.empty()
@@ -140,6 +148,7 @@ class NotificationServiceImpl(
                     .setImportant(true)
                     .build()
 
+                val state = conference.state
                 val hasVideo = conference.hasVideo()
 
                 val messageNotificationBuilder: NotificationCompat.Builder
@@ -231,15 +240,24 @@ class NotificationServiceImpl(
                     .setCategory(NotificationCompat.CATEGORY_CALL)
                     .setSmallIcon(R.drawable.ic_ring_logo_white)
                 setContactPicture(contact, messageNotificationBuilder)
-                Maybe.just(messageNotificationBuilder.build().apply {
+                Maybe.just(CallNotification(conference, messageNotificationBuilder.build().apply {
                     if (conference.isRinging)
                         flags = flags or NotificationCompat.FLAG_INSISTENT
-                })
+                }, state))
         }
     }
 
     override fun showCallNotification(notifId: Int): Any? =
         callNotifications.remove(notifId)?.also { callServiceStarted = true }
+
+    override fun hasCallRequiringMicrophone(): Boolean = synchronized(currentCalls) {
+        currentCalls.values.any { it.isOnGoing || (it.isRinging && !it.isIncoming) }
+    }
+
+    override fun getCallNotificationForMicrophone(): Notification? = synchronized(currentCalls) {
+        val latest = latestCallNotification ?: return null
+        latest.notification.takeIf { latest.conference.state == latest.state && hasCallRequiringMicrophone() }
+    }
 
     override fun showLocationNotification(first: Account, contact: Contact, conversation: Conversation) {
         // Ignore new notification if conversation is muted.
@@ -337,12 +355,7 @@ class NotificationServiceImpl(
             state == Connection.STATE_ACTIVE ||
             state == Connection.STATE_HOLDING
 
-    private fun manageCallNotification(conference: Conference, remove: Boolean, startScreenshare: Boolean): Completable {
-        if (DeviceUtils.isTv(mContext)) {
-            if (!remove) startCallActivity(conference.id)
-            return Completable.complete()
-        }
-
+    private fun updateCurrentCalls(conference: Conference, remove: Boolean) {
         val id = conference.id
         // remove+put is how the entry is moved to the end of the LinkedHashMap iteration order.
         // It must be atomic: the intermediate state is empty, and a concurrent chain reading
@@ -350,10 +363,19 @@ class NotificationServiceImpl(
         synchronized(currentCalls) {
             currentCalls.remove(id)
             if (!remove) currentCalls[id] = conference
+            latestCallNotification = null
+        }
+    }
+
+    private fun manageCallNotification(changed: Conference, remove: Boolean, startScreenshare: Boolean): Completable {
+        if (DeviceUtils.isTv(mContext)) {
+            if (!remove) startCallActivity(changed.id)
+            return Completable.complete()
         }
 
+        updateCurrentCalls(changed, remove)
         val notificationMaybe = if (!remove) {
-            buildCallNotification(conference)
+            buildCallNotification(changed)
         } else {
             Maybe.empty()
         }
@@ -363,7 +385,14 @@ class NotificationServiceImpl(
                 val latest = synchronized(currentCalls) { currentCalls.values.lastOrNull() }
                 if (latest != null) buildCallNotification(latest) else Maybe.empty()
             })
-            .flatMapCompletable { notification ->
+            .flatMapCompletable { built ->
+                val (conference, notification) = built
+                // The new start may be delayed or rejected while a microphone promotion is pending.
+                synchronized(currentCalls) {
+                    if (currentCalls.values.lastOrNull() === conference) latestCallNotification = built
+                }
+                // When a call ends, the fallback notification belongs to the remaining call.
+                val id = conference.id
                 Log.w(TAG, "showCallNotification $notification")
                 val nid = random.nextInt()
                 val start = {
@@ -371,7 +400,7 @@ class NotificationServiceImpl(
                     ContextCompat.startForegroundService(mContext,
                         Intent(CallNotificationService.ACTION_START, null, mContext, CallNotificationService::class.java)
                             .putExtra(NotificationService.KEY_NOTIFICATION_ID, nid)
-                            .putExtra(NotificationService.KEY_SCREENSHARE, startScreenshare)
+                            .putExtra(NotificationService.KEY_SCREENSHARE, startScreenshare && id == changed.id)
                             .putExtra(NotificationService.KEY_CALL_ID, id)
                     )
                 }
