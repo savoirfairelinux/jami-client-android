@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3b7fc4_71200690",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/NotificationServiceImpl.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:45:10Z",
+      "side": 1,
+      "message": "[warning] Line 101: 🟡 This displays “Request timed out” even when the proxy successfully acknowledged the request and only the matching push failed to arrive. That misdirects troubleshooting toward the HTTP request. Keep a push-specific timeout label that says no matching push was received before the deadline.",
+      "revId": "38f684366a39c317b2cd7abce67e7f646d641f52",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
