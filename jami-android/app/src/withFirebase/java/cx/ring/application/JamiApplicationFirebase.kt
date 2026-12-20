@@ -109,6 +109,8 @@ class JamiApplicationFirebase : JamiApplication() {
         isMessagePush: Boolean
     ) {
         if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
+        // The high-priority start exemption belongs to the FCM callback, not the diagnostics job.
+        mNotificationService.processPush(remoteMessage.data, allowServiceStart = remoteMessage.priority == RemoteMessage.PRIORITY_HIGH)
         val backgroundPush = !isForeground && isActionable
         if (backgroundPush) {
             val now = SystemClock.elapsedRealtime()
@@ -150,7 +152,6 @@ class JamiApplicationFirebase : JamiApplication() {
 
     override var pushToken: Pair<String, String>? = null
         set(token) {
-            //Log.d(TAG, "setPushToken: $token");
             field = token
             if (!isRuntimeReady) return
             if (token != null && mPreferencesService.settings.enablePushNotifications) {
@@ -234,7 +235,6 @@ class JamiApplicationFirebase : JamiApplication() {
     internal fun processPushDiagnostics(remoteMessage: RemoteMessage) {
         if (!isRuntimeReady) return
         Log.d(TAG, "onMessageReceived: ${remoteMessage.from} ${remoteMessage.priority} ${remoteMessage.originalPriority}")
-        mNotificationService.processPush()
         when (remoteMessage.priority) {
             RemoteMessage.PRIORITY_HIGH -> hardwareService.highPriorityPushCount++
             RemoteMessage.PRIORITY_NORMAL -> hardwareService.normalPriorityPushCount++

@@ -29,7 +29,6 @@ class JamiApplicationUnifiedPush : JamiApplication() {
 
     override var pushToken: Pair<String, String> = Pair("", "")
         set(token) {
-            Log.d(TAG, "setPushToken: $token");
             field = token
             if (!isRuntimeReady) return
             if (mPreferencesService.settings.enablePushNotifications) {
@@ -70,7 +69,7 @@ class JamiApplicationUnifiedPush : JamiApplication() {
         if (!bootstrapDaemon(deferUntilAfterBackup = false)) return
         //Log.d(TAG, "onMessage: from:${remoteMessage.from} priority:${remoteMessage.priority} (was ${remoteMessage.originalPriority})")
         mAccountService.pushNotificationReceived("", remoteMessage)
-        mNotificationService.processPush()
+        mNotificationService.processPush(remoteMessage)
     }
 
     companion object {

@@ -26,7 +26,6 @@ import com.huawei.hms.push.ups.UPSService
 import cx.ring.services.HuaweiPushWork
 import dagger.hilt.android.HiltAndroidApp
 import io.reactivex.rxjava3.schedulers.Schedulers
-import java.io.IOException
 import java.time.Instant
 
 @HiltAndroidApp
@@ -83,7 +82,7 @@ class JamiApplicationHuawei : JamiApplication() {
 
     internal fun onMessage(remoteMessage: Map<String, String>, delivered: Int, diagnostics: String) {
         mAccountService.pushNotificationReceived("", remoteMessage)
-        mNotificationService.processPush()
+        mNotificationService.processPush(remoteMessage, allowServiceStart = delivered == RemoteMessage.PRIORITY_HIGH)
         mainHandler.post {
             when (delivered) {
                 RemoteMessage.PRIORITY_HIGH -> hardwareService.highPriorityPushCount++
@@ -93,13 +92,7 @@ class JamiApplicationHuawei : JamiApplication() {
         }
         if (hardwareService.loggingStatus) {
             val entry = "[${Instant.now()}] $diagnostics"
-            Schedulers.single().scheduleDirect {
-                try {
-                    hardwareService.pushLogMessage(entry)
-                } catch (e: IOException) {
-                    Log.w(TAG, "Unable to write HMS push diagnostics", e)
-                }
-            }
+            Schedulers.single().scheduleDirect { hardwareService.pushLogMessage(entry) }
         }
     }
 

@@ -30,7 +30,7 @@ class JamiPushService : PushService() {
         endpoint: PushEndpoint,
         instance: String
     ) {
-        Log.w("JamiPushReceiver", "onNewEndpoint $endpoint $instance")
+        Log.d("JamiPushReceiver", "onNewEndpoint")
         val app = JamiApplication.instance as JamiApplicationUnifiedPush?
         val topicKey = endpoint.pubKeySet?.let { "${it.pubKey}|${it.auth}" } ?: ""
         app?.pushToken = Pair(endpoint.url, topicKey)
@@ -42,7 +42,6 @@ class JamiPushService : PushService() {
     ) {
         try {
             val msgStr = String(message.content)
-            Log.w("JamiPushReceiver", "onMessage $msgStr $instance")
             val obj = JSONObject(msgStr)
             val msg = HashMap<String, String>()
             obj.keys().forEach { msg[it] = obj.getString(it) }
