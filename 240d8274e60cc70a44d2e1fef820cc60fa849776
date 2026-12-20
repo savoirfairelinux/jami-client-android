@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a40102_8b64b532",
+        "filename": "jami-android/app/src/withHuaweiPush/java/cx/ring/application/JamiApplicationHuawei.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:39:47Z",
+      "side": 1,
+      "message": "[warning] Line 94: 🟡 Each push schedules a separate IO task, so bursts can call `pushLogMessage` concurrently. Its file writes and Rx emitter are not serialized, which can reorder or lose diagnostics. Serialize these writes on a single worker or make the logging implementation thread-safe.",
+      "revId": "240d8274e60cc70a44d2e1fef820cc60fa849776",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613ffe01_416fa301",
+        "filename": "jami-android/app/src/withHuaweiPush/java/cx/ring/services/JamiHmsMessagingService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:39:47Z",
+      "side": 1,
+      "message": "[error] Line 56: 🔴 Classifying a downgraded push now inserts its IDs into the dedupe cache even though no foreground service can start. If the same value is later redelivered at high priority, `classifyWakeup` treats it as already handled and suppresses the service, even after the first wake lock has expired. Only consume the foreground-service dedupe entry when protection is actually started, or track unprotected deliveries separately.",
+      "revId": "240d8274e60cc70a44d2e1fef820cc60fa849776",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38098ef_4d819941",
+        "filename": "jami-android/app/src/withHuaweiPush/java/cx/ring/services/JamiHmsMessagingService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T14:39:47Z",
+      "side": 1,
+      "message": "[error] Line 65: 🔴 `ProcessLifecycleOwner` delays its background transition, and an activity can also stop immediately after this check. In either case this skips the foreground service while the asynchronous fetch continues in the background; the wake lock does not keep the process alive, so calls/messages can be missed. Track actual started activities and hand off in-flight fetches to a service when the app backgrounds, or retain the service for these pushes.",
+      "revId": "240d8274e60cc70a44d2e1fef820cc60fa849776",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
