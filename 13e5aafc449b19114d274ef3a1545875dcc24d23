@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "182d87b3_6417f9d0",
+        "filename": "jami-android/app/src/main/java/cx/ring/service/CallNotificationService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T15:30:18Z",
+      "side": 1,
+      "message": "[warning] Line 66: In the `notification \u003d\u003d null` branch (service stopped via stopForeground/stopSelf), `pendingMicrophone` is not cleared. If the process becomes visible before onDestroy, `onStart(owner)` could call startForeground again and resurrect a foreground service/notification after it was removed. Set `pendingMicrophone \u003d null` there too.",
+      "revId": "13e5aafc449b19114d274ef3a1545875dcc24d23",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ab4e10_e1af79da",
+        "filename": "jami-android/app/src/main/java/cx/ring/service/CallNotificationService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T15:30:18Z",
+      "side": 1,
+      "message": "[warning] Line 169: `onStart` re-posts the cached `pendingMicrophone` notification, which can be stale (e.g. a ringing/insistent notification captured earlier, while a later start for a different call was dropped or the call state changed). Consider rebuilding/refreshing the notification, or at least clearing the pending one when the call state changes. Also only `SecurityException` is caught in startWithMicrophone; other start-not-allowed IllegalStateExceptions from startForeground on API 37 would propagate out of the lifecycle callback and crash the app.",
+      "revId": "13e5aafc449b19114d274ef3a1545875dcc24d23",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
