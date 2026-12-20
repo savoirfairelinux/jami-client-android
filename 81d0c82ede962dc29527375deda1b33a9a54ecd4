@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6dd521_03e5ae37",
+        "filename": "jami-android/app/src/main/java/cx/ring/service/CallNotificationService.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T16:22:29Z",
+      "side": 1,
+      "message": "[error] Line 162: 🔴 If promotion fails while the process is already STARTED, setting the pending flag does not schedule another attempt: `ProcessLifecycleOwner.onStart` only fires on a subsequent background-to-foreground transition. The new test invokes `onStart` twice manually, but Android won\u0027t do that while the activity remains visible, so leaving the call can still silence the microphone. Retry when the eligibility/permission changes or otherwise arrange a retry while visible, and exercise the real lifecycle in the test.",
+      "revId": "81d0c82ede962dc29527375deda1b33a9a54ecd4",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855f93e7_029f03b0",
+        "filename": "jami-android/app/src/main/java/cx/ring/service/CallNotificationService.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T16:22:29Z",
+      "side": 1,
+      "message": "[error] Line 171: 🔴 A null notification does not mean the call ended: `updateCurrentCalls` clears the cache before the asynchronous contact lookup finishes (or if it fails). If the process becomes visible in that window, this clears the pending promotion even though an active call still needs the microphone; a delayed/rejected notification start can then leave it phoneCall-only and muted in the background. Keep the retry pending while calls remain, and retry when a valid notification becomes available.",
+      "revId": "81d0c82ede962dc29527375deda1b33a9a54ecd4",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
