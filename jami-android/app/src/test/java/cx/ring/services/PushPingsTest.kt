@@ -1,19 +1,40 @@
 package cx.ring.services
 
 import android.app.Application
+import android.app.ForegroundServiceStartNotAllowedException
+import android.app.Notification
+import android.content.ComponentName
+import android.content.ContextWrapper
+import android.content.Intent
+import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.ProcessLifecycleOwner
 import cx.ring.R
+import cx.ring.application.JamiApplication
 import fi.iki.elonen.NanoHTTPD
+import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.plugins.RxJavaPlugins
 import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.schedulers.TestScheduler
 import net.jami.model.Account
+import net.jami.model.Call
+import net.jami.model.Conference
+import net.jami.model.Contact
+import net.jami.model.ContactViewModel
+import net.jami.model.Conversation
+import net.jami.model.Media
+import net.jami.model.Profile
+import net.jami.model.Uri
+import net.jami.model.interaction.DataTransfer
+import net.jami.model.interaction.Interaction.TransferStatus
 import net.jami.services.AccountService
 import net.jami.services.CallService
 import net.jami.services.ContactService
 import net.jami.services.DeviceRuntimeService
 import net.jami.services.HardwareService
+import net.jami.services.LogService
+import net.jami.services.NotificationService
 import net.jami.services.PreferencesService
+import net.jami.utils.Log
 import okhttp3.OkHttpClient
 import okhttp3.tls.HandshakeCertificates
 import okhttp3.tls.HeldCertificate
@@ -24,10 +45,13 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.*
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSystemClock
+import org.robolectric.util.ReflectionHelpers
 import java.time.Duration
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue
@@ -212,11 +236,189 @@ class PushPingsTest {
     }
 
     @Test
-    fun aDowngradedPongCannotStartAService() {
+    fun expiredRetriesCannotConsumeALegacyPongAfterSleep() {
         val pings = PushPings(accounts, preferences, device, client) { fail("Unexpected test result") }
-        pings.send("account") { fail("Foreground start not allowed") }
+        var retries = 0
+        awaitHttp { pings.send("account") { fail("Expired service retry") } }
+        ShadowSystemClock.simulateDeepSleep(Duration.ofMinutes(1))
+        awaitHttp { pings.send("account") { retries++ } }
+        pings.receive(mapOf("to" to "account", "pong" to "true"), true)
+        assertEquals(1, retries)
+    }
+
+    private inner class Transfers : ContextWrapper(context) {
+        var allowed = false
+        val started = mutableListOf<Int>()
+        val calls = mock(CallService::class.java)
+        val contacts = mock(ContactService::class.java)
+        val author = mock(ContactViewModel::class.java)
+        val conversation = Conversation("account", Uri(Uri.SWARM_SCHEME, "test"), Conversation.Mode.OneToOne)
+        val service = NotificationServiceImpl(
+            this, accounts, contacts, preferences, device, calls, hardware, client
+        )
+
+        init {
+            `when`(contacts.getLoadedContact("account", "author")).thenReturn(Single.just(author))
+            `when`(contacts.getLoadedConversation(conversation)).thenReturn(Single.error(IllegalStateException("No avatar")))
+        }
+
+        override fun startForegroundService(service: Intent): ComponentName? {
+            if (!allowed) throw ForegroundServiceStartNotAllowedException("Background")
+            started.add(service.getIntExtra(NotificationService.KEY_NOTIFICATION_ID, -1))
+            return service.component
+        }
+
+        fun show(file: String = "file", progress: Long = 50) {
+            val transfer = DataTransfer(file, "account", "author", "file.txt", false, 0, 100, progress)
+            transfer.transferStatus = TransferStatus.TRANSFER_ONGOING
+            service.showFileTransferNotification(conversation, transfer)
+        }
+
+        fun stop() = service.removeTransferNotification("account", conversation.uri, "file")
+
+        fun call(id: String, incoming: Boolean = false): Call {
+            Log.injectLogService(mock(LogService::class.java))
+            val peer = Contact(Uri.fromId("a".repeat(40)))
+            `when`(account.getByUri(conversation.uri)).thenReturn(conversation)
+            `when`(contacts.getLoadedContact("account", peer))
+                .thenReturn(Single.just(ContactViewModel(peer, Profile("Caller", null))))
+            return Call("account", id, peer.uri, incoming, conversation.uri).apply {
+                contact = peer
+                setMediaList(listOf(Media(Media.MediaType.MEDIA_TYPE_AUDIO, "audio")))
+                setCallState(if (incoming) Call.CallStatus.RINGING else Call.CallStatus.CURRENT)
+                if (incoming) `when`(calls.requestIncomingCall(this)).thenReturn(CallService.CALL_ALLOWED)
+                else setSystemConnection(CallService.CALL_ALLOWED_VAL)
+            }
+        }
+
+        fun pong(id: String? = null) {
+            allowed = true
+            val data = mutableMapOf("to" to "account", "pong" to "true")
+            if (id != null) data["ping_id"] = id
+            service.processPush(data)
+        }
+    }
+
+    @Test
+    fun aPongCannotRestartAStoppedTransfer() {
+        val transfers = Transfers()
+        awaitHttp { transfers.show() }
+        transfers.stop()
+        transfers.pong(takeRequest().getString("ping_id"))
+        assertTrue(transfers.started.isEmpty())
+    }
+
+    @Test
+    fun stopInvalidatesAQueuedNotificationBeforeLookup() {
+        val io = TestScheduler()
+        RxJavaPlugins.setIoSchedulerHandler { io }
+        val transfers = Transfers()
+        transfers.allowed = true
+        transfers.show()
+        transfers.stop()
+        io.triggerActions()
+        assertTrue(transfers.started.isEmpty())
+    }
+
+    @Test
+    fun stopDuringContactLookupCannotRestartTheTransfer() {
+        val transfers = Transfers()
+        transfers.allowed = true
+        `when`(transfers.contacts.getLoadedContact("account", "author")).thenReturn(Single.fromCallable {
+            transfers.stop()
+            transfers.author
+        })
+        transfers.show()
+        assertTrue(transfers.started.isEmpty())
+    }
+
+    @Test
+    fun slowPongStartsTheTransferWithItsLatestProgress() {
+        val transfers = Transfers()
+        awaitHttp { transfers.show() }
         val id = takeRequest().getString("ping_id")
-        pings.receive(mapOf("to" to "account", "pong" to "true", "ping_id" to id), false)
+        transfers.show(progress = 75)
+        transfers.pong(id)
+        assertEquals(1, transfers.started.size)
+        val notification = transfers.service.getDataTransferNotification(transfers.started.single())
+        assertEquals(75, notification?.extras?.getInt(Notification.EXTRA_PROGRESS))
+        assertTrue(requests.isEmpty())
+    }
+
+    @Test
+    fun stoppedTransferCannotConsumeAnotherTransfersLegacyPong() {
+        val transfers = Transfers()
+        awaitHttp { transfers.show() }
+        transfers.stop()
+        awaitHttp { transfers.show("other") }
+        transfers.pong()
+        assertEquals(1, transfers.started.size)
+    }
+
+    @Test
+    fun endedCallCannotConsumeATransfersLegacyPong() {
+        val transfers = Transfers()
+        val call = transfers.call("outgoing")
+        val conference = Conference(call)
+        awaitHttp { transfers.service.handleCallNotification(conference, false).test().assertComplete() }
+        call.setCallState(Call.CallStatus.OVER)
+        transfers.service.handleCallNotification(conference, true).test().assertComplete()
+        awaitHttp { transfers.show() }
+        transfers.pong()
+        assertEquals(1, transfers.started.size)
+    }
+
+    @Test
+    fun aLateCallRetryCannotCoverANewerIncomingCall() {
+        val transfers = Transfers()
+        val ongoing = Conference(transfers.call("ongoing"))
+        awaitHttp { transfers.service.handleCallNotification(ongoing, false).test().assertComplete() }
+        val id = takeRequest().getString("ping_id")
+        transfers.allowed = true
+        val incoming = Conference(transfers.call("waiting", incoming = true))
+        transfers.service.handleCallNotification(incoming, false).test().assertComplete()
+        assertEquals(1, transfers.started.size)
+        transfers.pong(id)
+        assertEquals(1, transfers.started.size)
+    }
+
+    @Test
+    fun stopBeforeAnyStartDoesNotLeaveAnIdleTransferService() {
+        val service = spy(Robolectric.buildService(DataTransferService::class.java).get())
+        val app = mock(JamiApplication::class.java)
+        doReturn(app).`when`(service).applicationContext
+        doReturn(true).`when`(app).bootstrapDaemon(false)
+        service.mNotificationService = notifications
+        ReflectionHelpers.setField(service, "notificationManager", NotificationManagerCompat.from(context))
+        val intent = Intent(DataTransferService.ACTION_STOP).putExtra(NotificationService.KEY_NOTIFICATION_ID, 81)
+        service.onStartCommand(intent, 0, 1)
+        assertTrue(shadowOf(service).isStoppedBySelf)
+    }
+
+    @Test
+    fun queuedStartCanReadItsNotificationUntilTheStopIsHandled() {
+        val transfers = Transfers()
+        transfers.allowed = true
+        transfers.show()
+        val id = transfers.started.single()
+        transfers.stop()
+        assertNotNull(transfers.service.getDataTransferNotification(id))
+        transfers.service.cancelFileNotification(id)
+        assertNull(transfers.service.getDataTransferNotification(id))
+    }
+
+    @Test
+    fun downgradedPongsLeaveTheRetryForAHighPriorityDelivery() {
+        val pings = PushPings(accounts, preferences, device, client) { fail("Unexpected test result") }
+        var retries = 0
+        awaitHttp { pings.send("account") { retries++ } }
+        val id = takeRequest().getString("ping_id")
+        val legacy = mapOf("to" to "account", "pong" to "true")
+        pings.receive(legacy, false)
+        pings.receive(legacy + ("ping_id" to id), false)
+        assertEquals(0, retries)
+        pings.receive(legacy, true)
+        assertEquals(1, retries)
     }
 
     private fun ping(): JSONObject {
