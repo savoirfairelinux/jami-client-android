@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57e28dc_56c11aa4",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/NotificationServiceImpl.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-20T17:55:47Z",
+      "side": 1,
+      "message": "[error] Line 386: 🔴 If the remaining call has a pending screenshare start whose foreground-service retry is cancelled when another call ends, the replacement always sends `false` here. Its pending screenshare callback is then never invoked. Preserve screenshare intent belonging to the selected remaining call while discarding only the removed call\u0027s request.",
+      "revId": "71f9c2cb0a7dc0b28f6ad86a43882a39b5edf5d8",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
