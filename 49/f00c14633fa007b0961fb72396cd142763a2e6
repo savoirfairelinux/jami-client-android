@@ -1,0 +1,10 @@
+Code-Review+1: Virtual Reviewer <virtual-reviewer@jami.net>
+Code-Review+2: Adrien Béraud <adrien.beraud@savoirfairelinux.com>
+Verified+1: Jenkins CI <jenkins@ring-packaging.cx>
+Submitted-by: Adrien Béraud <adrien.beraud@savoirfairelinux.com>
+Submitted-at: Mon, 21 Dec 2026 16:22:05 -0500
+Reviewed-on: https://review.jami.net/c/jami-client-android/+/37815
+Comments-Total: 4
+Comments-Unresolved: 4
+Project: jami-client-android
+Branch: refs/heads/master
