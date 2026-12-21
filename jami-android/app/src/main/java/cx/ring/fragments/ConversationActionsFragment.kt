@@ -245,7 +245,7 @@ class ConversationActionsFragment : Fragment() {
                     ActionHelper.launchAddContactAction(
                         context = requireContext(),
                         accountId = mAccountService.currentAccount!!.accountId,
-                        contact = conversation.contact!!
+                        contact = conversation.contact ?: return@setOnClickListener
                     ) { accountId: String, contactUri: Uri ->
                         mAccountService.addContact(accountId, contactUri.uri)
                         val resultIntent = Intent()
@@ -282,11 +282,12 @@ class ConversationActionsFragment : Fragment() {
 
             descriptionPanel.isVisible = false  // Disable description edit for 1-to-1 conversation
             blockContact.setOnClickListener {
+                val contact = conversation.contact ?: return@setOnClickListener
                 if(conversation.mode.blockingFirst()==Conversation.Mode.Request)
                     mDisposableBag.add(ActionHelper.launchBlockContactAction(
                         context = requireContext(),
                         accountId = mAccountService.currentAccount!!.accountId,
-                        contact = conversation.contact!!
+                        contact = contact
                     ) { accountId: String, _: Uri ->
                         mConversationFacade.blockConversation(accountId, conversation.uri)
                         mConversationFacade.discardRequest(accountId, conversation.uri)
@@ -295,11 +296,11 @@ class ConversationActionsFragment : Fragment() {
                         requireActivity().setResult(Activity.RESULT_OK, resultIntent)
                         requireActivity().finish()
                     })
-                else if (conversation.contact!!.isBlocked)
+                else if (contact.isBlocked)
                     mDisposableBag.add(ActionHelper.launchUnblockContactAction(
                         context = requireContext(),
                         accountId = mAccountService.currentAccount!!.accountId,
-                        contact = conversation.contact!!
+                        contact = contact
                     ) { accountId: String, contactUri: Uri ->
                         mAccountService.addContact(accountId, contactUri.uri)
                         val resultIntent = Intent()
@@ -311,7 +312,7 @@ class ConversationActionsFragment : Fragment() {
                     mDisposableBag.add(ActionHelper.launchBlockContactAction(
                         context = requireContext(),
                         accountId = mAccountService.currentAccount!!.accountId,
-                        contact = conversation.contact!!
+                        contact = contact
                     ) { accountId: String, contactUri: Uri ->
                         mAccountService.removeContact(accountId, contactUri.uri, true)
                         val resultIntent = Intent()
@@ -337,7 +338,7 @@ class ConversationActionsFragment : Fragment() {
             }
 
             // Hide details not useful for blocked contact
-            if (conversation.contact!!.isBlocked) {
+            if (conversation.contact?.isBlocked == true) {
                 conversationDelete.isVisible = false
                 conversationRemove.isVisible = false
                 blockContact.text = resources.getString(R.string.conversation_action_unblock_this)
