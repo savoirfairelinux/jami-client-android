@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46523d90_bc788cc1",
+        "filename": "jami-android/app/src/main/res/values-hy/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-21T06:05:16Z",
+      "side": 1,
+      "message": "[warning] Line 474: 🟡 Both plural forms are empty, so `getQuantityString(R.plurals.conversation_thread_replies, count, count)` displays no reply count for Armenian users. Translate the one/other forms and include the `%d` count, as in the default resource.",
+      "revId": "b18f9a59111414e58a5f97fdfb38ea010ad1c029",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
