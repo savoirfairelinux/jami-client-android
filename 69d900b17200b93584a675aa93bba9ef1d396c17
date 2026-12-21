@@ -16,6 +16,24 @@
       "message": "[error] Line 340: 🔴 A null contact now skips this hiding block, but leaves `blockContact` available; its click handler still dereferences `conversation.contact!!` at lines 298, 302, and 314, so tapping it crashes. Guard the handler and disable/hide the action when the contact is null (or otherwise handle the missing contact) so null-contact conversations are safe beyond initial rendering.",
       "revId": "69d900b17200b93584a675aa93bba9ef1d396c17",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "234dca39_c1da0319",
+        "filename": "jami-android/app/src/main/java/cx/ring/fragments/ConversationActionsFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-21T19:12:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1352f510_c710fcc0",
+      "revId": "69d900b17200b93584a675aa93bba9ef1d396c17",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }
