@@ -337,7 +337,7 @@ class ConversationActionsFragment : Fragment() {
             }
 
             // Hide details not useful for blocked contact
-            if (conversation.contact!!.isBlocked) {
+            if (conversation.contact?.isBlocked == true) {
                 conversationDelete.isVisible = false
                 conversationRemove.isVisible = false
                 blockContact.text = resources.getString(R.string.conversation_action_unblock_this)
