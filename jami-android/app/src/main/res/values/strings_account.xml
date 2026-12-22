@@ -53,7 +53,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="create_sip_account">Configure SIP account</string>
 
     <!-- Strings related to account deletion -->
-    <string name="welcome_title">By word of mouth.</string>
     <string name="welcome_claim_no_phone">No phone number</string>
     <string name="welcome_claim_no_email">No email</string>
     <string name="welcome_claim_no_ads">No ads</string>
@@ -69,16 +68,21 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="account_link_from_organization">From my organization</string>
     <string name="account_add_phone_line">Connect a phone line (SIP)</string>
     <string name="identity_create_title">Create your identity</string>
-    <string name="identity_create_subtitle">All fields are optional. You can change your display name and avatar later, but not a registered username.</string>
+    <string name="identity_create_subtitle">You can change your display name and picture later, but not a registered username.</string>
+    <string name="identity_create_anonymous_subtitle">You can change your display name and picture later. A random 40-digit number will be assigned to you.</string>
     <string name="identity_photo_gallery">Gallery</string>
     <string name="identity_photo_camera">Camera</string>
     <string name="identity_photo_remove">Remove</string>
     <string name="identity_photo_error">Could not load the photo.</string>
     <string name="identity_display_name">Display name</string>
-    <string name="identity_display_name_helper">Shown only to the contacts you accept</string>
     <string name="identity_username_hint">Username</string>
-    <string name="identity_username_helper">Public name so people can find you</string>
+    <string name="identity_username_helper">Register a username in the Jami public directory</string>
     <string name="identity_create_cta">Create my identity</string>
+    <string name="identity_encrypt">Encrypt my identity</string>
+    <string name="identity_password_confirm">Confirm password</string>
+    <string name="identity_encrypt_warning">Please note that if you lose your password, it CANNOT be recovered!</string>
+    <string name="identity_create_anonymous">Create an anonymous identity</string>
+    <string name="identity_profile_description">Your profile is only shared with your contacts. You can customize your profile at any time.</string>
     <string name="identity_add">Add an identity</string>
     <string name="identity_choose">Choose an identity</string>
     <string name="identity_adding">Adding identity</string>

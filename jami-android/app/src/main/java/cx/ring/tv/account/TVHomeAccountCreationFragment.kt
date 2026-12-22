@@ -139,7 +139,7 @@ class TVHomeAccountCreationFragment : JamiGuidedStepFragment<HomeAccountCreation
     }
 
     override fun onCreateGuidance(savedInstanceState: Bundle?): Guidance {
-        val title = getString(R.string.welcome_title)
+        val title = getString(R.string.welcome_jami_title)
         val breadcrumb = ""
         val description = getString(R.string.help_ring)
         val icon = requireContext().getDrawable(R.drawable.ic_jami)
