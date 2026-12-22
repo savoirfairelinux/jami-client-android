@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550288a0_ca20dfc8",
+        "filename": "jami-android/app/src/main/java/cx/ring/account/JamiAccountCreationFragment.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-22T02:17:58Z",
+      "side": 1,
+      "message": "[error] Line 118: 🔴 Persist and restore the encryption selection together with its password fields (or explicitly reset the presenter state when the view is recreated). Opening the profile-photo camera destroys and recreates this view, so the switch returns unchecked and the password fields are blank while `isEncrypted` and the cached password remain true in the presenter. The user can therefore create an encrypted identity while the UI indicates encryption is off, without being able to see or verify the password.",
+      "revId": "465bfb8926633ade64d479f70dabb327acb60b06",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
