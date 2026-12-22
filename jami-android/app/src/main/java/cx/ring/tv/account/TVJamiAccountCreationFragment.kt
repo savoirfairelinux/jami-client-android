@@ -132,6 +132,11 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
             .title(R.string.identity_photo_remove)
             .enabled(model.model.photo != null)
             .build())
+        addEditTextAction(context, actions, USERNAME, R.string.identity_username_hint, R.string.identity_username_helper).apply {
+            editTitle = model.model.username
+            title = model.model.username.ifEmpty { getString(R.string.identity_username_hint) }
+        }
+        addDisabledNonFocusableAction(context, actions, CHECK)
         actions.add(GuidedAction.Builder(context)
             .id(DISPLAY_NAME)
             .title(R.string.identity_display_name)
@@ -140,12 +145,12 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
             .descriptionEditable(true)
             .descriptionEditInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
             .build())
-        addEditTextAction(context, actions, USERNAME, R.string.identity_username_hint, R.string.identity_username_helper).apply {
-            editTitle = model.model.username
-            title = model.model.username.ifEmpty { getString(R.string.identity_username_hint) }
-        }
-        addDisabledNonFocusableAction(context, actions, CHECK)
         addAction(context, actions, CONTINUE, R.string.identity_create_cta)
+        actions.add(GuidedAction.Builder(context)
+            .id(ANONYMOUS)
+            .title(R.string.identity_create_anonymous)
+            .checkSetId(GuidedAction.CHECKBOX_CHECK_SET_ID)
+            .build())
     }
 
     override fun onGuidedActionEditedAndProceed(action: GuidedAction): Long {
@@ -210,6 +215,16 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
         notifyActionChanged(findActionPositionById(CONTINUE))
     }
 
+    override fun showUsernameRequired(missing: Boolean) {
+        if (missing) {
+            findActionById(CHECK)?.let { check ->
+                displayErrorIconTitle(check, getString(R.string.error_field_required))
+                notifyActionChanged(findActionPositionById(CHECK))
+            }
+        }
+        selectedActionPosition = findActionPositionById(USERNAME)
+    }
+
     override fun goToAccountCreation() {
         (activity as TVAccountWizard?)?.createAccount()
     }
@@ -232,10 +247,24 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
                 GALLERY -> pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 REMOVE -> presenter.photoRemoved()
                 CONTINUE -> presenter.createAccount()
+                ANONYMOUS -> setAnonymous(action.isChecked)
             }
         } catch (_: android.content.ActivityNotFoundException) {
             showPhotoError()
         }
+    }
+
+    private fun setAnonymous(anonymous: Boolean) {
+        findActionById(USERNAME)?.let { username ->
+            username.editTitle = ""
+            username.title = getString(R.string.identity_username_hint)
+            username.isEnabled = !anonymous
+            username.isFocusable = !anonymous
+            notifyActionChanged(findActionPositionById(USERNAME))
+        }
+        guidanceStylist.descriptionView?.setText(
+            if (anonymous) R.string.identity_create_anonymous_subtitle else R.string.identity_create_subtitle)
+        presenter.anonymousChanged(anonymous)
     }
 
     private fun launchCamera() {
@@ -255,5 +284,6 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
         private const val CONTINUE = 4L
         private const val GALLERY = 5L
         private const val REMOVE = 6L
+        private const val ANONYMOUS = 7L
     }
 }

@@ -4,6 +4,7 @@ import android.os.Looper
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -88,55 +89,95 @@ class AccountCreationTest {
     }
 
     @Test
-    fun shortUsernameShowsErrorAndDisablesNext() {
+    fun shortUsernameShowsError() {
         val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("ab")
         finishLookup()
-        assertEquals(activity.getString(R.string.invalid_username),
-            view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
+        assertUsernameError(view, R.string.invalid_username)
     }
 
     @Test
-    fun takenUsernameShowsErrorAndDisablesNext() {
+    fun takenUsernameShowsError() {
         val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("abc")
         finishLookup()
-        assertEquals(activity.getString(R.string.username_already_taken),
-            view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
+        assertUsernameError(view, R.string.username_already_taken)
     }
 
     @Test
-    fun availableUsernameEnablesNextAfterLookup() {
+    fun availableUsernameIsAccepted() {
         val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("jamitest_available")
-        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
         finishLookup()
+        view.findViewById<View>(R.id.create_identity_btn).performClick()
         assertFalse(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).isErrorEnabled)
-        assertTrue(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
+        assertTrue(view.findViewById<View>(R.id.username_helper).isShown)
     }
 
     @Test
-    fun lookupFailureShowsErrorAndDisablesNext() {
+    fun lookupFailureShowsError() {
         val view = show(JamiAccountCreationFragment())
         view.findViewById<EditText>(R.id.input_username).setText("offline")
         finishLookup()
-        assertEquals(activity.getString(R.string.unknown_error),
-            view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error.toString())
-        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
+        assertUsernameError(view, R.string.unknown_error)
     }
 
     @Test
-    fun clearingUsernameAllowsCreationWithoutOne() {
+    fun usernameIsRequiredUnlessAnonymous() {
         val view = show(JamiAccountCreationFragment())
         val input = view.findViewById<EditText>(R.id.input_username)
+        val create = view.findViewById<View>(R.id.create_identity_btn)
+        assertTrue(create.isEnabled)
+        view.findViewById<EditText>(R.id.display_name).requestFocus()
+        create.performClick()
+        assertUsernameError(view, R.string.error_field_required)
+        assertTrue(input.isFocused)
+
+        input.setText("a")
+        assertFalse(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).isErrorEnabled)
+        assertTrue(view.findViewById<View>(R.id.username_helper).isShown)
+    }
+
+    @Test
+    fun anonymousIdentityHidesAndClearsUsername() {
+        val view = show(JamiAccountCreationFragment())
+        val input = view.findViewById<EditText>(R.id.input_username)
+        val anonymous = view.findViewById<CompoundButton>(R.id.anonymous_identity_switch)
+        val subtitle = view.findViewById<TextView>(R.id.identity_subtitle)
+        assertFalse(anonymous.isChecked)
+        assertEquals(activity.getString(R.string.identity_create_subtitle), subtitle.text.toString())
         input.setText("abc")
         finishLookup()
-        assertFalse(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
-        input.setText("")
-        assertTrue(view.findViewById<View>(R.id.create_identity_btn).isEnabled)
-        assertNull(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error)
+
+        anonymous.isChecked = true
+        assertEquals("", input.text.toString())
+        assertFalse(view.findViewById<View>(R.id.username_section).isShown)
+        assertEquals(activity.getString(R.string.identity_create_anonymous_subtitle), subtitle.text.toString())
+        view.findViewById<View>(R.id.create_identity_btn).performClick()
+        assertFalse(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).isErrorEnabled)
+
+        anonymous.isChecked = false
+        assertTrue(view.findViewById<View>(R.id.username_section).isShown)
+        assertEquals("", input.text.toString())
+        assertEquals(activity.getString(R.string.identity_create_subtitle), subtitle.text.toString())
+    }
+
+    @Test
+    fun editingAvailableUsernameInvalidatesItBeforeLookup() {
+        val view = show(JamiAccountCreationFragment())
+        val input = view.findViewById<EditText>(R.id.input_username)
+        val create = view.findViewById<View>(R.id.create_identity_btn)
+        for ((edited, error) in listOf(
+            "jamitest_available_edited" to R.string.looking_for_username_availability,
+            "" to R.string.error_field_required
+        )) {
+            input.setText("jamitest_available")
+            finishLookup()
+            input.setText(edited)
+            create.performClick()
+            assertUsernameError(view, error)
+            assertTrue(input.isFocused)
+        }
     }
 
     @Test
@@ -274,6 +315,12 @@ class AccountCreationTest {
         fragment.showNow(activity.supportFragmentManager, "register-name")
         shadowOf(Looper.getMainLooper()).idle()
         return fragment.requireDialog() as AlertDialog
+    }
+
+    private fun assertUsernameError(view: View, error: Int) {
+        assertEquals(activity.getString(error),
+            view.findViewById<TextInputLayout>(R.id.input_username_txt_box).error.toString())
+        assertFalse(view.findViewById<View>(R.id.username_helper).isShown)
     }
 
     private fun finishLookup() {

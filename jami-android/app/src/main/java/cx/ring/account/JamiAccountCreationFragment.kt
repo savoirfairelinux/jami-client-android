@@ -32,6 +32,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import com.google.android.material.textfield.TextInputLayout
 import cx.ring.R
@@ -57,6 +58,7 @@ class JamiAccountCreationFragment :
     private var restoreSystemBars: (() -> Unit)? = null
     private var imm: InputMethodManager? = null
     private val disposables = CompositeDisposable()
+    private var usernameRequired = false
 
     private val pickProfilePicture =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -95,11 +97,15 @@ class JamiAccountCreationFragment :
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable) {
+                if (usernameRequired) {
+                    usernameRequired = false
+                    setUsernameError(null)
+                }
                 presenter.userNameChanged(s.toString())
                 updateAvatar()
             }
         })
-        inputUsername.setOnEditorActionListener { v, actionId, _ ->
+        displayName.setOnEditorActionListener { v, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE && createIdentityBtn.isEnabled) {
                 imm?.hideSoftInputFromWindow(v.windowToken, 0)
                 presenter.createAccount()
@@ -107,6 +113,31 @@ class JamiAccountCreationFragment :
             } else {
                 false
             }
+        }
+
+        encryptIdentitySwitch.setOnCheckedChangeListener { _, checked ->
+            if (!checked) {
+                password.text = null
+                passwordConfirm.text = null
+            }
+            passwordSection.isVisible = checked
+            presenter.encryptionChanged(checked)
+        }
+        val passwordWatcher = object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable) {
+                presenter.passwordChanged(password.text?.toString().orEmpty(), passwordConfirm.text?.toString().orEmpty())
+            }
+        }
+        password.addTextChangedListener(passwordWatcher)
+        passwordConfirm.addTextChangedListener(passwordWatcher)
+
+        anonymousIdentitySwitch.setOnCheckedChangeListener { _, checked ->
+            if (checked) inputUsername.text = null
+            usernameSection.isVisible = !checked
+            identitySubtitle.setText(if (checked) R.string.identity_create_anonymous_subtitle else R.string.identity_create_subtitle)
+            presenter.anonymousChanged(checked)
         }
 
         createIdentityBtn.setOnClickListener {
@@ -199,39 +230,51 @@ class JamiAccountCreationFragment :
 
     override fun updateUsernameAvailability(status: UsernameAvailabilityStatus) {
         val b = binding ?: return
+        val box = b.inputUsernameTxtBox
         b.ringUsernameAvailabilitySpinner.visibility = View.GONE
+        box.endIconMode = TextInputLayout.END_ICON_NONE
         when (status) {
-            UsernameAvailabilityStatus.ERROR -> {
-                b.inputUsernameTxtBox.isErrorEnabled = true
-                b.inputUsernameTxtBox.error = getString(R.string.unknown_error)
-                b.inputUsernameTxtBox.endIconMode = TextInputLayout.END_ICON_NONE
-            }
-            UsernameAvailabilityStatus.ERROR_USERNAME_INVALID -> {
-                b.inputUsernameTxtBox.isErrorEnabled = true
-                b.inputUsernameTxtBox.error = getString(R.string.invalid_username)
-                b.inputUsernameTxtBox.endIconMode = TextInputLayout.END_ICON_NONE
-            }
-            UsernameAvailabilityStatus.ERROR_USERNAME_TAKEN -> {
-                b.inputUsernameTxtBox.isErrorEnabled = true
-                b.inputUsernameTxtBox.error = getString(R.string.username_already_taken)
-                b.inputUsernameTxtBox.endIconMode = TextInputLayout.END_ICON_NONE
-            }
+            UsernameAvailabilityStatus.ERROR -> setUsernameError(getString(R.string.unknown_error))
+            UsernameAvailabilityStatus.ERROR_USERNAME_INVALID -> setUsernameError(getString(R.string.invalid_username))
+            UsernameAvailabilityStatus.ERROR_USERNAME_TAKEN -> setUsernameError(getString(R.string.username_already_taken))
             UsernameAvailabilityStatus.LOADING -> {
-                b.inputUsernameTxtBox.isErrorEnabled = false
-                b.inputUsernameTxtBox.endIconMode = TextInputLayout.END_ICON_NONE
+                setUsernameError(null)
                 b.ringUsernameAvailabilitySpinner.visibility = View.VISIBLE
             }
             UsernameAvailabilityStatus.AVAILABLE -> {
-                b.inputUsernameTxtBox.isErrorEnabled = false
-                b.inputUsernameTxtBox.endIconMode = TextInputLayout.END_ICON_CUSTOM
-                b.inputUsernameTxtBox.setEndIconDrawable(R.drawable.ic_good_green)
-                b.inputUsernameTxtBox.setEndIconTintList(null)
+                setUsernameError(null)
+                box.endIconMode = TextInputLayout.END_ICON_CUSTOM
+                box.setEndIconDrawable(R.drawable.ic_good_green)
+                box.setEndIconTintList(null)
             }
-            UsernameAvailabilityStatus.RESET -> {
-                b.inputUsernameTxtBox.isErrorEnabled = false
-                b.inputUsernameTxtBox.endIconMode = TextInputLayout.END_ICON_NONE
-            }
+            UsernameAvailabilityStatus.RESET -> if (!usernameRequired) setUsernameError(null)
         }
+    }
+
+    override fun showUsernameRequired(missing: Boolean) {
+        val b = binding ?: return
+        val box = b.inputUsernameTxtBox
+        if (missing) {
+            usernameRequired = true
+            setUsernameError(getString(R.string.error_field_required))
+        } else if (box.error.isNullOrEmpty()) {
+            // The lookup of the current text has not completed yet.
+            setUsernameError(getString(R.string.looking_for_username_availability))
+        }
+        b.inputUsername.requestFocus()
+        imm?.showSoftInput(b.inputUsername, InputMethodManager.SHOW_IMPLICIT)
+    }
+
+    override fun showNonMatchingPasswordError(show: Boolean) {
+        binding?.passwordConfirmBox?.error = if (show) getString(R.string.error_passwords_not_equals) else null
+    }
+
+    /** Shows [error] on the username field, in place of its helper text. */
+    private fun setUsernameError(error: String?) {
+        val b = binding ?: return
+        b.inputUsernameTxtBox.error = error
+        b.inputUsernameTxtBox.isErrorEnabled = error != null
+        b.usernameHelper.isVisible = error == null
     }
 
     override fun showPhotoError() {
