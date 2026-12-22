@@ -16,6 +16,7 @@ import androidx.camera.core.ImageCaptureException
 import androidx.camera.view.LifecycleCameraController
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResult
 import cx.ring.R
@@ -28,8 +29,15 @@ class ProfilePhotoFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var cameraController: LifecycleCameraController
 
+    private var isFrontCamera = true
+    private var hasFrontCamera = false
+    private var hasBackCamera = false
+    private var cameraReady = false
+    private var cameraStarted = false
+
     private val requestPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+            if (_binding == null) return@registerForActivityResult
             if (isGranted) {
                 startCamera()
             } else {
@@ -49,30 +57,41 @@ class ProfilePhotoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        cameraController = LifecycleCameraController(requireContext())
-        cameraController.setEnabledUseCases(LifecycleCameraController.IMAGE_CAPTURE)
-        cameraController.cameraSelector = CameraSelector.DEFAULT_FRONT_CAMERA
+        val controller = LifecycleCameraController(requireContext())
+        cameraController = controller
+        controller.setEnabledUseCases(LifecycleCameraController.IMAGE_CAPTURE)
 
-        if (checkCameraPermission()) {
-            startCamera()
-        } else {
+        val initializationFuture = controller.initializationFuture
+        initializationFuture.addListener({
+            if (_binding == null || cameraController !== controller) return@addListener
+            try {
+                initializationFuture.get()
+            } catch (e: Exception) {
+                // The default camera selector may be unavailable (e.g. no back camera).
+                // Continue so we can fall back to an available camera if possible.
+                Log.w(TAG, "Camera initialization completed with error", e)
+            }
+            onCameraInitialized()
+        }, ContextCompat.getMainExecutor(requireContext()))
+
+        binding.captureButton.isEnabled = false
+        binding.flipCameraButton.isVisible = false
+
+        if (!checkCameraPermission()) {
             requestPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
 
         binding.captureButton.setOnClickListener { takePhoto() }
         binding.closeButton.setOnClickListener { parentFragmentManager.popBackStack() }
-        binding.flipCameraButton.setOnClickListener {
-            cameraController.cameraSelector = if (cameraController.cameraSelector == CameraSelector.DEFAULT_FRONT_CAMERA) {
-                CameraSelector.DEFAULT_BACK_CAMERA
-            } else {
-                CameraSelector.DEFAULT_FRONT_CAMERA
-            }
-        }
+        binding.flipCameraButton.setOnClickListener { switchCamera() }
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
+        _binding?.viewFinder?.controller = null
         _binding = null
+        cameraReady = false
+        cameraStarted = false
+        super.onDestroyView()
     }
 
     private fun checkCameraPermission(): Boolean =
@@ -81,12 +100,87 @@ class ProfilePhotoFragment : Fragment() {
             Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED
 
+    private fun onCameraInitialized() {
+        val binding = _binding ?: return
+        hasFrontCamera = hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)
+        hasBackCamera = hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)
+        binding.flipCameraButton.isVisible = hasFrontCamera && hasBackCamera
+
+        val initialSelector = when {
+            hasFrontCamera -> CameraSelector.DEFAULT_FRONT_CAMERA
+            hasBackCamera -> CameraSelector.DEFAULT_BACK_CAMERA
+            else -> {
+                showCameraError()
+                return
+            }
+        }
+
+        try {
+            cameraController.cameraSelector = initialSelector
+            isFrontCamera = initialSelector == CameraSelector.DEFAULT_FRONT_CAMERA
+            binding.viewFinder.controller = cameraController
+            cameraReady = true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to set up camera", e)
+            showCameraError()
+            return
+        }
+
+        if (checkCameraPermission()) {
+            startCamera()
+        }
+    }
+
+    private fun hasCamera(selector: CameraSelector): Boolean =
+        try {
+            cameraController.hasCamera(selector)
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to check camera availability", e)
+            false
+        }
+
     private fun startCamera() {
-        cameraController.bindToLifecycle(viewLifecycleOwner)
-        binding.viewFinder.controller = cameraController
+        val binding = _binding ?: return
+        if (!cameraReady || cameraStarted || !checkCameraPermission()) return
+        try {
+            cameraController.bindToLifecycle(viewLifecycleOwner)
+            binding.captureButton.isEnabled = true
+            cameraStarted = true
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to start camera", e)
+            showCameraError()
+        }
+    }
+
+    private fun switchCamera() {
+        if (!cameraReady || !cameraStarted) return
+        val targetSelector = if (isFrontCamera) {
+            CameraSelector.DEFAULT_BACK_CAMERA
+        } else {
+            CameraSelector.DEFAULT_FRONT_CAMERA
+        }
+        if (!hasCamera(targetSelector)) {
+            if (isFrontCamera) hasBackCamera = false else hasFrontCamera = false
+            _binding?.flipCameraButton?.isVisible = hasFrontCamera && hasBackCamera
+            return
+        }
+        try {
+            cameraController.cameraSelector = targetSelector
+            isFrontCamera = targetSelector == CameraSelector.DEFAULT_FRONT_CAMERA
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to switch camera", e)
+            Toast.makeText(requireContext(), R.string.camera_error, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showCameraError() {
+        val context = context ?: return
+        Toast.makeText(context, R.string.camera_error, Toast.LENGTH_SHORT).show()
+        parentFragmentManager.popBackStack()
     }
 
     private fun takePhoto() {
+        if (!cameraStarted) return
         val photoFile = try {
             AndroidFileUtils.createImageFile(requireContext())
         } catch (e: Exception) {
@@ -95,31 +189,35 @@ class ProfilePhotoFragment : Fragment() {
         }
 
         val metadata = ImageCapture.Metadata().apply {
-            isReversedHorizontal = cameraController.cameraSelector == CameraSelector.DEFAULT_FRONT_CAMERA
+            isReversedHorizontal = isFrontCamera
         }
 
         val outputOptions = ImageCapture.OutputFileOptions.Builder(photoFile)
             .setMetadata(metadata)
             .build()
 
-        cameraController.takePicture(
-            outputOptions,
-            ContextCompat.getMainExecutor(requireContext()),
-            object : ImageCapture.OnImageSavedCallback {
-                override fun onError(exc: ImageCaptureException) {
-                    Log.e(TAG, "Photo capture failed: ${exc.message}", exc)
-                }
+        try {
+            cameraController.takePicture(
+                outputOptions,
+                ContextCompat.getMainExecutor(requireContext()),
+                object : ImageCapture.OnImageSavedCallback {
+                    override fun onError(exc: ImageCaptureException) {
+                        Log.e(TAG, "Photo capture failed: ${exc.message}", exc)
+                    }
 
-                override fun onImageSaved(output: ImageCapture.OutputFileResults) {
-                    val savedUri = Uri.fromFile(photoFile)
-                    setFragmentResult(
-                        REQUEST_KEY_PHOTO,
-                        bundleOf(RESULT_URI to savedUri.toString())
-                    )
-                    parentFragmentManager.popBackStack()
+                    override fun onImageSaved(output: ImageCapture.OutputFileResults) {
+                        val savedUri = Uri.fromFile(photoFile)
+                        setFragmentResult(
+                            REQUEST_KEY_PHOTO,
+                            bundleOf(RESULT_URI to savedUri.toString())
+                        )
+                        parentFragmentManager.popBackStack()
+                    }
                 }
-            }
-        )
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Photo capture failed", e)
+        }
     }
 
     companion object {
