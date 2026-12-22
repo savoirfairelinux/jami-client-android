@@ -84,7 +84,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="24dp"
                 android:orientation="horizontal">
 
                 <ImageView
@@ -124,6 +123,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 </com.google.android.material.textfield.TextInputLayout>
 
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/profile_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
+                android:text="@string/identity_profile_description"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/text_color" />
 
             <RelativeLayout
                 android:layout_width="match_parent"

@@ -119,6 +119,17 @@ class AccountCreation {
         onView(withId(R.id.input_username)).perform(scrollTo()).check(matches(isDisplayed()))
     }
 
+    @Test
+    fun accountCreation_UsernameRequiredUnlessAnonymous() {
+        clickCreateAccountBtn()
+        onView(withId(R.id.create_identity_btn)).perform(scrollTo(), click())
+        onView(withId(R.id.input_username)).check(matches(hasFocus()))
+        onView(withId(R.id.username_helper)).check(matches(not(isDisplayed())))
+        onView(withId(R.id.anonymous_identity_switch)).perform(scrollTo(), click())
+        onView(withId(R.id.identity_subtitle)).check(matches(withText(R.string.identity_create_anonymous_subtitle)))
+        onView(withId(R.id.username_section)).check(matches(not(isDisplayed())))
+    }
+
     /**
      * Checks if an account can be created by specifying a username only.
      * Skip others steps.
@@ -138,7 +149,7 @@ class AccountCreation {
         clickCreateAccountBtn()
 
         onView(withId(R.id.display_name)).perform(scrollTo(), replaceText("Bonjour"), closeSoftKeyboard())
-        clickCreateIdentityBtn()
+        createAnonymousIdentity()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -175,7 +186,7 @@ class AccountCreation {
         // Check if the image is displayed.
         onView(withId(R.id.profile_photo)).check(matches(withImageUri(downloadedImagesUri[0])))
 
-        clickCreateIdentityBtn()
+        createAnonymousIdentity()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -219,7 +230,7 @@ class AccountCreation {
         // Check if the image is displayed.
          onView(withId(R.id.profile_photo)).check(matches(withImageUri(downloadedImagesUri[1])))
 
-        clickCreateIdentityBtn()
+        createAnonymousIdentity()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -282,6 +293,13 @@ class AccountCreation {
 
     private fun createDefaultAccount() {
         clickCreateAccountBtn()
+        createAnonymousIdentity()
+    }
+
+    /** A username is required unless the identity is anonymous. */
+    private fun createAnonymousIdentity() {
+        onView(withId(R.id.anonymous_identity_switch)).perform(scrollTo(), click())
+        onView(withId(R.id.username_section)).check(matches(not(isDisplayed())))
         clickCreateIdentityBtn()
     }
 
@@ -304,6 +322,8 @@ class AccountCreation {
         clickCreateAccountBtn()
 
         onView(withId(R.id.input_username)).perform(scrollTo(), replaceText(username), closeSoftKeyboard())
+        // The create button stays enabled, so wait for the lookup to report the name available.
+        onView(withId(R.id.ring_username_availability_spinner)).perform(waitUntil(not(isDisplayed())))
         clickCreateIdentityBtn()
 
         Log.d(TAG, "Account created: $username")

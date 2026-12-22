@@ -24,6 +24,13 @@ interface JamiAccountCreationView {
     fun updateUsernameAvailability(status: UsernameAvailabilityStatus)
     fun showPhotoError()
     fun enableNextButton(enabled: Boolean)
+
+    /**
+     * Asks for an available username before creating a non-anonymous identity.
+     * @param missing true when no username was entered at all
+     */
+    fun showUsernameRequired(missing: Boolean)
+    fun showNonMatchingPasswordError(show: Boolean) {}
     fun goToAccountCreation()
     fun cancel()
 }

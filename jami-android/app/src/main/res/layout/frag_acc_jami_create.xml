@@ -153,15 +153,75 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <!-- 2. Display name (optional) -->
+                    <!-- 2. Username, hidden for an anonymous identity -->
+                    <LinearLayout
+                        android:id="@+id/username_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/input_username_txt_box"
+                                style="@style/Welcome.TextInputLayout"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:startIconDrawable="@drawable/ic_at_sign_24">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/input_username"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:autofillHints="username"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:hint="@string/identity_username_hint"
+                                    android:imeOptions="actionNext"
+                                    android:inputType="text"
+                                    android:lines="1"
+                                    android:maxLines="1"
+                                    android:textColor="@color/welcome_ink"
+                                    android:textSize="14sp" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <ProgressBar
+                                android:id="@+id/ring_username_availability_spinner"
+                                style="?android:attr/progressBarStyle"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginTop="18dp"
+                                android:layout_marginEnd="14dp"
+                                android:indeterminateTint="@color/welcome_accent"
+                                android:visibility="gone"
+                                app:layout_constraintEnd_toEndOf="@id/input_username_txt_box"
+                                app:layout_constraintTop_toTopOf="@id/input_username_txt_box" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Hidden while the field shows its own error message -->
+                        <TextView
+                            android:id="@+id/username_helper"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center_horizontal"
+                            android:text="@string/identity_username_helper"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/welcome_text" />
+                    </LinearLayout>
+
+                    <!-- 3. Display name (optional) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/display_name_box"
                         style="@style/Welcome.TextInputLayout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        app:helperText="@string/identity_display_name_helper"
-                        app:helperTextEnabled="true"
+                        android:layout_marginTop="12dp"
                         app:startIconDrawable="@drawable/outline_person_24">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -171,59 +231,13 @@
                             android:autofillHints="name"
                             android:fontFamily="sans-serif-medium"
                             android:hint="@string/identity_display_name"
-                            android:imeOptions="actionNext"
+                            android:imeOptions="actionDone"
                             android:inputType="textCapWords"
                             android:lines="1"
                             android:maxLines="1"
                             android:textColor="@color/welcome_ink"
                             android:textSize="14sp" />
                     </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- 3. Username (optional) -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp">
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/input_username_txt_box"
-                            style="@style/Welcome.TextInputLayout"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            app:helperText="@string/identity_username_helper"
-                            app:helperTextEnabled="true"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
-                            app:startIconDrawable="@drawable/ic_at_sign_24">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/input_username"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:autofillHints="username"
-                                android:fontFamily="sans-serif-medium"
-                                android:hint="@string/identity_username_hint"
-                                android:imeOptions="actionDone"
-                                android:inputType="text"
-                                android:lines="1"
-                                android:maxLines="1"
-                                android:textColor="@color/welcome_ink"
-                                android:textSize="14sp" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <ProgressBar
-                            android:id="@+id/ring_username_availability_spinner"
-                            style="?android:attr/progressBarStyle"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_marginTop="18dp"
-                            android:layout_marginEnd="14dp"
-                            android:indeterminateTint="@color/welcome_accent"
-                            android:visibility="gone"
-                            app:layout_constraintEnd_toEndOf="@id/input_username_txt_box"
-                            app:layout_constraintTop_toTopOf="@id/input_username_txt_box" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -241,6 +255,91 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="@string/identity_create_cta" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="8dp"
+                android:animateLayoutChanges="true"
+                android:orientation="vertical">
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/encrypt_identity_switch"
+                    style="@style/Welcome.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/identity_encrypt" />
+
+                <LinearLayout
+                    android:id="@+id/password_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/password_box"
+                        style="@style/Welcome.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:endIconMode="password_toggle">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/password"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="newPassword"
+                            android:fontFamily="sans-serif-medium"
+                            android:hint="@string/prompt_password"
+                            android:imeOptions="actionNext"
+                            android:inputType="textPassword"
+                            android:maxLines="1"
+                            android:textColor="@color/welcome_ink"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/password_confirm_box"
+                        style="@style/Welcome.TextInputLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        app:endIconMode="password_toggle">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/password_confirm"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:autofillHints="newPassword"
+                            android:fontFamily="sans-serif-medium"
+                            android:hint="@string/identity_password_confirm"
+                            android:imeOptions="actionDone"
+                            android:inputType="textPassword"
+                            android:maxLines="1"
+                            android:textColor="@color/welcome_ink"
+                            android:textSize="14sp" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/identity_encrypt_warning"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/welcome_text" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/anonymous_identity_switch"
+                    style="@style/Welcome.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/identity_create_anonymous" />
+            </LinearLayout>
 
         </cx.ring.views.BoundedLinearLayout>
 

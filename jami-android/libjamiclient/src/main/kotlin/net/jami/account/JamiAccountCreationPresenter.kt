@@ -36,7 +36,11 @@ class JamiAccountCreationPresenter @Inject constructor(
     private val contactQuery = PublishSubject.create<String>()
 
     private var accountCreationModel: AccountCreationModel? = null
-    private var isUsernameCorrect = true
+    // Only a username whose lookup for the current text reported it free can be registered.
+    private var isUsernameAvailable = false
+    private var isAnonymous = false
+    private var isEncrypted = false
+    private var passwordConfirm = ""
     private var showLoadingAnimation = true
     private var photoLoading = false
     private var photoRequest = SerialDisposable()
@@ -96,21 +100,20 @@ class JamiAccountCreationPresenter @Inject constructor(
     }
 
     /**
-     * Called everytime the provided username for the new account changes
-     * Sends the new value of the username to the ContactQuery subjet and shows the loading
-     * animation if it has not been started before
+     * Called every time the provided username for the new account changes.
+     * Any previous lookup result belongs to the old text, so it is invalidated
+     * synchronously before the debounced lookup is sent.
      */
     fun userNameChanged(userName: String) {
         accountCreationModel?.username = userName
+        isUsernameAvailable = false
         if (userName.isEmpty()) {
-            isUsernameCorrect = true
             showLoadingAnimation = true
             contactQuery.onNext("")
             view?.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.RESET)
             checkForms()
             return
         }
-        isUsernameCorrect = false
         if (showLoadingAnimation) {
             view?.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.LOADING)
             showLoadingAnimation = false
@@ -119,14 +122,47 @@ class JamiAccountCreationPresenter @Inject constructor(
         contactQuery.onNext(userName)
     }
 
-    fun createAccount() {
-        if (isInputValid) {
-            view?.goToAccountCreation()
-        }
+    /** An anonymous identity is created without a username. */
+    fun anonymousChanged(anonymous: Boolean) {
+        isAnonymous = anonymous
+        if (anonymous)
+            userNameChanged("")
     }
 
+    fun encryptionChanged(encrypted: Boolean) {
+        isEncrypted = encrypted
+        if (!encrypted)
+            passwordChanged("", "")
+        else
+            checkForms()
+    }
+
+    fun passwordChanged(password: String, confirm: String) {
+        accountCreationModel?.password = if (isEncrypted) password else ""
+        passwordConfirm = confirm
+        view?.showNonMatchingPasswordError(confirm.isNotEmpty() && password != confirm)
+        checkForms()
+    }
+
+    fun createAccount() {
+        if (!isInputValid)
+            return
+        if (!isAnonymous && !isUsernameAvailable) {
+            view?.showUsernameRequired(accountCreationModel?.username.isNullOrEmpty())
+            return
+        }
+        view?.goToAccountCreation()
+    }
+
+    private val isPasswordValid: Boolean
+        get() {
+            val password = accountCreationModel?.password ?: return false
+            return !isEncrypted || (password.isNotEmpty() && password == passwordConfirm)
+        }
+
+    /** Whether the create action can be used; the username is checked when it is used. */
     private val isInputValid: Boolean
-        get() = accountCreationModel != null && isUsernameCorrect && !photoLoading
+        get() = accountCreationModel != null && isPasswordValid && !photoLoading
 
     private fun checkForms() {
         view?.enableNextButton(isInputValid)
@@ -145,29 +181,29 @@ class JamiAccountCreationPresenter @Inject constructor(
         }
         if (name.isEmpty()) {
             view.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.RESET)
-            isUsernameCorrect = true
+            isUsernameAvailable = false
         } else {
             when (state) {
                 AccountService.LookupState.Success -> {
                     // on found
                     view.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.ERROR_USERNAME_TAKEN)
-                    isUsernameCorrect = false
+                    isUsernameAvailable = false
                 }
                 AccountService.LookupState.Invalid -> {
                     // invalid name
                     view.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.ERROR_USERNAME_INVALID)
-                    isUsernameCorrect = false
+                    isUsernameAvailable = false
                 }
                 AccountService.LookupState.NotFound -> {
                     // available
                     view.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.AVAILABLE)
                     accountCreationModel?.username = name
-                    isUsernameCorrect = true
+                    isUsernameAvailable = true
                 }
                 else -> {
                     // on error
                     view.updateUsernameAvailability(JamiAccountCreationView.UsernameAvailabilityStatus.ERROR)
-                    isUsernameCorrect = false
+                    isUsernameAvailable = false
                 }
             }
         }

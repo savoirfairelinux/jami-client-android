@@ -112,9 +112,7 @@ class HomeAccountCreationFragment :
                     R.string.account_add_phone_line to { presenter.clickOnCreateSIPAccount() })
             }
             val claims = welcomeClaims.children.filterIsInstance<TextView>().toList()
-            WelcomeStyle.applyHalo(welcomeTitle, 10f)
-            (claims + existingAccountBtn + advancedBtn).forEach { WelcomeStyle.applyHalo(it, 6f) }
-            ViewCompat.setAccessibilityHeading(welcomeTitle, true)
+            (claims + advancedBtn).forEach { WelcomeStyle.applyHalo(it, 6f) }
             binding = this
         }.root
 
