@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044c6caf_fbf9d289",
+        "filename": "jami-android/app/src/main/java/cx/ring/account/JamiAccountCreationFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-22T02:13:58Z",
+      "side": 1,
+      "message": "[error] Line 136: 🔴 The anonymous state is held only by the presenter, but the switch and subtitle are recreated with their default named state. For example, opening the photo camera replaces this fragment and puts it on the back stack; returning recreates the view with this switch unchecked while `presenter.isAnonymous` remains true. The user can then create an anonymous account while the UI says a username is required. Persist and restore the selected state from a shared model/presenter, and reapply the switch visibility/subtitle when the view is created.",
+      "revId": "baaf337a182393b2bcda39c103e46ba467f11616",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
