@@ -118,7 +118,6 @@ class ProfilePhotoFragment : Fragment() {
         try {
             cameraController.cameraSelector = initialSelector
             isFrontCamera = initialSelector == CameraSelector.DEFAULT_FRONT_CAMERA
-            binding.viewFinder.controller = cameraController
             cameraReady = true
         } catch (e: Exception) {
             Log.e(TAG, "Failed to set up camera", e)
@@ -143,6 +142,9 @@ class ProfilePhotoFragment : Fragment() {
         val binding = _binding ?: return
         if (!cameraReady || cameraStarted || !checkCameraPermission()) return
         try {
+            if (binding.viewFinder.controller != cameraController) {
+                binding.viewFinder.controller = cameraController
+            }
             cameraController.bindToLifecycle(viewLifecycleOwner)
             binding.captureButton.isEnabled = true
             cameraStarted = true
@@ -206,6 +208,7 @@ class ProfilePhotoFragment : Fragment() {
                     }
 
                     override fun onImageSaved(output: ImageCapture.OutputFileResults) {
+                        if (_binding == null) return
                         val savedUri = Uri.fromFile(photoFile)
                         setFragmentResult(
                             REQUEST_KEY_PHOTO,
