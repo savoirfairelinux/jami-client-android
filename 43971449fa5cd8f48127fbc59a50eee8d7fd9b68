@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699fa202_822ff6b4",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/call/CallPresenter.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-26T18:52:02Z",
+      "side": 1,
+      "message": "[warning] Line 302: 🟡 `permissionChanged` is no longer consumed after answering, and `cameraPermissionChanged(false)` leaves it set. If permission is revoked (or the presenter is reused) after a grant, a later video answer still attempts to select and pass a camera source. Clear the flag on revocation and consume it after the answer, or gate this on current camera permission.",
+      "revId": "43971449fa5cd8f48127fbc59a50eee8d7fd9b68",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
