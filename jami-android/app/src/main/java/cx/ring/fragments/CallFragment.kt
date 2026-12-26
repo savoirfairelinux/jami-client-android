@@ -826,27 +826,16 @@ class CallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView,
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != REQUEST_PERMISSION_INCOMING && requestCode != REQUEST_PERMISSION_OUTGOING) return
-        var i = 0
-        val n = permissions.size
-        val hasVideo = presenter.wantVideo
-
-        while (i < n) {
-            val audioGranted = mDeviceRuntimeService.hasAudioPermission()
+        // Empty results mean the request was interrupted.
+        if (permissions.isEmpty()) return
+        permissions.forEachIndexed { i, permission ->
             val granted = grantResults[i] == PackageManager.PERMISSION_GRANTED
-            when (permissions[i]) {
-                Manifest.permission.CAMERA -> {
-                    presenter.cameraPermissionChanged(granted)
-                    if (audioGranted) {
-                        initializeCall(requestCode == REQUEST_PERMISSION_INCOMING, hasVideo)
-                    }
-                }
-                Manifest.permission.RECORD_AUDIO -> {
-                    presenter.audioPermissionChanged(granted)
-                    initializeCall(requestCode == REQUEST_PERMISSION_INCOMING, hasVideo)
-                }
+            when (permission) {
+                Manifest.permission.CAMERA -> presenter.cameraPermissionChanged(granted)
+                Manifest.permission.RECORD_AUDIO -> presenter.audioPermissionChanged(granted)
             }
-            i++
         }
+        initializeCall(requestCode == REQUEST_PERMISSION_INCOMING, presenter.wantVideo)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
