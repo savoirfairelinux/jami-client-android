@@ -296,7 +296,13 @@ class CallPresenter @Inject constructor(
     }
 
     fun acceptCall(hasVideo: Boolean) {
-        mConference?.let { mCallService.accept(it.accountId, it.id, hasVideo) }
+        val conference = mConference ?: return
+        // A camera granted while ringing was unknown to the daemon when the call arrived:
+        // answer with it, as changing the source of an established call requires a new negotiation.
+        val videoSource = if (hasVideo && permissionChanged)
+            mHardwareService.changeCamera(true)?.let { "camera://$it" }
+        else null
+        mCallService.accept(conference.accountId, conference.id, hasVideo, videoSource)
     }
 
     fun hangupCall(hangupReason: HangupReason = HangupReason.LOCAL) {
@@ -447,11 +453,6 @@ class CallPresenter @Inject constructor(
                 videoSurfaceUpdateId(call.id)
                 extensionSurfaceUpdateId(call.extensionId)
                 view.displayLocalVideo(hasActiveCameraVideo && mDeviceRuntimeService.hasVideoPermission())
-                if (permissionChanged) {
-                    val camId = mHardwareService.changeCamera(true)
-                    mCallService.replaceVideoMedia(call, "camera://$camId", false)
-                    permissionChanged = false
-                }
             }
             /*if (mHardwareService.hasInput(call.id)) {
                 view.displayPeerVideo(true)

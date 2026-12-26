@@ -335,17 +335,12 @@ abstract class CallService(
         }
     }
 
-    fun accept(accountId:String, callId: String, hasVideo: Boolean = false) {
+    fun accept(accountId:String, callId: String, hasVideo: Boolean = false, videoSource: String? = null) {
         mExecutor.execute {
             Log.i(TAG, "accept() running… $callId")
             val call = calls[callId] ?: return@execute
-            val mediaList = call.mediaList
-            val vectMapMedia = mediaList.mapTo(VectMap().apply { reserve(mediaList.size) }) { media ->
-                if (!hasVideo && media.mediaType == Media.MediaType.MEDIA_TYPE_VIDEO)
-                    media.copy(isMuted = true).toMap()
-                else
-                    media.toMap()
-            }
+            val mediaList = acceptedMedia(call.mediaList, hasVideo, videoSource)
+            val vectMapMedia = mediaList.mapTo(VectMap().apply { reserve(mediaList.size) }) { it.toMap() }
 
             JamiService.acceptWithMedia(accountId, callId, vectMapMedia)
         }
@@ -927,5 +922,15 @@ abstract class CallService(
         val CALL_DISALLOWED_VAL = SystemCall(false)
         val CALL_ALLOWED = Single.just(CALL_ALLOWED_VAL)
         val CALL_DISALLOWED = Single.just(CALL_DISALLOWED_VAL)
+
+        internal fun acceptedMedia(mediaList: List<Media>, hasVideo: Boolean, videoSource: String?): List<Media> =
+            mediaList.map { media ->
+                when {
+                    media.mediaType != Media.MediaType.MEDIA_TYPE_VIDEO -> media
+                    !hasVideo -> media.copy(isMuted = true)
+                    videoSource != null && media.source.isNullOrEmpty() -> media.copy(source = videoSource)
+                    else -> media
+                }
+            }
     }
 }
