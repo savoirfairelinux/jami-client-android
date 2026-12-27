@@ -302,6 +302,12 @@ class CallPresenter @Inject constructor(
         val videoSource = if (hasVideo && permissionChanged)
             mHardwareService.changeCamera(true)?.let { "camera://$it" }
         else null
+        permissionChanged = false
+        if (conference.isOnGoing) {
+            // Auto-answered while the permission was being requested.
+            videoSource?.let { mCallService.replaceVideoMedia(conference, it, false) }
+            return
+        }
         mCallService.accept(conference.accountId, conference.id, hasVideo, videoSource)
     }
 

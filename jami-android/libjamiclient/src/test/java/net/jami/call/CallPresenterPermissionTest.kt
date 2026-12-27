@@ -86,4 +86,16 @@ class CallPresenterPermissionTest {
             .map { it.arguments.toList() }
         assertEquals(emptyList<List<Any>>(), mediaChanges)
     }
+
+    @Test
+    fun cameraGrantedAfterAutoAnswerIsAddedToEstablishedCall() {
+        call.setCallState(CallStatus.CURRENT)
+        updates.onNext(conference)
+        uiScheduler.triggerActions()
+
+        presenter.cameraPermissionChanged(true)
+        presenter.acceptCall(true)
+
+        verify(calls).replaceVideoMedia(conference, "camera://1", false)
+    }
 }
