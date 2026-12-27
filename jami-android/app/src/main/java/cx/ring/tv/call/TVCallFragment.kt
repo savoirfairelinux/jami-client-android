@@ -63,6 +63,7 @@ import net.jami.model.Contact
 import net.jami.model.ContactViewModel
 import net.jami.model.Uri
 import net.jami.services.DeviceRuntimeService
+import net.jami.services.HardwareService
 import net.jami.services.HardwareService.AudioState
 import net.jami.services.NotificationService
 import java.util.*
@@ -100,6 +101,9 @@ class TVCallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView 
 
     @Inject
     lateinit var mDeviceRuntimeService: DeviceRuntimeService
+
+    @Inject
+    lateinit var mHardwareService: HardwareService
 
     override fun initPresenter(presenter: CallPresenter) {
         val args = requireArguments()
@@ -379,26 +383,15 @@ class TVCallFragment : BaseSupportFragment<CallPresenter, CallView>(), CallView 
             hasVideo = requireArguments().getBoolean(CallFragment.KEY_HAS_VIDEO)
             permissionType = REQUEST_PERMISSION_OUTGOING
         }
-        if (!hasVideo) {
-            val videoGranted = mDeviceRuntimeService.hasVideoPermission()
-            if (!audioGranted || !videoGranted) {
-                val perms = ArrayList<String>()
-                if (!videoGranted) {
-                    perms.add(Manifest.permission.CAMERA)
-                }
-                if (!audioGranted) {
-                    perms.add(Manifest.permission.RECORD_AUDIO)
-                }
-                requestPermissions(perms.toTypedArray(), permissionType)
-            } else {
-                initializeCall(isIncoming)
-            }
+        val videoGranted = !hasVideo || !mHardwareService.isVideoAvailable || mDeviceRuntimeService.hasVideoPermission()
+
+        if (!audioGranted || !videoGranted) {
+            val perms = ArrayList<String>()
+            if (!videoGranted) perms.add(Manifest.permission.CAMERA)
+            if (!audioGranted) perms.add(Manifest.permission.RECORD_AUDIO)
+            requestPermissions(perms.toTypedArray(), permissionType)
         } else {
-            if (!audioGranted) {
-                requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), permissionType)
-            } else {
-                initializeCall(isIncoming)
-            }
+            initializeCall(isIncoming)
         }
     }
 
