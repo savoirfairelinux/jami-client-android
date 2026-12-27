@@ -389,10 +389,13 @@ class Conversation(
     private fun isAfter(previous: Interaction, query: Interaction?): Boolean {
         var query = query
         return if (isSwarm) {
-            while (query?.parentId != null) {
-                if (query.parentId == previous.messageId)
+            // Parents can change after a merge, so stale updates may form a cycle.
+            // A valid chain never has more links than there are known messages.
+            repeat(mMessages.size) {
+                val parentId = query?.parentId ?: return false
+                if (parentId == previous.messageId)
                     return true
-                query = mMessages[query.parentId]
+                query = mMessages[parentId]
             }
             false
         } else {
