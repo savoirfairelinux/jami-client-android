@@ -1179,7 +1179,7 @@ class CameraService internal constructor(c: Context) {
     companion object {
         private val TAG = CameraService::class.simpleName!!
         private const val FPS_MAX = 30
-        private const val FPS_TARGET = 15
+        private const val FPS_TARGET = 30
         private val addedDevices: MutableSet<String> = HashSet()
         private val RESOLUTION_NONE = Pair<Int?, Int?>(null, null)
         private fun getCameraDisplayRotation(device: DeviceParams, screenRotation: Int): Int =
