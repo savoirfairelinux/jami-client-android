@@ -32,11 +32,12 @@ class TVShareActivity : FragmentActivity() {
             finish()
             return
         }
-        val f = TVShareFragment.newInstance(Uri.fromString(accountUri))
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.share_frag, f)
-            .setReorderingAllowed(true)
-            .commitNow()
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.share_frag, TVShareFragment.newInstance(Uri.fromString(accountUri)))
+                .setReorderingAllowed(true)
+                .commitNow()
+        }
     }
 
     companion object {
