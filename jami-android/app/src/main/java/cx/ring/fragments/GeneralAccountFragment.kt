@@ -104,7 +104,7 @@ class GeneralAccountFragment : BasePreferenceFragment<GeneralAccountPresenter>()
     private fun getFileSizeSummary(size: Int, maxSize: Int): CharSequence {
         return if (size == 0) {
             getText(R.string.account_accept_files_never)
-        } else if (size == maxSize) {
+        } else if (size >= maxSize) {
             getText(R.string.account_accept_files_always)
         } else {
             Formatter.formatFileSize(requireContext(), size * 1000L * 1000L)

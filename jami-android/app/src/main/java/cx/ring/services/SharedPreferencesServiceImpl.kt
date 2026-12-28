@@ -34,6 +34,7 @@ import io.reactivex.rxjava3.subjects.Subject
 import net.jami.model.DonationSettings
 import net.jami.model.Settings
 import net.jami.model.Uri
+import net.jami.model.interaction.DataTransfer
 import net.jami.services.AccountService
 import net.jami.services.DeviceRuntimeService
 import net.jami.services.PreferencesService
@@ -178,8 +179,25 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
     }
 
     override fun getMaxFileAutoAccept(accountId: String): Int {
-        return getAccountPreferences(context, accountId)
-            .getInt(PREF_ACCEPT_IN_MAX_SIZE, 30) * 1024 * 1024
+        val maxSizeMb = getAccountPreferences(context, accountId)
+            .getInt(PREF_ACCEPT_IN_MAX_SIZE, DEFAULT_ACCEPT_IN_MAX_SIZE)
+        return if (maxSizeMb >= MAX_ACCEPT_IN_SIZE) DataTransfer.UNLIMITED_SIZE
+        else maxSizeMb.coerceAtLeast(0) * 1024 * 1024
+    }
+
+    @Synchronized
+    override fun isAutoAcceptSuppressed(accountId: String, fileId: String): Boolean =
+        getAccountPreferences(context, accountId)
+            .getStringSet(PREF_SUPPRESSED_AUTO_ACCEPT_FILES, emptySet())
+            ?.contains(fileId) == true
+
+    @Synchronized
+    override fun suppressAutoAccept(accountId: String, fileId: String) {
+        val prefs = getAccountPreferences(context, accountId)
+        val updated = HashSet(prefs.getStringSet(PREF_SUPPRESSED_AUTO_ACCEPT_FILES, emptySet()) ?: emptySet())
+        if (updated.add(fileId)) {
+            prefs.edit { putStringSet(PREF_SUPPRESSED_AUTO_ACCEPT_FILES, updated) }
+        }
     }
 
     private fun applyDarkMode(enabled: Boolean) {
@@ -218,6 +236,9 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
         private const val PREF_ON_STARTUP = "on_startup"
         const val PREF_DARK_MODE = "darkMode"
         private const val PREF_ACCEPT_IN_MAX_SIZE = "acceptIncomingFilesMaxSize"
+        private const val PREF_SUPPRESSED_AUTO_ACCEPT_FILES = "suppressedAutoAcceptFiles"
+        const val DEFAULT_ACCEPT_IN_MAX_SIZE = 32
+        const val MAX_ACCEPT_IN_SIZE = 100
         const val PREF_EXTENSIONS = "extensions"
         private const val PREF_LOG_IS_ACTIVE = "log_is_active"
 

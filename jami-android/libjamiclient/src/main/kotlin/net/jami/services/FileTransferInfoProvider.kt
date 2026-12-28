@@ -12,10 +12,13 @@ data class FileTransferInfo(
         get() = error == ERROR_SUCCESS
     val isRetryable: Boolean
         get() = error == ERROR_UNKNOWN
+    val isNotFound: Boolean
+        get() = error == ERROR_INVALID_ARGUMENT
 
     companion object {
         private const val ERROR_SUCCESS = 0L
         private const val ERROR_UNKNOWN = 1L
+        private const val ERROR_INVALID_ARGUMENT = 3L
     }
 }
 

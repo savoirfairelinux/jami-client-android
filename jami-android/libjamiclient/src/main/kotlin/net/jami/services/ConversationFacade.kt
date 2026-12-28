@@ -219,6 +219,9 @@ class ConversationFacade(
     }
 
     fun deleteConversationFile(conversation: Conversation, transfer: DataTransfer) {
+        transfer.fileId?.takeIf(String::isNotEmpty)?.let {
+            mPreferencesService.suppressAutoAccept(conversation.accountId, it)
+        }
         if (transfer.transferStatus === TransferStatus.TRANSFER_ONGOING) {
             mAccountService.cancelDataTransfer(
                 conversation.accountId, conversation.uri.rawRingId, transfer.messageId, transfer.fileId!!
@@ -622,11 +625,13 @@ class ConversationFacade(
         val account = transfer.account!!
         val conversation = mAccountService.getAccount(account)!!.onDataTransferEvent(transfer)
         val status = transfer.transferStatus
+        val fileId = transfer.fileId
         Log.d(TAG, "handleDataTransferEvent $status " + transfer.canAutoAccept(mPreferencesService.getMaxFileAutoAccept(account)))
-        if (!transfer.hasExactContent &&
+        if (transfer.isIncoming && !transfer.hasExactContent && !fileId.isNullOrEmpty() &&
+            !mPreferencesService.isAutoAcceptSuppressed(account, fileId) &&
             (status === TransferStatus.TRANSFER_AWAITING_HOST || status === TransferStatus.FILE_AVAILABLE)) {
             if (transfer.canAutoAccept(mPreferencesService.getMaxFileAutoAccept(account))) {
-                mAccountService.acceptFileTransfer(conversation, transfer.fileId!!, transfer)
+                mAccountService.acceptFileTransfer(conversation, fileId, transfer)
                 return
             }
         }
@@ -712,6 +717,9 @@ class ConversationFacade(
     }
 
     fun cancelFileTransfer(accountId: String, conversationId: Uri, messageId: String?, fileId: String?) {
+        fileId?.takeIf(String::isNotEmpty)?.let {
+            mPreferencesService.suppressAutoAccept(accountId, it)
+        }
         mAccountService.cancelDataTransfer(accountId, if (conversationId.isSwarm) conversationId.rawRingId else "", messageId, fileId!!)
         mNotificationService.removeTransferNotification(accountId, conversationId, fileId)
         if (!conversationId.isSwarm)
@@ -846,8 +854,8 @@ class ConversationFacade(
             .subscribe({}) { e: Throwable -> Log.e(TAG, "Error updating text message", e) })
 
         mDisposableBag.add(mAccountService.dataTransfers
+            .onBackpressureBuffer()
             .observeOn(Schedulers.computation())
-            .onBackpressureLatest()
             .subscribe({ transfer: DataTransfer -> handleDataTransferEvent(transfer) },
                  { e: Throwable -> Log.e(TAG, "Error adding data transfer", e) }))
         mDisposableBag.add(
