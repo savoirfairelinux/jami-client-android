@@ -30,10 +30,15 @@
         tools:src="@tools:sample/backgrounds/scenic"
         tools:visibility="gone" />
 
-    <cx.ring.views.PreviewVideoView
+    <ImageView
         android:id="@+id/previewVideo"
-        android:layout_width="wrap_content"
+        android:layout_width="@dimen/share_preview_height"
         android:layout_height="@dimen/share_preview_height"
+        android:contentDescription="@string/feed_play_video"
+        android:focusable="true"
+        android:foreground="@drawable/video_thumbnail_fallback"
+        android:foregroundGravity="center"
+        android:scaleType="centerCrop"
         android:visibility="gone" />
 
     <LinearLayout

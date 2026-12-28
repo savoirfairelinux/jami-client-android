@@ -62,6 +62,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
 import cx.ring.adapters.SmartListAdapter
 import cx.ring.client.HomeActivity
+import cx.ring.client.MediaViewerActivity
 import cx.ring.databinding.FragSharewithBinding
 import cx.ring.utils.BitmapUtils
 import cx.ring.utils.BitmapUtils.getColorFromAttribute
@@ -69,7 +70,6 @@ import cx.ring.utils.ContentUri
 import cx.ring.utils.ContentUri.getShareItems
 import cx.ring.utils.ConversationPath
 import cx.ring.viewholders.SmartListViewHolder.SmartListListeners
-import cx.ring.views.PreviewVideoView
 import cx.ring.viewmodel.ContactListShareViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
@@ -184,7 +184,7 @@ class ShareWithFragment : Fragment() {
         val context = binding.root.context
         mPendingIntent?.let { intent ->
             val height = context.resources.getDimensionPixelSize(R.dimen.share_preview_height)
-            binding.mediaList.adapter = ShareMediaAdapter(intent.getShareItems(context), height, mDisposable)
+            binding.mediaList.adapter = ShareMediaAdapter(intent.getShareItems(context), height)
         }
         return binding.root
     }
@@ -308,6 +308,7 @@ class ShareWithFragment : Fragment() {
         shareDialog?.dismiss()
         shareDialog = null
         binding?.shareList?.adapter = null
+        binding?.mediaList?.adapter = null
         binding = null
         super.onDestroyView()
     }
@@ -318,19 +319,20 @@ class ShareWithFragment : Fragment() {
         adapter = null
     }
 
-    class ShareMediaViewHolder(itemView: View, parentDisposable: CompositeDisposable): RecyclerView.ViewHolder(itemView) {
+    class ShareMediaViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
         private val cardView: MaterialCardView = itemView as MaterialCardView
+        private val glide = Glide.with(itemView)
         private val mediaImage: ImageView = itemView.findViewById(R.id.previewImage)
         private val mediaText: TextView = itemView.findViewById(R.id.previewText)
-        private val mediaVideo: PreviewVideoView = itemView.findViewById(R.id.previewVideo)
+        private val mediaVideo: ImageView = itemView.findViewById(R.id.previewVideo)
         private val mediaDocument: ViewGroup = itemView.findViewById(R.id.previewDocumentLayout)
         private val mediaDocumentTitle: TextView = itemView.findViewById(R.id.previewDocumentTitle)
         private val mediaDocumentSize: TextView = itemView.findViewById(R.id.previewDocumentSize)
         private val colorLow = getColorFromAttribute(cardView.context, com.google.android.material.R.attr.colorSurfaceContainerLow)
-        val disposable = CompositeDisposable().apply { parentDisposable.add(this) }
+        private val disposable = CompositeDisposable()
 
         fun bind(item: ContentUri.ShareItem, maxHeight: Int) {
-            disposable.clear()
+            recycle()
             mediaVideo.visibility = View.GONE
             mediaImage.visibility = View.GONE
             mediaText.visibility = View.GONE
@@ -345,7 +347,7 @@ class ShareWithFragment : Fragment() {
                 item.type.startsWith("image/") -> {
                     mediaDocument.visibility = View.VISIBLE
                     mediaImage.visibility = View.VISIBLE
-                    Glide.with(itemView)
+                    glide
                         .load(item.data)
                         .fallback(R.drawable.baseline_warning_24)
                         .addListener(object : RequestListener<Drawable?> {
@@ -363,13 +365,17 @@ class ShareWithFragment : Fragment() {
                         .into(mediaImage)
 
                 }
-                item.type.startsWith("video/") -> {
+                item.type.startsWith("video/") && item.data != null -> {
+                    val uri = item.data
                     mediaVideo.visibility = View.VISIBLE
-                    try {
-                        mediaVideo.setVideoURI(item.data!!)
-                        mediaVideo.start()
-                    } catch (_: Exception) {}
-                    mediaVideo.setOnCompletionListener { mediaVideo.start() }
+                    glide.asBitmap().load(uri).centerCrop().into(mediaVideo)
+                    mediaVideo.setOnClickListener {
+                        val context = itemView.context
+                        context.startActivity(Intent(context, MediaViewerActivity::class.java)
+                            .setAction(Intent.ACTION_VIEW)
+                            .setDataAndType(uri, item.type)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                    }
                 }
                 else -> {
                     val documentInfo = try {
@@ -416,18 +422,16 @@ class ShareWithFragment : Fragment() {
 
         fun recycle() {
             disposable.clear()
-            mediaVideo.setOnCompletionListener(null)
-            try {
-                mediaVideo.stopPlayback()
-            } catch (_: Exception) {}
-            mediaVideo.setVideoURI(null)
+            mediaVideo.setOnClickListener(null)
+            glide.clear(mediaVideo)
+            glide.clear(mediaImage)
             mediaImage.setImageDrawable(null)
         }
     }
 
-    class ShareMediaAdapter(val mediaList: List<ContentUri.ShareItem>, val maxHeight: Int, private val parentDisposable: CompositeDisposable) : Adapter<ShareMediaViewHolder>() {
+    class ShareMediaAdapter(val mediaList: List<ContentUri.ShareItem>, val maxHeight: Int) : Adapter<ShareMediaViewHolder>() {
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ShareMediaViewHolder =
-            ShareMediaViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.item_share_media, parent, false), parentDisposable)
+            ShareMediaViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.item_share_media, parent, false))
 
         override fun onBindViewHolder(holder: ShareMediaViewHolder, position: Int) {
             holder.bind(mediaList[position], maxHeight)

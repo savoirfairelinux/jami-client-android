@@ -68,6 +68,7 @@ class MediaViewerFragment : Fragment() {
         val shareButton = view.findViewById<Button>(R.id.shareBtn)
         val uri = mUri ?: return view
         val mimeType = AndroidFileUtils.getMimeType(requireContext().contentResolver, uri)
+            ?: requireActivity().intent.type
         val edgeThreshold = ViewConfiguration.get(requireContext()).scaledEdgeSlop
 
         if (mimeType?.startsWith("video/") == true) {
