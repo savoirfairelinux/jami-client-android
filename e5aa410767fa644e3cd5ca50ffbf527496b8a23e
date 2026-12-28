@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38fe5465_4c7d2cca",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T14:32:06Z",
+      "side": 1,
+      "message": "[error] Line 1726: 🔴 Every history load treats all missing content as a new auto-download candidate, including files the user explicitly deleted with `deleteConversationFile` or canceled earlier. Reopening or paginating the conversation can therefore restore deleted files and repeatedly consume bandwidth/storage. Persist or otherwise distinguish newly received unprocessed transfers from previously handled or deliberately deleted ones before auto-accepting them.",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b908873_33897480",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T14:32:06Z",
+      "side": 1,
+      "message": "[error] Line 1726: 🔴 This only processes messages in the current history page. Startup loads at most eight messages per conversation, so a file received while the app was offline followed by eight newer messages is never auto-downloaded unless the user scrolls back to it. Independently enumerate pending incoming transfers or page through the unprocessed offline range rather than relying on UI history loads.",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c0cfa2_3af5e128",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T14:32:06Z",
+      "side": 1,
+      "message": "[warning] Line 2067: 🟡 A failed metadata lookup does not establish that a historical file is undownloaded: reconstructed transfers have no destination and start as `FILE_AVAILABLE`, even when the file is already complete. Emitting after a transient or non-retryable error can consequently start a duplicate download and overwrite or duplicate local content. Defer the decision until hydration succeeds, or use a reliable persisted download state.",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3220bbb_66c20121",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T14:32:06Z",
+      "side": 1,
+      "message": "[error] Line 2081: 🔴 This also emits outgoing history: `getInteraction` initializes both incoming and outgoing files as `FILE_AVAILABLE`, and the facade does not check `isIncoming` before calling `downloadFile`. If a sent file\u0027s local copy is missing or its metadata cannot be hydrated, loading history will download the user\u0027s own attachment. Restrict history auto-accept events to incoming transfers.",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
