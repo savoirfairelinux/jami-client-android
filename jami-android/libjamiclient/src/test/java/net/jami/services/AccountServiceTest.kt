@@ -289,6 +289,127 @@ class AccountServiceTest {
         }
     }
 
+    @Test
+    fun replayDoesNotRestartAnActiveDownloadButTerminalEventsAllowRetry() {
+        val runtime = mock(DeviceRuntimeService::class.java)
+        val destination = File("download.bin")
+        doReturn(destination).`when`(runtime).getNewConversationPath("account", "conversation", "file.bin")
+        val accounts = AccountService(executor, mock(HistoryService::class.java), runtime, mock(VCardService::class.java))
+        val account = listAccount()
+        val conversation = account.newSwarm("conversation", Conversation.Mode.OneToOne)
+        fun replay() {
+            val transfer = DataTransfer("file", "account", "a".repeat(40), "file.bin", false, 1L, 42L, 0L)
+            transfer.setSwarmInfo("conversation", "message", null)
+            transfer.transferStatus = Interaction.TransferStatus.FILE_AVAILABLE
+            accounts.acceptFileTransfer(conversation, "file", transfer)
+        }
+        mockStatic(JamiService::class.java).use { daemon ->
+            fun download() = JamiService.downloadFile("account", "conversation", "message", "file", destination.absolutePath)
+            daemon.`when`<Long> { download() }.thenReturn(0L, 1L)
+            replay() // Rejected synchronously.
+            replay()
+            replay()
+            daemon.verify({ download() }, org.mockito.Mockito.times(2))
+            for (event in listOf(6, 9, 7, 11)) {
+                daemon.clearInvocations()
+                accounts.dataTransferEvent("account", "conversation", "message", "file", event)
+                replay()
+                replay()
+                daemon.verify { download() }
+            }
+            daemon.clearInvocations()
+            accounts.cancelDataTransfer("account", "conversation", "file")
+            replay()
+            daemon.verify { download() }
+        }
+    }
+
+    @Test
+    fun lateCancellationCannotReleaseOrMarkTheRetriedDownloadAsFailed() {
+        val runtime = mock(DeviceRuntimeService::class.java)
+        val destination = File("retry.bin")
+        doReturn(destination).`when`(runtime).getNewConversationPath("account", "conversation", "file.bin")
+        val accounts = spy(AccountService(executor, mock(HistoryService::class.java), runtime,
+            mock(VCardService::class.java), FileTransferInfoProvider { _, _, _ -> FileTransferInfo(null, 42, 0, 0) }))
+        val account = listAccount()
+        doReturn(account).`when`(accounts).getAccount("account")
+        val conversation = account.newSwarm("conversation", Conversation.Mode.OneToOne)
+        fun incoming() = DataTransfer("file", "account", "a".repeat(40), "file.bin", false, 1L, 42L, 0L).apply {
+            setSwarmInfo("conversation", "message", null)
+            transferStatus = Interaction.TransferStatus.FILE_AVAILABLE
+        }
+        mockStatic(JamiService::class.java).use { daemon ->
+            fun download() = JamiService.downloadFile("account", "conversation", "message", "file", destination.absolutePath)
+            daemon.`when`<Long> { download() }.thenReturn(1L)
+            accounts.acceptFileTransfer(conversation, "file", incoming())
+            accounts.cancelDataTransfer("account", "conversation", "file")
+            val retry = incoming()
+            conversation.addSwarmElement(retry, false)
+            accounts.acceptFileTransfer(conversation, "file", retry)
+            daemon.clearInvocations()
+            accounts.dataTransferEvent("account", "conversation", "message", "file", 8)
+            accounts.acceptFileTransfer(conversation, "file", incoming())
+            daemon.verify({ download() }, org.mockito.Mockito.never())
+            assertEquals(Interaction.TransferStatus.FILE_AVAILABLE, retry.transferStatus)
+            accounts.dataTransferEvent("account", "conversation", "message", "file", 7)
+            assertEquals(Interaction.TransferStatus.TRANSFER_UNJOINABLE_PEER, retry.transferStatus)
+            accounts.acceptFileTransfer(conversation, "file", incoming())
+            daemon.verify { download() }
+        }
+    }
+
+    @Test
+    fun queuedRetryIsNotFailedByEarlierCancellationCallback() {
+        val tasks = ArrayDeque<Runnable>()
+        doAnswer {
+            tasks.addLast(it.getArgument<Runnable>(0))
+            null
+        }.`when`(executor).execute(any(Runnable::class.java))
+        doAnswer {
+            FutureTask(it.getArgument<Callable<Any?>>(0)).also(tasks::addLast)
+        }.`when`(executor).submit(any(Callable::class.java))
+        val runtime = mock(DeviceRuntimeService::class.java)
+        val destination = File("queued-retry.bin")
+        doReturn(destination).`when`(runtime).getNewConversationPath("account", "conversation", "file.bin")
+        val accounts = spy(AccountService(executor, mock(HistoryService::class.java), runtime,
+            mock(VCardService::class.java), FileTransferInfoProvider { _, _, _ -> FileTransferInfo(null, 42, 0, 0) }))
+        val account = listAccount()
+        doReturn(account).`when`(accounts).getAccount("account")
+        val conversation = account.newSwarm("conversation", Conversation.Mode.OneToOne)
+        val transfer = DataTransfer("file", "account", "a".repeat(40), "file.bin", false, 1L, 42L, 0L)
+        transfer.setSwarmInfo("conversation", "message", null)
+        transfer.transferStatus = Interaction.TransferStatus.FILE_AVAILABLE
+        conversation.addSwarmElement(transfer, false)
+
+        mockStatic(JamiService::class.java).use { daemon ->
+            fun download() = JamiService.downloadFile("account", "conversation", "message", "file", destination.absolutePath)
+            daemon.`when`<Long> { download() }.thenReturn(1L)
+            val events = accounts.dataTransfers.test()
+            accounts.acceptFileTransfer(conversation, "file", transfer)
+            tasks.removeFirst().run()
+            accounts.cancelDataTransfer("account", "conversation", "file")
+            tasks.removeFirst().run()
+
+            accounts.acceptFileTransfer(conversation, "file", transfer)
+            accounts.dataTransferEvent("account", "conversation", "message", "file", 8)
+            while (tasks.isNotEmpty()) tasks.removeFirst().run()
+
+            assertEquals(Interaction.TransferStatus.FILE_AVAILABLE, transfer.transferStatus)
+            events.assertNoValues()
+            accounts.acceptFileTransfer(conversation, "file", transfer)
+            tasks.removeFirst().run()
+            daemon.verify({ download() }, org.mockito.Mockito.times(2))
+            accounts.cancelDataTransfer("account", "conversation", "file")
+            tasks.removeFirst().run()
+            accounts.dataTransferEvent("account", "conversation", "message", "file", 8)
+            events.assertNoValues()
+            tasks.removeFirst().run()
+            assertEquals(Interaction.TransferStatus.TRANSFER_UNJOINABLE_PEER, transfer.transferStatus)
+            events.assertValueCount(1)
+            events.cancel()
+        }
+    }
+
     private fun listAccount(id: String = "account") = Account(
         id, mapOf(ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI),
         emptyList(), mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")
@@ -548,6 +669,165 @@ class AccountServiceTest {
         updates.awaitCount(1).assertValue(setOf("textReply", "reaction"))
         service.swarmLoaded(2, "account", "conversation", emptyList(), emptySet())
         updates.awaitCount(2).assertValues(setOf("textReply", "reaction"), emptySet())
+    }
+
+    @Test
+    fun swarmLoadedEmitsUndownloadedTransfersWithoutEmittingFinishedHistory() {
+        val existingFile = File.createTempFile("jami-history", ".bin").apply { writeText("data") }
+        try {
+            RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
+            val profiles = mock(VCardService::class.java)
+            doReturn(Profile.EMPTY_PROFILE_SINGLE).`when`(profiles).loadConversationProfile(anyMap())
+            val infoProvider = FileTransferInfoProvider { _, _, fileId ->
+                when (fileId) {
+                    "file-finished" -> FileTransferInfo(existingFile.absolutePath, 4L, 4L, 0)
+                    else -> FileTransferInfo(null, 0L, 0L, 3)
+                }
+            }
+            val accountService = spy(AccountService(
+                executor,
+                mock(HistoryService::class.java),
+                mock(DeviceRuntimeService::class.java),
+                profiles,
+                infoProvider
+            ))
+            val account = listAccount()
+            val peer = "a".repeat(40)
+            val conversation = account.newSwarm("conversation", Conversation.Mode.OneToOne)
+            doReturn(account).`when`(accountService).getAccount("account")
+
+            val emitted = accountService.dataTransfers.test()
+            accountService.swarmLoaded(
+                1,
+                "account",
+                "conversation",
+                listOf(
+                    SwarmMessageData(
+                        id = "msg-finished",
+                        type = "application/data-transfer+json",
+                        linearizedParent = "",
+                        body = mapOf(
+                            "author" to peer,
+                            "displayName" to "done.bin",
+                            "fileId" to "file-finished",
+                            "totalSize" to "4",
+                            "timestamp" to "100"
+                        ),
+                        reactions = emptyList(),
+                        editions = emptyList(),
+                        status = emptyMap()
+                    ),
+                    SwarmMessageData(
+                        id = "msg-pending",
+                        type = "application/data-transfer+json",
+                        linearizedParent = "msg-finished",
+                        body = mapOf(
+                            "author" to peer,
+                            "displayName" to "pending.bin",
+                            "fileId" to "file-pending",
+                            "totalSize" to "1024",
+                            "timestamp" to "200"
+                        ),
+                        reactions = emptyList(),
+                        editions = emptyList(),
+                        status = emptyMap()
+                    )
+                ),
+                setOf("file")
+            )
+
+            val finished = conversation.getMessage("msg-finished") as DataTransfer
+            val pending = conversation.getMessage("msg-pending") as DataTransfer
+            assertEquals(Interaction.TransferStatus.TRANSFER_FINISHED, finished.transferStatus)
+            assertEquals(Interaction.TransferStatus.FILE_AVAILABLE, pending.transferStatus)
+            emitted.assertValueCount(1)
+            assertSame(pending, emitted.values().single())
+            emitted.cancel()
+        } finally {
+            existingFile.delete()
+        }
+    }
+
+    @Test
+    fun swarmLoadedSkipsOutgoingLookupErrorsAndExistingFiles() {
+        val existingFile = File.createTempFile("jami-existing", ".bin").apply { writeText("data") }
+        try {
+            RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
+            doAnswer {
+                it.getArgument<Runnable>(0).run()
+                null
+            }.`when`(executor).schedule(any(Runnable::class.java), org.mockito.ArgumentMatchers.anyLong(), any(TimeUnit::class.java))
+            val profiles = mock(VCardService::class.java)
+            doReturn(Profile.EMPTY_PROFILE_SINGLE).`when`(profiles).loadConversationProfile(anyMap())
+            val infoProvider = FileTransferInfoProvider { _, _, fileId ->
+                when (fileId) {
+                    "file-unknown" -> FileTransferInfo(null, 0L, 0L, 1)
+                    "file-io" -> FileTransferInfo(null, 0L, 0L, 2)
+                    "file-throw" -> throw IllegalStateException("lookup failure")
+                    "file-exists-on-err" -> FileTransferInfo(existingFile.absolutePath, 0L, 0L, 3)
+                    else -> FileTransferInfo(null, 0L, 0L, 3)
+                }
+            }
+            val accountService = spy(AccountService(
+                executor,
+                mock(HistoryService::class.java),
+                mock(DeviceRuntimeService::class.java),
+                profiles,
+                infoProvider
+            ))
+            val selfId = "b".repeat(40)
+            val peerId = "a".repeat(40)
+            val account = Account(
+                "account",
+                mapOf(
+                    ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI,
+                    ConfigKey.ACCOUNT_USERNAME.key to selfId
+                ),
+                emptyList(),
+                mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")
+            )
+            val conversation = account.newSwarm("conversation", Conversation.Mode.OneToOne)
+            doReturn(account).`when`(accountService).getAccount("account")
+
+            fun transferMsg(id: String, parent: String, author: String, fileId: String) = SwarmMessageData(
+                id = id,
+                type = "application/data-transfer+json",
+                linearizedParent = parent,
+                body = mapOf(
+                    "author" to author,
+                    "displayName" to "$fileId.bin",
+                    "fileId" to fileId,
+                    "totalSize" to "512",
+                    "timestamp" to "100"
+                ),
+                reactions = emptyList(),
+                editions = emptyList(),
+                status = emptyMap()
+            )
+
+            val emitted = accountService.dataTransfers.test()
+            accountService.swarmLoaded(
+                2,
+                "account",
+                "conversation",
+                listOf(
+                    transferMsg("m-outgoing", "", selfId, "file-outgoing"),
+                    transferMsg("m-unknown", "m-outgoing", peerId, "file-unknown"),
+                    transferMsg("m-io", "m-unknown", peerId, "file-io"),
+                    transferMsg("m-throw", "m-io", peerId, "file-throw"),
+                    transferMsg("m-exists", "m-throw", peerId, "file-exists-on-err"),
+                    transferMsg("m-pending", "m-exists", peerId, "file-pending")
+                ),
+                setOf("file")
+            )
+
+            val pending = conversation.getMessage("m-pending") as DataTransfer
+            emitted.assertValueCount(1)
+            assertSame(pending, emitted.values().single())
+            emitted.cancel()
+        } finally {
+            existingFile.delete()
+        }
     }
 
     @Test

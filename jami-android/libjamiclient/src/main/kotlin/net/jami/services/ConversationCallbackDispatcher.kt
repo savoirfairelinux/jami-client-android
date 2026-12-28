@@ -13,7 +13,7 @@ import io.reactivex.rxjava3.subjects.SingleSubject
 import net.jami.utils.Log
 
 internal class ConversationCallbackDispatcher(
-    scheduler: Scheduler = Schedulers.computation(),
+    private val scheduler: Scheduler = Schedulers.computation(),
     private val onError: (Throwable) -> Unit = { Log.e(TAG, "Conversation callback failed", it) }
 ) : Disposable {
     private data class ConversationKey(val accountId: String, val conversationId: String)
@@ -28,6 +28,7 @@ internal class ConversationCallbackDispatcher(
         val key: Key,
         val ready: CompletableSource,
         val closeAfter: Boolean,
+        val scheduler: Scheduler,
         val action: () -> Unit
     )
 
@@ -41,8 +42,7 @@ internal class ConversationCallbackDispatcher(
         .flatMapCompletable { group ->
             group.takeUntil(Task::closeAfter).concatMapCompletable { task ->
                 Completable.wrap(task.ready)
-                    .andThen(Completable.fromAction(task.action))
-                    .subscribeOn(scheduler)
+                    .andThen(Completable.fromAction(task.action).subscribeOn(task.scheduler))
                     .onErrorComplete { error ->
                         onError(error)
                         true
@@ -51,7 +51,7 @@ internal class ConversationCallbackDispatcher(
         }
         .subscribe({}, onError)
 
-    fun dispatch(accountId: String, conversationId: String, action: () -> Unit) {
+    fun dispatch(accountId: String, conversationId: String, scheduler: Scheduler = this.scheduler, action: () -> Unit) {
         synchronized(routingLock) {
             if (isDisposed)
                 return
@@ -60,7 +60,7 @@ internal class ConversationCallbackDispatcher(
                 Route(nextGeneration++, Completable.complete())
             }
             route.started = true
-            tasks.onNext(Task(Key(conversation, route.generation), route.ready, false, action))
+            tasks.onNext(Task(Key(conversation, route.generation), route.ready, false, scheduler, action))
         }
     }
 
@@ -90,7 +90,7 @@ internal class ConversationCallbackDispatcher(
             val successorReady = CompletableSubject.create()
             val successor = Route(nextGeneration++, successorReady)
             routes[conversation] = successor
-            tasks.onNext(Task(Key(conversation, route.generation), route.ready, true) {
+            tasks.onNext(Task(Key(conversation, route.generation), route.ready, true, scheduler) {
                 try {
                     action()
                 } finally {

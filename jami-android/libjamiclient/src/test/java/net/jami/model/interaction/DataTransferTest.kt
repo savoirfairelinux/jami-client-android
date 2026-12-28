@@ -166,6 +166,29 @@ class DataTransferTest {
         }
     }
 
+    @Test
+    fun zeroMaxSizeNeverAutoAcceptsEvenEmptyFiles() {
+        val emptyTransfer = newTransfer()
+
+        assertFalse(emptyTransfer.canAutoAccept(0))
+    }
+
+    @Test
+    fun unlimitedMaxSizeAutoAcceptsFilesLargerThanIntMaxValue() {
+        val largeTransfer = DataTransfer(
+            "file-id",
+            "account-id",
+            "peer-uri",
+            "archive.tar",
+            false,
+            0,
+            5L * 1024 * 1024 * 1024,
+            0
+        )
+
+        assertTrue(largeTransfer.canAutoAccept(Int.MAX_VALUE))
+    }
+
     private fun newTransfer() = DataTransfer(
         "file-id",
         "account-id",
