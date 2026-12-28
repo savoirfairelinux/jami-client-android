@@ -97,4 +97,7 @@ abstract class PreferencesService(
     abstract var isLogActive: Boolean
     abstract fun loadDarkMode()
     abstract fun getMaxFileAutoAccept(accountId: String): Int
+    open fun isAutoAcceptSuppressed(accountId: String, fileId: String): Boolean = false
+    open fun suppressAutoAccept(accountId: String, fileId: String) {}
+    open fun clearAutoAcceptSuppression(accountId: String, fileId: String) {}
 }
