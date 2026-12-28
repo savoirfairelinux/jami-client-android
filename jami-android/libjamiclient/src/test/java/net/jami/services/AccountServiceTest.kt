@@ -551,6 +551,83 @@ class AccountServiceTest {
     }
 
     @Test
+    fun swarmLoadedEmitsUndownloadedTransfersWithoutEmittingFinishedHistory() {
+        val existingFile = File.createTempFile("jami-history", ".bin").apply { writeText("data") }
+        try {
+            RxJavaPlugins.setIoSchedulerHandler { Schedulers.trampoline() }
+            val profiles = mock(VCardService::class.java)
+            doReturn(Profile.EMPTY_PROFILE_SINGLE).`when`(profiles).loadConversationProfile(anyMap())
+            val infoProvider = FileTransferInfoProvider { _, _, fileId ->
+                when (fileId) {
+                    "file-finished" -> FileTransferInfo(existingFile.absolutePath, 4L, 4L, 0)
+                    else -> FileTransferInfo(null, 0L, 0L, 3)
+                }
+            }
+            val accountService = spy(AccountService(
+                executor,
+                mock(HistoryService::class.java),
+                mock(DeviceRuntimeService::class.java),
+                profiles,
+                infoProvider
+            ))
+            val account = listAccount()
+            val peer = "a".repeat(40)
+            val conversation = account.newSwarm("conversation", Conversation.Mode.OneToOne)
+            doReturn(account).`when`(accountService).getAccount("account")
+
+            val emitted = accountService.dataTransfers.test()
+            accountService.swarmLoaded(
+                1,
+                "account",
+                "conversation",
+                listOf(
+                    SwarmMessageData(
+                        id = "msg-finished",
+                        type = "application/data-transfer+json",
+                        linearizedParent = "",
+                        body = mapOf(
+                            "author" to peer,
+                            "displayName" to "done.bin",
+                            "fileId" to "file-finished",
+                            "totalSize" to "4",
+                            "timestamp" to "100"
+                        ),
+                        reactions = emptyList(),
+                        editions = emptyList(),
+                        status = emptyMap()
+                    ),
+                    SwarmMessageData(
+                        id = "msg-pending",
+                        type = "application/data-transfer+json",
+                        linearizedParent = "msg-finished",
+                        body = mapOf(
+                            "author" to peer,
+                            "displayName" to "pending.bin",
+                            "fileId" to "file-pending",
+                            "totalSize" to "1024",
+                            "timestamp" to "200"
+                        ),
+                        reactions = emptyList(),
+                        editions = emptyList(),
+                        status = emptyMap()
+                    )
+                ),
+                setOf("file")
+            )
+
+            val finished = conversation.getMessage("msg-finished") as DataTransfer
+            val pending = conversation.getMessage("msg-pending") as DataTransfer
+            assertEquals(Interaction.TransferStatus.TRANSFER_FINISHED, finished.transferStatus)
+            assertEquals(Interaction.TransferStatus.FILE_AVAILABLE, pending.transferStatus)
+            emitted.assertValueCount(1)
+            assertSame(pending, emitted.values().single())
+            emitted.cancel()
+        } finally {
+            existingFile.delete()
+        }
+    }
+
+    @Test
     fun membershipChangesRefreshDaemonPermissions() {
         val account = Account("account", emptyMap(), emptyList(),
             mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED"))

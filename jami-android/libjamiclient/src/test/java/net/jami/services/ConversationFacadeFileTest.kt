@@ -5,12 +5,15 @@ import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
+import io.reactivex.rxjava3.processors.PublishProcessor
 import io.reactivex.rxjava3.subjects.CompletableSubject
 import net.jami.model.Account
 import net.jami.model.AccountConfig
 import net.jami.model.ConfigKey
 import net.jami.model.Conversation
 import net.jami.model.Uri
+import net.jami.model.interaction.DataTransfer
+import net.jami.model.interaction.Interaction.TransferStatus
 import net.jami.utils.Log
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -222,5 +225,69 @@ class ConversationFacadeFileTest {
 
         assertEquals(swarm, resolved)
         verify(accounts, never()).loadMore(swarm)
+    }
+
+    @Test
+    fun autoAcceptsAllAvailableTransfersEmittedInABurst() {
+        Log.injectLogService(mock(LogService::class.java))
+        val account = Account(
+            "account",
+            mapOf(ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI),
+            emptyList(),
+            mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")
+        )
+        val conversation = account.newSwarm("swarm-id", Conversation.Mode.OneToOne)
+        val transfers = PublishProcessor.create<DataTransfer>()
+        val acceptedIds = Collections.synchronizedList(mutableListOf<String>())
+        val count = 160
+        val latch = CountDownLatch(count)
+        val accounts = mock(AccountService::class.java) { invocation ->
+            when {
+                invocation.method.name == "getDataTransfers" -> transfers
+                invocation.method.name == "getAccount" -> account
+                invocation.method.name == "acceptFileTransfer" -> {
+                    acceptedIds.add(invocation.getArgument(1))
+                    latch.countDown()
+                    null
+                }
+                invocation.method.returnType == Observable::class.java -> Observable.never<Any>()
+                invocation.method.returnType == Flowable::class.java -> Flowable.never<Any>()
+                else -> Answers.RETURNS_DEFAULTS.answer(invocation)
+            }
+        }
+        val prefs = mock(PreferencesService::class.java)
+        `when`(prefs.getMaxFileAutoAccept("account")).thenReturn(Int.MAX_VALUE)
+
+        ConversationFacade(
+            mock(HistoryService::class.java),
+            mock(CallService::class.java, noEvents),
+            accounts,
+            mock(ContactService::class.java),
+            mock(NotificationService::class.java),
+            mock(HardwareService::class.java),
+            mock(DeviceRuntimeService::class.java),
+            prefs
+        )
+
+        repeat(count) { index ->
+            val transfer = DataTransfer(
+                "file-$index",
+                "account",
+                "a".repeat(40),
+                "photo-$index.jpg",
+                false,
+                index.toLong(),
+                150L * 1024 * 1024,
+                0
+            ).apply {
+                this.conversation = conversation
+                transferStatus = TransferStatus.FILE_AVAILABLE
+            }
+            transfers.onNext(transfer)
+        }
+
+        assertTrue("Expected all $count transfers to be auto-accepted, got ${acceptedIds.size}",
+            latch.await(5, TimeUnit.SECONDS))
+        assertEquals(count, acceptedIds.size)
     }
 }

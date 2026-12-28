@@ -1721,8 +1721,9 @@ class AccountService(
             subject?.onSuccess(conversation)
             task?.onSuccess(interactions)
             interactions.filterIsInstance<DataTransfer>().forEach {
-                // History load: refresh the model only, these are not new transfer events.
-                hydrateDataTransfer(accountId, conversationId, it, emitEvent = false)
+                // History load: refresh finished transfers silently, while still emitting
+                // undownloaded transfers so auto-accept can fetch them.
+                hydrateDataTransfer(accountId, conversationId, it, emitEvent = false, emitIfAvailable = true)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Exception loading message", e)
@@ -2010,18 +2011,22 @@ class AccountService(
         transfer: DataTransfer,
         emitEvent: Boolean = true,
         emitAlways: Boolean = false,
+        emitIfAvailable: Boolean = false,
         attempt: Int = 0,
         expectedStatus: TransferStatus? = null
     ) {
         val statusAtStart = expectedStatus ?: synchronized(transfer) { transfer.transferStatus }
 
-        fun emitIfCurrent() {
-            if (!emitEvent)
+        fun emitIfCurrent(onlyIfAvailable: Boolean = false) {
+            if (!emitEvent && !onlyIfAvailable)
                 return
             val conversation = getAccount(accountId)?.getSwarm(conversationId) ?: return
             val isCurrent = synchronized(conversation) {
                 conversation.getMessage(transfer.messageId ?: return@synchronized false) === transfer &&
-                    synchronized(transfer) { transfer.transferStatus == statusAtStart }
+                    synchronized(transfer) {
+                        transfer.transferStatus == statusAtStart &&
+                            (!onlyIfAvailable || (transfer.transferStatus == TransferStatus.FILE_AVAILABLE && !transfer.hasExactContent))
+                    }
             }
             if (isCurrent)
                 dataTransfersProcessor.onNext(transfer)
@@ -2032,7 +2037,7 @@ class AccountService(
             mExecutor.schedule(
                 {
                     hydrateDataTransfer(
-                        accountId, conversationId, transfer, emitEvent, emitAlways, attempt + 1, statusAtStart
+                        accountId, conversationId, transfer, emitEvent, emitAlways, emitIfAvailable, attempt + 1, statusAtStart
                     )
                 },
                 delay,
@@ -2059,6 +2064,8 @@ class AccountService(
                         retry()
                     else if (emitAlways)
                         emitIfCurrent()
+                    else if (emitIfAvailable)
+                        emitIfCurrent(onlyIfAvailable = true)
                     return@subscribe
                 }
                 val account = getAccount(accountId) ?: return@subscribe
@@ -2071,9 +2078,13 @@ class AccountService(
                     val updated = transfer.applyDaemonInfo(info.path?.let { File(it) }, info.total, info.progress)
                     if (updated && !emitEvent)
                         conversation.notifyDataTransferUpdated(transfer)
-                    updated || emitAlways
+                    val availableToEmit = emitIfAvailable &&
+                        synchronized(transfer) {
+                            transfer.transferStatus == TransferStatus.FILE_AVAILABLE && !transfer.hasExactContent
+                        }
+                    (emitEvent && (updated || emitAlways)) || availableToEmit
                 }
-                if (shouldEmit && emitEvent)
+                if (shouldEmit)
                     dataTransfersProcessor.onNext(transfer)
             }, { error ->
                 Log.w(TAG, "Unable to load data transfer info", error)
@@ -2081,6 +2092,8 @@ class AccountService(
                     retry()
                 else if (emitAlways)
                     emitIfCurrent()
+                else if (emitIfAvailable)
+                    emitIfCurrent(onlyIfAvailable = true)
             })
     }
 
