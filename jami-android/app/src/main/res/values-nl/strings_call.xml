@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Zoeken</string>
     <string name="call_human_state_incoming">Inkomend</string>
     <string name="call_human_state_connecting">Verbinden</string>
-    <string name="call_human_state_ringing">Gaat over</string>
+    <string name="call_human_state_ringing">Bellen</string>
     <string name="call_human_state_current">Praten</string>
     <string name="call_human_state_hungup">Opgehangen</string>
     <string name="call_human_state_busy">Bezet</string>

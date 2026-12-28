@@ -139,6 +139,7 @@
   <string name="qr_code_not_contact">Nie je to QR kód kontaktu Jami</string>
   <string name="contact_lists_save">Uložiť</string>
   <string name="new_group">Nová skupina</string>
+  <string name="feed_reply">Odpovedať</string>
   <string name="ab_action_flipcamera">Otočiť kameru</string>
   <string name="ab_action_hidepreview">Skryť náhľad</string>
   <string name="remote_recording">Záznam %s...</string>

@@ -184,6 +184,9 @@
   <string name="feed_name">频道名称</string>
   <string name="create_feed">创建频道</string>
   <string name="feed_details">频道详情</string>
+  <plurals name="feed_comment_count">
+    <item quantity="other">%d条评论</item>
+  </plurals>
   <string name="conversation_type_feed">频道</string>
   <string name="leave_feed">退出频道</string>
   <string name="leave_feed_title">退出此频道？</string>

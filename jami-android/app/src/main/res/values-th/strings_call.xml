@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">กำลังค้นหา</string>
     <string name="call_human_state_incoming">ขาเข้า</string>
     <string name="call_human_state_connecting">กำลังเชื่อมต่อ</string>
-    <string name="call_human_state_ringing">เสียงเรียกเข้า</string>
+    <string name="call_human_state_ringing">โทร</string>
     <string name="call_human_state_current">การพูด</string>
     <string name="call_human_state_hungup">เกิน</string>
     <string name="call_human_state_busy">ไม่ว่าง</string>

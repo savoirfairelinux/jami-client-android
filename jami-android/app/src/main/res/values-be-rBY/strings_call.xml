@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Пашука</string>
     <string name="call_human_state_incoming">Паступленне</string>
     <string name="call_human_state_connecting">Злучэнне</string>
-    <string name="call_human_state_ringing">Званочак</string>
+    <string name="call_human_state_ringing">Званкі</string>
     <string name="call_human_state_current">Размова</string>
     <string name="call_human_state_hungup">Скончалася</string>
     <string name="call_human_state_busy">Заўзяты</string>

@@ -16,6 +16,7 @@
   <string name="website_chooser_title">Pokaži spletišče z ...</string>
   <string name="license">Ta programska oprema je na voljo »kakršna je«, brez kakršnihkoli zagotovil in garancije. Za podrobnosti glejte <u>Splošno javno dovoljenje GNU različice 3 ali novejše</u></string>
   <string name="description">Jami je brezplačen program za univerzalno komunikacijo, ki spoštuje svobodo in zasebnost svojih uporabnikov.</string>
+  <string name="conversation_creation_error">Pogovora ni možno ustvariti</string>
   <string name="credits">Zasluge</string>
   <string name="pip_title">Konferenca Jami</string>
   <string name="call_service_description">Ta storitev je nujna za delovanje vaših klicev v ospredju. Deluje le med klici.</string>
@@ -43,6 +44,7 @@
   <string name="menu_item_share">Deli moj račun</string>
   <string name="menu_item_about">O programu Jami</string>
   <string name="video_setting_title">Nastavitve videa</string>
+  <string name="pref_conference_resolution_title">Ločljivost konferenčnega videa</string>
   <!--Dialing Fragment-->
   <string name="dial_number">Kliči številko</string>
   <!--History Fragment-->
@@ -124,7 +126,10 @@
   <string name="action_call_decline">Zavrni</string>
   <string name="action_call_mic_mute">Izključi mikrofon</string>
   <string name="action_call_mic_unmute">Vključi mikrofon</string>
+  <string name="action_call_camera_on">VKlopi kamero</string>
+  <string name="action_call_camera_off">Izklopi kamero</string>
   <string name="action_call_lower_hand">Spusti roko</string>
+  <string name="action_call_show_participants">Pokaži udeležence</string>
   <string name="action_load_extension">Naloži razširitev</string>
   <string name="ab_action_speakerphone">Vklopi zvočnik</string>
   <string name="ab_action_contact_add">Dodaj med stike</string>
@@ -137,8 +142,35 @@
   <string name="scan_qr">Preberi QR-kodo</string>
   <string name="qr_code">QR-koda</string>
   <string name="qr_code_not_contact">Ni koda QR stika Jami</string>
+  <string name="conversation_filter_all">Vse</string>
+  <string name="contact_lists">Seznami stikov</string>
+  <string name="contact_lists_none">Ni seznamov stikov</string>
+  <string name="contact_lists_summary">Seznami stikov: %1$s</string>
+  <string name="contact_lists_more">+%1$d</string>
+  <string name="contact_lists_new">Ime novega seznama</string>
+  <string name="contact_lists_add">Nov seznam stikov</string>
   <string name="contact_lists_save">Shrani</string>
+  <string name="contact_lists_invalid">Imena seznamov so predolga ali vsebujejo neveljavne znake.</string>
+  <string name="contact_lists_save_error">Seznamov stikov ni možno shraniti. Poskusite znova.</string>
+  <string name="contact_lists_assign">Dodaj stike na %1$s</string>
+  <string name="contact_lists_apply">Dodaj na seznam</string>
+  <string name="contact_lists_name_required">Vnesite ime seznama.</string>
+  <string name="contact_lists_share_action">Pošlji vsem</string>
+  <string name="conversation_filter_groups">Skupine</string>
+  <string name="conversation_filter_feeds">Viri</string>
   <string name="new_group">Nova skupina</string>
+  <string name="new_feed">Nov vir</string>
+  <string name="feed_conversation_name">Vir: %1$s</string>
+  <string name="feed_created">Vir ustvarjen</string>
+  <string name="feed_name">Ime vira</string>
+  <string name="create_feed">Ustvari vir</string>
+  <string name="feed_details">Podrobnosti vira</string>
+  <string name="feed_comment">Komentar</string>
+  <string name="feed_reply">Odgovori</string>
+  <string name="conversation_type_feed">Vir</string>
+  <string name="leave_feed">Zapusti vir</string>
+  <string name="feed_edit_title">Uredi naziv vira</string>
+  <string name="feed_edit_description">Uredi opis vira</string>
   <string name="ab_action_flipcamera">Zrcali kamero</string>
   <string name="ab_action_hidepreview">Skrij predogled</string>
   <string name="remote_recording">%s snema …</string>
@@ -305,6 +337,9 @@
   <string name="hist_contact_blocked">Stik blokiran</string>
   <string name="hist_contact_unblocked">Stik odblokiran</string>
   <string name="hist_invitation_received">Povabilo je sprejeto</string>
+  <string name="conversation_joined_date">Pridruženi</string>
+  <string name="contact_added_date">Dodano</string>
+  <string name="contact_removed_date">Odstranjeno</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
   <string name="profile_name">Ime profila</string>
@@ -449,6 +484,11 @@
   <string name="bottomSheet_hangup_btn">Zaključi klic</string>
   <string name="bottomSheet_mute_microphone_btn">Mikro</string>
   <string name="bottomSheet_sound_output_btn">Zvoki</string>
+  <string name="audio_output_dialog_title">Zvočni izhod</string>
+  <string name="audio_output_content_description">Zvočni izhod: %1$s</string>
+  <string name="audio_output_speaker">Zvočnik</string>
+  <string name="audio_output_headset">Naglavne slušalke</string>
+  <string name="audio_output_bluetooth">Bluetooth</string>
   <string name="audio_output_mute">Utišaj</string>
   <string name="bottomSheet_raiseHand_btn">Dvigni roko</string>
   <string name="camera_toggle_btn_description">Preklopi kamero</string>
@@ -475,6 +515,9 @@
   <string name="picker_title">Izberite stike</string>
   <string name="picker_btn">Izberite stike</string>
   <string name="picker_search_hint">Iskanje stika</string>
+  <string name="picker_create_group">Ustvari skupino</string>
+  <string name="picker_add_members">Dodaj člane</string>
+  <string name="picker_remove_contact">Odstrani %1$s</string>
   <string name="no_contact_to_add">Nimate stikov, ki bi jih lahko dodali</string>
   <string name="bottomsheet_contact">Stop v stik z Jamijem\n%1$s</string>
   <string name="bottomsheet_block">Blokiraj člana</string>
@@ -631,11 +674,52 @@
   <string name="shared_services_save">Shrani</string>
   <!--Collaborative documents-->
   <string name="collab_documents">Dokumenti</string>
+  <string name="collab_new_document">Nov dokument</string>
+  <string name="collab_untitled">Neimenovan dokument</string>
+  <string name="collab_document_name_hint">Ime dokumenta</string>
   <string name="collab_create">Ustvari</string>
+  <string name="collab_rename">Preimenuj</string>
+  <string name="collab_open_error">Dokumenta ni možno odpreti.</string>
+  <string name="collab_editing_alone">Urejate sami</string>
+  <string name="collab_history">Zgodovina različic</string>
+  <string name="collab_no_history">Dokument še nima shranjene različice.</string>
+  <string name="collab_version_leave">Nazaj na trenutno različico</string>
+  <string name="collab_version_shown">Različica %1$s</string>
+  <string name="collab_version_restore">Obnovi</string>
+  <string name="collab_version_restored">Dokument je bil obnovljen na to različico.</string>
+  <string name="collab_version_unchanged">Ta različica je dokument, ki ga že imate.</string>
+  <string name="collab_version_restore_error">Te različice ni možno obnoviti.</string>
   <string name="collab_link_title">Poveži</string>
   <string name="collab_link_hint">Naslov</string>
   <string name="collab_link_add">Dodaj</string>
   <string name="collab_link_remove">Odstrani</string>
+  <string name="collab_format_normal_text">Navadno besedilo</string>
+  <string name="collab_format_default_font">Privzeta pisava</string>
+  <string name="collab_format_unavailable_font">Pisava ni na voljo</string>
+  <string name="collab_format_default_size">Privzeta velikost</string>
+  <string name="collab_export">Izvozi krajevno kopijo</string>
+  <string name="collab_export_pdf">Izvozi kot PDF</string>
+  <string name="collab_export_html">Izvozi kot HTML</string>
+  <string name="collab_export_markdown">Izvozi kot Markdown</string>
+  <string name="collab_export_text">Izvozi kot navadno besedilo</string>
+  <string name="collab_export_anyway">Vseeno izvozi</string>
+  <string name="collab_export_error">Tega dokumenta ni možno izvoziti.</string>
+  <string name="collab_image_error">Slike ni možno dodati.</string>
+  <string name="collab_send_error">Vaših sprememb ni možno poslati.</string>
+  <string name="collab_editable_document">Dokument za urejanje</string>
+  <string name="collab_create_error">Tega dokumenta ni možno ustvariti.</string>
   <string name="collab_remove">Odstrani</string>
+  <string name="collab_remove_title">Odstrani dokument</string>
+  <string name="collab_remove_error">Tega dokumenta ni možno odstraniti.</string>
+  <string name="collab_remove_locally_title">Odstrani s te naprave</string>
+  <string name="collab_not_on_this_device">ne na tej napravi</string>
+  <string name="collab_document_removed">Dokument odstranjen</string>
+  <string name="collab_document_removed_locally">Dokument je odstranjen s te naprave</string>
   <!--Threaded conversations-->
+  <string name="conversation_threaded_view">Niteni pogled</string>
+  <string name="conversation_thread_title">Nit</string>
+  <string name="conversation_thread_reply_hint">Odgovori v niti</string>
+  <string name="conversation_thread_finding">Iskanje sporočila v zgodovini pogovora ...</string>
+  <string name="conversation_thread_unavailable">Sporočilo ali njegov original ni na voljo.</string>
+  <string name="conversation_thread_close">Vrni se k pogovoru</string>
 </resources>

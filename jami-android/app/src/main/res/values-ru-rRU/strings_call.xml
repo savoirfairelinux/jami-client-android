@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Поиск</string>
     <string name="call_human_state_incoming">Входящий</string>
     <string name="call_human_state_connecting">Подключение</string>
-    <string name="call_human_state_ringing">Вызов</string>
+    <string name="call_human_state_ringing">звонящий</string>
     <string name="call_human_state_current">Говорить</string>
     <string name="call_human_state_hungup">Окончен</string>
     <string name="call_human_state_busy">Занят</string>

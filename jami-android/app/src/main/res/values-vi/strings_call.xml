@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Tìm kiếm</string>
     <string name="call_human_state_incoming">Tiếp đến</string>
     <string name="call_human_state_connecting">Kết nối</string>
-    <string name="call_human_state_ringing">Đúng là</string>
+    <string name="call_human_state_ringing">Đổi điện thoại</string>
     <string name="call_human_state_current">Nói chuyện</string>
     <string name="call_human_state_hungup">- Được rồi.</string>
     <string name="call_human_state_busy">- Tôi bận rộn.</string>

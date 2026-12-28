@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Փնտրում</string>
     <string name="call_human_state_incoming">Գնացող</string>
     <string name="call_human_state_connecting">Կապակցում</string>
-    <string name="call_human_state_ringing">Զանգահարում</string>
+    <string name="call_human_state_ringing">Հեռախոսազանգ</string>
     <string name="call_human_state_current">Խոսում</string>
     <string name="call_human_state_hungup">Վերջում</string>
     <string name="call_human_state_busy">Բեռնված</string>

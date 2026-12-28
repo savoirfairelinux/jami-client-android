@@ -136,6 +136,7 @@
   <string name="qr_code_not_contact">Dette er ikkje ein QR kode for å kontakta andre på Jami</string>
   <string name="contact_lists_save">Ta vare på</string>
   <string name="new_group">Ny gruppe</string>
+  <string name="feed_reply">Svar</string>
   <string name="ab_action_flipcamera">Flip-kamera</string>
   <string name="ab_action_hidepreview">Skjå ut forhandsvisning</string>
   <string name="remote_recording">%s innspilling...</string>

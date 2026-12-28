@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Søk etter</string>
     <string name="call_human_state_incoming">Innkommande</string>
     <string name="call_human_state_connecting">Kopplande</string>
-    <string name="call_human_state_ringing">Ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing ringing</string>
+    <string name="call_human_state_ringing">Ringing</string>
     <string name="call_human_state_current">Talande</string>
     <string name="call_human_state_hungup">Over</string>
     <string name="call_human_state_busy">Eg har fullt ut</string>

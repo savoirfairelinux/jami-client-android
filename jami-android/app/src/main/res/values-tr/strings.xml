@@ -137,6 +137,8 @@
   <string name="qr_code_not_contact">QR bir Jami kişisi kodu değil</string>
   <string name="contact_lists_save">Kaydet</string>
   <string name="new_group">Yeni grup</string>
+  <string name="feed_comment">Yorum</string>
+  <string name="feed_reply">Yanıtla</string>
   <string name="ab_action_flipcamera">Kamerayı döndür</string>
   <string name="ab_action_hidepreview">Ön izlemeyi gizle</string>
   <string name="remote_recording">%s kaydediliyor…</string>

@@ -51,9 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">邀請已經收到</string>
-  <string name="joinable_feeds">可加入的动态频道</string>
+  <string name="joinable_feeds">可供加入的動態</string>
   <string name="join_feed">加入</string>
-  <string name="joinable_feed_message">你已受邀加入%1$s动态频道。</string>
+  <string name="joinable_feed_message">您已經受邀加入%1$s動態。</string>
   <plurals name="home_conferences_title">
     <item quantity="other">%d 交談</item>
   </plurals>
@@ -174,23 +174,28 @@
     <item quantity="other">已分享给%d位联系人</item>
   </plurals>
   <string name="conversation_filter_groups">群组</string>
-  <string name="conversation_filter_feeds">频道</string>
+  <string name="conversation_filter_feeds">動態</string>
   <string name="new_group">新建群組</string>
-  <string name="new_feed">新建频道</string>
+  <string name="new_feed">新建動態</string>
   <string name="feed_creation_hint">用于发布公告和更新信息的专属空间。</string>
-  <string name="feed_conversation_name">频道: %1$s</string>
-  <string name="feed_created">频道已创建</string>
-  <string name="feed_created_at">频道已创建，%1$s</string>
-  <string name="feed_name">频道名称</string>
-  <string name="create_feed">创建频道</string>
-  <string name="feed_details">频道详情</string>
-  <string name="conversation_type_feed">频道</string>
-  <string name="leave_feed">退出频道</string>
-  <string name="leave_feed_title">退出此频道？</string>
-  <string name="leave_feed_message">退出后，该频道将从您的会话列表中移除。</string>
-  <string name="feed_edit_title">编辑频道标题</string>
-  <string name="feed_edit_description">编辑频道描述</string>
-  <string name="feed_not_admin">仅管理员可编辑此频道的信息</string>
+  <string name="feed_conversation_name">動態: %1$s</string>
+  <string name="feed_created">動態已經建立</string>
+  <string name="feed_created_at">動態已經建立 %1$s</string>
+  <string name="feed_name">動態名稱</string>
+  <string name="create_feed">建立動態</string>
+  <string name="feed_details">動態詳請</string>
+  <string name="feed_comment">評註</string>
+  <string name="feed_reply">回覆</string>
+  <plurals name="feed_comment_count">
+    <item quantity="other">%d 則留言</item>
+  </plurals>
+  <string name="conversation_type_feed">動態</string>
+  <string name="leave_feed">離開動態</string>
+  <string name="leave_feed_title">離開此動態？</string>
+  <string name="leave_feed_message">此將從您的交談清單中移除此動態。</string>
+  <string name="feed_edit_title">編輯動態標題</string>
+  <string name="feed_edit_description">編輯動態描述</string>
+  <string name="feed_not_admin">僅管理員可以編輯此動態的資訊</string>
   <string name="ab_action_flipcamera">翻轉相機</string>
   <string name="ab_action_hidepreview">隱藏預覽</string>
   <string name="remote_recording">%s 正在錄製… </string>
@@ -262,7 +267,7 @@
   <string name="conversation_action_remove_title">移除交談？</string>
   <string name="conversation_action_remove_message">這將移除此交談，而不會移除聯絡人。</string>
   <string name="swarm_group_action_leave">離開群組</string>
-  <string name="swarm_group_action_leave_title">離開這個群組？</string>
+  <string name="swarm_group_action_leave_title">離開此群組？</string>
   <string name="swarm_group_action_leave_message">這將自您的交談清單中移除此交談</string>
   <string name="conversation_action_copy_peer_number">複製聯絡人識別碼</string>
   <string name="copied_to_clipboard">%1$s 已經複製至剪貼簿。</string>
@@ -360,9 +365,9 @@
   <string name="hist_contact_blocked">聯絡人已被封鎖</string>
   <string name="hist_contact_unblocked">聯絡人解除封鎖</string>
   <string name="hist_invitation_received">已經收到邀請</string>
-  <string name="conversation_joined_date">已加入</string>
-  <string name="contact_added_date">已添加</string>
-  <string name="contact_removed_date">已移除</string>
+  <string name="conversation_joined_date">已經加入</string>
+  <string name="contact_added_date">已經新增</string>
+  <string name="contact_removed_date">已經移除</string>
   <!--Account summary-->
   <string name="profile">個人資訊</string>
   <string name="profile_name">個人資訊名稱</string>
@@ -538,14 +543,14 @@
   <string name="dialog_hint_description">描述</string>
   <string name="picker_title">選擇聯絡人</string>
   <string name="picker_btn">選擇聯絡人</string>
-  <string name="picker_close">关闭联系人选择器</string>
+  <string name="picker_close">關閉聯絡人挑選器</string>
   <string name="picker_search_hint">搜尋聯絡人</string>
-  <string name="picker_create_group">创建群组</string>
-  <string name="picker_add_members">添加成员</string>
-  <string name="picker_no_matches">没有匹配的联系人</string>
+  <string name="picker_create_group">建立群組</string>
+  <string name="picker_add_members">新增成员</string>
+  <string name="picker_no_matches">無符合的聯絡人</string>
   <string name="picker_remove_contact">移除%1$s</string>
   <plurals name="picker_selection_count">
-    <item quantity="other">已选择%d项</item>
+    <item quantity="other">已經選取%d</item>
   </plurals>
   <string name="no_contact_to_add">您沒有聯絡人要進行新增</string>
   <string name="bottomsheet_contact">聯絡 Jami\n%1$s</string>
@@ -764,10 +769,10 @@
   <string name="conversation_threaded_view_summary">在討論串中顯示回覆。開啟討論串即可閱讀並回覆</string>
   <string name="conversation_thread_title">討論串</string>
   <string name="conversation_thread_reply_hint">在討論串中回覆</string>
-  <string name="conversation_thread_missing">無法取得原始訊息。請返回對話以繼續</string>
-  <string name="conversation_thread_finding">正在對話記錄中尋找訊息…</string>
-  <string name="conversation_thread_unavailable">無法取得這則訊息或其原始訊息</string>
-  <string name="conversation_thread_close">返回對話</string>
+  <string name="conversation_thread_missing">原始訊息無可供用。返回交談以繼續。</string>
+  <string name="conversation_thread_finding">在交談歷史記錄中尋找訊息…</string>
+  <string name="conversation_thread_unavailable">這則訊息或其原始訊息無可供用。</string>
+  <string name="conversation_thread_close">返回交談</string>
   <plurals name="conversation_thread_replies">
     <item quantity="other">%d 則留言</item>
   </plurals>

@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Ricerca in corso...</string>
     <string name="call_human_state_incoming">In arrivo</string>
     <string name="call_human_state_connecting">Connessione in corso</string>
-    <string name="call_human_state_ringing">Squilla</string>
+    <string name="call_human_state_ringing">Stai chiamando</string>
     <string name="call_human_state_current">In chiamata</string>
     <string name="call_human_state_hungup">Terminata</string>
     <string name="call_human_state_busy">Occupato</string>

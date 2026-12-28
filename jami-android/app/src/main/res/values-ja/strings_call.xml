@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">検索中</string>
     <string name="call_human_state_incoming">着信</string>
     <string name="call_human_state_connecting">接続中</string>
-    <string name="call_human_state_ringing">呼び出し中</string>
+    <string name="call_human_state_ringing">発信中</string>
     <string name="call_human_state_current">通話中</string>
     <string name="call_human_state_hungup">通話終了</string>
     <string name="call_human_state_busy">話中</string>

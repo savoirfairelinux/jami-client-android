@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Bilatzen</string>
     <string name="call_human_state_incoming">Jasotzen</string>
     <string name="call_human_state_connecting">Konektatzen</string>
-    <string name="call_human_state_ringing">Deitzen</string>
+    <string name="call_human_state_ringing">Deitu egiten dut.</string>
     <string name="call_human_state_current">Hizketan</string>
     <string name="call_human_state_hungup">Amaituta</string>
     <string name="call_human_state_busy">Lanpetuta</string>

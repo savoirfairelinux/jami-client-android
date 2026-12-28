@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Претрага</string>
     <string name="call_human_state_incoming">Долазни</string>
     <string name="call_human_state_connecting">Повезивање</string>
-    <string name="call_human_state_ringing">Звони</string>
+    <string name="call_human_state_ringing">Позивање</string>
     <string name="call_human_state_current">Прича</string>
     <string name="call_human_state_hungup">Готово</string>
     <string name="call_human_state_busy">Заузето</string>
