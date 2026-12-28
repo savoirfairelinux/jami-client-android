@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de817adf_c079b92b",
+        "filename": "jami-android/app/src/main/res/values-mn-rMN/strings_call.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T06:05:17Z",
+      "side": 1,
+      "message": "[warning] Line 25: 🟡 `Зураг` means “picture,” so Mongolian users see an unrelated word for the outgoing call state. Replace it with a Mongolian translation of “calling.”",
+      "revId": "33a7833eb16a98aafe5b5596c3d7bf80a7c6524e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5769cf10_0ee9bf0f",
+        "filename": "jami-android/app/src/main/res/values-ms/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T06:05:17Z",
+      "side": 1,
+      "message": "[warning] Line 99: 🟡 This Malay resource contains Malayalam text, making the reply action unreadable to Malay users. Replace it with a Malay translation such as `Balas`.",
+      "revId": "33a7833eb16a98aafe5b5596c3d7bf80a7c6524e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141d6e69_a2eadc05",
+        "filename": "jami-android/app/src/main/res/values-vi/strings_call.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T06:05:17Z",
+      "side": 1,
+      "message": "[warning] Line 25: 🟡 `Đổi điện thoại` means “change phones,” not “calling,” so the call screen displays an unrelated instruction while waiting for an answer. Replace it with a call-progress translation such as `Đang gọi`.",
+      "revId": "33a7833eb16a98aafe5b5596c3d7bf80a7c6524e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e69b8c4_cf1433e4",
+        "filename": "jami-android/app/src/main/res/values-zh-rCN/strings_call.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T06:05:17Z",
+      "side": 1,
+      "message": "[warning] Line 29: 🟡 This says the user is already in a call, identical to the connected state, while the recipient is still being called. Use a calling-in-progress translation such as `正在呼叫`; fix the same regression in `values-zh-rTW` and `values-ko` as well.",
+      "revId": "33a7833eb16a98aafe5b5596c3d7bf80a7c6524e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
