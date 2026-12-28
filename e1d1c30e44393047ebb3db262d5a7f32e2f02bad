@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ebbab7_3b3fda6e",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-28T15:32:22Z",
+      "side": 1,
+      "message": "[warning] Line 2130: 🟡 The request is removed before the download finishes, so it only deduplicates queued starts, not active transfers. Reloading history can reconstruct the same incoming file with `FILE_AVAILABLE` and no destination, emit it again, and call `downloadFile` a second time while the first download is active. Track active downloads by transfer until completion, failure, or cancellation, and ignore replayed starts in that interval.",
+      "revId": "e1d1c30e44393047ebb3db262d5a7f32e2f02bad",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
