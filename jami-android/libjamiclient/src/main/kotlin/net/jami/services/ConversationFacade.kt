@@ -48,6 +48,10 @@ class ConversationFacade(
     private val mPreferencesService: PreferencesService
 ) {
     private val mDisposableBag = CompositeDisposable()
+    // Event replays can use different DataTransfer instances for the same file.
+    private val transferLocks = Array(64) { Any() }
+    private fun transferLock(accountId: String, fileId: String): Any =
+        transferLocks[Math.floorMod((accountId to fileId).hashCode(), transferLocks.size)]
     val currentAccountSubject: Observable<Account> = mAccountService.currentAccountSubject
             .switchMapSingle { account: Account -> loadSmartlist(account) }
 
@@ -219,30 +223,28 @@ class ConversationFacade(
     }
 
     fun deleteConversationFile(conversation: Conversation, transfer: DataTransfer) {
-        if (transfer.transferStatus === TransferStatus.TRANSFER_ONGOING) {
-            mAccountService.cancelDataTransfer(
-                conversation.accountId, conversation.uri.rawRingId, transfer.messageId, transfer.fileId!!
-            )
-        } else {
-            if (conversation.isSwarm) {
-                mDisposableBag.add(Completable.fromAction {
-                    deleteTransferFiles(transfer)
-                }.subscribeOn(Schedulers.io())
-                .subscribe({
-                    transfer.transferStatus = TransferStatus.FILE_AVAILABLE
-                    conversation.updateInteraction(transfer)
-                }) { e: Throwable -> Log.e(TAG, "Can't delete file", e) })
+        deleteTransfer(conversation, transfer, removeMessage = false)
+    }
+
+    private fun deleteTransfer(conversation: Conversation, transfer: DataTransfer, removeMessage: Boolean) {
+        val fileId = transfer.fileId
+        val accountId = conversation.accountId
+        synchronized(transferLock(accountId, fileId.orEmpty())) {
+            val ongoing = transfer.transferStatus === TransferStatus.TRANSFER_ONGOING
+            if (!fileId.isNullOrEmpty()) mPreferencesService.suppressAutoAccept(accountId, fileId)
+            // The daemon may already have started a download before the first progress event.
+            val cancelId = fileId.takeIf { transfer.isIncoming || ongoing }
+            mAccountService.cancelDataTransfer(accountId, conversation.uri.rawRingId, cancelId) {
+                if (conversation.isSwarm && (removeMessage || !ongoing)) {
+                    try {
+                        deleteTransferFiles(transfer)
+                        transfer.transferStatus = if (removeMessage) TransferStatus.FILE_REMOVED else TransferStatus.FILE_AVAILABLE
+                        if (!removeMessage) conversation.updateInteraction(transfer)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Can't delete file", e)
+                    }
+                }
             }
-//            else {
-//                // Remove item from conversation list
-//                mDisposableBag.add(Completable.mergeArrayDelayError(
-//                        mHistoryService.deleteInteraction(transfer.id, transfer.account!!),
-//                        Completable.fromAction { file.delete() }
-//                                .subscribeOn(Schedulers.io()))
-//                        .subscribe({ conversation.removeInteraction(transfer) }) { e: Throwable ->
-//                            Log.e(TAG, "Can't delete file transfer", e)
-//                        })
-//            }
         }
     }
 
@@ -250,16 +252,7 @@ class ConversationFacade(
         if (conversation.isSwarm) {
             conversation.requireMessageDeletion(element)
             if (element is DataTransfer) {
-                if (element.transferStatus === TransferStatus.TRANSFER_ONGOING) {
-                    mAccountService.cancelDataTransfer(conversation.accountId, conversation.uri.rawRingId, element.messageId, element.fileId!!)
-                }
-                // remove the actual file
-                mDisposableBag.add(Completable.fromAction {
-                    deleteTransferFiles(element)
-                }.subscribeOn(Schedulers.io())
-                 .subscribe({
-                     element.transferStatus = TransferStatus.FILE_REMOVED
-                 }) { e: Throwable -> Log.e(TAG, "Can't delete file", e) })
+                deleteTransfer(conversation, element, removeMessage = true)
             }
             mAccountService.deleteConversationMessage(conversation.accountId, conversation.uri, element.messageId!!)
         } else {
@@ -622,12 +615,15 @@ class ConversationFacade(
         val account = transfer.account!!
         val conversation = mAccountService.getAccount(account)!!.onDataTransferEvent(transfer)
         val status = transfer.transferStatus
-        Log.d(TAG, "handleDataTransferEvent $status " + transfer.canAutoAccept(mPreferencesService.getMaxFileAutoAccept(account)))
-        if (!transfer.hasExactContent &&
-            (status === TransferStatus.TRANSFER_AWAITING_HOST || status === TransferStatus.FILE_AVAILABLE)) {
-            if (transfer.canAutoAccept(mPreferencesService.getMaxFileAutoAccept(account))) {
-                mAccountService.acceptFileTransfer(conversation, transfer.fileId!!, transfer)
-                return
+        val fileId = transfer.fileId
+        if (transfer.isIncoming && !transfer.hasExactContent && !fileId.isNullOrEmpty() &&
+            (status === TransferStatus.TRANSFER_AWAITING_HOST || status === TransferStatus.FILE_AVAILABLE) &&
+            transfer.canAutoAccept(mPreferencesService.getMaxFileAutoAccept(account))) {
+            synchronized(transferLock(account, fileId)) {
+                if (!mPreferencesService.isAutoAcceptSuppressed(account, fileId)) {
+                    mAccountService.acceptFileTransfer(conversation, fileId, transfer)
+                    return
+                }
             }
         }
         mNotificationService.handleDataTransferNotification(transfer, conversation, conversation.isVisible)
@@ -711,8 +707,22 @@ class ConversationFacade(
         return notificationCompletable
     }
 
+    fun acceptFileTransfer(accountId: String, conversationUri: Uri, messageId: String?, fileId: String) {
+        val conversation = getConversation(accountId, conversationUri) ?: return
+        val transfer = conversation.getMessage(messageId ?: return) as? DataTransfer ?: return
+        if (!conversation.isSwarm || fileId.isEmpty() || transfer.fileId != fileId) return
+        synchronized(transferLock(accountId, fileId)) {
+            mPreferencesService.clearAutoAcceptSuppression(accountId, fileId)
+            mAccountService.acceptFileTransfer(conversation, fileId, transfer)
+        }
+    }
+
     fun cancelFileTransfer(accountId: String, conversationId: Uri, messageId: String?, fileId: String?) {
-        mAccountService.cancelDataTransfer(accountId, if (conversationId.isSwarm) conversationId.rawRingId else "", messageId, fileId!!)
+        if (fileId.isNullOrEmpty()) return
+        synchronized(transferLock(accountId, fileId)) {
+            mPreferencesService.suppressAutoAccept(accountId, fileId)
+            mAccountService.cancelDataTransfer(accountId, if (conversationId.isSwarm) conversationId.rawRingId else "", fileId)
+        }
         mNotificationService.removeTransferNotification(accountId, conversationId, fileId)
         if (!conversationId.isSwarm)
             mAccountService.getAccount(accountId)?.getDataTransfer(fileId)?.let { transfer ->
@@ -846,8 +856,8 @@ class ConversationFacade(
             .subscribe({}) { e: Throwable -> Log.e(TAG, "Error updating text message", e) })
 
         mDisposableBag.add(mAccountService.dataTransfers
+            .onBackpressureBuffer()
             .observeOn(Schedulers.computation())
-            .onBackpressureLatest()
             .subscribe({ transfer: DataTransfer -> handleDataTransferEvent(transfer) },
                  { e: Throwable -> Log.e(TAG, "Error adding data transfer", e) }))
         mDisposableBag.add(

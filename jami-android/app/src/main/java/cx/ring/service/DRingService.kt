@@ -182,7 +182,7 @@ class DRingService : Service() {
         val path = ConversationPath.fromUri(uri)!!
         if (action == ACTION_FILE_ACCEPT) {
             mNotificationService.removeTransferNotification(path.accountId, path.conversationUri, id)
-            mAccountService.acceptFileTransfer(path.accountId, path.conversationUri, messageId, id)
+            mConversationFacade.acceptFileTransfer(path.accountId, path.conversationUri, messageId, id)
         } else if (action == ACTION_FILE_CANCEL) {
             mConversationFacade.cancelFileTransfer(path.accountId, path.conversationUri, messageId, id)
         }

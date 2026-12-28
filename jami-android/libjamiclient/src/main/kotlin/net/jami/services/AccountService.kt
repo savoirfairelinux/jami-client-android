@@ -1721,8 +1721,9 @@ class AccountService(
             subject?.onSuccess(conversation)
             task?.onSuccess(interactions)
             interactions.filterIsInstance<DataTransfer>().forEach {
-                // History load: refresh the model only, these are not new transfer events.
-                hydrateDataTransfer(accountId, conversationId, it, emitEvent = false)
+                // History load: refresh finished transfers silently, while still emitting
+                // undownloaded incoming transfers so auto-accept can fetch them.
+                hydrateDataTransfer(accountId, conversationId, it, emitEvent = false, emitIfAvailable = it.isIncoming)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Exception loading message", e)
@@ -2010,18 +2011,24 @@ class AccountService(
         transfer: DataTransfer,
         emitEvent: Boolean = true,
         emitAlways: Boolean = false,
+        emitIfAvailable: Boolean = false,
         attempt: Int = 0,
         expectedStatus: TransferStatus? = null
     ) {
         val statusAtStart = expectedStatus ?: synchronized(transfer) { transfer.transferStatus }
 
-        fun emitIfCurrent() {
-            if (!emitEvent)
+        fun emitIfCurrent(onlyIfAvailable: Boolean = false) {
+            if (!emitEvent && !onlyIfAvailable)
                 return
             val conversation = getAccount(accountId)?.getSwarm(conversationId) ?: return
             val isCurrent = synchronized(conversation) {
                 conversation.getMessage(transfer.messageId ?: return@synchronized false) === transfer &&
-                    synchronized(transfer) { transfer.transferStatus == statusAtStart }
+                    synchronized(transfer) {
+                        transfer.transferStatus == statusAtStart &&
+                            (!onlyIfAvailable || (transfer.isIncoming &&
+                                transfer.transferStatus == TransferStatus.FILE_AVAILABLE &&
+                                !transfer.hasExactContent))
+                    }
             }
             if (isCurrent)
                 dataTransfersProcessor.onNext(transfer)
@@ -2032,7 +2039,7 @@ class AccountService(
             mExecutor.schedule(
                 {
                     hydrateDataTransfer(
-                        accountId, conversationId, transfer, emitEvent, emitAlways, attempt + 1, statusAtStart
+                        accountId, conversationId, transfer, emitEvent, emitAlways, emitIfAvailable, attempt + 1, statusAtStart
                     )
                 },
                 delay,
@@ -2059,6 +2066,8 @@ class AccountService(
                         retry()
                     else if (emitAlways)
                         emitIfCurrent()
+                    else if (emitIfAvailable && info.isNotFound && info.path?.let { File(it).exists() } != true)
+                        emitIfCurrent(onlyIfAvailable = true)
                     return@subscribe
                 }
                 val account = getAccount(accountId) ?: return@subscribe
@@ -2071,9 +2080,15 @@ class AccountService(
                     val updated = transfer.applyDaemonInfo(info.path?.let { File(it) }, info.total, info.progress)
                     if (updated && !emitEvent)
                         conversation.notifyDataTransferUpdated(transfer)
-                    updated || emitAlways
+                    val availableToEmit = emitIfAvailable &&
+                        synchronized(transfer) {
+                            transfer.isIncoming &&
+                                transfer.transferStatus == TransferStatus.FILE_AVAILABLE &&
+                                !transfer.hasExactContent
+                        }
+                    (emitEvent && (updated || emitAlways)) || availableToEmit
                 }
-                if (shouldEmit && emitEvent)
+                if (shouldEmit)
                     dataTransfersProcessor.onNext(transfer)
             }, { error ->
                 Log.w(TAG, "Unable to load data transfer info", error)
@@ -2095,34 +2110,46 @@ class AccountService(
         }
     }
 
-    fun acceptFileTransfer(accountId: String, conversationUri: Uri, messageId: String?, fileId: String) {
-        getAccount(accountId)?.let { account -> account.getByUri(conversationUri)?.let { conversation ->
-            val transfer = if (conversation.isSwarm)
-                conversation.getMessage(messageId ?: return) as DataTransfer?
-            else
-                account.getDataTransfer(fileId)
-            if (transfer == null) return
-            acceptFileTransfer(conversation, fileId, transfer)
-        }}
-    }
+    private class DownloadRequest
+
+    // Cancellation may invalidate a start until the daemon executor claims it.
+    private val queuedDownloads = ConcurrentHashMap<Pair<String, String>, DownloadRequest>()
+    private val downloads = ConcurrentHashMap<Pair<String, String>, DownloadRequest>()
 
     fun acceptFileTransfer(conversation: Conversation, fileId: String, transfer: DataTransfer) {
-        if (conversation.isSwarm && !transfer.hasExactContent) {
-            val conversationId = conversation.uri.rawRingId
-            val newPath = mDeviceRuntimeService.getNewConversationPath(conversation.accountId, conversationId, transfer.displayName)
-            transfer.destination = newPath
-            Log.i(TAG, "downloadFile() id=" + conversation.accountId + ", path=" + conversationId + " " + fileId + " to -> " + newPath.absolutePath)
-            val accountId = conversation.accountId
-            val messageId = transfer.messageId
-            // Callers include the main thread (DRingService), and the daemon may block
-            // on the conversation lock while it reads the repository.
-            mExecutor.execute { JamiService.downloadFile(accountId, conversationId, messageId, fileId, newPath.absolutePath) }
+        if (!conversation.isSwarm) return
+        val accountId = conversation.accountId
+        val conversationId = conversation.uri.rawRingId
+        val messageId = transfer.messageId
+        val key = accountId to fileId
+        val request = DownloadRequest()
+        if (queuedDownloads.putIfAbsent(key, request) != null) return
+        mExecutor.execute {
+            var accepted = false
+            try {
+                if (queuedDownloads[key] !== request || downloads.containsKey(key) || transfer.hasExactContent)
+                    return@execute
+                val newPath = mDeviceRuntimeService.getNewConversationPath(accountId, conversationId, transfer.displayName)
+                if (!queuedDownloads.remove(key, request)) return@execute
+                transfer.destination = newPath
+                downloads[key] = request
+                accepted = JamiService.downloadFile(accountId, conversationId, messageId, fileId, newPath.absolutePath) != 0L
+            } finally {
+                queuedDownloads.remove(key, request)
+                if (!accepted) downloads.remove(key, request)
+            }
         }
     }
 
-    fun cancelDataTransfer(accountId: String, conversationId: String, messageId: String?, fileId: String) {
-        Log.i(TAG, "cancelDataTransfer() id=$fileId")
-        mExecutor.execute { JamiService.cancelDataTransfer(accountId, conversationId, fileId) }
+    fun cancelDataTransfer(accountId: String, conversationId: String, fileId: String?, afterCancel: (() -> Unit)? = null) {
+        if (!fileId.isNullOrEmpty()) queuedDownloads.remove(accountId to fileId)
+        mExecutor.execute {
+            if (!fileId.isNullOrEmpty()) {
+                downloads.remove(accountId to fileId)
+                JamiService.cancelDataTransfer(accountId, conversationId, fileId)
+            }
+            afterCancel?.invoke()
+        }
     }
 
     private inner class DataTransferRefreshTask(
@@ -2144,8 +2171,23 @@ class AccountService(
     }
 
     fun dataTransferEvent(accountId: String, conversationId: String, interactionId: String, fileId: String, eventCode: Int) {
-        conversationCallbacks.dispatch(accountId, conversationId) {
-            dataTransferEventNow(accountId, conversationId, interactionId, fileId, eventCode)
+        // Capture the attempt before dispatch: a queued callback must not release a later retry.
+        val key = accountId to fileId
+        // IncomingFile::cancel emits closed_by_peer only for a local cancellation.
+        // cancelDataTransfer already removed that attempt; any registered one is a retry.
+        val localCancel = eventCode == CLOSED_BY_PEER
+        if (localCancel && downloads.containsKey(key)) return
+        val terminal = !localCancel && TransferStatus.fromIntFile(eventCode).isOver
+        val completed = if (terminal) downloads[key] else null
+        // Keep conversation callback ordering while applying transfer state on the daemon executor.
+        conversationCallbacks.dispatch(accountId, conversationId, scheduler) {
+            val current = downloads[key]
+            if ((localCancel && current != null) || (terminal && current !== completed)) return@dispatch
+            try {
+                dataTransferEventNow(accountId, conversationId, interactionId, fileId, eventCode)
+            } finally {
+                if (completed != null) downloads.remove(key, completed)
+            }
         }
     }
 
@@ -2391,6 +2433,7 @@ class AccountService(
         }
 
         private const val VCARD_CHUNK_SIZE = 1000
+        private const val CLOSED_BY_PEER = 8
         private const val DATA_TRANSFER_REFRESH_PERIOD: Long = 500
         private const val DATA_TRANSFER_INFO_MAX_RETRIES = 4
 
