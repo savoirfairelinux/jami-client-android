@@ -79,14 +79,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="36dp"
                 android:layout_marginBottom="16dp"
+                android:accessibilityLiveRegion="polite"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center_horizontal"
                 android:text="@string/identity_create_subtitle"
                 android:textColor="@color/welcome_text"
                 android:textSize="13sp" />
 
-            <!-- Single-panel Identity card -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/username_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="@color/welcome_card"
@@ -102,143 +103,57 @@
                     android:orientation="vertical"
                     android:padding="18dp">
 
-                    <!-- 1. Avatar on the left + Gallery / Camera / Remove in a column on the right -->
-                    <LinearLayout
+                    <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:layout_height="wrap_content">
 
-                        <ImageView
-                            android:id="@+id/profile_photo"
-                            android:layout_width="108dp"
-                            android:layout_height="108dp"
-                            android:contentDescription="@string/open_the_gallery"
-                            tools:src="@drawable/ic_contact_picture_fallback" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/input_username_txt_box"
+                            style="@style/Welcome.TextInputLayout"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
-                            android:gravity="center_vertical"
-                            android:orientation="vertical">
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:startIconDrawable="@drawable/ic_at_sign_24">
 
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/gallery"
-                                style="@style/Welcome.AvatarAction"
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/input_username"
                                 android:layout_width="match_parent"
-                                android:layout_height="32dp"
-                                android:text="@string/identity_photo_gallery"
-                                app:icon="@drawable/baseline_insert_photo_24" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/camera"
-                                style="@style/Welcome.AvatarAction"
-                                android:layout_width="match_parent"
-                                android:layout_height="32dp"
-                                android:layout_marginTop="6dp"
-                                android:text="@string/identity_photo_camera"
-                                app:icon="@drawable/baseline_photo_camera_24" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/remove_photo"
-                                style="@style/Welcome.AvatarAction"
-                                android:layout_width="match_parent"
-                                android:layout_height="32dp"
-                                android:layout_marginTop="6dp"
-                                android:text="@string/identity_photo_remove"
-                                android:visibility="gone"
-                                app:icon="@drawable/baseline_cancel_24"
-                                tools:visibility="visible" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <!-- 2. Username, hidden for an anonymous identity -->
-                    <LinearLayout
-                        android:id="@+id/username_section"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:orientation="vertical">
-
-                        <androidx.constraintlayout.widget.ConstraintLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content">
-
-                            <com.google.android.material.textfield.TextInputLayout
-                                android:id="@+id/input_username_txt_box"
-                                style="@style/Welcome.TextInputLayout"
-                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintTop_toTopOf="parent"
-                                app:startIconDrawable="@drawable/ic_at_sign_24">
+                                android:autofillHints="username"
+                                android:fontFamily="sans-serif-medium"
+                                android:hint="@string/identity_username_hint"
+                                android:imeOptions="actionDone"
+                                android:inputType="text"
+                                android:lines="1"
+                                android:maxLines="1"
+                                android:textColor="@color/welcome_ink"
+                                android:textSize="14sp" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-                                <com.google.android.material.textfield.TextInputEditText
-                                    android:id="@+id/input_username"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:autofillHints="username"
-                                    android:fontFamily="sans-serif-medium"
-                                    android:hint="@string/identity_username_hint"
-                                    android:imeOptions="actionNext"
-                                    android:inputType="text"
-                                    android:lines="1"
-                                    android:maxLines="1"
-                                    android:textColor="@color/welcome_ink"
-                                    android:textSize="14sp" />
-                            </com.google.android.material.textfield.TextInputLayout>
+                        <ProgressBar
+                            android:id="@+id/ring_username_availability_spinner"
+                            style="?android:attr/progressBarStyle"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_marginTop="18dp"
+                            android:layout_marginEnd="14dp"
+                            android:indeterminateTint="@color/welcome_accent"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="@id/input_username_txt_box"
+                            app:layout_constraintTop_toTopOf="@id/input_username_txt_box" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
 
-                            <ProgressBar
-                                android:id="@+id/ring_username_availability_spinner"
-                                style="?android:attr/progressBarStyle"
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:layout_marginTop="18dp"
-                                android:layout_marginEnd="14dp"
-                                android:indeterminateTint="@color/welcome_accent"
-                                android:visibility="gone"
-                                app:layout_constraintEnd_toEndOf="@id/input_username_txt_box"
-                                app:layout_constraintTop_toTopOf="@id/input_username_txt_box" />
-                        </androidx.constraintlayout.widget.ConstraintLayout>
-
-                        <!-- Hidden while the field shows its own error message -->
-                        <TextView
-                            android:id="@+id/username_helper"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:gravity="center_horizontal"
-                            android:text="@string/identity_username_helper"
-                            android:textAppearance="?attr/textAppearanceBodySmall"
-                            android:textColor="@color/welcome_text" />
-                    </LinearLayout>
-
-                    <!-- 3. Display name (optional) -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/display_name_box"
-                        style="@style/Welcome.TextInputLayout"
+                    <TextView
+                        android:id="@+id/username_helper"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        app:startIconDrawable="@drawable/outline_person_24">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/display_name"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:autofillHints="name"
-                            android:fontFamily="sans-serif-medium"
-                            android:hint="@string/identity_display_name"
-                            android:imeOptions="actionDone"
-                            android:inputType="textCapWords"
-                            android:lines="1"
-                            android:maxLines="1"
-                            android:textColor="@color/welcome_ink"
-                            android:textSize="14sp" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_horizontal"
+                        android:text="@string/identity_username_helper"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/welcome_text" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -247,21 +162,12 @@
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
-            <!-- Primary CTA -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/create_identity_btn"
-                style="@style/Welcome.Cta"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/identity_create_cta" />
-
             <LinearLayout
+                android:id="@+id/encryption_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginHorizontal="8dp"
                 android:layout_marginTop="12dp"
-                android:layout_marginEnd="8dp"
                 android:animateLayoutChanges="true"
                 android:orientation="vertical">
 
@@ -333,13 +239,32 @@
                         android:textColor="@color/welcome_text" />
                 </LinearLayout>
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/anonymous_identity_switch"
-                    style="@style/Welcome.Switch"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/identity_create_anonymous" />
             </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/create_identity_btn"
+                style="@style/Welcome.Cta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:enabled="false"
+                android:text="@string/identity_create_cta" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/anonymous_identity_btn"
+                style="@style/Welcome.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:text="@string/identity_create_anonymous"
+                app:icon="@null" />
+
+            <TextView
+                android:id="@+id/identity_step"
+                style="@style/Welcome.Step"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
 
         </cx.ring.views.BoundedLinearLayout>
 

@@ -16,13 +16,9 @@
  */
 package net.jami.account
 
-import net.jami.model.AccountCreationModel
-
 interface ProfileCreationView {
-    fun displayProfileName(profileName: String)
-    fun goToGallery()
-    fun goToPhotoCapture()
-    fun askPhotoPermission()
     fun goToNext(saveProfile: Boolean)
     fun setProfile()
+    fun enableFinish(enabled: Boolean)
+    fun showPhotoError()
 }

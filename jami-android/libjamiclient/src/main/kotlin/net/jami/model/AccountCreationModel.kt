@@ -17,11 +17,15 @@
 package net.jami.model
 
 import io.reactivex.rxjava3.core.Observable
+import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.Subject
 import java.io.File
 
 class AccountCreationModel {
+    // An empty username is anonymous; null means the requested registration failed.
+    data class IdentityCreation(val account: Account, val registeredUsername: String?)
+
     var managementServer: String? = null
     var username = ""
     var password = ""
@@ -41,6 +45,8 @@ class AccountCreationModel {
         }
 
     var accountObservable: Observable<Account>? = null
+    var identityCreation: Single<IdentityCreation>? = null
+    var usernameRegistrationFailed = false
 
     protected val profile: Subject<AccountCreationModel> = BehaviorSubject.createDefault(this)
 

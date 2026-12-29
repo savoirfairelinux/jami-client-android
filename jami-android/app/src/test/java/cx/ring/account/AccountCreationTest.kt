@@ -11,6 +11,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.children
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.google.android.material.textfield.TextInputLayout
 import cx.ring.R
 import cx.ring.settings.AccountFragment
@@ -22,6 +23,8 @@ import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.plugins.RxJavaPlugins
 import io.reactivex.rxjava3.schedulers.TestScheduler
+import io.reactivex.rxjava3.subjects.PublishSubject
+import io.reactivex.rxjava3.subjects.SingleSubject
 import net.jami.account.JamiAccountCreationPresenter
 import net.jami.model.Account
 import net.jami.model.AccountConfig
@@ -36,8 +39,10 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers.anyMap
 import org.mockito.ArgumentMatchers.anyString
 import org.mockito.Mockito.`when`
+import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
@@ -105,11 +110,14 @@ class AccountCreationTest {
     }
 
     @Test
-    fun availableUsernameIsAccepted() {
+    fun onlyAvailableUsernameEnablesNamedCreation() {
         val view = show(JamiAccountCreationFragment())
+        val create = view.findViewById<View>(R.id.create_identity_btn)
+        assertFalse(create.isEnabled)
         view.findViewById<EditText>(R.id.input_username).setText("jamitest_available")
+        assertFalse(create.isEnabled)
         finishLookup()
-        view.findViewById<View>(R.id.create_identity_btn).performClick()
+        assertTrue(create.isEnabled)
         assertFalse(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).isErrorEnabled)
         assertTrue(view.findViewById<View>(R.id.username_helper).isShown)
     }
@@ -123,43 +131,79 @@ class AccountCreationTest {
     }
 
     @Test
-    fun usernameIsRequiredUnlessAnonymous() {
+    fun encryptionGatesBothActionsUntilPasswordsMatch() {
         val view = show(JamiAccountCreationFragment())
-        val input = view.findViewById<EditText>(R.id.input_username)
         val create = view.findViewById<View>(R.id.create_identity_btn)
+        val anonymous = view.findViewById<View>(R.id.anonymous_identity_btn)
+        view.findViewById<EditText>(R.id.input_username).setText("jamitest_available")
+        finishLookup()
+        view.findViewById<CompoundButton>(R.id.encrypt_identity_switch).isChecked = true
+        view.findViewById<EditText>(R.id.password).setText("password")
+        val confirm = view.findViewById<EditText>(R.id.password_confirm)
+        confirm.setText("mismatch")
+        assertFalse(create.isEnabled)
+        assertFalse(anonymous.isEnabled)
+        confirm.setText("password")
         assertTrue(create.isEnabled)
-        view.findViewById<EditText>(R.id.display_name).requestFocus()
-        create.performClick()
-        assertUsernameError(view, R.string.error_field_required)
-        assertTrue(input.isFocused)
-
-        input.setText("a")
-        assertFalse(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).isErrorEnabled)
-        assertTrue(view.findViewById<View>(R.id.username_helper).isShown)
+        assertTrue(anonymous.isEnabled)
     }
 
     @Test
-    fun anonymousIdentityHidesAndClearsUsername() {
-        val view = show(JamiAccountCreationFragment())
-        val input = view.findViewById<EditText>(R.id.input_username)
-        val anonymous = view.findViewById<CompoundButton>(R.id.anonymous_identity_switch)
-        val subtitle = view.findViewById<TextView>(R.id.identity_subtitle)
-        assertFalse(anonymous.isChecked)
-        assertEquals(activity.getString(R.string.identity_create_subtitle), subtitle.text.toString())
-        input.setText("abc")
-        finishLookup()
+    fun anonymousIdentityIsCreatedBeforeProfileCanBeSaved() {
+        val pending = stubAccountCreation()
+        val account = newIdentity().apply {
+            setRegistrationState(AccountConfig.RegistrationState.ERROR_NETWORK)
+        }
+        withWizard { wizard ->
+            wizard.findViewById<EditText>(R.id.input_username).setText("abc")
+            finishLookup()
+            wizard.findViewById<View>(R.id.anonymous_identity_btn).performClick()
+            assertNull(wizard.findViewById<View>(R.id.display_name))
 
-        anonymous.isChecked = true
-        assertEquals("", input.text.toString())
-        assertFalse(view.findViewById<View>(R.id.username_section).isShown)
-        assertEquals(activity.getString(R.string.identity_create_anonymous_subtitle), subtitle.text.toString())
-        view.findViewById<View>(R.id.create_identity_btn).performClick()
-        assertFalse(view.findViewById<TextInputLayout>(R.id.input_username_txt_box).isErrorEnabled)
+            pending.onNext(account)
+            shadowOf(Looper.getMainLooper()).idle()
 
-        anonymous.isChecked = false
-        assertTrue(view.findViewById<View>(R.id.username_section).isShown)
-        assertEquals("", input.text.toString())
-        assertEquals(activity.getString(R.string.identity_create_subtitle), subtitle.text.toString())
+            assertNull(wizard.findViewById<View>(R.id.input_username))
+            assertNotNull(wizard.findViewById<View>(R.id.display_name))
+            assertNull(wizard.findViewById<TextInputLayout>(R.id.display_name_box).placeholderText)
+
+            wizard.findViewById<EditText>(R.id.display_name).setText("Bonjour")
+            wizard.findViewById<View>(R.id.finish_identity_btn).performClick()
+            clock.triggerActions()
+            shadowOf(Looper.getMainLooper()).idle()
+            verify(accounts).updateProfile(account.accountId, "Bonjour", "", "")
+            assertFalse(ShadowDialog.getLatestDialog().isShowing)
+        }
+    }
+
+    @Test
+    fun failedRegistrationContinuesToProfileWithoutCreatingAnotherIdentity() {
+        val pending = stubAccountCreation()
+        val account = newIdentity()
+        val registration = SingleSubject.create<Boolean>()
+        val username = "jamitest_available"
+        `when`(accounts.registerNameWithResult(account, username, "")).thenReturn(registration)
+        withWizard { wizard ->
+            wizard.findViewById<EditText>(R.id.input_username).setText(username)
+            finishLookup()
+            wizard.findViewById<View>(R.id.create_identity_btn).performClick()
+            pending.onNext(account)
+            shadowOf(Looper.getMainLooper()).idle()
+            assertNull(wizard.findViewById<View>(R.id.display_name))
+
+            registration.onSuccess(false)
+            shadowOf(Looper.getMainLooper()).idle()
+            assertEquals(wizard.getString(R.string.identity_username_registration_failed),
+                wizard.findViewById<TextView>(R.id.identity_subtitle).text)
+            val continueButton = wizard.findViewById<TextView>(R.id.create_identity_btn)
+            assertEquals(wizard.getString(R.string.identity_continue_without_username), continueButton.text)
+            continueButton.performClick()
+            shadowOf(Looper.getMainLooper()).idle()
+
+            assertNotNull(wizard.findViewById<View>(R.id.display_name))
+            assertNull(wizard.findViewById<TextInputLayout>(R.id.display_name_box).placeholderText)
+            verify(accounts).addAccount(anyMap())
+        }
     }
 
     @Test
@@ -167,16 +211,11 @@ class AccountCreationTest {
         val view = show(JamiAccountCreationFragment())
         val input = view.findViewById<EditText>(R.id.input_username)
         val create = view.findViewById<View>(R.id.create_identity_btn)
-        for ((edited, error) in listOf(
-            "jamitest_available_edited" to R.string.looking_for_username_availability,
-            "" to R.string.error_field_required
-        )) {
+        for (edited in listOf("jamitest_available_edited", "")) {
             input.setText("jamitest_available")
             finishLookup()
             input.setText(edited)
-            create.performClick()
-            assertUsernameError(view, error)
-            assertTrue(input.isFocused)
+            assertFalse(create.isEnabled)
         }
     }
 
@@ -298,6 +337,37 @@ class AccountCreationTest {
         dialog.showNow(activity.supportFragmentManager, "password")
         shadowOf(Looper.getMainLooper()).idle()
         return dialog.requireDialog() as AlertDialog
+    }
+
+    private fun stubAccountCreation(): PublishSubject<Account> {
+        val pending = PublishSubject.create<Account>()
+        `when`(accounts.getAccountTemplate(AccountConfig.ACCOUNT_TYPE_JAMI)).thenReturn(Single.just(hashMapOf()))
+        `when`(accounts.getNewAccountName(anyString())).thenReturn("Jami")
+        `when`(accounts.addAccount(anyMap())).thenReturn(pending)
+        return pending
+    }
+
+    private fun newIdentity() = Account(
+        "new-account",
+        mapOf(
+            ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI,
+            ConfigKey.ACCOUNT_USERNAME.key to "1".repeat(40)
+        ),
+        emptyList(),
+        mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")
+    )
+
+    private fun withWizard(test: (AccountWizardActivity) -> Unit) {
+        Robolectric.buildActivity(AccountWizardActivity::class.java).use { wizardController ->
+            val wizard = wizardController.get()
+            wizard.setTheme(R.style.AppTheme)
+            wizardController.setup()
+            shadowOf(Looper.getMainLooper()).idle()
+            wizard.findViewById<View>(R.id.ring_create_btn).performClick()
+            shadowOf(Looper.getMainLooper()).idle()
+            ViewModelProvider(wizard)[AccountCreationViewModel::class.java].model.isPush = false
+            test(wizard)
+        }
     }
 
     private fun show(fragment: Fragment): View {

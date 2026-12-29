@@ -114,6 +114,13 @@
         <item name="android:textColor">@color/welcome_ink</item>
     </style>
 
+    <style name="Welcome.Step" parent="">
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodySmall</item>
+        <item name="android:textColor">@color/welcome_text</item>
+    </style>
+
     <style name="Welcome.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Welcome.Sheet.Modal</item>
     </style>

@@ -17,7 +17,6 @@
 package cx.ring.tv.account
 
 import android.content.Intent
-import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
@@ -30,7 +29,6 @@ import cx.ring.account.AccountCreationViewModel
 import cx.ring.application.JamiApplication
 import cx.ring.databinding.ItemProgressDialogBinding
 import cx.ring.mvp.BaseActivity
-import cx.ring.utils.BitmapUtils
 import dagger.hilt.android.AndroidEntryPoint
 import net.jami.account.AccountWizardPresenter
 import net.jami.account.AccountWizardView
@@ -41,23 +39,14 @@ import java.io.File
 @AndroidEntryPoint
 class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardView {
     private var mProgress: AlertDialog? = null
-    private var mAccountType: String? = null
     private var mAlertDialog: AlertDialog? = null
-    private var mIsJamiAccountCreation = false
+    private val creation: AccountCreationViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
             onBackInvokedDispatcher.registerOnBackInvokedCallback(1) { onBackPressed() }
         JamiApplication.instance?.startDaemon(this)
-        val model: AccountCreationViewModel by viewModels()
-        val intent = intent
-        if (intent != null) {
-            mAccountType = intent.action
-        }
-        if (mAccountType == null) {
-            mAccountType = AccountConfig.ACCOUNT_TYPE_JAMI
-        }
         if (savedInstanceState == null) {
             GuidedStepSupportFragment.addAsRoot(
                 this,
@@ -65,7 +54,17 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
                 android.R.id.content
             )
         }
-        presenter.init(getIntent().action ?: AccountConfig.ACCOUNT_TYPE_JAMI)
+        presenter.init(intent.action ?: AccountConfig.ACCOUNT_TYPE_JAMI)
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        presenter.resumeIdentityCreation(creation.model)
+    }
+
+    override fun onPause() {
+        presenter.pauseIdentityCreation()
+        super.onPause()
     }
 
     override fun onDestroy() {
@@ -80,15 +79,17 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
         val viewModel: AccountCreationViewModel by viewModels()
         val model = viewModel.model
         val defaultAccountName = getText(R.string.ring_account_default_name).toString()
-        mIsJamiAccountCreation = false
         if (!model.managementServer.isNullOrEmpty()) {
             presenter.initJamiAccountConnect(model, defaultAccountName)
         } else if (model.archive != null) {
             presenter.initJamiAccountBackup(model, defaultAccountName)
         } else {
-            mIsJamiAccountCreation = true
-            presenter.initJamiAccountCreation(model, defaultAccountName)
+            createIdentity(model.username)
         }
+    }
+
+    fun createIdentity(username: String) {
+        presenter.initJamiAccountCreation(creation.model, getString(R.string.ring_account_default_name), username)
     }
 
     override fun goToHomeCreation() {}
@@ -96,16 +97,19 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
     override fun onBackPressed() {
         when (GuidedStepSupportFragment.getCurrentGuidedStepSupportFragment(supportFragmentManager)) {
             is TVHomeAccountCreationFragment -> finishAffinity()
-            is TVJamiAccountCreationFragment -> supportFragmentManager.popBackStack()
+            is TVJamiAccountCreationFragment -> {
+                if (creation.model.newAccount == null) supportFragmentManager.popBackStack()
+            }
+            is TVProfileCreationFragment -> Unit
             is TVJamiAccountConnectFragment -> supportFragmentManager.popBackStack()
             else -> super.onBackPressed()
         }
     }
 
     override fun goToProfileCreation() {
-        if (mIsJamiAccountCreation) {
-            val vm: AccountCreationViewModel by viewModels()
-            profileCreated(vm.model.fullName.isNotBlank() || vm.model.photo != null)
+        if (GuidedStepSupportFragment.getCurrentGuidedStepSupportFragment(supportFragmentManager)
+            is TVJamiAccountCreationFragment) {
+            GuidedStepSupportFragment.add(supportFragmentManager, TVProfileCreationFragment())
         } else {
             val vm: AccountCreationViewModel by viewModels()
             val archive = vm.model.archive
@@ -130,6 +134,7 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
 
     override fun displayProgress(display: Boolean) {
         if (display) {
+            if (mProgress?.isShowing == true) return
             mProgress = MaterialAlertDialogBuilder(this)
                 .setView(ItemProgressDialogBinding.inflate(layoutInflater).root)
                 .setTitle(R.string.identity_adding)
@@ -153,6 +158,15 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
         ).show()
     }
 
+    override fun displayUsernameRegistrationError() {
+        val fragment = GuidedStepSupportFragment.getCurrentGuidedStepSupportFragment(supportFragmentManager)
+        (fragment as? TVJamiAccountCreationFragment)?.showRegistrationFailure()
+    }
+
+    override fun displayProfileError() {
+        Toast.makeText(this, R.string.identity_profile_save_error, Toast.LENGTH_SHORT).show()
+    }
+
     override fun blockOrientation() {
         //Noop on TV
     }
@@ -170,14 +184,8 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
         }
     }
 
-    override fun saveProfile(account: Account){
-        val model: AccountCreationViewModel by viewModels()
-        val base64img = BitmapUtils.bitmapToBase64(model.model.photo as? Bitmap)
-        if (base64img != null) {
-            presenter.updateProfile(account.accountId, model.model.fullName, base64img, "PNG")
-        } else {
-            presenter.updateProfile(account.accountId, model.model.fullName, "", "")
-        }
+    override fun saveProfile(account: Account) = creation.saveProfile { name, image, fileType ->
+        presenter.updateProfile(account.accountId, name, image, fileType)
     }
 
     override fun displayGenericError() {
@@ -228,7 +236,6 @@ class TVAccountWizard : BaseActivity<AccountWizardPresenter>(), AccountWizardVie
     }
 
     fun profileCreated(saveProfile: Boolean) {
-        val model: AccountCreationViewModel by viewModels()
-        presenter.profileCreated(model.model, saveProfile)
+        presenter.finishIdentityProfile(creation.model, saveProfile)
     }
 }

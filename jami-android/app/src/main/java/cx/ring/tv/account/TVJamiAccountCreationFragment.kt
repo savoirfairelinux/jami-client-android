@@ -16,85 +16,38 @@
  */
 package cx.ring.tv.account
 
-import android.Manifest
-import android.app.Activity
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.os.Bundle
-import android.provider.MediaStore
 import android.text.InputType
 import android.view.View
-import android.widget.Toast
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.activityViewModels
 import androidx.leanback.widget.GuidanceStylist.Guidance
 import androidx.leanback.widget.GuidedAction
 import androidx.leanback.widget.GuidedActionsStylist
 import cx.ring.R
 import cx.ring.account.AccountCreationViewModel
-import cx.ring.tv.camera.CustomCameraActivity
-import cx.ring.utils.AndroidFileUtils.loadBitmap
-import cx.ring.utils.ContentUri.getUri
 import cx.ring.utils.RegisteredNameFilter
-import cx.ring.views.AvatarDrawable
 import dagger.hilt.android.AndroidEntryPoint
 import net.jami.account.JamiAccountCreationPresenter
 import net.jami.account.JamiAccountCreationView
 import net.jami.account.JamiAccountCreationView.UsernameAvailabilityStatus
-import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
-import io.reactivex.rxjava3.disposables.CompositeDisposable
+import net.jami.utils.StringUtils.toPassword
 
 @AndroidEntryPoint
 class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreationPresenter, JamiAccountCreationView>(), JamiAccountCreationView {
     private val model: AccountCreationViewModel by activityViewModels()
-    private val disposables = CompositeDisposable()
-    private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        uri?.let { presenter.photoUpdated(loadBitmap(requireContext(), it)) }
-    }
-    private val takePhoto = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            result.data?.extras?.getUri(MediaStore.EXTRA_OUTPUT)?.let {
-                presenter.photoUpdated(loadBitmap(requireContext(), it))
-            }
-        }
-    }
-    private val requestCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) launchCamera()
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         view.setBackgroundResource(R.drawable.onboarding_background_tv)
         presenter.init(model.model)
-        disposables.add(model.model.profileUpdates
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe {
-                guidanceStylist.iconView?.setImageDrawable(avatar())
-                findActionById(REMOVE)?.let { action ->
-                    action.isEnabled = model.model.photo != null
-                    notifyActionChanged(findActionPositionById(REMOVE))
-                }
-            })
+        presenter.encryptionChanged(false)
+        if (model.model.usernameRegistrationFailed) showRegistrationFailure()
     }
-
-    override fun onDestroyView() {
-        disposables.clear()
-        super.onDestroyView()
-    }
-
-    private fun avatar() = AvatarDrawable.Builder()
-        .withPhoto(model.model.photo as? Bitmap)
-        .withNameData(model.model.fullName, model.model.username)
-        .withCircleCrop(true)
-        .withPresence(false)
-        .build(requireContext())
 
     override fun onCreateGuidance(savedInstanceState: Bundle?): Guidance {
         return Guidance(getString(R.string.identity_create_title),
-            getString(R.string.identity_create_subtitle), "", avatar())
+            getString(R.string.identity_create_subtitle), getString(R.string.identity_create_step, 1, 2),
+            requireContext().getDrawable(R.drawable.ic_jami))
     }
 
     override fun onCreateActionsStylist(): GuidedActionsStylist = object : GuidedActionsStylist() {
@@ -124,45 +77,35 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
 
     override fun onCreateActions(actions: MutableList<GuidedAction>, savedInstanceState: Bundle?) {
         val context = requireContext()
-        if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY))
-            addAction(context, actions, CAMERA, R.string.take_a_photo)
-        addAction(context, actions, GALLERY, R.string.open_the_gallery)
-        actions.add(GuidedAction.Builder(context)
-            .id(REMOVE)
-            .title(R.string.identity_photo_remove)
-            .enabled(model.model.photo != null)
-            .build())
         addEditTextAction(context, actions, USERNAME, R.string.identity_username_hint, R.string.identity_username_helper).apply {
             editTitle = model.model.username
             title = model.model.username.ifEmpty { getString(R.string.identity_username_hint) }
         }
         addDisabledNonFocusableAction(context, actions, CHECK)
         actions.add(GuidedAction.Builder(context)
-            .id(DISPLAY_NAME)
-            .title(R.string.identity_display_name)
-            .description(model.model.fullName)
-            .editDescription(model.model.fullName)
-            .descriptionEditable(true)
-            .descriptionEditInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PERSON_NAME)
+            .id(ENCRYPT)
+            .title(R.string.identity_encrypt)
+            .description(R.string.identity_encrypt_warning)
+            .checkSetId(GuidedAction.CHECKBOX_CHECK_SET_ID)
+            .autoSaveRestoreEnabled(false)
             .build())
         addAction(context, actions, CONTINUE, R.string.identity_create_cta)
-        actions.add(GuidedAction.Builder(context)
-            .id(ANONYMOUS)
-            .title(R.string.identity_create_anonymous)
-            .checkSetId(GuidedAction.CHECKBOX_CHECK_SET_ID)
-            .build())
+        addAction(context, actions, ANONYMOUS, R.string.identity_create_anonymous)
     }
 
     override fun onGuidedActionEditedAndProceed(action: GuidedAction): Long {
         when (action.id) {
-            DISPLAY_NAME -> {
-                presenter.fullNameUpdated(action.editDescription?.toString().orEmpty())
-                action.description = model.model.fullName
-            }
             USERNAME -> {
                 val username = action.editTitle?.toString()?.trim().orEmpty()
                 action.title = username.ifEmpty { getString(R.string.identity_username_hint) }
                 presenter.userNameChanged(username)
+            }
+            PASSWORD, CONFIRM_PASSWORD -> {
+                action.description = toPassword(action.editDescription?.toString().orEmpty())
+                presenter.passwordChanged(
+                    findActionById(PASSWORD)?.editDescription?.toString().orEmpty(),
+                    findActionById(CONFIRM_PASSWORD)?.editDescription?.toString().orEmpty()
+                )
             }
         }
         notifyActionChanged(findActionPositionById(action.id))
@@ -205,70 +148,65 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
         notifyActionChanged(findActionPositionById(CHECK))
     }
 
-    override fun showPhotoError() {
-        Toast.makeText(requireContext(), R.string.identity_photo_error, Toast.LENGTH_SHORT).show()
-    }
-
-    override fun enableNextButton(enabled: Boolean) {
-        val actionContinue = findActionById(CONTINUE) ?: return
-        actionContinue.isEnabled = enabled
-        notifyActionChanged(findActionPositionById(CONTINUE))
-    }
-
-    override fun showUsernameRequired(missing: Boolean) {
-        if (missing) {
-            findActionById(CHECK)?.let { check ->
-                displayErrorIconTitle(check, getString(R.string.error_field_required))
-                notifyActionChanged(findActionPositionById(CHECK))
-            }
+    override fun enableCreation(named: Boolean, anonymous: Boolean) {
+        findActionById(CONTINUE)?.let {
+            it.isEnabled = named
+            notifyActionChanged(findActionPositionById(CONTINUE))
         }
-        selectedActionPosition = findActionPositionById(USERNAME)
+        findActionById(ANONYMOUS)?.let {
+            it.isEnabled = anonymous
+            notifyActionChanged(findActionPositionById(ANONYMOUS))
+        }
     }
 
-    override fun goToAccountCreation() {
-        (activity as TVAccountWizard?)?.createAccount()
+    override fun showNonMatchingPasswordError(show: Boolean) {
+        val confirm = findActionById(CONFIRM_PASSWORD) ?: return
+        confirm.description = if (show) getString(R.string.error_passwords_not_equals)
+        else toPassword(confirm.editDescription?.toString().orEmpty())
+        notifyActionChanged(findActionPositionById(CONFIRM_PASSWORD))
     }
 
-    override fun cancel() {
-        activity?.onBackPressedDispatcher?.onBackPressed()
+    override fun goToAccountCreation(username: String) {
+        (activity as? TVAccountWizard)?.createIdentity(username)
     }
 
     override fun onGuidedActionClicked(action: GuidedAction) {
-        try {
-            when (action.id) {
-                CAMERA -> {
-                    if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) ==
-                        PackageManager.PERMISSION_GRANTED) {
-                        launchCamera()
-                    } else {
-                        requestCamera.launch(Manifest.permission.CAMERA)
-                    }
-                }
-                GALLERY -> pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                REMOVE -> presenter.photoRemoved()
-                CONTINUE -> presenter.createAccount()
-                ANONYMOUS -> setAnonymous(action.isChecked)
-            }
-        } catch (_: android.content.ActivityNotFoundException) {
-            showPhotoError()
+        when (action.id) {
+            CONTINUE -> presenter.createAccount(anonymous = false)
+            ANONYMOUS -> presenter.createAccount(anonymous = true)
+            ENCRYPT -> setEncrypted(action.isChecked)
+            CONTINUE_WITHOUT_USERNAME -> (activity as? TVAccountWizard)?.goToProfileCreation()
         }
     }
 
-    private fun setAnonymous(anonymous: Boolean) {
-        findActionById(USERNAME)?.let { username ->
-            username.editTitle = ""
-            username.title = getString(R.string.identity_username_hint)
-            username.isEnabled = !anonymous
-            username.isFocusable = !anonymous
-            notifyActionChanged(findActionPositionById(USERNAME))
+    private fun setEncrypted(encrypted: Boolean) {
+        val updatedActions = actions.filterNot { it.id == PASSWORD || it.id == CONFIRM_PASSWORD }.toMutableList()
+        if (encrypted) {
+            val index = updatedActions.indexOfFirst { it.id == ENCRYPT } + 1
+            updatedActions.add(index, passwordAction(PASSWORD, R.string.prompt_password))
+            updatedActions.add(index + 1, passwordAction(CONFIRM_PASSWORD, R.string.identity_password_confirm))
         }
-        guidanceStylist.descriptionView?.setText(
-            if (anonymous) R.string.identity_create_anonymous_subtitle else R.string.identity_create_subtitle)
-        presenter.anonymousChanged(anonymous)
+        actions = updatedActions
+        presenter.encryptionChanged(encrypted)
+        selectedActionPosition = findActionPositionById(if (encrypted) PASSWORD else ENCRYPT)
     }
 
-    private fun launchCamera() {
-        takePhoto.launch(Intent(requireContext(), CustomCameraActivity::class.java))
+    private fun passwordAction(id: Long, title: Int) = GuidedAction.Builder(requireContext())
+        .id(id)
+        .title(title)
+        .editDescription("")
+        .descriptionEditInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        .descriptionEditable(true)
+        .autoSaveRestoreEnabled(false)
+        .build()
+
+    fun showRegistrationFailure() {
+        guidanceStylist.descriptionView?.setText(R.string.identity_username_registration_failed)
+        actions = listOf(GuidedAction.Builder(requireContext())
+            .id(CONTINUE_WITHOUT_USERNAME)
+            .title(R.string.identity_continue_without_username)
+            .build())
+        selectedActionPosition = 0
     }
 
     private fun displayErrorIconTitle(action: GuidedAction, title: String) {
@@ -278,12 +216,12 @@ class TVJamiAccountCreationFragment : JamiGuidedStepFragment<JamiAccountCreation
 
     companion object {
         private const val USERNAME = 0L
-        private const val DISPLAY_NAME = 1L
-        private const val CAMERA = 2L
         private const val CHECK = 3L
         private const val CONTINUE = 4L
-        private const val GALLERY = 5L
-        private const val REMOVE = 6L
         private const val ANONYMOUS = 7L
+        private const val ENCRYPT = 8L
+        private const val PASSWORD = 9L
+        private const val CONFIRM_PASSWORD = 10L
+        private const val CONTINUE_WITHOUT_USERNAME = 11L
     }
 }

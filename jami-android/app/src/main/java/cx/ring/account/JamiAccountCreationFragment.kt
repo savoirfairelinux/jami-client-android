@@ -16,34 +16,23 @@
  */
 package cx.ring.account
 
-import android.content.Context
-import android.graphics.Bitmap
 import android.os.Bundle
-import android.text.Editable
-import android.text.InputFilter
-import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
-import android.view.inputmethod.InputMethodManager
-import android.widget.Toast
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.net.toUri
+import androidx.activity.OnBackPressedCallback
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.activityViewModels
 import com.google.android.material.textfield.TextInputLayout
 import cx.ring.R
 import cx.ring.databinding.FragAccJamiCreateBinding
 import cx.ring.mvp.BaseSupportFragment
-import cx.ring.utils.AndroidFileUtils.loadBitmap
 import cx.ring.utils.RegisteredNameFilter
-import cx.ring.views.AvatarDrawable
 import dagger.hilt.android.AndroidEntryPoint
-import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
-import io.reactivex.rxjava3.disposables.CompositeDisposable
 import net.jami.account.JamiAccountCreationPresenter
 import net.jami.account.JamiAccountCreationView
 import net.jami.account.JamiAccountCreationView.UsernameAvailabilityStatus
@@ -56,16 +45,9 @@ class JamiAccountCreationFragment :
     private val model: AccountCreationViewModel by activityViewModels()
     private var binding: FragAccJamiCreateBinding? = null
     private var restoreSystemBars: (() -> Unit)? = null
-    private var imm: InputMethodManager? = null
-    private val disposables = CompositeDisposable()
-    private var usernameRequired = false
-
-    private val pickProfilePicture =
-        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-            if (uri != null) {
-                presenter.photoUpdated(loadBitmap(requireContext(), uri))
-            }
-        }
+    private val preventBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = Unit
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -76,43 +58,20 @@ class JamiAccountCreationFragment :
 
         WelcomeStyle.applyHalo(identityTitle, 8f)
         WelcomeStyle.applyHalo(identitySubtitle, 6f)
+        identityStep.text = getString(R.string.identity_create_step, 1, 2)
+        WelcomeStyle.applyHalo(identityStep, 6f)
         ViewCompat.setAccessibilityHeading(identityTitle, true)
 
-        profilePhoto.setOnClickListener { openGallery() }
-        gallery.setOnClickListener { openGallery() }
-        camera.setOnClickListener { openCamera() }
-        removePhoto.setOnClickListener { presenter.photoRemoved() }
-
-        displayName.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable) {
-                presenter.fullNameUpdated(s.toString())
-                updateAvatar()
-            }
-        })
-
-        inputUsername.filters = arrayOf<InputFilter>(RegisteredNameFilter())
-        inputUsername.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable) {
-                if (usernameRequired) {
-                    usernameRequired = false
-                    setUsernameError(null)
-                }
-                presenter.userNameChanged(s.toString())
-                updateAvatar()
-            }
-        })
-        displayName.setOnEditorActionListener { v, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_DONE && createIdentityBtn.isEnabled) {
-                imm?.hideSoftInputFromWindow(v.windowToken, 0)
-                presenter.createAccount()
-                true
-            } else {
-                false
-            }
+        inputUsername.filters = arrayOf(RegisteredNameFilter())
+        inputUsername.setText(model.model.username)
+        inputUsername.doAfterTextChanged {
+            if (!model.model.usernameRegistrationFailed) presenter.userNameChanged(it?.toString().orEmpty())
+        }
+        inputUsername.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId != EditorInfo.IME_ACTION_DONE) false
+            else if (encryptIdentitySwitch.isChecked) password.requestFocus()
+            else if (createIdentityBtn.isEnabled) createIdentityBtn.performClick()
+            else false
         }
 
         encryptIdentitySwitch.setOnCheckedChangeListener { _, checked ->
@@ -123,63 +82,39 @@ class JamiAccountCreationFragment :
             passwordSection.isVisible = checked
             presenter.encryptionChanged(checked)
         }
-        val passwordWatcher = object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable) {
-                presenter.passwordChanged(password.text?.toString().orEmpty(), passwordConfirm.text?.toString().orEmpty())
-            }
+        fun updatePassword() {
+            presenter.passwordChanged(password.text?.toString().orEmpty(), passwordConfirm.text?.toString().orEmpty())
         }
-        password.addTextChangedListener(passwordWatcher)
-        passwordConfirm.addTextChangedListener(passwordWatcher)
-
-        anonymousIdentitySwitch.setOnCheckedChangeListener { _, checked ->
-            if (checked) inputUsername.text = null
-            usernameSection.isVisible = !checked
-            identitySubtitle.setText(if (checked) R.string.identity_create_anonymous_subtitle else R.string.identity_create_subtitle)
-            presenter.anonymousChanged(checked)
-        }
+        password.doAfterTextChanged { updatePassword() }
+        passwordConfirm.doAfterTextChanged { updatePassword() }
 
         createIdentityBtn.setOnClickListener {
-            imm?.hideSoftInputFromWindow(root.windowToken, 0)
-            presenter.createAccount()
+            if (model.model.usernameRegistrationFailed)
+                (activity as? AccountWizardActivity)?.goToProfileCreation()
+            else
+                presenter.createAccount(anonymous = false)
         }
+        anonymousIdentityBtn.setOnClickListener { presenter.createAccount(anonymous = true) }
 
         binding = this
     }.root
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        imm = context?.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager?
+        preventBack.isEnabled = model.model.usernameRegistrationFailed
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, preventBack)
+        presenter.init(model.model)
+        if (model.model.usernameRegistrationFailed) showRegistrationFailure()
+    }
 
-        requireActivity().supportFragmentManager.setFragmentResultListener(
-            ProfilePhotoFragment.REQUEST_KEY_PHOTO,
-            viewLifecycleOwner
-        ) { _, bundle ->
-            val uriString = bundle.getString(ProfilePhotoFragment.RESULT_URI)
-            if (uriString != null) {
-                presenter.photoUpdated(loadBitmap(requireContext(), uriString.toUri()))
+    override fun onViewStateRestored(savedInstanceState: Bundle?) {
+        super.onViewStateRestored(savedInstanceState)
+        binding?.apply {
+            if (!model.model.usernameRegistrationFailed) {
+                presenter.encryptionChanged(encryptIdentitySwitch.isChecked)
+                presenter.passwordChanged(password.text?.toString().orEmpty(), passwordConfirm.text?.toString().orEmpty())
             }
         }
-
-        presenter.init(model.model)
-        presenter.setPush(true)
-
-        disposables.add(
-            model.model.profileUpdates
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe { updateAvatar() }
-        )
-
-        // Restore any existing values from the model (e.g. after returning from camera capture)
-        val b = binding ?: return
-        if (b.displayName.text.isNullOrEmpty() && model.model.fullName.isNotEmpty()) {
-            b.displayName.setText(model.model.fullName)
-        }
-        if (b.inputUsername.text.isNullOrEmpty() && model.model.username.isNotEmpty()) {
-            b.inputUsername.setText(model.model.username)
-        }
-        updateAvatar()
     }
 
     override fun onResume() {
@@ -194,38 +129,22 @@ class JamiAccountCreationFragment :
     }
 
     override fun onDestroyView() {
-        disposables.clear()
         super.onDestroyView()
         binding = null
-        imm = null
     }
 
-    private fun openGallery() {
-        pickProfilePicture.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-    }
-
-    private fun openCamera() {
-        requireActivity().supportFragmentManager.beginTransaction()
-            .replace(R.id.wizard_container, ProfilePhotoFragment())
-            .addToBackStack(null)
-            .commit()
-    }
-
-    private fun updateAvatar() {
-        val b = binding ?: return
-        val ctx = context ?: return
-        val m = model.model
-        val seed = m.fullName.ifBlank { m.username }
-        val builder = AvatarDrawable.Builder()
-            .withPhoto(m.photo as? Bitmap)
-            .withNameData(m.fullName, m.username)
-            .withCircleCrop(true)
-            .withPresence(false)
-        if (seed.isNotBlank()) {
-            builder.withId(seed)
+    fun showRegistrationFailure() {
+        preventBack.isEnabled = true
+        binding?.apply {
+            usernameSection.isVisible = false
+            encryptionSection.isVisible = false
+            anonymousIdentityBtn.isVisible = false
+            backBtn.isVisible = false
+            encryptIdentitySwitch.isChecked = false
+            identitySubtitle.setText(R.string.identity_username_registration_failed)
+            createIdentityBtn.setText(R.string.identity_continue_without_username)
+            enableCreation(named = true, anonymous = false)
         }
-        b.profilePhoto.setImageDrawable(builder.build(ctx))
-        b.removePhoto.visibility = if (m.photo != null) View.VISIBLE else View.GONE
     }
 
     override fun updateUsernameAvailability(status: UsernameAvailabilityStatus) {
@@ -247,22 +166,8 @@ class JamiAccountCreationFragment :
                 box.setEndIconDrawable(R.drawable.ic_good_green)
                 box.setEndIconTintList(null)
             }
-            UsernameAvailabilityStatus.RESET -> if (!usernameRequired) setUsernameError(null)
+            UsernameAvailabilityStatus.RESET -> setUsernameError(null)
         }
-    }
-
-    override fun showUsernameRequired(missing: Boolean) {
-        val b = binding ?: return
-        val box = b.inputUsernameTxtBox
-        if (missing) {
-            usernameRequired = true
-            setUsernameError(getString(R.string.error_field_required))
-        } else if (box.error.isNullOrEmpty()) {
-            // The lookup of the current text has not completed yet.
-            setUsernameError(getString(R.string.looking_for_username_availability))
-        }
-        b.inputUsername.requestFocus()
-        imm?.showSoftInput(b.inputUsername, InputMethodManager.SHOW_IMPLICIT)
     }
 
     override fun showNonMatchingPasswordError(show: Boolean) {
@@ -277,24 +182,21 @@ class JamiAccountCreationFragment :
         b.usernameHelper.isVisible = error == null
     }
 
-    override fun showPhotoError() {
-        Toast.makeText(requireContext(), R.string.identity_photo_error, Toast.LENGTH_SHORT).show()
-    }
-
-    override fun enableNextButton(enabled: Boolean) {
-        binding?.createIdentityBtn?.apply {
-            isEnabled = enabled
-            alpha = if (enabled) 1.0f else 0.45f
+    override fun enableCreation(named: Boolean, anonymous: Boolean) {
+        binding?.apply {
+            createIdentityBtn.isEnabled = named || model.model.usernameRegistrationFailed
+            createIdentityBtn.alpha = if (createIdentityBtn.isEnabled) 1f else 0.45f
+            anonymousIdentityBtn.isEnabled = anonymous
+            anonymousIdentityBtn.alpha = if (anonymous) 1f else 0.45f
         }
     }
 
-    override fun goToAccountCreation() {
+    override fun goToAccountCreation(username: String) {
         val wizardActivity = activity as? AccountWizardActivity ?: return
-        wizardActivity.createAccount()
-    }
-
-    override fun cancel() {
-        activity?.onBackPressedDispatcher?.onBackPressed()
+        binding?.root?.let {
+            ViewCompat.getWindowInsetsController(it)?.hide(WindowInsetsCompat.Type.ime())
+        }
+        wizardActivity.createIdentity(username)
     }
 
     companion object {

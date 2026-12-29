@@ -91,6 +91,30 @@ class AccountServiceTest {
     }
 
     @Test
+    fun wizardNameRegistrationWaitsForMatchingDaemonResult() {
+        val account = listAccount()
+        doReturn(account).`when`(service).getAccount(account.accountId)
+        val volatileDetails = mock(StringMap::class.java)
+        doReturn(hashMapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED"))
+            .`when`(volatileDetails).toNative()
+        mockStatic(JamiService::class.java).use { daemon ->
+            daemon.`when`<Boolean> {
+                JamiService.registerName(account.accountId, "wizard_name", AccountService.ACCOUNT_SCHEME_PASSWORD, "")
+            }.thenReturn(true)
+            daemon.`when`<StringMap> { JamiService.getVolatileAccountDetails(account.accountId) }
+                .thenReturn(volatileDetails)
+            val registration = service.registerNameWithResult(account, "wizard_name", "").test()
+
+            service.nameRegistrationEnded("another-account", 0, "wizard_name")
+            service.nameRegistrationEnded(account.accountId, 0, "another_name")
+            registration.assertEmpty()
+
+            service.nameRegistrationEnded(account.accountId, 0, "wizard_name")
+            registration.assertResult(true)
+        }
+    }
+
+    @Test
     fun contactMetadataSignalsUpdateOnlyTheirAccountAndPreserveListsOnInvalidData() {
         val account = listAccount()
         val other = listAccount("other")

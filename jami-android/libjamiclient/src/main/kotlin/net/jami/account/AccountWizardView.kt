@@ -16,19 +16,19 @@
  */
 package net.jami.account
 
-import ezvcard.VCard
-import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.core.Completable
 import net.jami.model.Account
-import net.jami.model.AccountCreationModel
 
 interface AccountWizardView {
     fun goToHomeCreation()
     fun goToSipCreation()
     fun displayProgress(display: Boolean)
     fun displayCreationError()
+    fun displayUsernameRegistrationError()
+    fun displayProfileError()
     fun blockOrientation()
     fun finish(affinity: Boolean)
-    fun saveProfile(account: Account)
+    fun saveProfile(account: Account): Completable
     fun displayGenericError()
     fun displayNetworkError()
     fun displayCannotBeFoundError(mIsJamsAccount: Boolean)

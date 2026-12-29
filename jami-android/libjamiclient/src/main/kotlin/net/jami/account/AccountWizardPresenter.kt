@@ -19,6 +19,7 @@ package net.jami.account
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Scheduler
 import io.reactivex.rxjava3.core.Single
+import io.reactivex.rxjava3.disposables.SerialDisposable
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import net.jami.model.Account
 import net.jami.model.AccountConfig
@@ -30,6 +31,7 @@ import net.jami.services.DeviceRuntimeService
 import net.jami.services.PreferencesService
 import net.jami.utils.Log
 import java.util.*
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -42,9 +44,11 @@ class AccountWizardPresenter @Inject constructor(
     private var mCreatingAccount = false
     private var mAccountType: String? = null
     private var newAccount: Observable<Account>? = null
+    private val identityCreationObserver = SerialDisposable()
 
-    fun init(accountType: String) {
+    fun init(accountType: String, showStartPage: Boolean = true) {
         mAccountType = accountType
+        if (!showStartPage) return
 
         if (AccountConfig.ACCOUNT_TYPE_SIP == mAccountType) {
             view?.goToSipCreation()
@@ -85,19 +89,71 @@ class AccountWizardPresenter @Inject constructor(
         createAccount(accountCreationModel, newAccount)
     }
 
-    fun initJamiAccountCreation(accountCreationModel: AccountCreationModel, defaultAccountName: String) {
-        val newAccount = initJamiAccountDetails(defaultAccountName)
+    fun initJamiAccountCreation(model: AccountCreationModel, defaultAccountName: String, username: String) {
+        if (model.identityCreation != null || model.newAccount != null) return
+        val password = model.password
+        model.identityCreation = initJamiAccountDetails(defaultAccountName)
             .map<Map<String, String>> { accountDetails ->
-                if (accountCreationModel.username.isNotBlank()) {
-                    accountDetails[ConfigKey.ACCOUNT_REGISTERED_NAME.key] = accountCreationModel.username
+                if (password.isNotEmpty()) {
+                    accountDetails[ConfigKey.ARCHIVE_PASSWORD.key] = password
                 }
-                if (accountCreationModel.password.isNotEmpty()) {
-                    accountDetails[ConfigKey.ARCHIVE_PASSWORD.key] = accountCreationModel.password
-                }
-                setProxyDetails(accountCreationModel, accountDetails)
+                setProxyDetails(model, accountDetails)
                 accountDetails
             }
-        createAccount(accountCreationModel, newAccount)
+            .flatMap { details ->
+                mAccountService.addAccount(details)
+                    .filter { it.registrationState != AccountConfig.RegistrationState.INITIALIZING }
+                    .firstOrError()
+            }
+            .flatMap { account ->
+                when {
+                    account.username.isNullOrEmpty() ->
+                        Single.error(IllegalStateException("The new identity has no Jami ID"))
+                    username.isEmpty() -> Single.just(AccountCreationModel.IdentityCreation(account, ""))
+                    else -> mAccountService.registerNameWithResult(account, username, password)
+                        .timeout(60, TimeUnit.SECONDS)
+                        .onErrorReturn { e ->
+                            Log.e(TAG, "Could not register username", e)
+                            false
+                        }
+                        .map { registered ->
+                            AccountCreationModel.IdentityCreation(account, username.takeIf { registered })
+                        }
+                }
+            }
+            .cache()
+        resumeIdentityCreation(model)
+    }
+
+    fun resumeIdentityCreation(model: AccountCreationModel) {
+        val creation = model.identityCreation ?: return
+        val v = view ?: return
+        v.displayProgress(true)
+        identityCreationObserver.set(creation.observeOn(mUiScheduler).subscribe({ (account, registeredUsername) ->
+            model.identityCreation = null
+            model.username = registeredUsername.orEmpty()
+            model.password = ""
+            model.newAccount = account
+            model.usernameRegistrationFailed = registeredUsername == null
+            selectNewAccount(account, model.isPush)
+            v.displayProgress(false)
+            if (model.usernameRegistrationFailed) v.displayUsernameRegistrationError()
+            else v.goToProfileCreation()
+        }, { e ->
+            Log.e(TAG, "Error creating identity", e)
+            model.identityCreation = null
+            v.displayProgress(false)
+            v.displayCreationError()
+        }))
+    }
+
+    fun pauseIdentityCreation() {
+        identityCreationObserver.set(null)
+    }
+
+    override fun unbindView() {
+        pauseIdentityCreation()
+        super.unbindView()
     }
 
     fun initJamiAccountBackup(
@@ -204,11 +260,7 @@ class AccountWizardPresenter @Inject constructor(
             .subscribe { a: Account ->
                 if (model.archive == null && a.isJami && model.username.isNotEmpty())
                     mAccountService.registerName(a, model.username, AccountService.ACCOUNT_SCHEME_PASSWORD, model.password)
-                mAccountService.currentAccount = a
-                if (model.isPush) {
-                    val settings = mPreferences.settings.copy(enablePushNotifications = true)
-                    mPreferences.settings = settings
-                }
+                selectNewAccount(a, model.isPush)
             }
         mAccountService.addAccount(accountDetails)
             .subscribe(account)
@@ -216,24 +268,50 @@ class AccountWizardPresenter @Inject constructor(
         return account
     }
 
-    fun profileCreated(model: AccountCreationModel, saveProfile: Boolean) {
+    private fun selectNewAccount(account: Account, enablePush: Boolean) {
+        mAccountService.currentAccount = account
+        if (enablePush) {
+            mPreferences.settings = mPreferences.settings.copy(enablePushNotifications = true)
+        }
+    }
+
+    fun finishIdentityProfile(model: AccountCreationModel, saveProfile: Boolean) {
+        val v = view ?: return
+        val account = model.newAccount
+        if (account == null) {
+            Log.w(TAG, "Identity profile no longer has a setup session")
+            v.finish(true)
+            return
+        }
+        v.blockOrientation()
+        if (!saveProfile) {
+            v.displaySuccessDialog()
+            return
+        }
+        v.displayProgress(true)
+        mCompositeDisposable.add(v.saveProfile(account).observeOn(mUiScheduler).subscribe({
+            v.displayProgress(false)
+            v.displaySuccessDialog()
+        }, { e ->
+            Log.e(TAG, "Error saving identity profile", e)
+            v.displayProgress(false)
+            v.displayProfileError()
+        }))
+    }
+
+    fun finishImportedAccount(model: AccountCreationModel) {
         val v = view ?: return
         val accountObservable = model.accountObservable
         if (accountObservable == null) {
-            Log.e(TAG, "profileCreated: accountObservable is null - likely process death; restarting")
+            Log.e(TAG, "No imported account to finish; restarting")
             v.goToHomeCreation()
             return
         }
         v.blockOrientation()
         v.displayProgress(true)
-        var newAccount = accountObservable.filter { a: Account -> a.registrationState != AccountConfig.RegistrationState.INITIALIZING
-        }
+        val newAccount = accountObservable
+            .filter { it.registrationState != AccountConfig.RegistrationState.INITIALIZING }
             .firstOrError()
-        if (saveProfile) {
-            newAccount = newAccount.doOnSuccess { account ->
-                view!!.saveProfile(account)
-            }
-        }
         mCompositeDisposable.add(newAccount
             .observeOn(mUiScheduler)
             .subscribe({ account: Account ->

@@ -165,7 +165,7 @@ class DaemonService(
         }
 
         override fun nameRegistrationEnded(accountId: String, state: Int, name: String) {
-            mAccountService.nameRegistrationEnded(accountId, state, name)
+            mExecutor.submit { mAccountService.nameRegistrationEnded(accountId, state, name) }
         }
 
         override fun registeredNameFound(accountId: String, query: String, state: Int, address: String, name: String) {

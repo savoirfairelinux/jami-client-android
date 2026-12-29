@@ -98,6 +98,7 @@ class AccountService(
     private var mHasRingAccount = false
     private val accountsSubject = BehaviorSubject.create<List<Account>>()
     private val observableAccounts: Subject<Account> = PublishSubject.create()
+    private val nameRegistrationResults = PublishSubject.create<Triple<String, String, Int>>().toSerialized()
 
     private val activeCallsSubject: Subject<ConversationActiveCalls> =
         PublishSubject.create()
@@ -1042,6 +1043,21 @@ class AccountService(
         Log.i(TAG, "registerName()")
         mExecutor.execute { JamiService.registerName(account, name, scheme, password) }
     }
+
+    fun registerNameWithResult(account: Account, name: String, password: String): Single<Boolean> =
+        Single.create<Boolean> { emitter ->
+            val result = nameRegistrationResults
+                .filter { (id, query, _) -> id == account.accountId && query == name }
+                .firstOrError()
+                .subscribe({ (_, _, state) -> emitter.onSuccess(state == 0) }) { emitter.tryOnError(it) }
+            emitter.setDisposable(result)
+            if (!emitter.isDisposed &&
+                !JamiService.registerName(account.accountId, name, ACCOUNT_SCHEME_PASSWORD, password)
+            ) {
+                Log.w(TAG, "Unable to start name registration for account ${account.accountId}")
+                emitter.onSuccess(false)
+            }
+        }.subscribeOn(scheduler)
     /* contact requests */
     /**
      * @return all trust requests from the daemon for the account Id
@@ -1369,6 +1385,7 @@ class AccountService(
         val acc = getAccount(accountId)
         if (acc == null) {
             Log.w(TAG, "Unable to find account for name registration callback")
+            nameRegistrationResults.onNext(Triple(accountId, name, state))
             return
         }
         acc.registeringUsername = false
@@ -1377,6 +1394,7 @@ class AccountService(
             acc.setDetail(ConfigKey.ACCOUNT_REGISTERED_NAME, name)
         }
         observableAccounts.onNext(acc)
+        nameRegistrationResults.onNext(Triple(accountId, name, state))
     }
 
     fun migrationEnded(accountId: String, state: String) {

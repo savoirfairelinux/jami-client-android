@@ -26,26 +26,30 @@ import cx.ring.R
 import cx.ring.tv.account.TVAccountWizard
 import cx.ring.tv.account.TVJamiAccountCreationFragment
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class TVIdentityCreation {
     @Test
-    fun getStartedOpensUnifiedForm() {
+    fun createIdentityOpensUsernameStepFirst() {
         ActivityScenario.launch(TVAccountWizard::class.java).use { scenario ->
             onView(withText(R.string.account_new_get_started)).perform(click())
             scenario.onActivity { activity ->
                 val form = GuidedStepSupportFragment.getCurrentGuidedStepSupportFragment(
                     activity.supportFragmentManager
                 ) as? TVJamiAccountCreationFragment
-                    ?: throw AssertionError("Get started did not open the unified TV form")
+                    ?: throw AssertionError("Create an identity did not open the TV username step")
                 val titles = form.actions.map { it.title?.toString() }
-                assertTrue(activity.getString(R.string.open_the_gallery) in titles)
-                assertTrue(activity.getString(R.string.identity_display_name) in titles)
+                assertFalse(activity.getString(R.string.open_the_gallery) in titles)
+                assertFalse(activity.getString(R.string.identity_display_name) in titles)
                 assertTrue(activity.getString(R.string.identity_username_hint) in titles)
                 assertTrue(form.actions.any {
-                    it.title == activity.getString(R.string.identity_create_cta) && it.isEnabled
+                    it.title == activity.getString(R.string.identity_create_cta) && !it.isEnabled
+                })
+                assertTrue(form.actions.any {
+                    it.title == activity.getString(R.string.identity_create_anonymous) && it.isEnabled
                 })
             }
         }

@@ -19,11 +19,9 @@ package cx.ring.account
 import android.Manifest
 import android.content.Intent
 import android.content.pm.ActivityInfo
-import android.graphics.Bitmap
 import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
-import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -39,10 +37,7 @@ import cx.ring.fragments.AccountMigrationFragment
 import cx.ring.fragments.SIPAccountCreationFragment
 import cx.ring.mvp.BaseActivity
 import cx.ring.utils.BiometricHelper
-import cx.ring.utils.BitmapUtils
 import dagger.hilt.android.AndroidEntryPoint
-import io.reactivex.rxjava3.core.Single
-import io.reactivex.rxjava3.schedulers.Schedulers
 import net.jami.account.AccountWizardPresenter
 import net.jami.account.AccountWizardView
 import net.jami.model.Account
@@ -55,6 +50,7 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
     private var mProgress: AlertDialog? = null
     private var mAlertDialog: AlertDialog? = null
     private var biometricEnroll: BiometricHelper.BiometricEnroll? = null
+    private val creation: AccountCreationViewModel by viewModels()
     private val enrollBiometricLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         biometricEnroll?.onActivityResult(it.resultCode, it.data)
     }
@@ -67,7 +63,11 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         // ======= check if migration is needed =======
         val path = intent?.data?.lastPathSegment
         val archivePath = intent?.getStringExtra(ImportArchiveReceiverActivity.EXTRA_ARCHIVE_PATH)
-        if (path != null) {     // start migration
+        val restoredStep = supportFragmentManager.findFragmentById(R.id.wizard_container)
+        if (savedInstanceState != null && (restoredStep is JamiAccountCreationFragment ||
+                restoredStep is ProfileCreationFragment || restoredStep is ProfilePhotoFragment)) {
+            presenter.init(intent.action ?: AccountConfig.ACCOUNT_TYPE_JAMI, showStartPage = false)
+        } else if (path != null) {     // start migration
             val fragment = AccountMigrationFragment().apply {
                 arguments = Bundle().apply { putString(AccountEditionFragment.ACCOUNT_ID_KEY, path) }
             }
@@ -105,6 +105,16 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         }
     }
 
+    override fun onPostResume() {
+        super.onPostResume()
+        presenter.resumeIdentityCreation(creation.model)
+    }
+
+    override fun onPause() {
+        presenter.pauseIdentityCreation()
+        super.onPause()
+    }
+
     override fun onDestroy() {
         mProgress?.let { progress ->
             progress.dismiss()
@@ -122,18 +132,8 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         super.onDestroy()
     }
 
-    override fun saveProfile(account: Account) {
-        val model: AccountCreationViewModel by viewModels()
-        val name = model.model.fullName
-        val photo = model.model.photo as? Bitmap?
-        if (photo != null) {
-            Single.just(photo).map { BitmapUtils.bitmapToBase64(it)!! }
-                .observeOn(Schedulers.computation())
-                .subscribe({ presenter.updateProfile(account.accountId, name, it, "PNG") })
-                { e -> Log.e(TAG, "Error updating profile", e) }
-        } else {
-            presenter.updateProfile(account.accountId, model.model.fullName, "", "")
-        }
+    override fun saveProfile(account: Account) = creation.saveProfile { name, image, fileType ->
+        presenter.updateProfile(account.accountId, name, image, fileType)
     }
 
     fun createAccount() {
@@ -144,8 +144,12 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         } else if (model.archive != null) {
             presenter.initJamiAccountBackup(model, getText(R.string.ring_account_default_name).toString())
         } else {
-            presenter.initJamiAccountCreation(model, getText(R.string.ring_account_default_name).toString())
+            createIdentity(model.username)
         }
+    }
+
+    fun createIdentity(username: String) {
+        presenter.initJamiAccountCreation(creation.model, getString(R.string.ring_account_default_name), username)
     }
 
     override fun goToHomeCreation() {
@@ -164,10 +168,13 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
 
     override fun goToProfileCreation() {
         val fragmentManager = supportFragmentManager
-        val fragment = fragmentManager.fragments.firstOrNull() ?: return
+        val fragment = fragmentManager.findFragmentById(R.id.wizard_container) ?: return
         val model: AccountCreationViewModel by viewModels()
         if (fragment is JamiAccountCreationFragment) {
-            profileCreated(model.model.fullName.isNotBlank() || model.model.photo != null)
+            fragmentManager.beginTransaction()
+                .setReorderingAllowed(true)
+                .replace(R.id.wizard_container, ProfileCreationFragment())
+                .commit()
             return
         }
         if (model.model.managementServer.isNullOrBlank()) {
@@ -190,19 +197,14 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
         if (fragments.size > 0) {
             val fragment = fragments[0]
             if (fragment is JamiAccountConnectFragment || fragment is JamiImportBackupFragment) {
-                profileCreated(false)
+                presenter.finishImportedAccount(creation.model)
             }
         }
     }
 
-    override fun onBackPressed() {
-        val fragment = supportFragmentManager.findFragmentById(R.id.wizard_container)
-        if (fragment is ProfileCreationFragment) finish()
-        else super.onBackPressed()
-    }
-
     override fun displayProgress(display: Boolean) {
         if (display) {
+            if (mProgress?.isShowing == true) return
             mProgress = MaterialAlertDialogBuilder(this@AccountWizardActivity)
                 .setView(ItemProgressDialogBinding.inflate(layoutInflater).root)
                 .setTitle(R.string.identity_adding)
@@ -223,6 +225,16 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
             getString(R.string.identity_creation_error),
             Toast.LENGTH_SHORT
         ).show()
+    }
+
+    override fun displayUsernameRegistrationError() {
+        (supportFragmentManager.findFragmentById(R.id.wizard_container) as? JamiAccountCreationFragment)
+            ?.showRegistrationFailure()
+    }
+
+    override fun displayProfileError() {
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        Toast.makeText(this, R.string.identity_profile_save_error, Toast.LENGTH_SHORT).show()
     }
 
     override fun blockOrientation() {
@@ -304,8 +316,7 @@ class AccountWizardActivity : BaseActivity<AccountWizardPresenter>(), AccountWiz
     }
 
     fun profileCreated(saveProfile: Boolean) {
-        val model: AccountCreationViewModel by viewModels()
-        presenter.profileCreated(model.model, saveProfile)
+        presenter.finishIdentityProfile(creation.model, saveProfile)
     }
 
     companion object {

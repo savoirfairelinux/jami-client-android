@@ -112,22 +112,20 @@ class AccountCreation {
     }
 
     @Test
-    fun accountCreation_GetStartedOpensUnifiedForm() {
+    fun accountCreation_OpensUsernameStepFirst() {
         clickCreateAccountBtn()
-        onView(withId(R.id.profile_photo)).check(matches(isDisplayed()))
-        onView(withId(R.id.display_name)).check(matches(isDisplayed()))
+        onView(withId(R.id.profile_photo)).check(doesNotExist())
+        onView(withId(R.id.display_name)).check(doesNotExist())
         onView(withId(R.id.input_username)).perform(scrollTo()).check(matches(isDisplayed()))
     }
 
     @Test
-    fun accountCreation_UsernameRequiredUnlessAnonymous() {
+    fun accountCreation_AnonymousIdentityOpensProfile() {
         clickCreateAccountBtn()
-        onView(withId(R.id.create_identity_btn)).perform(scrollTo(), click())
-        onView(withId(R.id.input_username)).check(matches(hasFocus()))
-        onView(withId(R.id.username_helper)).check(matches(not(isDisplayed())))
-        onView(withId(R.id.anonymous_identity_switch)).perform(scrollTo(), click())
-        onView(withId(R.id.identity_subtitle)).check(matches(withText(R.string.identity_create_anonymous_subtitle)))
-        onView(withId(R.id.username_section)).check(matches(not(isDisplayed())))
+        onView(withId(R.id.create_identity_btn)).check(matches(not(isEnabled())))
+        createAnonymousIdentity()
+        onView(withId(R.id.input_username)).check(doesNotExist())
+        onView(withId(R.id.display_name)).perform(scrollTo()).check(matches(isDisplayed()))
     }
 
     /**
@@ -147,9 +145,10 @@ class AccountCreation {
     @Test
     fun accountCreation_SpecifyProfileName() {
         clickCreateAccountBtn()
+        createAnonymousIdentity()
 
         onView(withId(R.id.display_name)).perform(scrollTo(), replaceText("Bonjour"), closeSoftKeyboard())
-        createAnonymousIdentity()
+        finishIdentity()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -175,6 +174,7 @@ class AccountCreation {
     @Test
     fun accountCreation_SpecifyProfilePictureViaCamera() {
         clickCreateAccountBtn()
+        createAnonymousIdentity()
 
         // Click on camera (should launch a camera intent).
         onView(withId(R.id.camera)).perform(scrollTo(), click())
@@ -186,7 +186,7 @@ class AccountCreation {
         // Check if the image is displayed.
         onView(withId(R.id.profile_photo)).check(matches(withImageUri(downloadedImagesUri[0])))
 
-        createAnonymousIdentity()
+        finishIdentity()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -209,6 +209,7 @@ class AccountCreation {
     @Test
     fun accountCreation_SpecifyProfilePictureViaGallery() {
         clickCreateAccountBtn()
+        createAnonymousIdentity()
 
         // Start recording intents and subscribe to the callback.
         Intents.init()
@@ -230,7 +231,7 @@ class AccountCreation {
         // Check if the image is displayed.
          onView(withId(R.id.profile_photo)).check(matches(withImageUri(downloadedImagesUri[1])))
 
-        createAnonymousIdentity()
+        finishIdentity()
 
         // Check that we are in the home activity.
         waitForView(withId(R.id.search_bar)).perform(waitUntil(isDisplayed()))
@@ -253,6 +254,7 @@ class AccountCreation {
     @Test
     fun accountCreation_SpecifyProfilePicture_CanCancel(){
         clickCreateAccountBtn()
+        createAnonymousIdentity()
 
         // Start recording intents and subscribe to the callback.
         Intents.init()
@@ -294,17 +296,16 @@ class AccountCreation {
     private fun createDefaultAccount() {
         clickCreateAccountBtn()
         createAnonymousIdentity()
+        finishIdentity()
     }
 
-    /** A username is required unless the identity is anonymous. */
     private fun createAnonymousIdentity() {
-        onView(withId(R.id.anonymous_identity_switch)).perform(scrollTo(), click())
-        onView(withId(R.id.username_section)).check(matches(not(isDisplayed())))
-        clickCreateIdentityBtn()
+        onView(withId(R.id.anonymous_identity_btn)).perform(scrollTo(), click())
+        waitForView(withId(R.id.finish_identity_btn))
     }
 
-    private fun clickCreateIdentityBtn() {
-        onView(withId(R.id.create_identity_btn)).perform(scrollTo(), waitUntil(isEnabled()), click())
+    private fun finishIdentity() {
+        waitForView(withId(R.id.finish_identity_btn)).perform(scrollTo(), waitUntil(isEnabled()), click())
     }
 
     private fun moveToWizard() {
@@ -322,9 +323,8 @@ class AccountCreation {
         clickCreateAccountBtn()
 
         onView(withId(R.id.input_username)).perform(scrollTo(), replaceText(username), closeSoftKeyboard())
-        // The create button stays enabled, so wait for the lookup to report the name available.
-        onView(withId(R.id.ring_username_availability_spinner)).perform(waitUntil(not(isDisplayed())))
-        clickCreateIdentityBtn()
+        onView(withId(R.id.create_identity_btn)).perform(scrollTo(), waitUntil(isEnabled()), click())
+        finishIdentity()
 
         Log.d(TAG, "Account created: $username")
     }
