@@ -177,6 +177,15 @@
   <string name="feed_name">Nombre alimentación</string>
   <string name="create_feed">Crear alimentación</string>
   <string name="feed_details">Detalles alimentación</string>
+  <string name="feed_write_post">Escribir una publicación</string>
+  <string name="feed_write_comment">Escribir un comentario</string>
+  <string name="feed_comment">Comentario</string>
+  <string name="feed_reply">Responder</string>
+  <plurals name="feed_comment_count">
+    <item quantity="one">%d respuesta</item>
+    <item quantity="many">%d respuestas</item>
+    <item quantity="other">%d respuestas</item>
+  </plurals>
   <string name="conversation_type_feed">Alimentación</string>
   <string name="leave_feed">Dejar alimentación</string>
   <string name="leave_feed_title">¿Dejar esta alimentación?</string>

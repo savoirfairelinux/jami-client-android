@@ -51,9 +51,9 @@
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">收到邀请</string>
-  <string name="joinable_feeds">可加入的频道</string>
+  <string name="joinable_feeds">可加入的动态</string>
   <string name="join_feed">加入</string>
-  <string name="joinable_feed_message">你已受邀加入%1$s频道。</string>
+  <string name="joinable_feed_message">你已受邀加入%1$s动态。</string>
   <plurals name="home_conferences_title">
     <item quantity="other">%d个会话</item>
   </plurals>
@@ -174,23 +174,36 @@
     <item quantity="other">已分享给%d位联系人</item>
   </plurals>
   <string name="conversation_filter_groups">群组</string>
-  <string name="conversation_filter_feeds">频道</string>
+  <string name="conversation_filter_feeds">动态</string>
   <string name="new_group">新群组</string>
-  <string name="new_feed">新建频道</string>
+  <string name="new_feed">新建动态</string>
   <string name="feed_creation_hint">用于发布公告和动态更新的专属区域。</string>
-  <string name="feed_conversation_name">频道: %1$s</string>
-  <string name="feed_created">频道已创建</string>
-  <string name="feed_created_at">频道已创建，%1$s</string>
-  <string name="feed_name">频道名称</string>
-  <string name="create_feed">创建频道</string>
-  <string name="feed_details">频道详情</string>
-  <string name="conversation_type_feed">频道</string>
-  <string name="leave_feed">退出频道</string>
-  <string name="leave_feed_title">确认退出频道？</string>
-  <string name="leave_feed_message">退出后，该频道将从您的会话列表中移除。</string>
-  <string name="feed_edit_title">编辑频道标题</string>
-  <string name="feed_edit_description">编辑频道描述</string>
-  <string name="feed_not_admin">仅管理员可编辑此频道的信息</string>
+  <string name="feed_conversation_name">动态: %1$s</string>
+  <string name="feed_created">动态已创建</string>
+  <string name="feed_created_at">动态已创建，%1$s</string>
+  <string name="feed_name">动态名称</string>
+  <string name="create_feed">创建动态</string>
+  <string name="feed_details">动态详情</string>
+  <string name="feed_write_post">撰写帖子</string>
+  <string name="feed_write_comment">撰写评论</string>
+  <string name="feed_comment">评论</string>
+  <string name="feed_reply">回复</string>
+  <string name="feed_react">回应帖子</string>
+  <string name="feed_comments_expanded">评论已展开</string>
+  <string name="feed_comments_collapsed">评论已收起</string>
+  <string name="feed_open_photo">打开照片</string>
+  <string name="feed_play_video">播放视频</string>
+  <string name="feed_post_timestamp">%1$s · %2$s</string>
+  <plurals name="feed_comment_count">
+    <item quantity="other">%d条评论</item>
+  </plurals>
+  <string name="conversation_type_feed">动态</string>
+  <string name="leave_feed">退出动态</string>
+  <string name="leave_feed_title">确认退出动态？</string>
+  <string name="leave_feed_message">退出后，该动态将从您的会话列表中移除。</string>
+  <string name="feed_edit_title">编辑动态标题</string>
+  <string name="feed_edit_description">编辑动态描述</string>
+  <string name="feed_not_admin">仅管理员可编辑此动态的信息</string>
   <string name="ab_action_flipcamera">翻转摄像头</string>
   <string name="ab_action_hidepreview">隐藏预览</string>
   <string name="remote_recording">%s录制中...</string>

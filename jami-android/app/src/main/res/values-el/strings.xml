@@ -113,6 +113,7 @@
   <string name="qr_code">QR κώδικας</string>
   <string name="contact_lists_save">Αποθήκευση</string>
   <string name="new_group">Νέα ομάδα</string>
+  <string name="feed_reply">Απάντηση</string>
   <string name="ab_action_flipcamera">Εναλλαγή κάμερας</string>
   <string name="ab_action_hidepreview">Απόκρυψη προεπισκόπησης</string>
   <string name="remote_recording">%s καταγράφει...</string>

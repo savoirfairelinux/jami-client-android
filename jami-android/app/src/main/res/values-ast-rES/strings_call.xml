@@ -22,8 +22,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">La busca</string>
     <string name="call_human_state_incoming">La entrada</string>
     <string name="call_human_state_connecting">Conexión</string>
-    <string name="call_human_state_ringing">El soníu</string>
-    <string name="call_human_state_current">El so padre foi un fíu de la familia de la familia de los neños.</string>
+    <string name="call_human_state_ringing">Llamando</string>
+    <string name="call_human_state_current">Falando</string>
     <string name="call_human_state_hungup">El so nome ye \"Castor\".</string>
     <string name="call_human_state_busy">Entrabosáu</string>
     <string name="call_human_state_failure">Faló</string>

@@ -16,14 +16,14 @@
   <string name="website_chooser_title">檢視網頁使用…</string>
   <string name="license">本軟體以現狀 \"as is\" 提供，無任何保證責任。詳細資訊請見 <u>GNU 通用公共授權條款 3版或較新版本</u></string>
   <string name="description">Jami 是一款通用通訊的自由軟體，尊重使用者的自由與隱私。</string>
-  <string name="conversation_creation_error">无法创建对话</string>
-  <string name="credits">感謝</string>
+  <string name="conversation_creation_error">無法建立交談</string>
+  <string name="credits">致謝</string>
   <string name="pip_title">Jami 委員會</string>
   <string name="call_service_description">此服務是為了讓您的通話保持在前景執行所需。它只會在通話期間執行。</string>
   <string name="data_transfer_service_description">此服務是在檔案傳輸期間，顯示持續通知所必須。其僅在檔案傳輸時執行。</string>
   <!--About dialog-->
   <string name="thank_note">感謝我們的貢獻者多年努力，促使軟體獲致目前的豐碩成就。</string>
-  <string name="developers">開發者</string>
+  <string name="developers">開發人員 </string>
   <string name="media">新聞媒體</string>
   <string name="community_management">社群管理</string>
   <string name="special_thanks">特別感謝</string>
@@ -44,16 +44,16 @@
   <string name="menu_item_share">分享我的帳號</string>
   <string name="menu_item_about">關於 Jami</string>
   <string name="video_setting_title">視訊設定</string>
-  <string name="pref_conference_resolution_title">会议视频分辨率</string>
-  <string name="pref_conference_resolution_summary">已选择：%1$s。适用于从此设备发起的新会议。</string>
+  <string name="pref_conference_resolution_title">會議視訊解析度</string>
+  <string name="pref_conference_resolution_summary">已經選擇： %1$s。套用至新的會議，來自此裝置所主持的。</string>
   <!--Dialing Fragment-->
   <string name="dial_number">撥號</string>
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">邀請已經收到</string>
-  <string name="joinable_feeds">可加入的动态频道</string>
+  <string name="joinable_feeds">可供加入的動態</string>
   <string name="join_feed">加入</string>
-  <string name="joinable_feed_message">你已受邀加入%1$s动态频道。</string>
+  <string name="joinable_feed_message">您已經受邀加入%1$s動態。</string>
   <plurals name="home_conferences_title">
     <item quantity="other">%d 交談</item>
   </plurals>
@@ -67,11 +67,11 @@
   <string name="notif_missed_outgoing_call">未接撥電</string>
   <string name="notif_incoming_call_title">來電 %1$s</string>
   <string name="notif_incoming_call">來電</string>
-  <string name="notif_outgoing_call_title">撥出電話  %1$s</string>
-  <string name="notif_outgoing_call">撥出電話</string>
+  <string name="notif_outgoing_call_title">撥出通話  %1$s</string>
+  <string name="notif_outgoing_call">撥出通話</string>
   <string name="notif_current_call_title">正在進行通話 %1$s </string>
-  <string name="notif_current_call">尚在進行中的通話</string>
-  <string name="notif_channel_call_in_progress">進行通話</string>
+  <string name="notif_current_call">進行中的通話</string>
+  <string name="notif_channel_call_in_progress">通話進行中</string>
   <string name="notif_channel_calls">通話</string>
   <string name="notif_channel_missed_calls">未接通話</string>
   <string name="notif_channel_incoming_calls">來電</string>
@@ -83,35 +83,35 @@
   <string name="notif_channel_background_service_descr">允許隨時接聽通話與傳訊。</string>
   <string name="notif_group_calls">通話</string>
   <string name="notif_inprogress_group_call">進行通話</string>
-  <string name="notif_background_service">Jami 正在背景執行</string>
+  <string name="notif_background_service">Jami 目前在背景中執行</string>
   <string name="notif_mark_as_read">標示為已讀</string>
   <string name="notif_dismiss">解除</string>
   <string name="notif_reply">回覆</string>
   <string name="notif_incoming_file_transfer_title">檔案傳輸自 %1$s</string>
   <string name="notif_outgoing_file_transfer_title">檔案傳送至 %1$s</string>
-  <string name="notif_incoming_picture">圖片來電 %1$s</string>
-  <string name="notif_sync_title">正在同步資料…</string>
-  <string name="notif_location_title">正在分享位置至 %1$s</string>
-  <string name="notif_channel_reconnect">背景同步</string>
-  <string name="notif_reconnect_title">Jami 正在同步中…</string>
-  <string name="location_share_contact">%1$s 正在分享位置</string>
-  <string name="notif_location_multi_title">正在與 %1$d 聯絡人分享位置</string>
+  <string name="notif_incoming_picture">圖片來自 %1$s</string>
+  <string name="notif_sync_title">進行同步資料…</string>
+  <string name="notif_location_title">進行分享位置至 %1$s</string>
+  <string name="notif_channel_reconnect">背景進行同步</string>
+  <string name="notif_reconnect_title">Jami 在進行同步中…</string>
+  <string name="location_share_contact">%1$s 正在與您分享位置</string>
+  <string name="notif_location_multi_title">與 %1$d 聯絡人進行分享位置</string>
   <string name="notif_location_remaining">剩餘 %1$d 分鐘</string>
-  <string name="notif_location_action_stop">停止分享位置</string>
-  <string name="location_share_action_start">開始分享</string>
-  <string name="location_share_action_stop">停止分享</string>
+  <string name="notif_location_action_stop">停止進行分享位置</string>
+  <string name="location_share_action_start">啟動進行分享</string>
+  <string name="location_share_action_stop">停止進行分享</string>
   <string name="location_share_about_title">地圖資訊</string>
   <!--Call Fragment-->
   <string name="you_txt_prefix">自己：</string>
   <string name="action_call_hangup">結束通話</string>
   <string name="action_call_resume">恢復通話</string>
   <string name="action_call_maximize">最大化</string>
-  <string name="action_call_minimize">最小化</string>
+  <string name="action_call_minimize">降低</string>
   <string name="action_call_mute">靜音</string>
   <string name="action_call_unmute">取消靜音</string>
   <string name="ongoing_call">進行中的通話</string>
   <string name="hist_in_call">來電 %1$s</string>
-  <string name="hist_out_call">撥電 %1$s</string>
+  <string name="hist_out_call">撥出 %1$s</string>
   <string name="call_duration">最後的 %s</string>
   <string name="call_on_hold">通話保留</string>
   <string name="start_error_title">無法啟動 Jami</string>
@@ -126,11 +126,11 @@
   <string name="action_call_decline">拒接</string>
   <string name="action_call_mic_mute">靜音麥克風</string>
   <string name="action_call_mic_unmute">取消麥克風靜音</string>
-  <string name="action_call_camera_on">打开摄像头</string>
-  <string name="action_call_camera_off">关闭摄像头</string>
+  <string name="action_call_camera_on">開啟相機</string>
+  <string name="action_call_camera_off">關閉相機</string>
   <string name="action_call_stop_screen_share">停止分享畫面</string>
-  <string name="action_call_lower_hand">放下手</string>
-  <string name="action_call_show_extensions">显示扩展</string>
+  <string name="action_call_lower_hand">手放下</string>
+  <string name="action_call_show_extensions">顯示擴充功能</string>
   <string name="action_call_show_participants">顯示參與者</string>
   <string name="action_load_extension">載入擴充程式</string>
   <string name="ab_action_speakerphone">開啟喇叭</string>
@@ -147,7 +147,7 @@
   <string name="conversation_filter_all">全部</string>
   <string name="contact_lists">聯絡人清單</string>
   <string name="contact_lists_none">無聯絡人清單</string>
-  <string name="contact_lists_description">將聯絡人組織編入清單，例如朋友或家人。聯絡人清單為個人私用的，並且可以在自己的帳戶裝置跨越同步使用。</string>
+  <string name="contact_lists_description">將聯絡人組織編入清單，例如朋友或家人。聯絡人清單為個人私用的，並且可以在自己的帳戶跨越裝置同步使用。</string>
   <string name="contact_lists_summary">聯絡人清單： %1$s</string>
   <string name="contact_lists_more">+%1$d</string>
   <string name="contact_lists_new">新建清單名稱</string>
@@ -156,44 +156,57 @@
   <string name="contact_lists_invalid">清單名稱太長或包含無效字元</string>
   <string name="contact_lists_save_error">無法儲存聯絡人清單。請再試試。</string>
   <string name="contact_lists_assign">新增聯絡人 %1$s</string>
-  <string name="contact_lists_apply">添加到列表</string>
+  <string name="contact_lists_apply">新增至清單</string>
   <string name="contact_lists_name_required">輸入清單名稱。</string>
   <string name="contact_lists_share_title">分享聯絡人清單</string>
-  <string name="contact_lists_share_chip">分享给%1$s</string>
-  <string name="contact_lists_share_action">发送给所有人</string>
-  <string name="contact_lists_share_empty">此清單沒有可用的收件者。</string>
+  <string name="contact_lists_share_chip">分享予 %1$s</string>
+  <string name="contact_lists_share_action">傳送至全部人員</string>
+  <string name="contact_lists_share_empty">此清單沒有可供使用的收件者。</string>
   <string name="contact_lists_sharing">進行分享於此清單的聯絡人…</string>
-  <string name="contact_lists_share_failure">分享未完成。部分消息可能已发送，请在重试前检查对话记录。</string>
+  <string name="contact_lists_share_failure">無法完成分享。部分項目可能已經送出。在重試之前檢查一下交談。</string>
   <plurals name="contact_lists_share_partial">
-    <item quantity="other">已向%1$d位联系人分享；%2$d位联系人未完全接收。部分消息可能已送达，请在重试前检查对话记录。</item>
+    <item quantity="other">已經分享%1$d聯絡人；%2$d聯絡人無法接收完整。有些項目可能已經送達他們。在重試之前檢查一下交談。</item>
   </plurals>
   <plurals name="contact_lists_share_confirm">
     <item quantity="other">將分享的內容個別傳送至 \"%2$s\" 中的 %1$d 聯絡人? 並不會建立任何群組。</item>
   </plurals>
   <plurals name="contact_lists_share_success">
-    <item quantity="other">已分享给%d位联系人</item>
+    <item quantity="other">已經分享 %d聯絡人</item>
   </plurals>
   <string name="conversation_filter_groups">群组</string>
-  <string name="conversation_filter_feeds">频道</string>
+  <string name="conversation_filter_feeds">動態</string>
   <string name="new_group">新建群組</string>
-  <string name="new_feed">新建频道</string>
-  <string name="feed_creation_hint">用于发布公告和更新信息的专属空间。</string>
-  <string name="feed_conversation_name">频道: %1$s</string>
-  <string name="feed_created">频道已创建</string>
-  <string name="feed_created_at">频道已创建，%1$s</string>
-  <string name="feed_name">频道名称</string>
-  <string name="create_feed">创建频道</string>
-  <string name="feed_details">频道详情</string>
-  <string name="conversation_type_feed">频道</string>
-  <string name="leave_feed">退出频道</string>
-  <string name="leave_feed_title">退出此频道？</string>
-  <string name="leave_feed_message">退出后，该频道将从您的会话列表中移除。</string>
-  <string name="feed_edit_title">编辑频道标题</string>
-  <string name="feed_edit_description">编辑频道描述</string>
-  <string name="feed_not_admin">仅管理员可编辑此频道的信息</string>
+  <string name="new_feed">新建動態</string>
+  <string name="feed_creation_hint">專門用於分享公告與訊息更新的空間。</string>
+  <string name="feed_conversation_name">動態： %1$s</string>
+  <string name="feed_created">動態已經建立</string>
+  <string name="feed_created_at">動態已經建立 %1$s</string>
+  <string name="feed_name">動態名稱</string>
+  <string name="create_feed">建立動態</string>
+  <string name="feed_details">動態詳情</string>
+  <string name="feed_write_post">寫下貼文</string>
+  <string name="feed_write_comment">寫下留言</string>
+  <string name="feed_comment">留言</string>
+  <string name="feed_reply">回覆</string>
+  <string name="feed_react">回應貼文</string>
+  <string name="feed_comments_expanded">評論已經展開</string>
+  <string name="feed_comments_collapsed">評論已經縮合</string>
+  <string name="feed_open_photo">開啟相片</string>
+  <string name="feed_play_video">播放視訊</string>
+  <string name="feed_post_timestamp">%1$s · %2$s</string>
+  <plurals name="feed_comment_count">
+    <item quantity="other">%d 則留言</item>
+  </plurals>
+  <string name="conversation_type_feed">動態</string>
+  <string name="leave_feed">離開動態</string>
+  <string name="leave_feed_title">離開此動態？</string>
+  <string name="leave_feed_message">此將從您的交談清單中移除此動態。</string>
+  <string name="feed_edit_title">編輯動態標題</string>
+  <string name="feed_edit_description">編輯動態描述</string>
+  <string name="feed_not_admin">僅管理員可以編輯此動態的資訊</string>
   <string name="ab_action_flipcamera">翻轉相機</string>
   <string name="ab_action_hidepreview">隱藏預覽</string>
-  <string name="remote_recording">%s 正在錄製… </string>
+  <string name="remote_recording">%s 進行錄製… </string>
   <!--Text messages-->
   <string name="send_message">發送訊息</string>
   <string name="message_sending">進行發送訊息…</string>
@@ -208,7 +221,7 @@
   <string name="conversation_share_location">分享位置</string>
   <string name="ongoing_group_call">進行中的通話</string>
   <string name="started_call">通話已經開始</string>
-  <string name="in_reply_to">正在回覆中</string>
+  <string name="in_reply_to">正在回覆至</string>
   <!--MediaPreferenceFragment-->
   <string name="permission_dialog_camera_title">相機使用允許</string>
   <string name="permission_dialog_camera_message">視訊通訊需要使用相機，請設定相機使用允許。</string>
@@ -262,7 +275,7 @@
   <string name="conversation_action_remove_title">移除交談？</string>
   <string name="conversation_action_remove_message">這將移除此交談，而不會移除聯絡人。</string>
   <string name="swarm_group_action_leave">離開群組</string>
-  <string name="swarm_group_action_leave_title">離開這個群組？</string>
+  <string name="swarm_group_action_leave_title">離開此群組？</string>
   <string name="swarm_group_action_leave_message">這將自您的交談清單中移除此交談</string>
   <string name="conversation_action_copy_peer_number">複製聯絡人識別碼</string>
   <string name="copied_to_clipboard">%1$s 已經複製至剪貼簿。</string>
@@ -271,7 +284,7 @@
   <string name="conversation_action_unblock_this">解除封鎖聯絡人</string>
   <string name="conversation_action_go_to_call">返回通話</string>
   <string name="conversation_action_incoming_call">來電</string>
-  <string name="conversation_action_latest">跳至最新</string>
+  <string name="conversation_action_latest">跳至最新的</string>
   <string name="conversation_open_file_error">已安裝的應用程式中無可開啟此類型檔案。</string>
   <string name="clip_contact_uri">聯絡人位址</string>
   <string name="clip_message">訊息內容</string>
@@ -287,7 +300,7 @@
   <string name="conversation_syncing">正在從對點下載交談</string>
   <string name="conversation_blocked">此聯絡人是封鎖的。</string>
   <string name="conversation_ended">交談已經結束。</string>
-  <string name="conversation_message_deleted">%s 刪除一條訊息</string>
+  <string name="conversation_message_deleted">%s 刪除一則訊息</string>
   <string name="conversation_reply_you">自己</string>
   <string name="video_not_found">找無視訊檔案</string>
   <string name="conversation_preference_color">交談配色</string>
@@ -302,9 +315,9 @@
   <string name="conversation_contact_unblocked">%1$s 解除封鎖參與交談。</string>
   <string name="conversation_search_hint">搜尋交談</string>
   <string name="audio_recorder_error">無法啟動錄音。</string>
-  <string name="audio_recording_in_progress">正在錄音…</string>
-  <string name="audio_recording_ready">點選播放，拖放波形進行尋找</string>
-  <string name="audio_recording_playing">正在播放…</string>
+  <string name="audio_recording_in_progress">進行錄音…</string>
+  <string name="audio_recording_ready">點按播放，拖放波形進行尋找</string>
+  <string name="audio_recording_playing">進行播放…</string>
   <string name="audio_recording_send">傳送</string>
   <string name="audio_recording_play">播放</string>
   <string name="audio_recording_pause">暫停</string>
@@ -317,12 +330,12 @@
   <string name="audio_recording_discard_keep">繼續編輯</string>
   <string name="audio_recording_discard_confirm">捨棄</string>
   <string name="audio_recording_limit_reached">已達錄音限制。進行傳送或取消。</string>
-  <string name="audio_recording_gesture_hint">釋出以傳送 · 滑按 ◀ 以取消 · ▲ 以審查</string>
+  <string name="audio_recording_gesture_hint">釋出以傳送 · 滑按 ◀ 以取消 · ▲ 以查看</string>
   <string name="audio_recording_release_cancel">釋出以取消</string>
   <string name="audio_recording_release_review">釋出以開啟編輯器</string>
   <string name="audio_recording_slide_cancel">取消錄音</string>
   <string name="audio_recording_slide_review">開啟編輯器</string>
-  <string name="audio_recording_review_short">審查</string>
+  <string name="audio_recording_review_short">查看</string>
   <string name="audio_recording_too_short">按住以錄製語音訊息</string>
   <string name="video_recorder_error">無錄製器可供使用。</string>
   <string name="taking_picture_error">照相時發生錯誤。</string>
@@ -346,8 +359,8 @@
   <string name="account_create_title">建立 Jami 帳號</string>
   <string name="prompt_new_username">輸入新建使用者名稱</string>
   <string name="prompt_hint_username">使用者名稱</string>
-  <string name="help_password_choose">選擇可以記住、用來保護您的 Jami 帳號的強力密碼。</string>
-  <string name="help_password_enter">輸入您的主要的 Jami 帳號密碼。</string>
+  <string name="help_password_choose">選擇可以記住、用來保護自己 Jami 帳號的強力密碼。</string>
+  <string name="help_password_enter">輸入自己的主要的 Jami 帳號密碼。</string>
   <string name="help_server_enter">輸入管理伺服器的 URL。</string>
   <string name="pin_copied">驗證碼已經複製至剪貼簿。</string>
   <string name="copied_clipboard">已經複製至剪貼簿。</string>
@@ -360,9 +373,9 @@
   <string name="hist_contact_blocked">聯絡人已被封鎖</string>
   <string name="hist_contact_unblocked">聯絡人解除封鎖</string>
   <string name="hist_invitation_received">已經收到邀請</string>
-  <string name="conversation_joined_date">已加入</string>
-  <string name="contact_added_date">已添加</string>
-  <string name="contact_removed_date">已移除</string>
+  <string name="conversation_joined_date">已經加入</string>
+  <string name="contact_added_date">已經新增</string>
+  <string name="contact_removed_date">已經移除</string>
   <!--Account summary-->
   <string name="profile">個人資訊</string>
   <string name="profile_name">個人資訊名稱</string>
@@ -389,7 +402,7 @@
   <string name="share_label">分享</string>
   <string name="generic_error_migration">錯誤</string>
   <string name="generic_error_migration_message">遷移帳號時發生錯誤。</string>
-  <string name="title_share_with">分享於…</string>
+  <string name="title_share_with">分享予…</string>
   <!--Pending invitations-->
   <string name="accept">接聽</string>
   <string name="decline">拒絕</string>
@@ -398,15 +411,15 @@
   <string name="accept_invitation">接受邀請</string>
   <string name="accept_invitation_body">收到邀請來自 %s</string>
   <string name="new_invitation_request_title">新的邀請</string>
-  <string name="invitation_message">您有 %1$d 聯絡人請求</string>
+  <string name="invitation_message">您自己有 %1$d 聯絡人請求</string>
   <string name="no_invitations">尚無邀請顯示。</string>
   <string name="invitation_received_message">收到邀請來自 %s 。\n接受或拒絕此邀請？</string>
-  <string name="outgoing_contact_invitation_message">此聯絡人不在您的聯絡人清單中。</string>
+  <string name="outgoing_contact_invitation_message">此聯絡人不在您自己的聯絡人清單中。</string>
   <!--Blacklist-->
   <string name="no_blocked_contact">尚無封鎖的聯絡人</string>
   <!--Smartlist-->
   <string name="no_contact_request">尚無聯絡人送出請求</string>
-  <string name="conversation_placeholder">自己尚無交談</string>
+  <string name="conversation_placeholder">您自己尚無交談</string>
   <string name="contact_request_sent">聯絡人請求已經送出</string>
   <string name="start_conversation">開啟交談</string>
   <string name="search_results">搜尋結果</string>
@@ -433,7 +446,7 @@
   <string name="file_saved_in">檔案儲存於 %s。</string>
   <string name="file_saved_successfully">檔案已經儲存成功。</string>
   <string name="file_download">下載</string>
-  <string name="no_space_left_on_device">裝置上沒有可用的儲存空間。</string>
+  <string name="no_space_left_on_device">裝置上沒有可供使用的儲存空間。</string>
   <string name="title_media_viewer">媒體檔案檢視器</string>
   <string name="menu_file_open">開啟檔案</string>
   <string name="menu_file_download">下載檔案</string>
@@ -449,7 +462,7 @@
   <string name="menu_message_cancel_reply">取消回覆</string>
   <string name="menu_delete">刪除</string>
   <string name="pref_darkTheme_title">暗色主題</string>
-  <string name="pref_darkTheme_summary">不追隨系統主題，總是啟用暗色主題</string>
+  <string name="pref_darkTheme_summary">永遠啟用暗色主題，不跟隨系統主題</string>
   <!--Bottom Navigation-->
   <string name="navigation_item_conversation">交談</string>
   <string name="navigation_item_contact_request">邀請</string>
@@ -505,7 +518,7 @@
   <string name="bottomSheet_change_camera_btn">變更</string>
   <string name="bottomSheet_camera_onoff_switch_btn">相機</string>
   <string name="bottomSheet_hangup_btn">結束通話</string>
-  <string name="bottomSheet_mute_microphone_btn">微</string>
+  <string name="bottomSheet_mute_microphone_btn">麥克風</string>
   <string name="bottomSheet_sound_output_btn">聲音</string>
   <string name="audio_output_dialog_title">音訊輸出</string>
   <string name="audio_output_content_description">音訊輸出： %1$s</string>
@@ -538,26 +551,26 @@
   <string name="dialog_hint_description">描述</string>
   <string name="picker_title">選擇聯絡人</string>
   <string name="picker_btn">選擇聯絡人</string>
-  <string name="picker_close">关闭联系人选择器</string>
+  <string name="picker_close">關閉聯絡人挑選器</string>
   <string name="picker_search_hint">搜尋聯絡人</string>
-  <string name="picker_create_group">创建群组</string>
-  <string name="picker_add_members">添加成员</string>
-  <string name="picker_no_matches">没有匹配的联系人</string>
+  <string name="picker_create_group">建立群組</string>
+  <string name="picker_add_members">新增成員</string>
+  <string name="picker_no_matches">無符合的聯絡人</string>
   <string name="picker_remove_contact">移除%1$s</string>
   <plurals name="picker_selection_count">
-    <item quantity="other">已选择%d项</item>
+    <item quantity="other">%d 已經選取</item>
   </plurals>
   <string name="no_contact_to_add">您沒有聯絡人要進行新增</string>
   <string name="bottomsheet_contact">聯絡 Jami\n%1$s</string>
   <string name="bottomsheet_block">封鎖成員</string>
   <string name="bottomsheet_unblock">解鎖成員</string>
   <string name="error_open_no_app_found">找無應用程式處理此檔案： %1$s</string>
-  <string name="swarm_detail_no_document">自己尚無文件。</string>
+  <string name="swarm_detail_no_document">您自己尚無文件。</string>
   <string name="group_admin">管理</string>
   <string name="group_member_blocked">已經封鎖</string>
   <string name="group_member_invited">已經邀請</string>
   <string name="share_contact_intent_title">在 Jami 上新增此聯絡人！</string>
-  <string name="share_contact_intent_body">您可以新增此聯絡人 “ \"%1$s” 在 Jami 分散式通訊平臺：%2$s</string>
+  <string name="share_contact_intent_body">您可以新增此聯絡人 “%1$s” 在 Jami 分散式通訊平臺：%2$s</string>
   <!--JamiId-->
   <string name="jami_id_copy">複製 Jami ID 識別碼</string>
   <string name="jami_id_share">分享 Jami ID 識別碼</string>
@@ -583,8 +596,8 @@
   <string name="donation_card_description">若您喜歡使用 Jami、相信我們的使命，您願意捐款贊助嗎？</string>
   <string name="donation_card_not_now">暫時不要</string>
   <string name="donation_donate">捐款贊助</string>
-  <string name="donation_setting_title">捐助提醒</string>
-  <string name="donation_setting_description">停用捐助提醒</string>
+  <string name="donation_setting_title">贊助提醒</string>
+  <string name="donation_setting_description">停用贊助提醒 </string>
   <!--Extension-->
   <string name="unable_to_load">無法載入 %1$s</string>
   <string name="load_success">%1$s: 已經啟用</string>
@@ -607,7 +620,7 @@
   <string name="export_side_step2_cancel">取消</string>
   <string name="export_side_step2_confirm">確認</string>
   <string name="export_side_step2_password">該帳號受密碼保護。\n要繼續，請在新裝置上進行身份驗證。</string>
-  <string name="export_side_step3_body_loading">正在將帳號匯出至新裝置。請稍候…</string>
+  <string name="export_side_step3_body_loading">匯出帳號操作至新裝置在進行中。請稍候…</string>
   <string name="export_side_step3_body_done">帳號已經成功匯入至新裝置。</string>
   <string name="export_side_step3_exit">完成</string>
   <string name="import_side_step1_advice_qr">在來源裝置上啟動匯出。<b> 選擇帳號 &gt; 帳號設定 &gt; 連結新裝置 </b> \n當準備就緒，掃瞄下方的 QR碼。</string>
@@ -639,21 +652,21 @@
   <string name="step_title_create_profile">新建個人資訊</string>
   <string name="step_format">步驟  %1$d /  %2$d ： %3$s</string>
   <!--Peer services-->
-  <string name="peer_services_title"> 已設分享的服務</string>
+  <string name="peer_services_title">已設分享的服務</string>
   <string name="peer_services_refresh">重新整理服務</string>
   <string name="peer_services_connect">連線</string>
   <string name="peer_services_disconnect">斷線</string>
   <string name="peer_services_empty">無已設分享的服務可供使用</string>
   <string name="peer_services_link_copied">連結已經複製至剪貼簿</string>
   <string name="peer_services_error_offline">聯絡人處於離線狀態</string>
-  <string name="peer_services_error_unreachable">無法聯絡</string>
+  <string name="peer_services_error_unreachable">聯絡人無法取得聯絡</string>
   <string name="peer_services_error_timeout">請求逾時</string>
   <string name="peer_services_error_unknown">無法檢索服務</string>
   <string name="notif_channel_peer_tunnel">已設分享的服務</string>
   <string name="notif_channel_peer_tunnel_descr">當對點服務通道在背作用時進行顯示。</string>
   <string name="notif_peer_tunnel_title">已設分享的服務作用中</string>
   <string name="notif_peer_tunnel_text">Jami 正在背景中保持您的服務連線暢通</string>
-  <string name="notif_peer_tunnel_stop_all">全部停止</string>
+  <string name="notif_peer_tunnel_stop_all">停止全部</string>
   <!--Exposed/Hosted services-->
   <string name="shared_services_settings_title">已設分享的服務</string>
   <string name="shared_services_settings_description">對 Jami 使用者公開本地服務</string>
@@ -694,7 +707,7 @@
   <string name="shared_services_directory_hint">本地目錄</string>
   <string name="shared_services_directory_required">請選擇目錄</string>
   <string name="shared_services_choose">選擇</string>
-  <string name="shared_services_policy_hint">可由以下人員存取</string>
+  <string name="shared_services_policy_hint">可以存取由 </string>
   <string name="shared_services_policy_contacts">我的聯絡人</string>
   <string name="shared_services_policy_public">公開</string>
   <string name="shared_services_policy_specific">指定聯絡人</string>
@@ -728,10 +741,10 @@
   <string name="collab_link_hint">位址</string>
   <string name="collab_link_add">新增</string>
   <string name="collab_link_remove">移除</string>
-  <string name="collab_format_normal_text">‌正文</string>
-  <string name="collab_format_default_font">‌默认字体</string>
-  <string name="collab_format_unavailable_font">‌字体不可用</string>
-  <string name="collab_format_default_size">‌默认大小</string>
+  <string name="collab_format_normal_text">‌一般文字</string>
+  <string name="collab_format_default_font">預設字型</string>
+  <string name="collab_format_unavailable_font">無可供用的字型</string>
+  <string name="collab_format_default_size">預設大小</string>
   <string name="collab_export">匯出本機副本</string>
   <string name="collab_export_pdf">匯出 PDF</string>
   <string name="collab_export_html">匯出 HTML</string>
@@ -752,7 +765,7 @@
   <string name="collab_remove_message">%1$s 將從該交談的全部成員中移除。此操作無法撤銷。</string>
   <string name="collab_remove_error">無法移除此文件。</string>
   <string name="collab_remove_locally_title">自此裝置移除</string>
-  <string name="collab_remove_locally_message">%1$s 將僅自此裝置移除。其他成員仍作保留，再次開啟時將重新下載。</string>
+  <string name="collab_remove_locally_message">\"%1$s\" 將僅自此裝置移除。其他成員仍作保留，再次開啟時將重新下載。</string>
   <string name="collab_remove_locally_error">無法自此裝置移除該文件。</string>
   <string name="collab_not_on_this_device">不在此裝置上</string>
   <string name="collab_document_removed">文件已經移除</string>
@@ -764,10 +777,10 @@
   <string name="conversation_threaded_view_summary">在討論串中顯示回覆。開啟討論串即可閱讀並回覆</string>
   <string name="conversation_thread_title">討論串</string>
   <string name="conversation_thread_reply_hint">在討論串中回覆</string>
-  <string name="conversation_thread_missing">無法取得原始訊息。請返回對話以繼續</string>
-  <string name="conversation_thread_finding">正在對話記錄中尋找訊息…</string>
-  <string name="conversation_thread_unavailable">無法取得這則訊息或其原始訊息</string>
-  <string name="conversation_thread_close">返回對話</string>
+  <string name="conversation_thread_missing">原始訊息無可供用。返回交談以繼續。</string>
+  <string name="conversation_thread_finding">在交談歷史記錄中尋找訊息…</string>
+  <string name="conversation_thread_unavailable">這則訊息或其原始訊息無可供用。</string>
+  <string name="conversation_thread_close">返回交談</string>
   <plurals name="conversation_thread_replies">
     <item quantity="other">%d 則留言</item>
   </plurals>

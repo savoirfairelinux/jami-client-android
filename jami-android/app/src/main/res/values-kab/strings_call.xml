@@ -26,7 +26,6 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Anadi</string>
     <string name="call_human_state_incoming">unekcum</string>
     <string name="call_human_state_connecting">Tuqqna</string>
-    <string name="call_human_state_ringing">Asṭenṭen</string>
     <string name="call_human_state_current">Ameslay</string>
     <string name="call_human_state_hungup">Yekfa</string>
     <string name="call_human_state_busy">Yecɣel</string>

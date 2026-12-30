@@ -16,6 +16,7 @@
   <string name="website_chooser_title">Просмотреть веб-сайт с помощью…</string>
   <string name="license">Это программное обеспечение предоставляется «как есть», без каких-либо гарантий. Для получения дополнительной информации смотрите <u>GNU General Public License версии 3 или выше</u></string>
   <string name="description">Jami — свободная программа для связи, уважающая свободу и конфиденциальность пользователей.</string>
+  <string name="conversation_creation_error">Не удалось создать беседу</string>
   <string name="credits">Благодарности</string>
   <string name="pip_title">Конференция Jami</string>
   <string name="call_service_description">Эта служба необходима для поддержания ваших звонков на переднем плане. Она будет запущена только во время звонков.</string>
@@ -43,12 +44,16 @@
   <string name="menu_item_share">Поделиться своим контактом</string>
   <string name="menu_item_about">О программе Jami</string>
   <string name="video_setting_title">Настройки видео</string>
+  <string name="pref_conference_resolution_title">Разрешение видео для конференций</string>
+  <string name="pref_conference_resolution_summary">Выбрано: %1$s. Применяется к новым конференциям, организованным с этого устройства.</string>
   <!--Dialing Fragment-->
   <string name="dial_number">Набрать номер</string>
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Приглашения получены</string>
+  <string name="joinable_feeds">Подключаемые ленты</string>
   <string name="join_feed">Присоединиться</string>
+  <string name="joinable_feed_message">Вас пригласили присоединиться к ленте %1$s.</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d диалог</item>
     <item quantity="few">%d диалога</item>
@@ -124,7 +129,11 @@
   <string name="action_call_decline">Отклонить</string>
   <string name="action_call_mic_mute">Выключить микрофон</string>
   <string name="action_call_mic_unmute">Включить микрофон</string>
+  <string name="action_call_camera_on">Включить камеру</string>
+  <string name="action_call_camera_off">Выключить камеру</string>
+  <string name="action_call_stop_screen_share">Прекратить демонстрацию экрана</string>
   <string name="action_call_lower_hand">Опущенная рука</string>
+  <string name="action_call_show_extensions">Показать расширения</string>
   <string name="action_load_extension">Загрузить расширение</string>
   <string name="ab_action_speakerphone">Включить динамик</string>
   <string name="ab_action_contact_add">Добавить в контакты</string>
@@ -137,7 +146,10 @@
   <string name="scan_qr">Сканировать QR код</string>
   <string name="qr_code">QR-код</string>
   <string name="qr_code_not_contact">Не QR-код контакта Jami</string>
+  <string name="contact_lists_save">Сохранить</string>
   <string name="new_group">Новая группа</string>
+  <string name="feed_comment">Комментарий</string>
+  <string name="feed_reply">Ответить</string>
   <string name="ab_action_flipcamera">Переключить камеру</string>
   <string name="ab_action_hidepreview">Скрыть предпросмотр</string>
   <string name="remote_recording">%s запись...</string>

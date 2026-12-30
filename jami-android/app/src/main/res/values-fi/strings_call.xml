@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Hakee</string>
     <string name="call_human_state_incoming">Saapuva</string>
     <string name="call_human_state_connecting">Yhdistetään</string>
-    <string name="call_human_state_ringing">Soi</string>
+    <string name="call_human_state_ringing">Soittaa</string>
     <string name="call_human_state_current">Puhuu</string>
     <string name="call_human_state_hungup">Katkaistu</string>
     <string name="call_human_state_busy">Varattu</string>

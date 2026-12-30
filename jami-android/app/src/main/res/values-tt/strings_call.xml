@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Эзләү</string>
     <string name="call_human_state_incoming">Килүче</string>
     <string name="call_human_state_connecting">Бәйләнеш</string>
-    <string name="call_human_state_ringing">Җырлый</string>
+    <string name="call_human_state_ringing">Чакыру</string>
     <string name="call_human_state_current">Сөйләшү</string>
     <string name="call_human_state_hungup">Өчтән</string>
     <string name="call_human_state_busy">Эш күп</string>

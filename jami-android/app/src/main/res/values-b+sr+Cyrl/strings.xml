@@ -137,6 +137,7 @@
   <string name="qr_code_not_contact">Nije QR kod za kontakt sa Jami</string>
   <string name="contact_lists_save">Сачувај</string>
   <string name="new_group">Нова група</string>
+  <string name="feed_reply">Одговори</string>
   <string name="ab_action_flipcamera">Обрни камеру</string>
   <string name="ab_action_hidepreview">Сакриј преглед</string>
   <string name="remote_recording">%s снима…</string>

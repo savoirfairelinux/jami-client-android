@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Ag lorg</string>
     <string name="call_human_state_incoming">Incoming</string>
     <string name="call_human_state_connecting">Ceangal</string>
-    <string name="call_human_state_ringing">Ag an gcruinn</string>
+    <string name="call_human_state_ringing">Ag glaoch</string>
     <string name="call_human_state_current">Ag caint</string>
     <string name="call_human_state_hungup">Ar deireadh</string>
     <string name="call_human_state_busy">Ag obair</string>

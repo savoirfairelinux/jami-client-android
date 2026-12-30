@@ -139,6 +139,7 @@
   <string name="qr_code_not_contact">Це не QR-код контакту Jami</string>
   <string name="contact_lists_save">Зберігти</string>
   <string name="new_group">Нова група</string>
+  <string name="feed_reply">Відповісти</string>
   <string name="ab_action_flipcamera">Змінити камеру</string>
   <string name="ab_action_hidepreview">Сховати передогляд</string>
   <string name="remote_recording">Запис %s...</string>

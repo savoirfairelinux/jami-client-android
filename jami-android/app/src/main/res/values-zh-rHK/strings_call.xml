@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">搜尋</string>
     <string name="call_human_state_incoming">來電</string>
     <string name="call_human_state_connecting">連接中</string>
-    <string name="call_human_state_ringing">響鈴中</string>
+    <string name="call_human_state_ringing">正在撥打</string>
     <string name="call_human_state_current">正在通话</string>
     <string name="call_human_state_hungup">已结束</string>
     <string name="call_human_state_busy">忙碌</string>

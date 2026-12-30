@@ -26,8 +26,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Hľadanie</string>
     <string name="call_human_state_incoming">Prichádzajúci</string>
     <string name="call_human_state_connecting">Pripájanie</string>
-    <string name="call_human_state_ringing">Vyzváňanie</string>
-    <string name="call_human_state_current">Volanie</string>
+    <string name="call_human_state_ringing">Volanie</string>
+    <string name="call_human_state_current">Prebieha hovor</string>
     <string name="call_human_state_hungup">Cez</string>
     <string name="call_human_state_busy">Zaneprazdnený</string>
     <string name="call_human_state_failure">Zlyhal</string>

@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 <resources>
     <!-- Call error -->
-    <string name="call_error">啟動通話時發生錯誤</string>
+    <string name="call_error">啟動進行撥通時發生錯誤</string>
     <string name="call_error_no_microphone">通話已經取消。無偵測到麥克風。</string>
     <string name="call_error_no_camera_no_microphone">通話已經取消。無偵測到相機或麥克風。</string>
     <string name="screen_sharing_error">啟動螢幕分享時發生錯誤。</string>
@@ -25,17 +25,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- SipCalls -->
     <string name="call_human_state_searching">搜尋</string>
     <string name="call_human_state_incoming">來電</string>
-    <string name="call_human_state_connecting">連接中</string>
-    <string name="call_human_state_ringing">響鈴中</string>
-    <string name="call_human_state_current">通話中</string>
+    <string name="call_human_state_connecting">連接</string>
+    <string name="call_human_state_ringing">正在撥打</string>
+    <string name="call_human_state_current">講話</string>
     <string name="call_human_state_hungup">結束</string>
     <string name="call_human_state_busy">忙碌</string>
     <string name="call_human_state_failure">失敗</string>
-    <string name="call_human_state_hold">通話保留</string>
+    <string name="call_human_state_hold">保留</string>
     <string name="call_human_state_over">結束</string>
     <!-- Conferences -->
     <string name="call_moderator">主持人</string>
-    <string name="call_muted">已經靜音</string>
+    <string name="call_muted">靜音</string>
     <string name="call_handRaised">舉手</string>
 
 </resources>

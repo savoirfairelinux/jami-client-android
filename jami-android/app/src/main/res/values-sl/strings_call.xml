@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Iskanje</string>
     <string name="call_human_state_incoming">Dohodni</string>
     <string name="call_human_state_connecting">Povezovanje v teku</string>
-    <string name="call_human_state_ringing">Zvoni</string>
+    <string name="call_human_state_ringing">Klicanje</string>
     <string name="call_human_state_current">Pogovor</string>
     <string name="call_human_state_hungup">Končan</string>
     <string name="call_human_state_busy">Zasedeno</string>

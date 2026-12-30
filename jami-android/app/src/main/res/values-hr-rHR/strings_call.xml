@@ -19,6 +19,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <!-- SipCalls -->
     <string name="call_human_state_searching">Traženje</string>
     <string name="call_human_state_incoming">Dolazak</string>
+    <string name="call_human_state_ringing">Zovem</string>
     <string name="call_human_state_hungup">Završio.</string>
     <string name="call_human_state_over">Završio.</string>
     <!-- Conferences -->

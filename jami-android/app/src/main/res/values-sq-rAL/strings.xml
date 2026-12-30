@@ -145,12 +145,33 @@
   <string name="qr_code">Kod QR</string>
   <string name="qr_code_not_contact">S’është kod QR kontakti Jami</string>
   <string name="conversation_filter_all">Krejt</string>
+  <string name="contact_lists">Lista kontaktesh</string>
+  <string name="contact_lists_none">Pa lista kontaktesh</string>
+  <string name="contact_lists_description">Sistemojini kontaktet tuaj në lista, bie fjala, shokë, ose familje. Listat e kontakteve janë private dhe njëkohësohen nëpër pajisjet e llogarisë tuaj.</string>
+  <string name="contact_lists_summary">Lista kontaktesh: %1$s</string>
   <string name="contact_lists_more">+%1$d</string>
+  <string name="contact_lists_new">Emër liste të re</string>
+  <string name="contact_lists_add">Listë e re kontaktesh</string>
   <string name="contact_lists_save">Ruaje</string>
+  <string name="contact_lists_invalid">Emrat e listave janë shumë të gjatë, ose përmbajnë shenja të pavlefshme.</string>
+  <string name="contact_lists_save_error">S’u ruajtën dot lista kontaktesh. Ju lutemi, riprovoni.</string>
+  <string name="contact_lists_assign">Shtoni kontakt te %1$s</string>
   <string name="contact_lists_apply">Shtoje te lista</string>
+  <string name="contact_lists_name_required">Jepni një emër liste.</string>
+  <string name="contact_lists_share_title">Ndajeni me një listë kontaktesh</string>
   <string name="contact_lists_share_chip">Ndajeni me %1$s</string>
   <string name="contact_lists_share_action">Dërgoja kujtdo</string>
+  <string name="contact_lists_share_empty">Kjo listë s’ka marrës.</string>
+  <string name="contact_lists_sharing">Po ndahet me kontakte te lista…</string>
   <string name="contact_lists_share_failure">Ndarja s’u plotësua dot. Disa objekte mund të jenë dërguar tashmë. Kontrolloni bisedën para se të riprovoni.</string>
+  <plurals name="contact_lists_share_partial">
+    <item quantity="one">U nda me %1$d kontakt; %2$d s’mori dot gjithçka. Disa objekte mund të jenë dërguar tashmë te ai. Kontrolloni bisedat, para se të riprovoni.</item>
+    <item quantity="other">U nda me %1$d kontakte; %2$d s’morën dot gjithçka. Disa objekte mund të jenë dërguar tashmë te ata. Kontrolloni bisedat, para se të riprovoni.</item>
+  </plurals>
+  <plurals name="contact_lists_share_confirm">
+    <item quantity="one">Të dërgohet lënda e ndarë individualisht te %1$d kontakt te “%2$s”? S’do të krijohet ndonjë grup.</item>
+    <item quantity="other">Të dërgohet lënda e ndarë individualisht te %1$d kontakte te “%2$s”? S’do të krijohet ndonjë grup.</item>
+  </plurals>
   <plurals name="contact_lists_share_success">
     <item quantity="one">Ndarë me %d kontakt</item>
     <item quantity="other">Ndarë me %d kontakte</item>
@@ -166,6 +187,20 @@
   <string name="feed_name">Emër prurjeje</string>
   <string name="create_feed">Krijoni Prurje</string>
   <string name="feed_details">Hollësi prurjeje</string>
+  <string name="feed_write_post">Shkruani një postim</string>
+  <string name="feed_write_comment">Shkruani një koment</string>
+  <string name="feed_comment">Koment</string>
+  <string name="feed_reply">Përgjigjuni</string>
+  <string name="feed_react">Reagoni ndaj një postimi</string>
+  <string name="feed_comments_expanded">Komentet u zgjeruan</string>
+  <string name="feed_comments_collapsed">Komentet u tkurrën</string>
+  <string name="feed_open_photo">Hape foton</string>
+  <string name="feed_play_video">Luaje videon</string>
+  <string name="feed_post_timestamp">%1$s · %2$s</string>
+  <plurals name="feed_comment_count">
+    <item quantity="one">%d koment</item>
+    <item quantity="other">%d komente</item>
+  </plurals>
   <string name="conversation_type_feed">Prurje</string>
   <string name="leave_feed">Braktiseni Prurjen</string>
   <string name="leave_feed_title">Të braktiset kjo Prurje?</string>
@@ -211,6 +246,8 @@
   <string name="permission_dialog_post_notifications_message">Jami lyp leje njoftimesh, që t’ju sinjalizojë për thirrje dhe mesazhe ardhës, edhe kur aplikacioni gjenden në prapaskenë. Pa të, mund të humbni thirrje.</string>
   <string name="permission_dialog_post_notifications_blocked_message">Njoftimet janë çaktivizuar për Jami-n. Pa to, do të humbni thirrje dhe mesazhe ardhës. Ju lutemi, aktivizoni njoftime për Jami-n, që nga rregullimet e pajisjes.</string>
   <string name="permission_dialog_local_network_title">Lejo hyrje në rrjet vendor</string>
+  <string name="permission_dialog_local_network_message">Që të lidhë thirrjet drejtpërdrejt te pajisje në rrjetin tuaj, Jami lyp hyrje në rrjet vendor. Pa të, thirrjet mund të përdorin një rele dhe të kenë cilësi më të ulët.</string>
+  <string name="permission_dialog_local_network_blocked_message">Hyrja në rrjet vendor është e çaktivizuar për Jami-n. Thirrjet te pajisje në rrjetin tuaj mund të përdorin një rele dhe të kenë cilësi më të ulët. Ju lutemi, aktivizoni hyrje në rrjet vendor për Jami-n, që nga rregullimet e pajisjes.</string>
   <string name="permission_dialog_open_settings">Hap rregullimet</string>
   <string name="permission_dialog_later">Më vonë</string>
   <!--QRCode Scan-->
@@ -623,6 +660,7 @@
   <string name="peer_services_error_unreachable">Kontakti s’kapet dot</string>
   <string name="peer_services_error_timeout">Kërkesës i mbaroi koha</string>
   <string name="peer_services_error_unknown">S’u morën dot shërbime</string>
+  <string name="notif_channel_peer_tunnel_descr">Shfaqur teksa tunele shërbimi ortakësh janë aktivë në prapaskenë.</string>
   <string name="notif_peer_tunnel_text">Jami po i mban hapur në prapaskenë lidhjet e shërbimeve tuaj</string>
   <string name="notif_peer_tunnel_stop_all">Ndali krejt</string>
   <!--Exposed/Hosted services-->

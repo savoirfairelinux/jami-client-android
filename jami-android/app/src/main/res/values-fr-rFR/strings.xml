@@ -16,6 +16,7 @@
   <string name="website_chooser_title">Voir le site web en utilisant...</string>
   <string name="license">Ce logiciel est fourni en l\'état, sans garantie d\'aucune sorte. Pour plus de détails, se référer à la <u>GNU General Public License version 3 ou plus récente</u></string>
   <string name="description">Jami est un logiciel libre de communication universel qui respecte la vie privée et l\'intimité de ses utilisateurs.</string>
+  <string name="conversation_creation_error">Impossible de créer la conversation</string>
   <string name="credits">Crédits</string>
   <string name="pip_title">Conférence Jami</string>
   <string name="call_service_description">Ce service est nécessaire pour permettre à vos appels de fonctionner en arrière-plan. Il ne s\'exécute qu\'au moment des appels.</string>
@@ -43,12 +44,16 @@
   <string name="menu_item_share">Partager mon compte</string>
   <string name="menu_item_about">À propos de Jami</string>
   <string name="video_setting_title">Paramètres vidéo </string>
+  <string name="pref_conference_resolution_title">Résolution vidéo des conférences</string>
+  <string name="pref_conference_resolution_summary">Sélection : %1$s. S’applique aux nouvelles conférences hébergées depuis cet appareil.</string>
   <!--Dialing Fragment-->
   <string name="dial_number">Composer un numéro</string>
   <!--History Fragment-->
   <!--Home Fragment-->
   <string name="invitation_card_title">Invitations reçues</string>
+  <string name="joinable_feeds">Flux disponibles</string>
   <string name="join_feed">Joindre</string>
+  <string name="joinable_feed_message">Vous avez reçu une invitation à rejoindre le flux %1$s.</string>
   <plurals name="home_conferences_title">
     <item quantity="one">%d Conversations</item>
     <item quantity="many">%d Conversations</item>
@@ -123,7 +128,12 @@
   <string name="action_call_decline">Refuser</string>
   <string name="action_call_mic_mute">Couper le micro</string>
   <string name="action_call_mic_unmute">Réouvrir le microphone</string>
+  <string name="action_call_camera_on">Activer la caméra</string>
+  <string name="action_call_camera_off">Désactiver la caméra</string>
+  <string name="action_call_stop_screen_share">Arrêter le partage d’écran</string>
   <string name="action_call_lower_hand">Baisser la main</string>
+  <string name="action_call_show_extensions">Afficher les extensions</string>
+  <string name="action_call_show_participants">Afficher les participants</string>
   <string name="action_load_extension">Charger le module d\'extension</string>
   <string name="ab_action_speakerphone">Activer le haut-parleur</string>
   <string name="ab_action_contact_add">Ajouter dans les contacts</string>
@@ -136,8 +146,74 @@
   <string name="scan_qr">Scanner un code QR</string>
   <string name="qr_code">Code QR</string>
   <string name="qr_code_not_contact">QR code de contact Jami invalide</string>
+  <string name="conversation_filter_all">Tout</string>
+  <string name="contact_lists">Listes de contacts</string>
+  <string name="contact_lists_none">Aucune liste de contacts</string>
+  <string name="contact_lists_description">Organisez vos contacts en listes, par exemple pour vos amis ou votre famille. Les listes de contacts sont privées et synchronisées entre les appareils de votre compte.</string>
+  <string name="contact_lists_summary">Listes de contacts : %1$s</string>
+  <string name="contact_lists_more">+%1$d</string>
+  <string name="contact_lists_new">Nom de la nouvelle liste</string>
+  <string name="contact_lists_add">Nouvelle liste de contacts</string>
   <string name="contact_lists_save">Sauvegarder</string>
+  <string name="contact_lists_invalid">Les noms de liste sont trop longs ou contiennent des caractères non valides.</string>
+  <string name="contact_lists_save_error">Impossible d’enregistrer les listes de contacts. Veuillez réessayer.</string>
+  <string name="contact_lists_assign">Ajouter des contacts à %1$s</string>
+  <string name="contact_lists_apply">Ajouter à une liste</string>
+  <string name="contact_lists_name_required">Saisissez un nom de liste.</string>
+  <string name="contact_lists_share_title">Partager avec une liste de contacts</string>
+  <string name="contact_lists_share_chip">Partager avec %1$s</string>
+  <string name="contact_lists_share_action">Envoyer à tout le monde</string>
+  <string name="contact_lists_share_empty">Cette liste ne contient aucun destinataire disponible.</string>
+  <string name="contact_lists_sharing">Partage avec les contacts de la liste…</string>
+  <string name="contact_lists_share_failure">Le partage n’a pas pu être terminé. Certains éléments ont peut-être déjà été envoyés. Vérifiez les conversations avant de réessayer.</string>
+  <plurals name="contact_lists_share_partial">
+    <item quantity="one">Partagé avec %1$d contact ; nombre de contacts n’ayant pas tout reçu : %2$d. Certains éléments leur ont peut-être déjà été envoyés. Vérifiez les conversations avant de réessayer.</item>
+    <item quantity="many">Partagé avec %1$d contacts ; nombre de contacts n’ayant pas tout reçu : %2$d. Certains éléments leur ont peut-être déjà été envoyés. Vérifiez les conversations avant de réessayer.</item>
+    <item quantity="other">Partagé avec %1$d contacts ; nombre de contacts n’ayant pas tout reçu : %2$d. Certains éléments leur ont peut-être déjà été envoyés. Vérifiez les conversations avant de réessayer.</item>
+  </plurals>
+  <plurals name="contact_lists_share_confirm">
+    <item quantity="one">Envoyer le contenu partagé individuellement à %1$d contact de « %2$s » ? Aucun groupe ne sera créé.</item>
+    <item quantity="many">Envoyer le contenu partagé individuellement à %1$d contacts de « %2$s » ? Aucun groupe ne sera créé.</item>
+    <item quantity="other">Envoyer le contenu partagé individuellement à %1$d contacts de « %2$s » ? Aucun groupe ne sera créé.</item>
+  </plurals>
+  <plurals name="contact_lists_share_success">
+    <item quantity="one">Partagé avec %d contact</item>
+    <item quantity="many">Partagé avec %d contacts</item>
+    <item quantity="other">Partagé avec %d contacts</item>
+  </plurals>
+  <string name="conversation_filter_groups">Groupes</string>
+  <string name="conversation_filter_feeds">Flux</string>
   <string name="new_group">Nouveau groupe</string>
+  <string name="new_feed">Nouveau flux</string>
+  <string name="feed_creation_hint">Un espace dédié au partage d’annonces et de nouvelles.</string>
+  <string name="feed_conversation_name">Flux : %1$s</string>
+  <string name="feed_created">Flux créé</string>
+  <string name="feed_created_at">Flux créé, %1$s</string>
+  <string name="feed_name">Nom du flux</string>
+  <string name="create_feed">Créer un flux</string>
+  <string name="feed_details">Détails du flux</string>
+  <string name="feed_write_post">Rédiger une publication</string>
+  <string name="feed_write_comment">Rédiger un commentaire</string>
+  <string name="feed_comment">Commentaire</string>
+  <string name="feed_reply">Répondre</string>
+  <string name="feed_react">Réagir à la publication</string>
+  <string name="feed_comments_expanded">Commentaires développés</string>
+  <string name="feed_comments_collapsed">Commentaires réduits</string>
+  <string name="feed_open_photo">Ouvrir la photo</string>
+  <string name="feed_play_video">Lire la vidéo</string>
+  <string name="feed_post_timestamp">%1$s · %2$s</string>
+  <plurals name="feed_comment_count">
+    <item quantity="one">%d commentaire</item>
+    <item quantity="many">%d commentaires</item>
+    <item quantity="other">%d commentaires</item>
+  </plurals>
+  <string name="conversation_type_feed">Flux</string>
+  <string name="leave_feed">Quitter le flux</string>
+  <string name="leave_feed_title">Quitter ce flux ?</string>
+  <string name="leave_feed_message">Le flux sera retiré de votre liste de conversations.</string>
+  <string name="feed_edit_title">Modifier le titre du flux</string>
+  <string name="feed_edit_description">Modifier la description du flux</string>
+  <string name="feed_not_admin">Seuls les administrateurs peuvent modifier les informations de ce flux</string>
   <string name="ab_action_flipcamera">Inverser la caméra</string>
   <string name="ab_action_hidepreview">Cacher la prévisualisation</string>
   <string name="remote_recording">%s En cours d\'enregistrement...</string>
@@ -175,6 +251,9 @@
   <string name="permission_dialog_post_notifications_title">Autoriser les notifications</string>
   <string name="permission_dialog_post_notifications_message">Jami a besoin de l\'autorisation de notification pour vous signaler les appels et messages entrants, même lorsque l\'application est en arrière-plan. Sans elle, vous pourriez manquer des appels.</string>
   <string name="permission_dialog_post_notifications_blocked_message">Les notifications sont désactivées pour Jami. Sans elles, vous manquerez les appels et messages entrants. Veuillez activer les notifications pour Jami dans les paramètres de l\'appareil.</string>
+  <string name="permission_dialog_local_network_title">Autoriser l’accès au réseau local</string>
+  <string name="permission_dialog_local_network_message">Jami a besoin d’accéder au réseau local pour connecter directement les appels aux appareils de votre réseau. Sans cet accès, les appels peuvent passer par un relais et être de moins bonne qualité.</string>
+  <string name="permission_dialog_local_network_blocked_message">L’accès au réseau local est désactivé pour Jami. Les appels vers les appareils de votre réseau peuvent passer par un relais et être de moins bonne qualité. Veuillez autoriser l’accès au réseau local pour Jami dans les paramètres de l’appareil.</string>
   <string name="permission_dialog_open_settings">Ouvrir les paramètres</string>
   <string name="permission_dialog_later">Plus tard</string>
   <!--QRCode Scan-->
@@ -304,6 +383,9 @@
   <string name="hist_contact_blocked">Contact bloqué</string>
   <string name="hist_contact_unblocked">Contact débloqué</string>
   <string name="hist_invitation_received">Invitation reçue</string>
+  <string name="conversation_joined_date">A rejoint</string>
+  <string name="contact_added_date">Ajouté</string>
+  <string name="contact_removed_date">Supprimé</string>
   <!--Account summary-->
   <string name="profile">Profil</string>
   <string name="profile_name">Nom du profile</string>
@@ -448,6 +530,12 @@
   <string name="bottomSheet_hangup_btn">Fin d’appel</string>
   <string name="bottomSheet_mute_microphone_btn">Micro</string>
   <string name="bottomSheet_sound_output_btn">Sons</string>
+  <string name="audio_output_dialog_title">Sortie audio</string>
+  <string name="audio_output_content_description">Sortie audio : %1$s</string>
+  <string name="audio_output_speaker">Haut-parleur</string>
+  <string name="audio_output_earpiece">Écouteur du téléphone</string>
+  <string name="audio_output_headset">Casque</string>
+  <string name="audio_output_bluetooth">Bluetooth</string>
   <string name="audio_output_mute">Couper le micro</string>
   <string name="bottomSheet_raiseHand_btn">Lever la main</string>
   <string name="camera_toggle_btn_description">Activer/désactiver la caméra</string>
@@ -473,7 +561,17 @@
   <string name="dialog_hint_description">Description</string>
   <string name="picker_title">Choisissez vos contacts</string>
   <string name="picker_btn">Choisissez vos contacts</string>
+  <string name="picker_close">Fermer le sélecteur de contacts</string>
   <string name="picker_search_hint">Recherche des contacts</string>
+  <string name="picker_create_group">Créer un groupe</string>
+  <string name="picker_add_members">Ajouter des membres</string>
+  <string name="picker_no_matches">Aucun contact correspondant</string>
+  <string name="picker_remove_contact">Retirer %1$s</string>
+  <plurals name="picker_selection_count">
+    <item quantity="one">Sélection : %d</item>
+    <item quantity="many">Sélection : %d</item>
+    <item quantity="other">Sélection : %d</item>
+  </plurals>
   <string name="no_contact_to_add">Vous n\'avez pas de contact à ajouter</string>
   <string name="bottomsheet_contact">Contact Jami\n%1$s</string>
   <string name="bottomsheet_block">Bloquer le membre</string>
@@ -641,14 +739,79 @@ Veuillez patienter.</string>
   <string name="shared_services_save">Sauvegarder</string>
   <!--Collaborative documents-->
   <string name="collab_documents">Documents</string>
+  <string name="collab_new_document">Nouveau document</string>
   <string name="collab_untitled">Document sans titre</string>
+  <string name="collab_document_name_hint">Nom du document</string>
   <string name="collab_create">Créer</string>
+  <string name="collab_rename">Renommer</string>
+  <string name="collab_open_error">Ce document n’a pas pu être ouvert.</string>
+  <string name="collab_no_documents">Aucun document n’a encore été rédigé dans cette conversation.</string>
+  <string name="collab_created_by">Créé par %1$s</string>
+  <string name="collab_editing_alone">Vous êtes la seule personne à modifier ce document</string>
+  <plurals name="collab_editing_others">
+    <item quantity="one">%1$d autre personne modifie ce document</item>
+    <item quantity="many">%1$d autres personnes modifient ce document</item>
+    <item quantity="other">%1$d autres personnes modifient ce document</item>
+  </plurals>
+  <string name="collab_history">Historique des versions</string>
+  <string name="collab_no_history">Ce document n’a pas encore de version enregistrée.</string>
+  <string name="collab_version_leave">Revenir à la version actuelle</string>
+  <string name="collab_version_shown">Version : %1$s</string>
+  <string name="collab_version_restore">Restaurer</string>
+  <string name="collab_version_restored">Le document a été restauré à cette version.</string>
+  <string name="collab_version_unchanged">Cette version est celle que vous possédez déjà.</string>
+  <string name="collab_version_restore_error">Impossible de restaurer cette version.</string>
+  <string name="collab_version_by">%1$s — %2$s</string>
+  <string name="collab_version_deltas">%1$s — %2$s, modifications : %3$d</string>
   <string name="collab_link_title">Lier</string>
   <string name="collab_link_hint">Adresse</string>
   <string name="collab_link_add">Ajouter</string>
   <string name="collab_link_remove">Supprimer</string>
+  <string name="collab_format_normal_text">Texte normal</string>
+  <string name="collab_format_default_font">Police par défaut</string>
+  <string name="collab_format_unavailable_font">Police indisponible</string>
+  <string name="collab_format_default_size">Taille par défaut</string>
+  <string name="collab_export">Exporter une copie locale</string>
+  <string name="collab_export_pdf">Exporter en PDF</string>
+  <string name="collab_export_html">Exporter en HTML</string>
+  <string name="collab_export_markdown">Exporter en Markdown</string>
+  <string name="collab_export_text">Exporter en texte brut</string>
+  <plurals name="collab_export_missing_images">
+    <item quantity="one">%1$d image de ce document n’a pas encore été reçue et ne figurera pas dans le fichier exporté.</item>
+    <item quantity="many">%1$d images de ce document n’ont pas encore été reçues et ne figureront pas dans le fichier exporté.</item>
+    <item quantity="other">%1$d images de ce document n’ont pas encore été reçues et ne figureront pas dans le fichier exporté.</item>
+  </plurals>
+  <string name="collab_export_anyway">Exporter quand même</string>
+  <string name="collab_export_error">Ce document n’a pas pu être exporté.</string>
+  <string name="collab_image_error">Cette image n’a pas pu être ajoutée.</string>
+  <string name="collab_image_too_large">Cette image est trop volumineuse pour être ajoutée à un document.</string>
+  <string name="collab_send_error">Vos modifications n’ont pas pu être envoyées.</string>
+  <string name="collab_editable_document">Document modifiable</string>
+  <string name="collab_create_error">Ce document n’a pas pu être créé.</string>
   <string name="collab_remove">Supprimer</string>
   <string name="collab_remove_title">Supprimer le document</string>
+  <string name="collab_remove_message">« %1$s » sera supprimé pour tous les membres de cette conversation. Cette action est irréversible.</string>
+  <string name="collab_remove_error">Ce document n’a pas pu être supprimé.</string>
   <string name="collab_remove_locally_title">Supprimer de cet appareil</string>
+  <string name="collab_remove_locally_message">« %1$s » sera retiré de cet appareil uniquement. Les autres membres le conserveront et il sera téléchargé si vous l’ouvrez à nouveau.</string>
+  <string name="collab_remove_locally_error">Ce document n’a pas pu être retiré de cet appareil.</string>
+  <string name="collab_not_on_this_device">absent de cet appareil</string>
+  <string name="collab_document_removed">Document supprimé</string>
+  <string name="collab_document_removed_message">« %1$s » a été supprimé par son auteur.</string>
+  <string name="collab_document_removed_locally">Document supprimé de cet appareil</string>
+  <string name="collab_document_removed_locally_message">« %1$s » n’est plus sur cet appareil. Si vous l’ouvrez à nouveau, il sera téléchargé.</string>
   <!--Threaded conversations-->
+  <string name="conversation_threaded_view">Affichage en fils de discussion</string>
+  <string name="conversation_threaded_view_summary">Afficher les réponses dans des fils de discussion. Ouvrez un fil pour le lire et y répondre</string>
+  <string name="conversation_thread_title">Fil de discussion</string>
+  <string name="conversation_thread_reply_hint">Répondre dans le fil de discussion</string>
+  <string name="conversation_thread_missing">Le message d’origine est indisponible. Revenez à la conversation pour continuer.</string>
+  <string name="conversation_thread_finding">Recherche du message dans l’historique de la conversation…</string>
+  <string name="conversation_thread_unavailable">Le message ou son message d’origine est indisponible.</string>
+  <string name="conversation_thread_close">Revenir à la conversation</string>
+  <plurals name="conversation_thread_replies">
+    <item quantity="one">%d commentaire</item>
+    <item quantity="many">%d commentaires</item>
+    <item quantity="other">%d commentaires</item>
+  </plurals>
 </resources>

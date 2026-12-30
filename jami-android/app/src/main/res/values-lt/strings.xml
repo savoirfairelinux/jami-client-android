@@ -120,6 +120,8 @@
   <string name="qr_code_not_contact">Ne Jami adresato QR kodas</string>
   <string name="contact_lists_save">Įrašyti</string>
   <string name="new_group">Nauja grupė</string>
+  <string name="feed_comment">Komentaras</string>
+  <string name="feed_reply">Atsakyti</string>
   <string name="ab_action_flipcamera">Apversti kamerą</string>
   <string name="ab_action_hidepreview">Slėpti peržiūrą</string>
   <!--Text messages-->

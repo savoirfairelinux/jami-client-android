@@ -17,9 +17,9 @@
   <string name="collab_format_italic">斜體</string>
   <string name="collab_format_underline">底線</string>
   <string name="collab_format_strike">刪除線</string>
-  <string name="collab_format_h1">標題1</string>
-  <string name="collab_format_h2">標題2</string>
-  <string name="collab_format_h3">標題3</string>
+  <string name="collab_format_h1">標題H1</string>
+  <string name="collab_format_h2">標題H2</string>
+  <string name="collab_format_h3">標題H3</string>
   <string name="collab_format_bullet_list">項目符號清單</string>
   <string name="collab_format_ordered_list">項目編號清單</string>
   <string name="collab_format_align_left">靠左對齊</string>
@@ -30,7 +30,7 @@
   <string name="collab_format_image">插入圖片</string>
   <string name="collab_format_clear">清除格式</string>
   <string name="collab_format_paragraph_style">‌段落样式</string>
-  <string name="collab_format_font">字体</string>
+  <string name="collab_format_font">字型</string>
   <string name="collab_format_size">字型大小</string>
   <string name="collab_format_alignment">段落對齊</string>
   <string name="collab_format_choice">%1$s: %2$s</string>

@@ -24,7 +24,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Søker</string>
     <string name="call_human_state_incoming">Innkommende</string>
     <string name="call_human_state_connecting">Kobler opp</string>
-    <string name="call_human_state_ringing">Ringer</string>
+    <string name="call_human_state_ringing">Kaller opp</string>
     <string name="call_human_state_current">Snakker</string>
     <string name="call_human_state_busy">Opptatt</string>
     <string name="call_human_state_hold">Parker</string>
