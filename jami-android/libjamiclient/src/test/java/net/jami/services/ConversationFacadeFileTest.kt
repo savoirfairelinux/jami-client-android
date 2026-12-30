@@ -5,12 +5,17 @@ import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
+import io.reactivex.rxjava3.plugins.RxJavaPlugins
+import io.reactivex.rxjava3.processors.PublishProcessor
+import io.reactivex.rxjava3.schedulers.TestScheduler
 import io.reactivex.rxjava3.subjects.CompletableSubject
 import net.jami.model.Account
 import net.jami.model.AccountConfig
 import net.jami.model.ConfigKey
 import net.jami.model.Conversation
 import net.jami.model.Uri
+import net.jami.model.interaction.DataTransfer
+import net.jami.model.interaction.Interaction.TransferStatus
 import net.jami.utils.Log
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -222,5 +227,50 @@ class ConversationFacadeFileTest {
 
         assertEquals(swarm, resolved)
         verify(accounts, never()).loadMore(swarm)
+    }
+
+    @Test
+    fun autoAcceptsAllAvailableTransfersEmittedInABurst() {
+        Log.injectLogService(mock(LogService::class.java))
+        val account = Account(
+            "account",
+            mapOf(ConfigKey.ACCOUNT_TYPE.key to AccountConfig.ACCOUNT_TYPE_JAMI),
+            emptyList(),
+            mapOf(ConfigKey.ACCOUNT_REGISTRATION_STATUS.key to "REGISTERED")
+        )
+        val conversation = account.newSwarm("swarm-id", Conversation.Mode.OneToOne)
+        val transfers = PublishProcessor.create<DataTransfer>()
+        val accounts = mock(AccountService::class.java, noEvents)
+        `when`(accounts.dataTransfers).thenReturn(transfers)
+        `when`(accounts.getAccount(account.accountId)).thenReturn(account)
+        val prefs = mock(PreferencesService::class.java)
+        `when`(prefs.getMaxFileAutoAccept(account.accountId)).thenReturn(10_000)
+
+        val scheduler = TestScheduler()
+        RxJavaPlugins.setComputationSchedulerHandler { scheduler }
+        try {
+            ConversationFacade(
+                mock(HistoryService::class.java), mock(CallService::class.java, noEvents), accounts,
+                mock(ContactService::class.java), mock(NotificationService::class.java),
+                mock(HardwareService::class.java), mock(DeviceRuntimeService::class.java), prefs
+            )
+            val fileIds = (0 until 160).map { "file-$it" }
+            for (fileId in fileIds) {
+                transfers.onNext(DataTransfer(
+                    fileId, account.accountId, "a".repeat(40), "$fileId.bin", false, 1L, 1024L, 0L
+                ).apply {
+                    this.conversation = conversation
+                    transferStatus = TransferStatus.FILE_AVAILABLE
+                })
+            }
+            scheduler.triggerActions()
+
+            val accepted = mockingDetails(accounts).invocations
+                .filter { it.method.name == "acceptFileTransfer" }
+                .map { it.getArgument<String>(1) }
+            assertEquals(fileIds, accepted)
+        } finally {
+            RxJavaPlugins.reset()
+        }
     }
 }
