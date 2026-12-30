@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68432b10_1b864488",
+        "filename": "jami-android/app/src/main/java/cx/ring/services/NotificationServiceImpl.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T20:46:54Z",
+      "side": 1,
+      "message": "[warning] Line 883: 🟡 When `remove` is true for an ongoing transfer, this still classifies the operation as progress-only. If the queue already has its post-render 500 ms timer pending, the removal replaces `latest` and waits for that timer, leaving the notification visible after the conversation becomes active. Treat removals as non-progress events (for example, require `!remove` in this condition) so they bypass coalescing and run immediately.",
+      "revId": "7642a5245760aec4fc52e31c228c914023f3fb1b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
