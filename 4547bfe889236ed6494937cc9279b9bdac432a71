@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c84614f_7b868c55",
+        "filename": "jami-android/app/src/androidTest/java/cx/ring/account/ProfilePhotoFragmentInstrumentedTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T21:41:51Z",
+      "side": 1,
+      "message": "[warning] Line 94: 🟡 These assertions pass even if every flip fails or leaves the original camera selected: `switchCamera()` catches selection errors and the controller remains non-null. On devices with both cameras, assert the selected lens alternates after each click, and exercise capture after switching so this actually covers hardware camera switching.",
+      "revId": "4547bfe889236ed6494937cc9279b9bdac432a71",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2487686f_5e3264f4",
+        "filename": "jami-android/app/src/main/java/cx/ring/account/ProfilePhotoFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T21:41:51Z",
+      "side": 1,
+      "message": "[error] Line 211: 🔴 Checking only whether a binding exists does not reject a callback from an earlier view: if this fragment is detached and reattached before the capture finishes, the new binding is non-null, so the stale callback publishes the old photo and pops the newly opened screen. Capture the originating view/controller or view lifecycle owner when starting the capture and require it to still match here; add a detach/reattach regression test.",
+      "revId": "4547bfe889236ed6494937cc9279b9bdac432a71",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
