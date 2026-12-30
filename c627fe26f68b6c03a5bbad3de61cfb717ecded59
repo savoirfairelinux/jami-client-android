@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b0e1f8_3d806ab3",
+        "filename": "jami-android/app/src/main/res/values-zh-rCN/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T20:08:59Z",
+      "side": 1,
+      "message": "[warning] Line 192: 🟡 These accessibility labels contain stray Latin text (`sesi`, `ao`, `piv`, `izj`), making the comment state and media actions difficult to understand with TalkBack. Correct all four labels in the Chinese locale variants (also `values-zh`, `values-b+zh+Hans`, `values-b+zh+Hant`, `values-zh-rHK`, `values-cmn`, `values-hak` and `values-nan`); `values-zh-rTW/strings.xml:97` also introduces `miri` into the location-sharing message.",
+      "revId": "c627fe26f68b6c03a5bbad3de61cfb717ecded59",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35399ec_48639107",
+        "filename": "jami-android/app/src/main/res/values-zh-rTW/strings.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T20:08:59Z",
+      "side": 1,
+      "message": "[warning] Line 73: 🟡 `撥出通話` means an outgoing call, but this notification is also used for active incoming calls. Restore a direction-neutral translation such as `進行中的通話` here and for `ongoing_call` on line 112, which has the same regression.",
+      "revId": "c627fe26f68b6c03a5bbad3de61cfb717ecded59",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce82230_6b2a650d",
+        "filename": "jami-android/app/src/main/res/values-zh-rTW/strings_call.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T20:08:59Z",
+      "side": 1,
+      "message": "[warning] Line 29: 🟡 `通話` suggests a call is already in progress, although this state is shown while the outgoing call is still ringing. Use a calling-in-progress translation such as `正在撥打` so users can distinguish it from an answered call.",
+      "revId": "c627fe26f68b6c03a5bbad3de61cfb717ecded59",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
