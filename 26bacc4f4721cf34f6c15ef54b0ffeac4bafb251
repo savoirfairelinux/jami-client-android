@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208898d7_7fcf7019",
+        "filename": "jami-android/app/src/main/java/cx/ring/utils/BiometricHelper.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T05:03:34Z",
+      "side": 1,
+      "message": "[warning] Line 138: 🟡 Rotating the device during authentication breaks this operation: the biometric prompt callback is not reattached to the recreated fragment, and a restored password dialog loses its non-persisted listener. Preserve the pending removal and reconnect the prompt/dialog result to the recreated fragment so the user can complete or cancel it after a configuration change.",
+      "revId": "26bacc4f4721cf34f6c15ef54b0ffeac4bafb251",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
