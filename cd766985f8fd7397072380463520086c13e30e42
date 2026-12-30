@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383066b9_8d697d59",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/account/AccountWizardPresenter.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T21:43:30Z",
+      "side": 1,
+      "message": "[error] Line 114: 🔴 A timeout does not cancel the daemon\u0027s name registration; it only unsubscribes from the result. A slow registration can therefore succeed after the UI says it failed and the user continues without a username, unexpectedly making this identity discoverable. Keep tracking the pending operation and distinguish an unknown outcome from a confirmed failure, or cancel it in the daemon before offering this action.",
+      "revId": "cd766985f8fd7397072380463520086c13e30e42",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc4be4c_e0f4c0f5",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/account/AccountWizardPresenter.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T21:43:30Z",
+      "side": 1,
+      "message": "[error] Line 280: 🔴 The created account is kept only in the activity ViewModel, which is lost on process death. If Android kills the app while the user is in the photo picker or on the profile screen, the restored screen lets them enter a profile, but Finish takes this branch and silently discards it; restoring the username screen can also allow another identity to be created. Persist the created account ID and setup state and rehydrate them before restoring either step.",
+      "revId": "cd766985f8fd7397072380463520086c13e30e42",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
