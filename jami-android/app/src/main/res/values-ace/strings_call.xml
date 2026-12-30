@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">ڤرچاي</string>
     <string name="call_human_state_incoming">ڤڠاجين</string>
     <string name="call_human_state_connecting">ڤڠاجين</string>
-    <string name="call_human_state_ringing">ڤڠاجرن</string>
+    <string name="call_human_state_ringing">ڤڠاجين</string>
     <string name="call_human_state_current">مڠهادڤ</string>
     <string name="call_human_state_hungup">ڤرنه</string>
     <string name="call_human_state_busy">مصروف</string>

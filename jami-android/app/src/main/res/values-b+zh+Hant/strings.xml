@@ -184,6 +184,19 @@
   <string name="feed_name">频道名称</string>
   <string name="create_feed">创建频道</string>
   <string name="feed_details">频道详情</string>
+  <string name="feed_write_post">寫下貼文</string>
+  <string name="feed_write_comment">寫下留言</string>
+  <string name="feed_comment">留言</string>
+  <string name="feed_reply">回覆</string>
+  <string name="feed_react">回應貼文</string>
+  <string name="feed_comments_expanded">留言已展開</string>
+  <string name="feed_comments_collapsed">留言已收合</string>
+  <string name="feed_open_photo">開啟相片</string>
+  <string name="feed_play_video">播放影片</string>
+  <string name="feed_post_timestamp">%1$s · %2$s</string>
+  <plurals name="feed_comment_count">
+    <item quantity="other">%d 則留言</item>
+  </plurals>
   <string name="conversation_type_feed">频道</string>
   <string name="leave_feed">退出频道</string>
   <string name="leave_feed_title">退出此频道？</string>

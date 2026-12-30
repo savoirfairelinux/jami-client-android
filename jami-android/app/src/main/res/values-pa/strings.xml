@@ -91,6 +91,7 @@
   <string name="share_via">ਇਸ ਰਾਹੀਂ ਸਾਂਝਾ ਕਰੋ</string>
   <string name="scan_qr">QR ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
   <string name="qr_code">QR ਕੋਡ</string>
+  <string name="feed_reply">ਜਵਾਬ ਦਿਓ</string>
   <string name="ab_action_flipcamera">ਕੈਮਰਾ ਪਲਟਾਓ</string>
   <string name="ab_action_hidepreview">ਝਲਕ ਲੁਕਾਓ</string>
   <!--Text messages-->

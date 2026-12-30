@@ -15,6 +15,7 @@
   <string name="pref_pushNotifications_title">Notifications poussées</string>
   <string name="pref_pushNotifications_summary">Utiliser les serveurs de Google pour permettre la réception des appels et des messages en arrière plan.</string>
   <string name="pref_unifiedPush_summary">Utiliser un service UnifiedPush pour permettre la réception d\'appels/messages en arrière-plan</string>
+  <string name="pref_huaweiPush_summary">Utiliser les serveurs Huawei pour recevoir les appels et les messages en arrière-plan</string>
   <string name="pref_video_advanced_title">Paramètres vidéos avancés</string>
   <string name="pref_video_advanced_summary">Modifier le débit vidéo, la résolution et d\'autres fonctionnalités expérimentales</string>
   <string name="pref_hd_summary">Activer l\'envoi de vidéo HD</string>
@@ -68,6 +69,7 @@
   <string name="connectivity_local_node_title">Noeud DHT local</string>
   <string name="connectivity_local_node_description">Utiliser un nœud DHT local pour se connecter aux autres appareils Jami et aux contacts.   </string>
   <string name="connectivity_unified_push_description">Utiliser un serveur de notification poussée unifiée personnalisé pour recevoir des notifications.</string>
+  <string name="connectivity_huawei_push_description">Utiliser Huawei Push Kit et un proxy DHT pour recevoir des notifications push.</string>
   <string name="connectivity_custom_title">Personnalisé</string>
   <string name="connectivity_custom_description">N\'utilise actuellement aucun des préréglages de configuration disponibles.</string>
   <!--Extension-->

@@ -29,12 +29,12 @@
   <string name="pref_systemContacts_summary">使用系統聯絡人顯示通話方的詳細資料</string>
   <string name="pref_systemDialer_title">使用 Jami 撥打系統的電話功能</string>
   <string name="pref_systemDialer_summary">當可使用時，使用 Jami 撥打系統的電話。</string>
-  <string name="pref_startOnBoot_title">開機時啟動 Jami</string>
-  <string name="pref_startOnBoot_summary">開機時在背景啟動 Jami</string>
+  <string name="pref_startOnBoot_title">啟動 Jami 於開機時</string>
+  <string name="pref_startOnBoot_summary">執行 Jami 於背景中，當系統啟動時。</string>
   <string name="pref_clearHistory_title">清除歷史記錄</string>
   <string name="pref_clearHistory_summary">清除全部交談歷史記錄。此操作無法撤消。</string>
   <string name="pref_notification_title">通知可以呈現</string>
-  <string name="pref_notification_summary">設定鎖定畫面上的應用程式通知可以呈現。</string>
+  <string name="pref_notification_summary">設定應用程式通知可以呈現在鎖定畫面上。</string>
   <string name="pref_connectivity_title">連線模式</string>
   <string name="pref_connectivity_summary">選擇如何連線 Jami 至分散式系統以接收通訊和訊息。</string>
   <string name="pref_blackList_title">封鎖清單</string>
@@ -76,13 +76,13 @@
   <!--Extension-->
   <string name="pref_enable_extensions_title">啟用擴充程式</string>
   <string name="pref_enable_extensions_summary">啟用擴充程式，並設定其參數</string>
-  <string name="pref_available_extensions_title">可用的擴充程式</string>
-  <string name="pref_available_extensions_summary">已經安裝擴充程式，並新添擴充程式</string>
-  <string name="fab_extensions_add">新添擴充程式</string>
+  <string name="pref_available_extensions_title">可供使用的擴充程式</string>
+  <string name="pref_available_extensions_summary">已經安裝擴充程式，並新增擴充程式</string>
+  <string name="fab_extensions_add">新增擴充程式</string>
   <string name="extension_uninstall_title">要解除安裝擴充程式？</string>
   <string name="extension_reset_preferences">重新設定擴充程式偏好設定</string>
   <string name="extension_reset_preferences_summary">擴充程式已經還原成預設設定</string>
-  <string name="extension_reset_preferences_ask">您想要重新設定通用擴充程式設定嗎？</string>
+  <string name="extension_reset_preferences_ask">想要重新設定通則擴充程式設定嗎？</string>
   <string name="extension_reset_account_preferences_ask">您想重新設定帳號擴充程式設定嗎？</string>
   <string name="account_advanced_reset">重新設定進階設定</string>
   <string name="account_advanced_reset_summary">還原預設的進階設定</string>

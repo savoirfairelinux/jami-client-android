@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">מחפש</string>
     <string name="call_human_state_incoming">נכנסת</string>
     <string name="call_human_state_connecting">מתחבר</string>
-    <string name="call_human_state_ringing">מצלצל</string>
+    <string name="call_human_state_ringing">מתקשרים</string>
     <string name="call_human_state_current">מדבר</string>
     <string name="call_human_state_hungup">נגמר.</string>
     <string name="call_human_state_busy">עסוק</string>

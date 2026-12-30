@@ -60,7 +60,7 @@
   <string name="notif_group_calls">Panggilan</string>
   <string name="notif_mark_as_read">വായിക്കുന്നതു പോലെ അടയാളപ്പെടുത്തുക</string>
   <string name="notif_dismiss">വിസമ്മതിക്കുക</string>
-  <string name="notif_reply">മറുപടി</string>
+  <string name="notif_reply">Balas</string>
   <string name="notif_incoming_file_transfer_title">%1$s ൽ നിന്നും വരുന്ന ഫയൽ</string>
   <string name="notif_outgoing_file_transfer_title">%1$s ലേക്ക് ഫയൽ അയയ്ക്കുക</string>
   <string name="notif_incoming_picture">%1$s എന്നതിൽ നിന്നുള്ള ചിത്രം</string>
@@ -96,6 +96,7 @@
   <string name="scan_qr">Imbas kod QR</string>
   <string name="qr_code">ക്യുആർ കോഡ്</string>
   <string name="contact_lists_save">സംരക്ഷിക്കുക</string>
+  <string name="feed_reply">Balas</string>
   <string name="ab_action_flipcamera">Tukar kamera</string>
   <string name="ab_action_hidepreview">മുൻകൂർ കാണൽ മറയ്ക്കുക</string>
   <string name="remote_recording">%s റെക്കോർഡിംഗ്</string>
@@ -251,7 +252,7 @@
   <string name="menu_message_edit">സന്ദേശം തിരുത്തുക</string>
   <string name="menu_message_delete">സന്ദേശം ഇല്ലാതാക്കുക</string>
   <string name="menu_message_cancel">Batalkan mesej</string>
-  <string name="menu_message_reply">മറുപടി</string>
+  <string name="menu_message_reply">Balas</string>
   <string name="menu_delete">Hapus</string>
   <string name="pref_darkTheme_title">ഇരുണ്ട വിഷയം</string>
   <string name="pref_darkTheme_summary">സിസ്റ്റം പെരുമാറ്റം ഉപയോഗിക്കുന്നതിനു പകരം എപ്പോഴും ഇരുണ്ട തീം പ്രവർത്തനക്ഷമമാക്കുക</string>

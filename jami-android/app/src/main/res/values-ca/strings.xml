@@ -137,6 +137,7 @@
   <string name="qr_code_not_contact">No és un codi QR de contacte de Jami</string>
   <string name="contact_lists_save">Desa</string>
   <string name="new_group">Grup nou</string>
+  <string name="feed_reply">Respon</string>
   <string name="ab_action_flipcamera">Canvia la càmera</string>
   <string name="ab_action_hidepreview">Amaga la previsualització</string>
   <string name="remote_recording">%s gravant...</string>

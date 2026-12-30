@@ -15,8 +15,25 @@
   <string name="qrcode_to_scan">Code QR à scanner</string>
   <string name="collab_format_bold">Gras</string>
   <string name="collab_format_italic">Italique</string>
+  <string name="collab_format_underline">Souligner</string>
   <string name="collab_format_strike">Barré</string>
+  <string name="collab_format_h1">Titre 1</string>
+  <string name="collab_format_h2">Titre 2</string>
+  <string name="collab_format_h3">Titre 3</string>
+  <string name="collab_format_bullet_list">Liste à puces</string>
+  <string name="collab_format_ordered_list">Liste numérotée</string>
+  <string name="collab_format_align_left">Aligner à gauche</string>
+  <string name="collab_format_align_center">Centrer</string>
+  <string name="collab_format_align_right">Aligner à droite</string>
+  <string name="collab_format_align_justify">Justifier</string>
+  <string name="collab_format_link">Insérer un lien</string>
+  <string name="collab_format_image">Insérer une image</string>
+  <string name="collab_format_clear">Effacer la mise en forme</string>
+  <string name="collab_format_paragraph_style">Style de paragraphe</string>
+  <string name="collab_format_font">Police</string>
   <string name="collab_format_size">Taille de la police</string>
+  <string name="collab_format_alignment">Alignement des paragraphes</string>
+  <string name="collab_format_choice">%1$s : %2$s</string>
   <string name="collab_undo">Défaire</string>
   <string name="collab_redo">Rétablir</string>
 </resources>

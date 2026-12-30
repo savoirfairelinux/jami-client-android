@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Kutafuta</string>
     <string name="call_human_state_incoming">Kuingia</string>
     <string name="call_human_state_connecting">Kuunganisha</string>
-    <string name="call_human_state_ringing">Kupiga</string>
+    <string name="call_human_state_ringing">Inapiga simu</string>
     <string name="call_human_state_current">Kuzungumza</string>
     <string name="call_human_state_hungup">Kuisha</string>
     <string name="call_human_state_busy">Ni mwenye shughuli nyingi</string>

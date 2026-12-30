@@ -15,6 +15,7 @@
   <string name="pref_pushNotifications_title">Potisna sporočila</string>
   <string name="pref_pushNotifications_summary">Uporabi strežnike Google za sprejemanje klicev/sporočil v ozadju</string>
   <string name="pref_unifiedPush_summary">Uporabi storitev UnifiedPush za omogočanje prejemanja klicev/sporočil v ozadju</string>
+  <string name="pref_huaweiPush_summary">Uporabi strežnike Huawei za sprejemanje klicev/sporočil v ozadju</string>
   <string name="pref_video_advanced_title">Napredne nastavitve videa</string>
   <string name="pref_video_advanced_summary">Spremeni bitno hitrost videa, ločljivost, kot tudi eksperimentalne funkcije</string>
   <string name="pref_hd_summary">Omogoči pošiljanje HD-videa</string>
@@ -69,6 +70,7 @@
   <string name="connectivity_local_node_title">Krajevno vozlišče DHT</string>
   <string name="connectivity_local_node_description">Uporabi krajevno vozlišče DHT za povezovanje z drugimi napravami in stiki Jami.</string>
   <string name="connectivity_unified_push_description">Uporabite strežnik UnifiedPush za prejemanje potisnih obvestil.</string>
+  <string name="connectivity_huawei_push_description">Uporabite Huawei Push Kit in posredovalni strežnik DHT za prejemanje potisnih obvestil.</string>
   <string name="connectivity_custom_title">Po meri</string>
   <string name="connectivity_custom_description">Trenutno ne uporablja nobenih razpoložljivih prilagoditvenih prednastavitev.</string>
   <!--Extension-->

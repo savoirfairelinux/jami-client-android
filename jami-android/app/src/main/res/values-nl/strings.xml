@@ -137,6 +137,7 @@
   <string name="qr_code_not_contact">Geen Jami contact QR code</string>
   <string name="contact_lists_save">Opslaan</string>
   <string name="new_group">Nieuwe groep</string>
+  <string name="feed_reply">Beantwoorden</string>
   <string name="ab_action_flipcamera">Camera draaien</string>
   <string name="ab_action_hidepreview">Verberg voorbeeld</string>
   <string name="remote_recording">%s aan het opnemen...</string>

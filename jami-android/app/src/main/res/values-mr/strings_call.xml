@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">शोध</string>
     <string name="call_human_state_incoming">येणारे</string>
     <string name="call_human_state_connecting">जोडणी</string>
-    <string name="call_human_state_ringing">गोंधळ</string>
+    <string name="call_human_state_ringing">कॉल करीत आहे</string>
     <string name="call_human_state_current">बोलणे</string>
     <string name="call_human_state_hungup">पूर्ण</string>
     <string name="call_human_state_busy">व्यस्त</string>

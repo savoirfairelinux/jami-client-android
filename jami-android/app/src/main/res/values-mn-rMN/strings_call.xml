@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Танд хайж байна</string>
     <string name="call_human_state_incoming">Хөгжиж байна</string>
     <string name="call_human_state_connecting">Харилцаа холбоо</string>
-    <string name="call_human_state_ringing">Хүлээн</string>
+    <string name="call_human_state_ringing">Залгаж байна</string>
     <string name="call_human_state_current">Хэлэлцэж байна</string>
     <string name="call_human_state_hungup">Өдсөн</string>
     <string name="call_human_state_busy">Хөгжилтэй</string>

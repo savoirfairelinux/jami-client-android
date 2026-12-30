@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">தேடுதல்</string>
     <string name="call_human_state_incoming">வருகை</string>
     <string name="call_human_state_connecting">இணைப்பு</string>
-    <string name="call_human_state_ringing">குரல்</string>
+    <string name="call_human_state_ringing">அழைப்பு</string>
     <string name="call_human_state_current">பேசுவது</string>
     <string name="call_human_state_hungup">முடிந்தது</string>
     <string name="call_human_state_busy">பிஸியாக</string>

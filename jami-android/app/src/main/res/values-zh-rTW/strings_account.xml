@@ -250,7 +250,7 @@
   <string name="account_rename_device_hint">選擇新裝置名稱</string>
   <string name="account_device_name_empty">裝置名稱不可空白。</string>
   <string name="account_device_this_indicator">此裝置</string>
-  <string name="account_device_last_sync">已同步: %1$s</string>
+  <string name="account_device_last_sync">已經同步: %1$s</string>
   <string name="account_device_never_synced">永不</string>
   <string name="account_disabled_indicator">已經停用</string>
   <string name="account_device_id">裝置 ID</string>
@@ -260,7 +260,7 @@
   <string name="account_link_device_title">連結新裝置</string>
   <string name="account_link_password">該帳號採用密碼加密，請輸入密碼以生成驗證碼。</string>
   <string name="account_link_generate_button">生成</string>
-  <string name="account_link_time_valid">驗證碼將會失效： %1$秒。</string>
+  <string name="account_link_time_valid">驗證碼將會失效： %1$s。</string>
   <string name="account_link_device_info">選擇〔連結新裝置〕自其他 Jami 應用程式，以顯示 QR碼或驗證碼。</string>
   <string name="account_generate_export_device">在其他裝置上</string>
   <string name="account_generate_export_info">安裝並啟動 Jami。選擇〔自其他裝置匯入〕，並掃瞄 QR碼。或手動輸入 PIN 碼。</string>

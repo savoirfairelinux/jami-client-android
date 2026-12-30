@@ -138,6 +138,7 @@
   <string name="qr_code_not_contact">Non è un codice QR di contatto Jami</string>
   <string name="contact_lists_save">Salva</string>
   <string name="new_group">Nuovo gruppo</string>
+  <string name="feed_reply">Rispondi</string>
   <string name="ab_action_flipcamera">Cambia fotocamera</string>
   <string name="ab_action_hidepreview">Nascondi anteprima</string>
   <string name="remote_recording">%s in registrazione…</string>
