@@ -19,11 +19,9 @@ package net.jami.services
 import com.google.gson.JsonParseException
 import com.google.gson.JsonParser
 import io.reactivex.rxjava3.core.Completable
-import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.core.Maybe
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.core.Single
-import io.reactivex.rxjava3.processors.PublishProcessor
 import io.reactivex.rxjava3.schedulers.Schedulers
 import io.reactivex.rxjava3.subjects.BehaviorSubject
 import io.reactivex.rxjava3.subjects.PublishSubject
@@ -199,9 +197,9 @@ class AccountService(
         }
         .share()
     private val messageSubject: Subject<Interaction> = PublishSubject.create()
-    private val dataTransfersProcessor = PublishProcessor.create<DataTransfer>().toSerialized()
-    val dataTransfers: Flowable<DataTransfer>
-        get() = dataTransfersProcessor
+    private val dataTransferSubject = PublishSubject.create<DataTransfer>().toSerialized()
+    val dataTransfers: Observable<DataTransfer>
+        get() = dataTransferSubject
     private val incomingRequestsSubject: Subject<TrustRequest> = PublishSubject.create()
 
     enum class LookupState(state: Int) {
@@ -2024,7 +2022,7 @@ class AccountService(
                     synchronized(transfer) { transfer.transferStatus == statusAtStart }
             }
             if (isCurrent)
-                dataTransfersProcessor.onNext(transfer)
+                dataTransferSubject.onNext(transfer)
         }
 
         fun retry() {
@@ -2074,7 +2072,7 @@ class AccountService(
                     updated || emitAlways
                 }
                 if (shouldEmit && emitEvent)
-                    dataTransfersProcessor.onNext(transfer)
+                    dataTransferSubject.onNext(transfer)
             }, { error ->
                 Log.w(TAG, "Unable to load data transfer info", error)
                 if (attempt < maxRetries)
@@ -2201,7 +2199,7 @@ class AccountService(
                 return
         }
         Log.d(TAG, "Data Transfer dataTransferSubject.onNext")
-        dataTransfersProcessor.onNext(transfer)
+        dataTransferSubject.onNext(transfer)
     }
 
     fun setProxyEnabled(enabled: Boolean) {
