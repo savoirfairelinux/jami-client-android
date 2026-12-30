@@ -847,7 +847,6 @@ class ConversationFacade(
 
         mDisposableBag.add(mAccountService.dataTransfers
             .observeOn(Schedulers.computation())
-            .onBackpressureLatest()
             .subscribe({ transfer: DataTransfer -> handleDataTransferEvent(transfer) },
                  { e: Throwable -> Log.e(TAG, "Error adding data transfer", e) }))
         mDisposableBag.add(
