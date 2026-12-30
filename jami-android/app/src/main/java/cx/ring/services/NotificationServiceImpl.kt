@@ -98,7 +98,7 @@ class NotificationServiceImpl(
 
     private val callNotifications = ConcurrentHashMap<Int, Notification>()
     private val dataTransferNotifications = ConcurrentHashMap<Int, Notification>()
-    private val fileTransferNotificationWorker = Schedulers.io().createWorker()
+    private val fileTransferNotifications = FileTransferNotificationQueue(Schedulers.io().createWorker())
     private var pendingNotificationActions = ArrayList<() -> Unit>()
     private var pendingScreenshareCallbacks = HashMap<String, () -> Unit>()
     @Volatile private var callServiceStarted = false
@@ -549,21 +549,20 @@ class NotificationServiceImpl(
      *
      * @param transfer the data transfer object
      * @param conversation  the contact to whom the data transfer is being sent
-     * @param remove   true if it should be removed from current calls
+     * @param remove   true if the conversation is visible and the notification should be removed
      */
     override fun handleDataTransferNotification(transfer: DataTransfer, conversation: Conversation, remove: Boolean) {
         Log.d(TAG, "handleDataTransferNotification, a data transfer event is in progress $remove")
         if (DeviceUtils.isTv(mContext))
             return
-        if (!remove) {
-            showFileTransferNotification(conversation, transfer)
-        } else {
-            removeTransferNotification(ConversationPath.toUri(conversation), transfer.fileId ?: transfer.id.toString())
-        }
+        enqueueFileTransferNotification(conversation, transfer, remove)
     }
 
     override fun removeTransferNotification(accountId: String, conversationUri: net.jami.model.Uri, fileId: String) {
-        removeTransferNotification(ConversationPath.toUri(accountId, conversationUri), fileId)
+        val path = ConversationPath.toUri(accountId, conversationUri)
+        fileTransferNotifications.submit(path, fileId, progressOnly = false) {
+            stopFileTransferNotification(path, fileId)
+        }
     }
 
     /**
@@ -571,7 +570,7 @@ class NotificationServiceImpl(
      *
      * @param fileId the transfer id which is required to generate the notification id
      */
-    private fun removeTransferNotification(path: Uri, fileId: String) {
+    private fun stopFileTransferNotification(path: Uri, fileId: String) {
         val id = getFileTransferNotificationId(path, fileId)
         try {
             mContext.startService(Intent(DataTransferService.ACTION_STOP, path, mContext, DataTransferService::class.java)
@@ -876,32 +875,42 @@ class NotificationServiceImpl(
         }
     }
 
-    @SuppressLint("RestrictedApi")
     override fun showFileTransferNotification(conversation: Conversation, info: DataTransfer) {
-        fileTransferNotificationWorker.schedule {
-            try {
-                showFileTransferNotificationNow(conversation, info)
-            } catch (e: Exception) {
-                Log.w(TAG, "Error showing file transfer notification", e)
+        enqueueFileTransferNotification(conversation, info, remove = false)
+    }
+
+    private fun enqueueFileTransferNotification(conversation: Conversation, info: DataTransfer, remove: Boolean) {
+        val event = info.transferStatus
+        val path = ConversationPath.toUri(conversation)
+        val fileId = info.fileId ?: info.id.toString()
+        fileTransferNotifications.submit(path, fileId, event == TransferStatus.TRANSFER_ONGOING) {
+            if (remove) {
+                stopFileTransferNotification(path, fileId)
+            } else {
+                try {
+                    showFileTransferNotificationNow(conversation, info, path, fileId, event)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Error showing file transfer notification", e)
+                }
             }
         }
     }
 
-    private fun showFileTransferNotificationNow(conversation: Conversation, info: DataTransfer) {
-        val event = info.transferStatus
+    @SuppressLint("RestrictedApi")
+    private fun showFileTransferNotificationNow(
+        conversation: Conversation, info: DataTransfer, path: Uri, dataTransferId: String, event: TransferStatus
+    ) {
         if (event == TransferStatus.FILE_AVAILABLE)
             return
-        val path = ConversationPath.toUri(conversation)
         Log.d(TAG, "showFileTransferNotification $path")
-        val dataTransferId = info.fileId ?: info.id.toString()
         val notificationId = getFileTransferNotificationId(path, dataTransferId)
         val intentViewConversation = Intent(Intent.ACTION_VIEW, path, mContext, HomeActivity::class.java)
         //val profile = getProfile(conversation)
         val author = mContactService.getLoadedContact(info.account!!, info.author!!).blockingGet()
 
         if (event.isOver) {
-            removeTransferNotification(path, dataTransferId)
-            if (info.isOutgoing || info.isError) {
+            stopFileTransferNotification(path, dataTransferId)
+            if (info.isOutgoing || event.isError) {
                 return
             }
         }
@@ -914,7 +923,7 @@ class NotificationServiceImpl(
                 .setSmallIcon(R.drawable.ic_ring_logo_white)
                 .setContentIntent(PendingIntent.getActivity(mContext, random.nextInt(), intentViewConversation, ContentUri.immutable()))
                 .setAutoCancel(true)
-            if (info.showPicture()) {
+            if (event == TransferStatus.TRANSFER_FINISHED && info.isPicture) {
                 val filePath = mDeviceRuntimeService.getConversationPath(info)
                 val img: Bitmap
                 try {
