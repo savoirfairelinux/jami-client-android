@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7990fa5_d36f68ea",
+        "filename": "jami-android/app/src/main/java/cx/ring/account/ProfilePhotoFragment.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2026-12-30T21:40:27Z",
+      "side": 1,
+      "message": "[warning] Line 218: 🟡 If `takePicture()` throws synchronously, this catch only logs the failure, leaving the capture screen enabled with no indication that the photo was not taken. Show a camera error to the user (and remove the unused photo file) so the failure is actionable.",
+      "revId": "d49211c11664b07daec0d66e64a1e54bf759405a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
