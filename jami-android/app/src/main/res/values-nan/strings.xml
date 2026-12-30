@@ -86,7 +86,7 @@
   <string name="notif_background_service">Jami 正在后台运行</string>
   <string name="notif_mark_as_read">标记为已读</string>
   <string name="notif_dismiss">移除</string>
-  <string name="notif_reply">回覆</string>
+  <string name="notif_reply">回复</string>
   <string name="notif_incoming_file_transfer_title">从%1$s收到文件</string>
   <string name="notif_outgoing_file_transfer_title">发送文件到%1$s</string>
   <string name="notif_incoming_picture">来自%1$s的图片</string>
@@ -184,6 +184,19 @@
   <string name="feed_name">频道名称</string>
   <string name="create_feed">创建频道</string>
   <string name="feed_details">频道详情</string>
+  <string name="feed_write_post">寫下貼文</string>
+  <string name="feed_write_comment">寫下留言</string>
+  <string name="feed_comment">评论</string>
+  <string name="feed_reply">回复</string>
+  <string name="feed_react">回應貼文</string>
+  <string name="feed_comments_expanded">評論已sesi展開</string>
+  <string name="feed_comments_collapsed">評論已經縮ao</string>
+  <string name="feed_open_photo">開啟相piv</string>
+  <string name="feed_play_video">播放視izj</string>
+  <string name="feed_post_timestamp">%1$s · %2$s</string>
+  <plurals name="feed_comment_count">
+    <item quantity="other">%d条评论</item>
+  </plurals>
   <string name="conversation_type_feed">频道</string>
   <string name="leave_feed">退出频道</string>
   <string name="leave_feed_title">退出此频道？</string>
@@ -446,7 +459,7 @@
   <string name="menu_message_history">消息历史记录</string>
   <string name="menu_message_delete">删除消息</string>
   <string name="menu_message_cancel">取消消息</string>
-  <string name="menu_message_reply">回覆</string>
+  <string name="menu_message_reply">回复</string>
   <string name="menu_message_cancel_reply">取消回复</string>
   <string name="menu_delete">删除</string>
   <string name="pref_darkTheme_title">黑色主题</string>

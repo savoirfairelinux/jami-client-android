@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Ieškoma</string>
     <string name="call_human_state_incoming">Gaunamasis</string>
     <string name="call_human_state_connecting">Sujungiama</string>
-    <string name="call_human_state_ringing">Skambina</string>
+    <string name="call_human_state_ringing">Skambinama</string>
     <string name="call_human_state_current">Kalbama</string>
     <string name="call_human_state_hungup">Baigtas</string>
     <string name="call_human_state_busy">Užimta</string>

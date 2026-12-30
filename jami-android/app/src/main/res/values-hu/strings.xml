@@ -138,6 +138,8 @@
   <string name="qr_code_not_contact">Nem Jami kapcsolati QR-kód</string>
   <string name="contact_lists_save">Mentés</string>
   <string name="new_group">Új csoport</string>
+  <string name="feed_comment">Megjegyzés</string>
+  <string name="feed_reply">Válasz</string>
   <string name="ab_action_flipcamera">Fényképezőgép tükrözése</string>
   <string name="ab_action_hidepreview">Előnézet elrejtése</string>
   <string name="remote_recording">%s felvétel folyamatban…</string>

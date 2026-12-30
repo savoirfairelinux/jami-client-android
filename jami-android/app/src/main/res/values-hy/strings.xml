@@ -121,6 +121,7 @@
   <string name="qr_code">QR կոդ</string>
   <string name="contact_lists_save">Փրկել</string>
   <string name="conversation_filter_groups">Խմբեր</string>
+  <string name="feed_reply">Պատասխանել</string>
   <string name="ab_action_flipcamera">Փոխել տեսախցիկը</string>
   <string name="ab_action_hidepreview">Փակել նախադիտումը</string>
   <string name="remote_recording">%s ձայնագրում․․․</string>

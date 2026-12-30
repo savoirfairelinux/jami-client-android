@@ -113,6 +113,7 @@
   <string name="qr_code">QRコード</string>
   <string name="contact_lists_save">保存</string>
   <string name="new_group">新しいグループ</string>
+  <string name="feed_reply">返信</string>
   <string name="ab_action_flipcamera">カメラを押す</string>
   <string name="ab_action_hidepreview">プレビューを隠す</string>
   <string name="remote_recording">%s記録中…</string>

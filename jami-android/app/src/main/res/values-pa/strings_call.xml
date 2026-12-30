@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">ਖੋਜਿਆ ਜਾ ਰਿਹਾ ਹੈ</string>
     <string name="call_human_state_incoming">ਕਾਲ ਆ ਰਹੀ ਹੈ</string>
     <string name="call_human_state_connecting">ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</string>
-    <string name="call_human_state_ringing">ਘੰਟੀ ਵੱਜ ਰਹੀ ਹੈ</string>
+    <string name="call_human_state_ringing">ਕਾਲ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ</string>
     <string name="call_human_state_current">ਗੱਲ ਚੱਲ ਰਹੀ ਹੈ</string>
     <string name="call_human_state_hungup">ਸਮਾਪਤ ਹੋਈ</string>
     <string name="call_human_state_busy">ਰੁਝੇਵੇਂ ਵਿੱਚ</string>

@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Keresés</string>
     <string name="call_human_state_incoming">Bejövő</string>
     <string name="call_human_state_connecting">Kapcsolódás</string>
-    <string name="call_human_state_ringing">Kicsöng</string>
+    <string name="call_human_state_ringing">Hívás</string>
     <string name="call_human_state_current">Hívásban</string>
     <string name="call_human_state_hungup">Véget ért</string>
     <string name="call_human_state_busy">Foglalt</string>

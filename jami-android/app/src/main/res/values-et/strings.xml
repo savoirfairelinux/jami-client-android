@@ -188,6 +188,12 @@
   <string name="feed_name">Uudisvoo nimi</string>
   <string name="create_feed">Loo uudisvoog</string>
   <string name="feed_details">Uudisvoo üksikasjad</string>
+  <string name="feed_comment">Kommentaar</string>
+  <string name="feed_reply">Vasta</string>
+  <plurals name="feed_comment_count">
+    <item quantity="one">%d kommentaar</item>
+    <item quantity="other">%d kommentaari</item>
+  </plurals>
   <string name="conversation_type_feed">Uudisvoog</string>
   <string name="leave_feed">Lahku uudisvoost</string>
   <string name="leave_feed_title">Kas lahkud sellest uudisvoost?</string>

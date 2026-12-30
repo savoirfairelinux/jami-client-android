@@ -188,6 +188,20 @@
   <string name="feed_name">Name des Feeds</string>
   <string name="create_feed">Feed erstellen</string>
   <string name="feed_details">Details des Feeds</string>
+  <string name="feed_write_post">Einen Beitrag verfassen</string>
+  <string name="feed_write_comment">Einen Kommentar verfassen</string>
+  <string name="feed_comment">Kommentar</string>
+  <string name="feed_reply">Antworten</string>
+  <string name="feed_react">Auf Beitrag reagieren</string>
+  <string name="feed_comments_expanded">Kommentare ausgeklappt</string>
+  <string name="feed_comments_collapsed">Kommentare eingeklappt</string>
+  <string name="feed_open_photo">Foto öffnen</string>
+  <string name="feed_play_video">Video abspielen</string>
+  <string name="feed_post_timestamp">%1$s · %2$s</string>
+  <plurals name="feed_comment_count">
+    <item quantity="one">%d Kommentar</item>
+    <item quantity="other">%d Kommentare</item>
+  </plurals>
   <string name="conversation_type_feed">Feed</string>
   <string name="leave_feed">Feed verlassen</string>
   <string name="leave_feed_title">Diesen Feed verlassen?</string>

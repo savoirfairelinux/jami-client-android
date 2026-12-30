@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">തിരയൽ</string>
     <string name="call_human_state_incoming">വരാനിരിക്കുന്ന</string>
     <string name="call_human_state_connecting">ബന്ധിപ്പിക്കൽ</string>
-    <string name="call_human_state_ringing">റിംഗിംഗ്</string>
+    <string name="call_human_state_ringing">വിളിക്കുന്നു</string>
     <string name="call_human_state_current">സംസാരിക്കുന്നു</string>
     <string name="call_human_state_hungup">അവസാനിച്ചു</string>
     <string name="call_human_state_busy">തിരക്കുള്ള</string>

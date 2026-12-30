@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">در حال جستجو</string>
     <string name="call_human_state_incoming">ورودی</string>
     <string name="call_human_state_connecting">در حال اتصال</string>
-    <string name="call_human_state_ringing">در حال زنگ زدن</string>
+    <string name="call_human_state_ringing">در حال تماس</string>
     <string name="call_human_state_current">در حال صحبت</string>
     <string name="call_human_state_hungup">پایان</string>
     <string name="call_human_state_busy">مشغول</string>

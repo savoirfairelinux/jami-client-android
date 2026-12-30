@@ -15,8 +15,25 @@
   <string name="qrcode_to_scan">QR-koda za skeniranje</string>
   <string name="collab_format_bold">Krepko</string>
   <string name="collab_format_italic">Ležeče</string>
+  <string name="collab_format_underline">Podčrtano</string>
   <string name="collab_format_strike">Prečrtano</string>
+  <string name="collab_format_h1">Naslov 1</string>
+  <string name="collab_format_h2">Naslov 2</string>
+  <string name="collab_format_h3">Naslov 3</string>
+  <string name="collab_format_bullet_list">Označen seznam</string>
+  <string name="collab_format_ordered_list">Oštevilčen seznam</string>
+  <string name="collab_format_align_left">Poravnaj levo</string>
+  <string name="collab_format_align_center">Sredinsko</string>
+  <string name="collab_format_align_right">Poravnaj desno</string>
+  <string name="collab_format_align_justify">Obojestransko</string>
+  <string name="collab_format_link">Vstavi povezavo</string>
+  <string name="collab_format_image">Vstavi sliko</string>
+  <string name="collab_format_clear">Počisti oblikovanje</string>
+  <string name="collab_format_paragraph_style">Slog odstavka</string>
+  <string name="collab_format_font">Pisava</string>
   <string name="collab_format_size">Velikost pisave</string>
+  <string name="collab_format_alignment">Poravnava odstavka</string>
+  <string name="collab_format_choice">%1$s: %2$s</string>
   <string name="collab_undo">Razveljavi</string>
   <string name="collab_redo">Uveljavi</string>
 </resources>

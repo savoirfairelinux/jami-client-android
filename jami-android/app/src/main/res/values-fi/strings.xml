@@ -144,6 +144,8 @@
   <string name="contact_lists_save">Tallenna</string>
   <string name="conversation_filter_groups">Ryhmät</string>
   <string name="new_group">Uusi ryhmä</string>
+  <string name="feed_comment">Kommentti</string>
+  <string name="feed_reply">Vastaa</string>
   <string name="ab_action_flipcamera">Käännä kamera</string>
   <string name="ab_action_hidepreview">Piilota esikatselu</string>
   <string name="remote_recording">%s tallentaa…</string>

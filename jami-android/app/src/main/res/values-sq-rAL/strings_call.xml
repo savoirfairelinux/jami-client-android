@@ -26,7 +26,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Po kërkohet</string>
     <string name="call_human_state_incoming">Ardhëse</string>
     <string name="call_human_state_connecting">Po lidhet</string>
-    <string name="call_human_state_ringing">Po i bihet ziles</string>
+    <string name="call_human_state_ringing">Thirrje</string>
     <string name="call_human_state_current">Po bisedohet</string>
     <string name="call_human_state_hungup">Mbaroi</string>
     <string name="call_human_state_busy">I zënë</string>

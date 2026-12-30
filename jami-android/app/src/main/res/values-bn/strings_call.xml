@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">অনুসন্ধান</string>
     <string name="call_human_state_incoming">আসছে</string>
     <string name="call_human_state_connecting">সংযোগ</string>
-    <string name="call_human_state_ringing">রিং</string>
+    <string name="call_human_state_ringing">কলিং</string>
     <string name="call_human_state_current">কথা বলা</string>
     <string name="call_human_state_hungup">শেষ</string>
     <string name="call_human_state_busy">ব্যস্ত</string>

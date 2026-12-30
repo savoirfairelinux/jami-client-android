@@ -22,7 +22,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
     <string name="call_human_state_searching">Mencari</string>
     <string name="call_human_state_incoming">Panggilan masuk</string>
     <string name="call_human_state_connecting">Menghubungkan</string>
-    <string name="call_human_state_ringing">Berdering</string>
+    <string name="call_human_state_ringing">Memanggil</string>
     <string name="call_human_state_current">Bicara</string>
     <string name="call_human_state_hungup">Berakhir</string>
     <string name="call_human_state_busy">Sibuk</string>
