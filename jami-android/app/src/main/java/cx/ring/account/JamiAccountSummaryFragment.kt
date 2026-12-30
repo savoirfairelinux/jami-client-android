@@ -425,7 +425,8 @@ class JamiAccountSummaryFragment :
     }
 
     fun onBiometricChangeAsked() {
-        val accountId = mAccount?.accountId ?: return
+        val account = mAccount ?: return
+        val accountId = account.accountId
         val hasBiometric = BiometricHelper.loadAccountKey(requireContext(), accountId) != null
         Log.w(TAG, "hasBiometric: $hasBiometric")
         if (hasBiometric) {
@@ -433,8 +434,7 @@ class JamiAccountSummaryFragment :
                 .setTitle(R.string.account_biometric_disable)
                 .setIcon(R.drawable.fingerprint_24)
                 .setPositiveButton(R.string.menu_delete) { _, _ ->
-                    BiometricHelper.deleteAccountKey(requireContext(), accountId)
-                    mAccountService.refreshAccount(accountId)
+                    BiometricHelper.disableAccountBiometrics(this, account, mAccountService, mDisposableBag)
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()

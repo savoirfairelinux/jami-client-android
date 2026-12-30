@@ -32,6 +32,7 @@ import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import cx.ring.R
 import cx.ring.account.AccountEditionFragment
@@ -95,15 +96,21 @@ object BiometricHelper {
             + KeyProperties.BLOCK_MODE_CBC + "/"
             + KeyProperties.ENCRYPTION_PADDING_PKCS7)
 
-    fun startAccountAuthentication(fragment: Fragment, account: Account, reason: String?, callback: (scheme: String, password: String) -> Unit)  {
+    fun startAccountAuthentication(
+        fragment: Fragment,
+        account: Account,
+        reason: String?,
+        cancelOnDismiss: Boolean = false,
+        callback: (scheme: String, password: String) -> Unit
+    ) {
         if (!account.hasPassword()) {
             callback(AccountService.ACCOUNT_SCHEME_NONE, "")
             return
         }
-        startBiometricLogin(fragment, account.accountId, reason) {
+        startBiometricLogin(fragment, account.accountId, reason, cancelOnDismiss) {
             if (it != null) {
                 callback(AccountService.ACCOUNT_SCHEME_KEY, Base64.encodeBase64String(it))
-            } else {
+            } else if (fragment.isAdded && !fragment.parentFragmentManager.isStateSaved) {
                 AccountPasswordDialog().apply {
                     arguments = Bundle().apply {
                         putString(AccountEditionFragment.ACCOUNT_ID_KEY, account.accountId)
@@ -114,7 +121,51 @@ object BiometricHelper {
         }
     }
 
-    private fun startBiometricLogin(fragment: Fragment, accountId: String, reason: String?, callback: (ByteArray?) -> Unit) {
+    fun disableAccountBiometrics(
+        fragment: Fragment,
+        account: Account,
+        accountService: AccountService,
+        disposables: CompositeDisposable
+    ) {
+        val lifecycle = fragment.viewLifecycleOwnerLiveData.value?.lifecycle ?: return
+        val accountId = account.accountId
+        fun disable() {
+            deleteAccountKey(fragment.requireContext(), accountId)
+            accountService.refreshAccount(accountId)
+        }
+
+        val reason = fragment.getString(R.string.account_biometric_disable)
+        startAccountAuthentication(fragment, account, reason, cancelOnDismiss = true) { scheme, credential ->
+            if (lifecycle.currentState == Lifecycle.State.DESTROYED) return@startAccountAuthentication
+            when (scheme) {
+                AccountService.ACCOUNT_SCHEME_KEY -> disable()
+                AccountService.ACCOUNT_SCHEME_PASSWORD -> disposables.add(
+                    accountService.getAccountPasswordKey(accountId, credential)
+                        .map { it.isNotEmpty() }
+                        .observeOn(DeviceUtils.uiScheduler)
+                        .subscribe({ valid ->
+                            if (valid) {
+                                disable()
+                            } else {
+                                Toast.makeText(fragment.requireContext(),
+                                    R.string.account_device_revocation_wrong_password, Toast.LENGTH_SHORT).show()
+                            }
+                        }, { error ->
+                            Log.e(TAG, "Could not verify account password", error)
+                            Toast.makeText(fragment.requireContext(), R.string.unknown_error, Toast.LENGTH_SHORT).show()
+                        })
+                )
+            }
+        }
+    }
+
+    private fun startBiometricLogin(
+        fragment: Fragment,
+        accountId: String,
+        reason: String?,
+        cancelOnDismiss: Boolean,
+        callback: (ByteArray?) -> Unit
+    ) {
         val context = fragment.requireContext()
         val biometricInfo = loadAccountKey(context, accountId)
         if (biometricInfo == null) {
@@ -138,6 +189,15 @@ object BiometricHelper {
             BiometricPrompt(fragment, ContextCompat.getMainExecutor(context),
                 object: BiometricPrompt.AuthenticationCallback() {
                     override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                        if (cancelOnDismiss) {
+                            when (errorCode) {
+                                BiometricPrompt.ERROR_CANCELED, BiometricPrompt.ERROR_USER_CANCELED -> return
+                                BiometricPrompt.ERROR_NEGATIVE_BUTTON -> {
+                                    callback(null)
+                                    return
+                                }
+                            }
+                        }
                         Toast.makeText(context.applicationContext, context.getString(R.string.account_auth_error, errString), Toast.LENGTH_SHORT).show()
                         callback(null)
                     }
