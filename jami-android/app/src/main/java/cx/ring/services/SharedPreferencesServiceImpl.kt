@@ -34,6 +34,7 @@ import io.reactivex.rxjava3.subjects.Subject
 import net.jami.model.DonationSettings
 import net.jami.model.Settings
 import net.jami.model.Uri
+import net.jami.model.interaction.DataTransfer
 import net.jami.services.AccountService
 import net.jami.services.DeviceRuntimeService
 import net.jami.services.PreferencesService
@@ -178,8 +179,11 @@ class SharedPreferencesServiceImpl(private val context: Context, accountService:
     }
 
     override fun getMaxFileAutoAccept(accountId: String): Int {
-        return getAccountPreferences(context, accountId)
-            .getInt(PREF_ACCEPT_IN_MAX_SIZE, 30) * 1024 * 1024
+        val defaultSize = context.resources.getInteger(R.integer.file_auto_accept_default_mb)
+        val size = getAccountPreferences(context, accountId).getInt(PREF_ACCEPT_IN_MAX_SIZE, defaultSize)
+        return if (size >= context.resources.getInteger(R.integer.file_auto_accept_max_mb))
+            DataTransfer.UNLIMITED_SIZE
+        else size.coerceAtLeast(0) * 1_000_000
     }
 
     private fun applyDarkMode(enabled: Boolean) {

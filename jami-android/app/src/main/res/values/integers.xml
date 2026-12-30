@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="file_auto_accept_default_mb">32</integer>
+    <integer name="file_auto_accept_max_mb">100</integer>
+</resources>

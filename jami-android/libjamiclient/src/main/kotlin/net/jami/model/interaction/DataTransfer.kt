@@ -166,7 +166,7 @@ class DataTransfer : Interaction {
             transferStatus != TransferStatus.FILE_REMOVED)
 
     fun canAutoAccept(maxSize: Int): Boolean {
-        return maxSize == UNLIMITED_SIZE || totalSize <= maxSize
+        return maxSize == UNLIMITED_SIZE || (maxSize > 0 && totalSize <= maxSize)
     }
 
     val publicPath: File?
@@ -191,6 +191,6 @@ class DataTransfer : Interaction {
         private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "webp", "svg", "bmp", "heic", "heif")
         private val AUDIO_EXTENSIONS = setOf("ogg", "mp3", "aac", "flac", "m4a")
         private val VIDEO_EXTENSIONS = setOf("webm", "mp4", "mkv")
-        private const val UNLIMITED_SIZE = 256 * 1024 * 1024
+        const val UNLIMITED_SIZE = Int.MAX_VALUE
     }
 }
