@@ -16,6 +16,24 @@
       "message": "[error] Line 2174: 🔴 A terminal callback is associated with whichever request is current when the callback arrives, not necessarily the attempt that emitted it. Cancellation is asynchronous: after canceling and manually retrying, a late cancellation event from the old attempt can capture and remove the new active request, allowing history replay to start another download. Serialize retries with completion of the previous cancellation, or correlate callbacks with their actual attempt before releasing the entry.",
       "revId": "3ab5574886471b8b507c746732f644b59199027a",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b1f473_a91ba273",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 4
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3898b6d_d8d637a8",
+      "revId": "3ab5574886471b8b507c746732f644b59199027a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d0c11d_404b69f3",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/ConversationFacade.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6fa0c72_9b109904",
+      "revId": "c6a167edc43214704c8a1a185af9e49f9938f92b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "098c353c_6825a2a3",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-12-28T15:16:01Z",
       "side": 1,
       "message": "[warning] Line 721: 🟡 Suppression is permanent, even when the user explicitly accepts the same file again. If that retry is interrupted by an app restart, history replay will never auto-resume it. Clear the suppression when a manual accept starts, while retaining it for files that remain canceled or deleted.",
+      "revId": "c6a167edc43214704c8a1a185af9e49f9938f92b",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1314bb97_08f7744e",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/ConversationFacade.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098c353c_6825a2a3",
       "revId": "c6a167edc43214704c8a1a185af9e49f9938f92b",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }

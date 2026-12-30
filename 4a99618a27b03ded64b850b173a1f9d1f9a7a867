@@ -16,6 +16,24 @@
       "message": "[error] Line 2181: 🔴 This check is not atomic with applying the callback: after it sees no request, a manual retry can register and start before `dataTransferEventNow` updates the model. The old cancellation then marks the retried transfer as `TRANSFER_UNJOINABLE_PEER` and emits a failure notification. Serialize the check and state update with retry registration, or correlate the callback with its canceled attempt.",
       "revId": "4a99618a27b03ded64b850b173a1f9d1f9a7a867",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3aa9bb1_0b2aa00f",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 5
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f11751f_e0a1f394",
+      "revId": "4a99618a27b03ded64b850b173a1f9d1f9a7a867",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
   ]
 }

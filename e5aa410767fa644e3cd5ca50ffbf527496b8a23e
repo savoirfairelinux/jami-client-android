@@ -35,6 +35,42 @@
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e33c432_db84e20a",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b908873_33897480",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c062ea6_08c8e33d",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38fe5465_4c7d2cca",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c0cfa2_3af5e128",
@@ -52,6 +88,24 @@
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ed8907_c4242f54",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c0cfa2_3af5e128",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3220bbb_66c20121",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-12-28T14:32:06Z",
       "side": 1,
       "message": "[error] Line 2081: 🔴 This also emits outgoing history: `getInteraction` initializes both incoming and outgoing files as `FILE_AVAILABLE`, and the facade does not check `isIncoming` before calling `downloadFile`. If a sent file\u0027s local copy is missing or its metadata cannot be hydrated, loading history will download the user\u0027s own attachment. Restrict history auto-accept events to incoming transfers.",
+      "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff37538_6c8bce15",
+        "filename": "jami-android/libjamiclient/src/main/kotlin/net/jami/services/AccountService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2081,
+      "author": {
+        "id": 6
+      },
+      "writtenOn": "2026-12-30T20:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3220bbb_66c20121",
       "revId": "e5aa410767fa644e3cd5ca50ffbf527496b8a23e",
       "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
     }
