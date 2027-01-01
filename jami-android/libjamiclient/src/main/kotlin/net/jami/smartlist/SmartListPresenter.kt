@@ -94,8 +94,10 @@ class SmartListPresenter @Inject constructor(
         }
     }
 
-    fun blockContact(conversation: Conversation) =
-        view?.displayBlockDialog(conversation.accountId, conversation.contact!!)
+    fun blockContact(conversation: Conversation) {
+        val contact = conversation.contact ?: return
+        view?.displayBlockDialog(conversation.accountId, contact)
+    }
 
     fun blockContact(accountId: String, contact: Contact) =
         mAccountService.removeContact(accountId, contact.uri.uri, true)

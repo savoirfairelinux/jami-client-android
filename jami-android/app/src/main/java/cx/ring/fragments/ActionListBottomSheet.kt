@@ -34,6 +34,7 @@ import cx.ring.R
 class ActionListBottomSheet(
     @ArrayRes private val arrayResId: Int = 0,
     @ArrayRes private val iconArrayResId: Int = 0,
+    private val excludedPositions: Set<Int> = emptySet(),
     private val onActionSelected: ((Int) -> Unit)? = null
 ) : BottomSheetDialogFragment() {
 
@@ -69,6 +70,7 @@ class ActionListBottomSheet(
         } else {
             IntArray(0)
         }
+        private val visiblePositions: List<Int> = actions.indices.filterNot { it in excludedPositions }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ActionViewHolder {
             val view = LayoutInflater.from(parent.context)
@@ -77,11 +79,12 @@ class ActionListBottomSheet(
         }
 
         override fun onBindViewHolder(holder: ActionViewHolder, position: Int) {
-            val iconId = if (position < iconIds.size) iconIds[position] else 0
-            holder.bind(actions[position], iconId, position)
+            val actionIndex = visiblePositions[position]
+            val iconId = if (actionIndex < iconIds.size) iconIds[actionIndex] else 0
+            holder.bind(actions[actionIndex], iconId, actionIndex)
         }
 
-        override fun getItemCount(): Int = actions.size
+        override fun getItemCount(): Int = visiblePositions.size
     }
 
     private inner class ActionViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

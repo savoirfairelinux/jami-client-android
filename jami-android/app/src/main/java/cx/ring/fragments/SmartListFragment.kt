@@ -230,7 +230,8 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
             } else {
                 ActionListBottomSheet(
                     R.array.swarm_one_to_one_actions,
-                    R.array.swarm_one_to_one_action_icons
+                    R.array.swarm_one_to_one_action_icons,
+                    excludedPositions = if (item.contact == null) setOf(ActionHelper.ACTION_BLOCK) else emptySet()
                 ) { which ->
                     when (which) {
                         ActionHelper.ACTION_DETAILS -> openConversationDetails(item)
@@ -244,7 +245,8 @@ class SmartListFragment : BaseSupportFragment<SmartListPresenter, SmartListView>
         } else {
             ActionListBottomSheet(
                 R.array.conversation_actions,
-                R.array.conversation_action_icons
+                R.array.conversation_action_icons,
+                excludedPositions = if (item.contact == null) setOf(ActionHelper.ACTION_BLOCK) else emptySet()
             ) { which ->
                 when (which) {
                     ActionHelper.ACTION_DETAILS -> openConversationDetails(item)
