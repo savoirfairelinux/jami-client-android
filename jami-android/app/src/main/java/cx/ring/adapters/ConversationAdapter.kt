@@ -28,9 +28,7 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.media.MediaPlayer
 import android.media.MediaMetadataRetriever
-import android.media.ThumbnailUtils
 import android.net.Uri
-import android.provider.MediaStore
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import android.util.TypedValue
@@ -1155,41 +1153,19 @@ class ConversationAdapter(
         val context = viewHolder.itemView.context
         val imageView = viewHolder.video ?: return
         val cardLayout = viewHolder.mLayout as? CardView ?: return
-        val thumbnail = if (viewHolder.isFeedPost) {
-            Glide.with(context)
-                .asBitmap()
-                .load(path)
-                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                .centerCrop()
-                .placeholder(R.drawable.video_thumbnail_fallback)
-                .error(R.drawable.video_thumbnail_fallback)
-                .dontAnimate()
-                .into(imageView)
-            null
+        val request = Glide.with(context)
+            .asBitmap()
+            .load(path)
+            .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+            .placeholder(R.drawable.video_thumbnail_fallback)
+            .error(R.drawable.video_thumbnail_fallback)
+            .dontAnimate()
+        if (viewHolder.isFeedPost) {
+            request.centerCrop()
         } else {
-            Glide.with(imageView).clear(imageView)
-            val bitmap = try {
-                ThumbnailUtils.createVideoThumbnail(
-                    path.canonicalPath,
-                    MediaStore.Video.Thumbnails.MINI_KIND
-                )
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to create video thumbnail", e)
-                null
-            }
-
-            if (bitmap != null) {
-                val maxDim = max(bitmap.width, bitmap.height)
-                imageView.layoutParams = imageView.layoutParams.apply {
-                    width = bitmap.width * mPictureMaxSize / maxDim
-                    height = bitmap.height * mPictureMaxSize / maxDim
-                }
-                imageView.setImageBitmap(bitmap)
-            } else {
-                imageView.setImageResource(R.drawable.video_thumbnail_fallback)
-            }
-            bitmap
+            request.override(mPictureMaxSize).fitCenter()
         }
+        request.into(imageView)
 
         ContextCompat.getDrawable(context, R.drawable.baseline_play_arrow_24)
             ?.mutate()?.let { drawable ->
@@ -1209,8 +1185,8 @@ class ConversationAdapter(
                     .setAction(Intent.ACTION_VIEW)
                     .setDataAndType(contentUri, "video/*")
                     .setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    .putExtra("video_width", thumbnail?.width ?: 0)
-                    .putExtra("video_height", thumbnail?.height ?: 0)
+                    .putExtra("video_width", imageView.width)
+                    .putExtra("video_height", imageView.height)
                 val options = ActivityOptionsCompat.makeSceneTransitionAnimation(
                     conversationFragment.requireActivity(),
                     imageView,
