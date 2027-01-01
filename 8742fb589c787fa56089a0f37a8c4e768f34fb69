@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca1ab36_0e383508",
+        "filename": "jami-android/libjamiclient/src/test/java/net/jami/model/ConversationParentCycleTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2027-01-01T17:16:29Z",
+      "side": 1,
+      "message": "[warning] Line 69: 🟡 These tests only exercise the `isAfter` guard: the cyclic candidate is rejected before the update walk, and the successful walk reaches its previous message. Removing the new guard in `setLastMessageDisplayed` would still pass both tests. Add a regression test that changes the parent chain in a synchronous `updatedElements` subscriber after `isAfter` succeeds, then verifies that the update walk terminates.",
+      "revId": "8742fb589c787fa56089a0f37a8c4e768f34fb69",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
