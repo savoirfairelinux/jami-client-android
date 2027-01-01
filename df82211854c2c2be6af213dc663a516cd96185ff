@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb2e269_7bc677b0",
+        "filename": "jami-android/app/src/main/java/cx/ring/adapters/ConversationAdapter.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2027-01-01T17:36:22Z",
+      "side": 1,
+      "message": "[warning] Line 1161: 🟡 These dimensions remain zero until Glide\u0027s asynchronous callback runs, but the placeholder is tappable meanwhile; an immediate tap passes 0×0 to `MediaViewerActivity` and the transition lacks valid bounds. Use measured view dimensions as a fallback or defer opening until the preview dimensions are available.",
+      "revId": "df82211854c2c2be6af213dc663a516cd96185ff",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
