@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f2a84d_d64ad8a5",
+        "filename": "jami-android/app/src/main/java/cx/ring/service/CallNotificationService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2027-01-01T18:15:21Z",
+      "side": 1,
+      "message": "[error] Line 80: 🔴 A failed update can arrive while this service is already foreground for an ongoing call (for example, adding the media-projection type for screensharing can throw). `rejectStart()` replaces the existing foreground notification with the temporary one, removes it, and stops the service, so an unrelated promotion failure removes the active call\u0027s foreground protection. Track whether the service was already foreground and preserve its existing notification/service in that case; only reject a genuinely new start.",
+      "revId": "fee5ed77aa4a07b9b573f4171bf7be271f30e25c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c2a0bb_47c07fd2",
+        "filename": "jami-android/app/src/main/java/cx/ring/service/DRingService.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2027-01-01T18:15:21Z",
+      "side": 1,
+      "message": "[error] Line 155: 🔴 `finishPendingForeground()` catches promotion failures and returns no status, but this path then leaves the service started and returns `START_STICKY`. If the fallback promotion also fails (e.g. foreground-start restrictions apply to both attempts), Android\u0027s foreground-start deadline remains unsatisfied and kills the app. Return success/failure from the helper and stop or otherwise resolve the pending start when it fails.",
+      "revId": "fee5ed77aa4a07b9b573f4171bf7be271f30e25c",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
