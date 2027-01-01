@@ -387,16 +387,20 @@ class Conversation(
     }
 
     private fun isAfter(previous: Interaction, query: Interaction?): Boolean {
-        var query = query
+        var current = query
         return if (isSwarm) {
-            while (query?.parentId != null) {
-                if (query.parentId == previous.messageId)
+            val visited = HashSet<String>()
+            while (current?.parentId != null) {
+                val id = current.messageId
+                if (id != null && !visited.add(id))
+                    return false
+                if (current.parentId == previous.messageId)
                     return true
-                query = mMessages[query.parentId]
+                current = mMessages[current.parentId]
             }
             false
         } else {
-            previous.timestamp < query!!.timestamp
+            previous.timestamp < current!!.timestamp
         }
     }
 
@@ -420,10 +424,14 @@ class Conversation(
             updatedElementSubject.onNext(Pair(newPotentialMessageDisplayed, ElementStatus.UPDATE))
             // Also update the previous messages (such as change from sent to displayed)
             var interaction: Interaction? = newPotentialMessageDisplayed
+            val visited = HashSet<String>()
             while (interaction?.messageId != currentLastMessageDisplayed?.messageId
                 && interaction != null
                 && currentLastMessageDisplayed != null
             ) {
+                val id = interaction.messageId
+                if (id != null && !visited.add(id))
+                    break
                 interaction = mMessages[interaction.parentId]?.apply {
                     updatedElementSubject.onNext(Pair(this, ElementStatus.UPDATE))
                 }
