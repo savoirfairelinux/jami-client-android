@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4bfda6_3080fcea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 943
+      },
+      "writtenOn": "2027-01-01T22:15:22Z",
+      "side": 1,
+      "message": "While we\u0027re working on video-related improvements here, could we also take another look at this long-standing issue regarding screen sharing orientation?\n\nhttps://git.jami.net/savoirfairelinux/jami-client-android/-/work_items/1217\n\nThis issue has been around for years and still affects screen sharing when rotating the device during a video call. It would be great if we could finally get it addressed.",
+      "revId": "a1e1857d24709a167934cdc02d68573a07566ced",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
