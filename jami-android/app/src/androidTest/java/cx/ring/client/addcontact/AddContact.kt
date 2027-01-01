@@ -249,7 +249,7 @@ class AddContact {
         // Click on invitation
         onView(
             allOf(
-                withId(R.id.conv_participant),
+                withId(R.id.request_title),
                 withText(accountA!!.registeredName.lowercase())
             )
         ).perform(click())
@@ -268,7 +268,7 @@ class AddContact {
         // Click on invitation
         onView(
             allOf(
-                withId(R.id.conv_participant),
+                withId(R.id.request_title),
                 withText(accountA!!.registeredName.lowercase())
             )
         ).perform(click())
@@ -316,7 +316,7 @@ class AddContact {
         // Click on invitation
         onView(
             allOf(
-                withId(R.id.conv_participant),
+                withId(R.id.request_title),
                 isDisplayed(),
                 withText(accountA!!.registeredName.lowercase())
             )
@@ -351,7 +351,7 @@ class AddContact {
         // Click on invitation
         onView(
             allOf(
-                withId(R.id.conv_participant),
+                withId(R.id.request_title),
                 withText(accountA!!.registeredName.lowercase())
             )
         ).perform(click())
