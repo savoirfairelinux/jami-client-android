@@ -666,7 +666,8 @@ class CallPresenter @Inject constructor(
     }
 
     fun startAddParticipant() {
-        view!!.startAddParticipant(mConference!!.id)
+        val conference = mConference ?: return
+        view?.startAddParticipant(conference.id)
     }
 
     fun hangupParticipant(info: ParticipantInfo) {
