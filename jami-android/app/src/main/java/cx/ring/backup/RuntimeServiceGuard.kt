@@ -15,7 +15,7 @@ internal object RuntimeServiceGuard {
     fun canInitialize(context: Context): Boolean =
         JamiApplication.from(context)?.bootstrapDaemon(deferUntilAfterBackup = false) == true
 
-    fun rejectStart(service: Service, startId: Int): Int {
+    fun finishPendingForeground(service: Service) {
         val notificationManager = service.getSystemService(NotificationManager::class.java)
         val channelId = "backup_restore"
         notificationManager.createNotificationChannel(
@@ -40,6 +40,10 @@ internal object RuntimeServiceGuard {
         } catch (exception: RuntimeException) {
             Log.w("RuntimeServiceGuard", "Unable to finish deferred foreground start", exception)
         }
+    }
+
+    fun rejectStart(service: Service, startId: Int): Int {
+        finishPendingForeground(service)
         service.stopSelf(startId)
         return Service.START_NOT_STICKY
     }

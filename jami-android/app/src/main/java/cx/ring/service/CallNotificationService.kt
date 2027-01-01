@@ -55,20 +55,29 @@ class CallNotificationService : Service() {
             val confId = intent.getStringExtra(NotificationService.KEY_CALL_ID)
             val notification = mNotificationService.showCallNotification(intent.getIntExtra(NotificationService.KEY_NOTIFICATION_ID, -1)) as Notification?
             val startScreenshare = intent.getBooleanExtra(NotificationService.KEY_SCREENSHARE, false)
+            var startedForeground = false
             try {
                 // We were started with startForegroundService(), so startForeground() must be
                 // called even if the call is already gone, otherwise the system kills the process.
                 if (notification == null) {
-                    startCallForeground(mNotificationService.serviceNotification as Notification, false)
+                    val fallback = mNotificationService.serviceNotification as Notification?
+                    if (fallback == null) {
+                        return RuntimeServiceGuard.rejectStart(this, startId)
+                    }
+                    startCallForeground(fallback, false)
+                    startedForeground = true
                     stopForeground(STOP_FOREGROUND_REMOVE)
                     stopSelf(startId)
                 } else {
                     startCallForeground(notification, startScreenshare)
+                    startedForeground = true
                     if (startScreenshare && confId != null)
                         mNotificationService.startPendingScreenshare(confId)
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to start foreground service", e)
+                if (!startedForeground)
+                    return RuntimeServiceGuard.rejectStart(this, startId)
             }
         } else if (ACTION_STOP == intent.action && mNotificationService.tryCancelCallNotification()) {
             stopForeground(STOP_FOREGROUND_REMOVE)
