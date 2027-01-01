@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8585339_01b745e0",
+        "filename": "jami-android/app/src/main/java/cx/ring/adapters/ConversationAdapter.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1196
+      },
+      "writtenOn": "2027-01-01T17:19:39Z",
+      "side": 1,
+      "message": "[warning] Line 1168: 🟡 This only sets Glide\u0027s decode target to a square; it no longer updates the message thumbnail\u0027s layout params to match the video aspect ratio as the old synchronous path did. The chat-video ImageViews are declared 200dp × 200dp, so these cards can remain square even when the drawable is fit-centered, and the dimensions passed to MediaViewerActivity will then describe the square view rather than the actual preview ratio. Preserve the source aspect ratio when sizing the view (and pass those dimensions to the viewer) while keeping thumbnail decoding asynchronous.",
+      "revId": "22e0da17b5d0283bb22c195e7078a1ceca99df2a",
+      "serverId": "1e26b4c1-6b8c-47ff-9df7-501b633d3b5a"
+    }
+  ]
+}
