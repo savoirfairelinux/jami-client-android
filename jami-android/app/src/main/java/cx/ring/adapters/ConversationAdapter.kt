@@ -20,6 +20,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.Animatable
@@ -28,9 +29,7 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.media.MediaPlayer
 import android.media.MediaMetadataRetriever
-import android.media.ThumbnailUtils
 import android.net.Uri
-import android.provider.MediaStore
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import android.util.TypedValue
@@ -56,8 +55,12 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat
 import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.load.engine.GlideException
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade
+import com.bumptech.glide.request.RequestListener
+import com.bumptech.glide.request.target.Target
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -932,6 +935,7 @@ class ConversationAdapter(
         holder.mImage?.setOnLongClickListener(null)
 
         holder.video?.let { video ->
+            video.tag = null
             Glide.with(video.context.applicationContext).clear(video)
             video.setOnClickListener(null)
         }
@@ -1155,40 +1159,50 @@ class ConversationAdapter(
         val context = viewHolder.itemView.context
         val imageView = viewHolder.video ?: return
         val cardLayout = viewHolder.mLayout as? CardView ?: return
-        val thumbnail = if (viewHolder.isFeedPost) {
-            Glide.with(context)
-                .asBitmap()
-                .load(path)
-                .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
-                .centerCrop()
-                .placeholder(R.drawable.video_thumbnail_fallback)
-                .error(R.drawable.video_thumbnail_fallback)
-                .dontAnimate()
-                .into(imageView)
-            null
+        var previewWidth = 0
+        var previewHeight = 0
+        imageView.tag = path
+        val request = Glide.with(context)
+            .asBitmap()
+            .load(path)
+            .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+            .placeholder(R.drawable.video_thumbnail_fallback)
+            .error(R.drawable.video_thumbnail_fallback)
+            .dontAnimate()
+        if (viewHolder.isFeedPost) {
+            request.centerCrop().into(imageView)
         } else {
-            Glide.with(imageView).clear(imageView)
-            val bitmap = try {
-                ThumbnailUtils.createVideoThumbnail(
-                    path.canonicalPath,
-                    MediaStore.Video.Thumbnails.MINI_KIND
-                )
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to create video thumbnail", e)
-                null
-            }
+            request
+                .override(mPictureMaxSize)
+                .listener(object : RequestListener<Bitmap> {
+                    override fun onLoadFailed(
+                        e: GlideException?,
+                        model: Any?,
+                        target: Target<Bitmap>,
+                        isFirstResource: Boolean
+                    ): Boolean = false
 
-            if (bitmap != null) {
-                val maxDim = max(bitmap.width, bitmap.height)
-                imageView.layoutParams = imageView.layoutParams.apply {
-                    width = bitmap.width * mPictureMaxSize / maxDim
-                    height = bitmap.height * mPictureMaxSize / maxDim
-                }
-                imageView.setImageBitmap(bitmap)
-            } else {
-                imageView.setImageResource(R.drawable.video_thumbnail_fallback)
-            }
-            bitmap
+                    override fun onResourceReady(
+                        resource: Bitmap,
+                        model: Any,
+                        target: Target<Bitmap>,
+                        dataSource: DataSource,
+                        isFirstResource: Boolean
+                    ): Boolean {
+                        if (imageView.tag != path) return false
+                        previewWidth = resource.width
+                        previewHeight = resource.height
+                        val maxDim = max(resource.width, resource.height)
+                        if (maxDim > 0) {
+                            imageView.layoutParams = imageView.layoutParams.apply {
+                                width = resource.width * mPictureMaxSize / maxDim
+                                height = resource.height * mPictureMaxSize / maxDim
+                            }
+                        }
+                        return false
+                    }
+                })
+                .into(imageView)
         }
 
         ContextCompat.getDrawable(context, R.drawable.baseline_play_arrow_24)
@@ -1209,8 +1223,8 @@ class ConversationAdapter(
                     .setAction(Intent.ACTION_VIEW)
                     .setDataAndType(contentUri, "video/*")
                     .setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    .putExtra("video_width", thumbnail?.width ?: 0)
-                    .putExtra("video_height", thumbnail?.height ?: 0)
+                    .putExtra("video_width", previewWidth)
+                    .putExtra("video_height", previewHeight)
                 val options = ActivityOptionsCompat.makeSceneTransitionAnimation(
                     conversationFragment.requireActivity(),
                     imageView,
