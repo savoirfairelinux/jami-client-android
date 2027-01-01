@@ -53,8 +53,15 @@ class DataTransferService : Service() {
         val notificationId = intent.getIntExtra(NotificationService.KEY_NOTIFICATION_ID, -1)
         val action = intent.action
         if (ACTION_START == action) {
+            val notification = mNotificationService.getDataTransferNotification(notificationId) as Notification?
+            if (notification == null) {
+                serviceNotifications.remove(notificationId)
+                if (!started) {
+                    return RuntimeServiceGuard.rejectStart(this, startId)
+                }
+                return START_NOT_STICKY
+            }
             serviceNotifications.add(notificationId)
-            val notification = mNotificationService.getDataTransferNotification(notificationId) as Notification? ?: return START_NOT_STICKY
             // Log.w(TAG, "Updating notification " + intent);
             if (!started) {
                 Log.w(TAG, "starting transfer service $intent")
