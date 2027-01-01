@@ -46,6 +46,8 @@ class CallNotificationService : Service() {
     @Inject
     lateinit var mNotificationService: NotificationService
 
+    private var isForeground = false
+
     override fun onStartCommand(intent: Intent, flags: Int, startId: Int): Int {
         if (!::mNotificationService.isInitialized || !RuntimeServiceGuard.canInitialize(this)) {
             return RuntimeServiceGuard.rejectStart(this, startId)
@@ -59,19 +61,31 @@ class CallNotificationService : Service() {
                 // We were started with startForegroundService(), so startForeground() must be
                 // called even if the call is already gone, otherwise the system kills the process.
                 if (notification == null) {
-                    startCallForeground(mNotificationService.serviceNotification as Notification, false)
+                    if (!isForeground) {
+                        val fallback = mNotificationService.serviceNotification as Notification?
+                        if (fallback == null) {
+                            return RuntimeServiceGuard.rejectStart(this, startId)
+                        }
+                        startCallForeground(fallback, false)
+                        isForeground = true
+                    }
                     stopForeground(STOP_FOREGROUND_REMOVE)
+                    isForeground = false
                     stopSelf(startId)
                 } else {
                     startCallForeground(notification, startScreenshare)
+                    isForeground = true
                     if (startScreenshare && confId != null)
                         mNotificationService.startPendingScreenshare(confId)
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to start foreground service", e)
+                if (!isForeground)
+                    return RuntimeServiceGuard.rejectStart(this, startId)
             }
         } else if (ACTION_STOP == intent.action && mNotificationService.tryCancelCallNotification()) {
             stopForeground(STOP_FOREGROUND_REMOVE)
+            isForeground = false
             stopSelf(startId)
         }
         return START_NOT_STICKY

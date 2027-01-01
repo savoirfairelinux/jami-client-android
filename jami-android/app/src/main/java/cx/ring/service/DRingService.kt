@@ -86,6 +86,7 @@ class DRingService : Service() {
     lateinit var mConversationFacade: ConversationFacade
 
     private val mDisposableBag = CompositeDisposable()
+    private var isForeground = false
 
     override fun onCreate() {
         if (!RuntimeServiceGuard.canInitialize(this)) return
@@ -114,15 +115,23 @@ class DRingService : Service() {
     private fun showSystemNotification(settings: Settings) {
         try {
             if (settings.enablePermanentService) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    startForeground(NOTIFICATION_ID, mNotificationService.serviceNotification as Notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING)
-                } else {
-                    startForeground(NOTIFICATION_ID, mNotificationService.serviceNotification as Notification)
+                val notification = mNotificationService.serviceNotification as Notification?
+                if (notification == null) {
+                    Log.w(TAG, "Service notification unavailable; skipping startForeground")
+                    return
                 }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                    startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING)
+                } else {
+                    startForeground(NOTIFICATION_ID, notification)
+                }
+                isForeground = true
             } else {
                 stopForeground(STOP_FOREGROUND_REMOVE)
+                isForeground = false
             }
         } catch (e: Exception) {
+            isForeground = false
             Log.e(TAG, "Can't start or stop foreground service: ${e.message}")
         }
     }
@@ -130,6 +139,7 @@ class DRingService : Service() {
     override fun onTimeout(startId: Int, fgsType: Int) {
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)
+            isForeground = false
         } catch (e: Exception) {
             Log.e(TAG, "Can't start or stop foreground service: ${e.message}")
         }
@@ -138,6 +148,14 @@ class DRingService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (!::mDaemonService.isInitialized || !RuntimeServiceGuard.canInitialize(this)) {
             return RuntimeServiceGuard.rejectStart(this, startId)
+        }
+        if (intent?.getBooleanExtra(EXTRA_START_FOREGROUND, false) == true && !isForeground) {
+            // Started with startForegroundService(), so satisfy the foreground contract
+            // even if the permanent-service setting flipped or notification was unavailable.
+            if (!RuntimeServiceGuard.finishPendingForeground(this)) {
+                stopSelf(startId)
+                return START_NOT_STICKY
+            }
         }
         // Log.i(TAG, "onStartCommand ${intent?.action} $flags $startId");
         if (intent != null) {
@@ -286,6 +304,7 @@ class DRingService : Service() {
 
     companion object {
         private val TAG = DRingService::class.java.simpleName
+        const val EXTRA_START_FOREGROUND = BuildConfig.APPLICATION_ID + ".extra.START_FOREGROUND"
         const val ACTION_TRUST_REQUEST_ACCEPT = BuildConfig.APPLICATION_ID + ".action.TRUST_REQUEST_ACCEPT"
         const val ACTION_TRUST_REQUEST_REFUSE = BuildConfig.APPLICATION_ID + ".action.TRUST_REQUEST_REFUSE"
         const val ACTION_TRUST_REQUEST_BLOCK = BuildConfig.APPLICATION_ID + ".action.TRUST_REQUEST_BLOCK"
